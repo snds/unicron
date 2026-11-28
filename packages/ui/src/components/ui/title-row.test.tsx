@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { TooltipProvider } from "./tooltip"
 import { TitleRow } from "./title-row"
+import { DropdownMenuItem } from "./dropdown-menu"
 
 const wrap = (ui: React.ReactElement) => render(<TooltipProvider>{ui}</TooltipProvider>)
 
@@ -54,5 +55,27 @@ describe("TitleRow (Figma 192:589)", () => {
     expect(panel.querySelector('[data-kind="attention"]')).not.toBeNull()
     await userEvent.click(panel)
     expect(onPanel).toHaveBeenCalled()
+  })
+
+  it("currentMenu: the current page is its menu's trigger, named with it, and opens the page's own actions", async () => {
+    const rename = vi.fn()
+    wrap(
+      <TitleRow
+        parent={{ label: "Chats", href: "/chats" }}
+        current="OPAQUE login"
+        currentMenu={
+          <>
+            <DropdownMenuItem onClick={rename}>Rename</DropdownMenuItem>
+            <DropdownMenuItem>Pin</DropdownMenuItem>
+          </>
+        }
+      />
+    )
+    const trigger = screen.getByRole("button", { name: "OPAQUE login, menu" })
+    expect(trigger).toHaveAttribute("aria-current", "page")
+    expect(trigger).toHaveAttribute("data-slot", "title-row-current")
+    await userEvent.click(trigger)
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Rename" }))
+    expect(rename).toHaveBeenCalledTimes(1)
   })
 })

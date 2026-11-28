@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.16.0
+
+### Minor Changes
+
+- `TitleRow` takes `currentMenu`: the current page becomes the trigger of its own menu (rename, pin, delete), with a chevron, as Claude's chat title is. A chat's name then lives once, in the title row, not again as a heading and an overline (Warpcore page review, 2026-11-28: "Titles said three times").
+
 ## 2.15.0
 
 ### Minor Changes
