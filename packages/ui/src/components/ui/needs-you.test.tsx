@@ -106,6 +106,41 @@ describe("NeedsYou (Figma 15:517)", () => {
   })
 })
 
+describe("NeedsYou look=\"card\" (Warpcore page review, 2026-11-28)", () => {
+  function Card() {
+    return (
+      <NeedsYou
+        look="card"
+        title="Waiting for your review"
+        body="6 files · Adds the retry"
+        action={<Button>Review changes</Button>}
+        secondaryAction={<Button variant="secondary">Stop task</Button>}
+      />
+    )
+  }
+
+  it("is a quiet card on the raised surface: no yellow fill, a corner, the needs-you dot leads the title", () => {
+    render(<Card />)
+    const region = screen.getByRole("region", { name: "Waiting for your review" })
+    expect(region).toHaveAttribute("data-look", "card")
+    expect(region).toHaveAccessibleDescription("6 files · Adds the retry")
+    expect(classesOf(region)).toEqual(expect.arrayContaining(["bg-surface-raised", "rounded-xl", "p-4", "text-text-body"]))
+    expect(classesOf(region)).not.toContain("bg-needs-you-fill")
+    const title = screen.getByText("Waiting for your review")
+    expect(classesOf(title)).toEqual(expect.arrayContaining(["type-label", "text-text-body"]))
+    const dot = title.querySelector('[data-slot="needs-you-dot"]') as HTMLElement
+    expect(dot).toHaveAttribute("aria-hidden", "true")
+    expect(classesOf(dot)).toEqual(expect.arrayContaining(["bg-needs-you-fill", "rounded-full", "size-2"]))
+    expect(classesOf(screen.getByText("6 files · Adds the retry"))).toEqual(expect.arrayContaining(["type-body", "text-text-secondary"]))
+  })
+
+  it("the block keeps no dot and says data-look=block", () => {
+    render(<Block />)
+    expect(screen.getByRole("region")).toHaveAttribute("data-look", "block")
+    expect(screen.getByRole("region").querySelector('[data-slot="needs-you-dot"]')).toBeNull()
+  })
+})
+
 describe("NeedsYou size=\"compact\" (contract 5.1c C19, Lockdown LA8)", () => {
   function Line(props: Partial<React.ComponentProps<typeof NeedsYou>>) {
     return (

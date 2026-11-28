@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.13.0
+
+### Minor Changes
+
+- `NeedsYou` takes `look="card"`: a quiet card on the raised surface, its title led by the needs-you dot, for a page that already says something waits (a task's panel, a Needs you row). Amber stays the mark, never a full-width fill (Warpcore page review, 2026-11-28: "Review is a row in Needs you, and a card in the task's panel"). A card's actions are ordinary Buttons (`default`, then `secondary`), and its focus rings keep the page's ring. The block is unchanged and carries `data-look="block"`.
+
 ## 2.12.0
 
 ### Minor Changes
