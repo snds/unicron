@@ -372,6 +372,23 @@ describe("columns that are always the screen", () => {
     expect(column).toHaveClass("last:-me-4", "last:pe-4")
   })
 
+  it("list: centres a list column of 768 at most, for a page that lists", () => {
+    setViewport(1440, 900)
+    render(
+      <AppFrame>
+        <AppFrameMain>
+          <AppFrameColumn list aria-label="Projects">
+            The projects
+          </AppFrameColumn>
+        </AppFrameMain>
+      </AppFrame>
+    )
+    const inner = screen.getByRole("region", { name: "Projects" }).querySelector('[data-slot="app-frame-reading"]')!
+    expect(inner).toHaveAttribute("data-size", "list")
+    expect(inner.className).toContain("max-w-(--c-app-frame-list-column)")
+    expect(inner).toHaveClass("mx-auto", "w-full")
+  })
+
   it("bleed: runs the frame's full height on a desktop, so a panel inside reaches the top bar and the foot", () => {
     setViewport(1440, 900)
     render(
