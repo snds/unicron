@@ -1,5 +1,11 @@
 # @unicron/tokens
 
+## 2.4.0
+
+### Minor Changes
+
+- `--c-app-frame-list-column`: 48rem (768), the centred list column for a page that lists. The reading column stays 720 (Warpcore page review, 2026-11-28).
+
 ## 2.3.0
 
 ### Minor Changes
