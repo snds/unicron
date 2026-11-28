@@ -8,6 +8,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cn } from "../../lib/utils"
 import { Icon } from "../icon"
 import { IconButton } from "../icon-button"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "./dropdown-menu"
 import { useAppFrame } from "./app-frame-context"
 
 export interface TitleRowCrumb {
@@ -34,6 +35,12 @@ export type TitleRowProps = Omit<React.ComponentProps<"header">, "children"> & {
   /** Where you are: the parent (optional; leave it out for a top-level page) and the current page. */
   parent?: TitleRowCrumb
   current: string
+  /**
+   * The current page's own menu (rename, pin, delete: `DropdownMenuItem`s). The current page becomes its
+   * trigger, with a chevron, as Claude's chat title is: the name lives once, in this row, and what you do
+   * to it is under it (Warpcore page review, 2026-11-28: "Titles said three times"). Named "`current`, menu".
+   */
+  currentMenu?: React.ReactNode
   /**
    * Room at the start for the Mac window buttons, which the window draws (a 52px inset). Leave it
    * off on Windows and the web.
@@ -66,6 +73,7 @@ function TitleRow({
   kind = "breadcrumb",
   parent,
   current,
+  currentMenu,
   windowButtons = false,
   sidebarToggle,
   status,
@@ -123,9 +131,24 @@ function TitleRow({
             </li>
           ) : null}
           <li className="flex min-w-0 shrink items-center">
-            <span data-slot="title-row-current" aria-current="page" className="type-subtitle min-w-0 truncate text-text-body">
-              {current}
-            </span>
+            {currentMenu ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  data-slot="title-row-current"
+                  aria-current="page"
+                  aria-label={`${current}, menu`}
+                  className="hit-area flex min-w-0 items-center gap-1 rounded-sm px-1 type-subtitle text-text-body transition-[background-color] duration-(--motion-fast) ease-(--motion-ease) hover:bg-state-hover data-[popup-open]:bg-state-pressed"
+                >
+                  <span className="min-w-0 truncate">{current}</span>
+                  <Icon name="chevron--down" size="sm" className="shrink-0 text-text-label" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">{currentMenu}</DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <span data-slot="title-row-current" aria-current="page" className="type-subtitle min-w-0 truncate text-text-body">
+                {current}
+              </span>
+            )}
           </li>
         </ol>
       </nav>
