@@ -22,7 +22,7 @@ describe("FieldRow (Figma 15:512)", () => {
     expect(classesOf(slot(row, "field-row-value-line"))).toEqual(expect.arrayContaining(["type-code-inline", "text-foreground"]))
   })
 
-  it("pins the drawn sizes: 52 default, 64 display and stacked, no side padding, a top rule", () => {
+  it("pins the drawn sizes: 52 default, 64 display and stacked, no side padding, a rule between rows", () => {
     const at = (size: "default" | "display" | "stacked") => fieldRowVariants({ size }).split(/\s+/)
     expect(at("default")).toEqual(expect.arrayContaining(["items-baseline", "py-4", "gap-x-4", "flex-wrap"]))
     expect(at("display")).toEqual(expect.arrayContaining(["items-baseline", "py-3"]))
@@ -30,7 +30,8 @@ describe("FieldRow (Figma 15:512)", () => {
     for (const size of ["default", "display", "stacked"] as const) expect(at(size).some((c) => /^p[xlr]-/.test(c))).toBe(false)
     render(<FieldRow label="Username">kestrel.04</FieldRow>)
     const row = screen.getByRole("group")
-    expect(classesOf(row)).not.toContain("rule-t")
+    // One line between rows, none above the first (Sean, 2026-11-28: dividers that segment content stay).
+    expect(classesOf(row)).toContain("not-first:rule-t")
     // A stroke never adds height: the rule is an inset shadow, never a border.
     expect(classesOf(row).some((c) => c === "border" || c.startsWith("border-"))).toBe(false)
   })

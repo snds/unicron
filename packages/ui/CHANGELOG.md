@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.18.0
+
+### Minor Changes
+
+- `FieldRow`, `ToggleRow` and the security rows draw one hairline between rows again, by default: `rule="between"`, a line above every row but the first, none at a list's edges. Sean, 2026-11-28: dividers that segment content are useful; only the old Swiss layout's extra ones go. `rule="none"` still turns it off. Section headers stay without their line.
+
 ## 2.17.0
 
 ### Minor Changes

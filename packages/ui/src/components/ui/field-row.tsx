@@ -14,10 +14,12 @@ import { Button, buttonVariants, type ButtonProps } from "./button"
 export type FieldRowSize = "default" | "display" | "stacked"
 
 /** Which side of a row draws its hairline. Rows put it on top, so a list of them draws one line between each. */
-export type FieldRowRule = "top" | "bottom" | "both" | "none"
+export type FieldRowRule = "between" | "top" | "bottom" | "both" | "none"
 
 /** The rule classes for a row. Inset shadows, so a rule never adds height (contract §1.6). */
 const RULE: Record<FieldRowRule, string> = {
+  // A hairline above every row but the first: a list of rows is segmented, with no line at its edges.
+  between: "not-first:rule-t",
   top: "rule-t",
   bottom: "rule-b",
   both: "rule-t rule-b",
@@ -267,7 +269,7 @@ export type FieldRowProps = Omit<React.ComponentProps<"div">, "children" | "role
   menu?: React.ReactNode
   /** The overflow button's name and the menu's title. Default "More actions for {label}". */
   menuLabel?: string
-  /** Which side draws a hairline. Default `none` (Sean, 2026-11-28: no dividers a list doesn't need, as List Row since 2.0). */
+  /** Which side draws a hairline. Default `between`: one line between rows, none at a list's edges (Sean, 2026-11-28: dividers that segment content stay; only decorative ones go). */
   rule?: FieldRowRule
   /** Add the 16px side padding of a full-bleed phone row. Default false: no side padding, as drawn. */
   inset?: boolean
@@ -294,7 +296,7 @@ function FieldRow({
   action,
   menu,
   menuLabel,
-  rule = "none",
+  rule = "between",
   inset = false,
   disabledReason,
   className,
