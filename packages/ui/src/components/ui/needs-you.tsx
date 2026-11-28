@@ -79,6 +79,14 @@ function useNeedsYouCompactShowing(): boolean {
 
 export type NeedsYouSize = "default" | "compact"
 
+/**
+ * `block`: the yellow block. `card`: a quiet card on the raised surface, its title led by the needs-you dot, for
+ * a page that already says something waits (a task's panel, a Needs you row): amber stays the mark, never a
+ * full-width fill (Warpcore page review, 2026-11-28: "Review is a row in Needs you, and a card in the task's panel").
+ * A card's actions are ordinary Buttons: `default` for the one action, `secondary` for the rest.
+ */
+export type NeedsYouLook = "block" | "card"
+
 export type NeedsYouProps = Omit<React.ComponentProps<"section">, "title"> & {
   /**
    * `default`: the block (Figma 15:517). `compact`: one 48px line, the title and one solid action,
@@ -88,6 +96,8 @@ export type NeedsYouProps = Omit<React.ComponentProps<"section">, "title"> & {
    * shows. A compact line takes no body, no text actions and no children.
    */
   size?: NeedsYouSize
+  /** `block` (default) or `card`. A compact line is always yellow. */
+  look?: NeedsYouLook
   /** What waits, in mono caps, with `//` between its parts ("Awaiting your review // SEA-51"). */
   title: React.ReactNode
   /**
@@ -138,10 +148,12 @@ function NeedsYouBlock({
   secondaryAction,
   secondaryActions,
   announce = true,
+  look = "block",
   className,
   children,
   ...props
 }: Omit<NeedsYouProps, "size">) {
+  const card = look === "card"
   const covered = useNeedsYouCompactShowing()
   const uid = React.useId()
   const titleId = `${uid}-title`
@@ -162,16 +174,22 @@ function NeedsYouBlock({
     <section
       data-slot="needs-you"
       data-size="default"
+      data-look={look}
       data-covered={covered ? "" : undefined}
       aria-labelledby={titleId}
       aria-describedby={bodyId}
       // Covered by a compact line on a layer: invisible and out of the reading order, but it keeps
       // its space, so nothing on the page moves when the layer closes and it comes back.
       aria-hidden={covered || undefined}
-      className={cn("flex min-w-0 flex-col gap-4 bg-needs-you-fill p-6 text-needs-you-on-fill data-covered:invisible", className)}
+      className={cn(
+        "flex min-w-0 flex-col data-covered:invisible",
+        card ? "rule-box gap-3 rounded-xl bg-surface-raised p-4 text-text-body" : "gap-4 bg-needs-you-fill p-6 text-needs-you-on-fill",
+        className
+      )}
       {...props}
     >
-      <p id={titleId} data-slot="needs-you-title" className="type-overline text-needs-you-on-fill">
+      <p id={titleId} data-slot="needs-you-title" className={card ? "type-label flex items-center gap-2 text-text-body" : "type-overline text-needs-you-on-fill"}>
+        {card ? <span aria-hidden="true" data-slot="needs-you-dot" className="size-2 shrink-0 rounded-full bg-needs-you-fill" /> : null}
         {title}
         {more ? (
           <>
@@ -181,7 +199,7 @@ function NeedsYouBlock({
         ) : null}
       </p>
       {body ? (
-        <p id={bodyId} data-slot="needs-you-body" className="type-body-strong">
+        <p id={bodyId} data-slot="needs-you-body" className={card ? "type-body text-text-secondary" : "type-body-strong"}>
           {body}
         </p>
       ) : null}

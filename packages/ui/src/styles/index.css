@@ -336,7 +336,7 @@ html:has([data-slot="app-frame"]) body {
    * draws its ring (this rule, `outline-ring`, `ring-ring`). `on-needs-you` does the same for a
    * yellow fill that is not the Needs You block (a needs-you strip).
    */
-  [data-slot="needs-you"] {
+  [data-slot="needs-you"]:not([data-look="card"]) {
     --ring: var(--needs-you-on-fill);
   }
 }
