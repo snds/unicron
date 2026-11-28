@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.15.0
+
+### Minor Changes
+
+- `StatusLabel`: the one way a status reads, the 12px Status Mark and a word in the meta role. Use it in place of a coloured pill, plain words in a colour, or a fill. Amber (`needs-you`) is only for something waiting on the person. The word is what a screen reader says; the mark is drawn only (Warpcore page review, 2026-11-28: "Status in many styles").
+
 ## 2.14.0
 
 ### Minor Changes
