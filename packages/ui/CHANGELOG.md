@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.17.0
+
+### Minor Changes
+
+- `Composer` takes `trailing`: a part inside the box, at the bottom right just before Send, for the model menu, as in Claude. It replaces a row of model chips under or over the box (Warpcore page review, 2026-11-28: "Model chips under the composer").
+
 ## 2.16.0
 
 ### Minor Changes

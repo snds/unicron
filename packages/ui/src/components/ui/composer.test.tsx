@@ -29,6 +29,15 @@ describe("Composer", () => {
     expect(send.querySelector('[data-icon-name="arrow--up"]')).toBeInTheDocument()
   })
 
+  it("trailing: the model menu sits inside the box, at the bottom right, just before Send (as in Claude)", () => {
+    render(<Composer label="Message" trailing={<button type="button">Auto</button>} />)
+    const tools = document.querySelector('[data-slot="composer-tools"]')!
+    const trailing = tools.querySelector('[data-slot="composer-trailing"]')!
+    expect(trailing).toContainElement(screen.getByRole("button", { name: "Auto" }))
+    // Just before Send: the next part of the row is the send button.
+    expect(trailing.nextElementSibling).toHaveAttribute("data-slot", "composer-send")
+  })
+
   it("keeps Send off while the field is empty or only spaces: unavailable, and a press or Enter sends nothing", () => {
     const onSend = vi.fn()
     render(<Composer onSend={onSend} />)

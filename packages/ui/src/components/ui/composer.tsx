@@ -103,6 +103,12 @@ export interface ComposerProps extends Omit<React.ComponentProps<"form">, "onSub
   attach?: React.ReactNode
   /** A second leading action after it: Vale's expand to the full message form. */
   leadingAction?: React.ReactNode
+  /**
+   * Inside the box, at the bottom right just before Send: the model menu, as in Claude (a quiet trigger
+   * that names the choice, `FilterChip kind="button"` or a ghost `Button size="sm"`). It replaces a row of
+   * model chips under or over the box (Warpcore page review, 2026-11-28).
+   */
+  trailing?: React.ReactNode
   /** The textarea, for focus and selection. */
   fieldRef?: React.Ref<HTMLTextAreaElement>
   /** Anything else for the textarea: `id`, `name`, `autoComplete`, `enterKeyHint`, `onKeyDown`, `onPaste`. */
@@ -173,6 +179,7 @@ export function Composer({
   quote,
   attach,
   leadingAction,
+  trailing,
   fieldRef,
   fieldProps,
   className,
@@ -454,6 +461,11 @@ export function Composer({
             </div>
           ) : null}
           <span aria-hidden="true" className="flex-1" />
+          {trailing ? (
+            <div data-slot="composer-trailing" className="flex min-w-0 shrink items-center">
+              {trailing}
+            </div>
+          ) : null}
           {stopAside}
           {action}
           {queueing && onSteer ? (
