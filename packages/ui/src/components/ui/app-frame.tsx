@@ -726,8 +726,13 @@ function AppFrameDetail({ open = false, onBack, backLabel = "Back", size = "fill
 
 export type AppFrameColumnProps = React.ComponentProps<"section"> &
   AppFrameRefreshProps & {
-  /** Center the content in the reading column (720 at most). */
+  /** Center the content in the reading column (720 at most): a page to read, a form, a chat. */
   reading?: boolean
+  /**
+   * Center the content in the list column (768 at most): a page that lists (Chats, Projects, Search).
+   * Every page then has one centred column, never a list edge to edge (Warpcore page review, 2026-11-28).
+   */
+  list?: boolean
   /**
    * Run the frame's full height on a desktop: no 24 above and below, and no 8 on top, so a panel inside
    * (a context panel) and the column's rule reach the top bar and the window's foot. The content keeps
@@ -740,7 +745,7 @@ export type AppFrameColumnProps = React.ComponentProps<"section"> &
  * A content column that is always the screen: a page with one column (Search, Spend, Overview), or
  * the conversation between a chat list and a context panel. It fills the room.
  */
-function AppFrameColumn({ reading = false, bleed = false, onRefresh, className, children, ...props }: AppFrameColumnProps) {
+function AppFrameColumn({ reading = false, list = false, bleed = false, onRefresh, className, children, ...props }: AppFrameColumnProps) {
   const frame = useAppFrame()
   const { attach, className: columnClass, attrs, context, pullMark } = useColumn("content", true, onRefresh)
   return (
@@ -754,20 +759,24 @@ function AppFrameColumn({ reading = false, bleed = false, onRefresh, className, 
         {...props}
       >
         {pullMark}
-        {reading ? <AppFrameReading>{children}</AppFrameReading> : children}
+        {list ? <AppFrameReading size="list">{children}</AppFrameReading> : reading ? <AppFrameReading>{children}</AppFrameReading> : children}
       </section>
     </ColumnContext.Provider>
   )
 }
 
-/** The reading column: centred, 720 at most (UX Patterns: 720 to 768), the phone's 16 on each side. */
-function AppFrameReading({ className, ...props }: React.ComponentProps<"div">) {
+/**
+ * The reading column: centred, 720 at most (UX Patterns: 720 to 768), the phone's 16 on each side.
+ * `size="list"` is the list column, 768 at most, for a page that lists.
+ */
+function AppFrameReading({ size = "reading", className, ...props }: React.ComponentProps<"div"> & { size?: "reading" | "list" }) {
   const frame = useAppFrame()
   return (
     <InsetContext.Provider value={true}>
       <div
         data-slot="app-frame-reading"
-        className={cn("mx-auto w-full max-w-(--c-app-frame-reading)", frame.phone && "px-4", className)}
+        data-size={size}
+        className={cn("mx-auto w-full", size === "list" ? "max-w-(--c-app-frame-list-column)" : "max-w-(--c-app-frame-reading)", frame.phone && "px-4", className)}
         {...props}
       />
     </InsetContext.Provider>

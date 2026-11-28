@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.14.0
+
+### Minor Changes
+
+- `AppFrameColumn` takes `list`: it centres its content in the list column, 768 at most (the new `--c-app-frame-list-column` token), for a page that lists. `reading` keeps 720. Every page gets one centred column, never a list edge to edge (Warpcore page review, 2026-11-28). `AppFrameReading` takes `size="list"` for the same column.
+
 ## 2.13.0
 
 ### Minor Changes

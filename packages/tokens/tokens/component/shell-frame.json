@@ -61,6 +61,11 @@
       "$value": "45rem",
       "$description": "AppFrameReading, the reading column: 720 at most (UX Patterns: 720 to 768; Warpcore's conversation in the rail and focus frames, x 474 to 1194)."
     },
+    "list-column": {
+      "$type": "dimension",
+      "$value": "48rem",
+      "$description": "AppFrameReading size=list, the list column: 768 at most, centred, for a page that lists (Chats, Projects, Search). Reading pages keep 720 (Warpcore page review, 2026-11-28: one centred column on every page)."
+    },
     "side-panel": {
       "$type": "dimension",
       "$value": "19.5rem",
