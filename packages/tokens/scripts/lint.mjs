@@ -292,6 +292,11 @@ const CLASS_RULES = [
 // `rounded-full` by name: file, how many times, and why it is round.
 const ROUND_ALLOWED = [
   {
+    file: "packages/ui/src/components/ui/needs-you.tsx",
+    count: 1,
+    why: "the card look's needs-you dot: a round 8px status mark in the yellow, like the unread dot (Warpcore page review, 2026-11-28)",
+  },
+  {
     file: "packages/ui/src/components/ui/radio-group.tsx",
     count: 2,
     why: "the radio and its dot: the one round control (Unicron 41), so one choice of many never looks like a checkbox",
