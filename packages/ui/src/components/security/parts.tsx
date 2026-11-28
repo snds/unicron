@@ -97,8 +97,8 @@ export function rowClasses(size: RowSize) {
   const stacked = size === "stacked"
   const display = size === "display" || displayAuto
   return {
-    // No hairline between rows (Sean, 2026-11-28: away from the extra dividers), as Field Row and List Row.
-    root: "@container/row",
+    // One hairline between rows, none at the list's edges, as Field Row (Sean, 2026-11-28: dividers that segment content stay).
+    root: "@container/row not-first:rule-t",
     inner: cn(
       "flex min-w-0 gap-4",
       stacked && "items-center py-3",
