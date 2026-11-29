@@ -1086,20 +1086,25 @@ html:has([data-slot="app-frame"]) body {
 }
 
 /*
- * One line that runs out of room fades over its last 28 px, with no ellipsis. This adds to
- * Tailwind's truncate, so every truncate in the library and the apps fades the same way.
+ * One line that runs out of room fades over its last 28 px, with no ellipsis: truncate, faded.
+ * Opt in where the text sits inside its own control (a nav item, a chip, a title). A mask makes
+ * its box a stacking context, which can lift it over a sibling's stretched click target (a list
+ * row's), so it is not every truncate. A box with an animation of its own (motion-*, animate-*)
+ * keeps the ellipsis: one box has one animation list, and the fade's would replace it.
  */
-@utility truncate {
-  /* :not(.no-fade) outranks Tailwind's own ellipsis, which the build puts later; no-fade opts out. */
+@utility fade-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   @supports (animation-timeline: scroll()) {
-    &:not(.no-fade) {
+    &:not([class*="motion-"], [class*="animate-"]) {
       text-overflow: clip;
       -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--fade-end)), transparent);
       mask-image: linear-gradient(to right, black calc(100% - var(--fade-end)), transparent);
       animation: unicron-fade-end linear both;
       animation-timeline: scroll(self inline);
     }
-    &:not(.no-fade):dir(rtl) {
+    &:not([class*="motion-"], [class*="animate-"]):dir(rtl) {
       -webkit-mask-image: linear-gradient(to left, black calc(100% - var(--fade-end)), transparent);
       mask-image: linear-gradient(to left, black calc(100% - var(--fade-end)), transparent);
     }

@@ -204,7 +204,9 @@ function measure(page: Page): Promise<Measured> {
         if (real(backdrop)) out.effects.push(`${slot}: backdrop-filter ${backdrop}`)
         if (real(style.filter)) out.effects.push(`${slot}: filter ${style.filter}`)
         const mask = style.maskImage || style.getPropertyValue("-webkit-mask-image")
-        if (mask && mask !== "none") out.effects.push(`${slot}: gradient mask`)
+        // The fades (decision 11) are the one other mask: a line that runs out of room, a scroller's edges.
+        const fades = getComputedStyle(el).animationName.split(",").some((name) => name.trim().startsWith("unicron-fade-"))
+        if (mask && mask !== "none" && !fades) out.effects.push(`${slot}: gradient mask`)
         if (/gradient/.test(style.backgroundImage)) out.effects.push(`${slot}: gradient background`)
       }
       out.effects = [...new Set(out.effects)]

@@ -14,7 +14,7 @@ import { IconButton, type IconButtonProps } from "./icon-button"
 // address, a tag: never forced to capitals). A leading ChipAction brings its own left padding; a
 // trailing ChipRemove is the chip's full height and sits at its end.
 const chipVariants = cva(
-  "type-caption inline-flex h-6 max-w-full min-w-0 shrink-0 items-center gap-1 rounded-lg px-2 text-foreground [&>span]:min-w-0 [&>span]:truncate has-[>[data-slot=chip-action]:first-child]:pl-0 has-[>[data-slot=chip-remove]:last-child]:pr-0 has-[>[data-slot=chip-remove]:last-child]:gap-0.5 [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+  "type-caption inline-flex h-6 max-w-full min-w-0 shrink-0 items-center gap-1 rounded-lg px-2 text-foreground [&>span]:min-w-0 [&>span]:fade-truncate has-[>[data-slot=chip-action]:first-child]:pl-0 has-[>[data-slot=chip-remove]:last-child]:pr-0 has-[>[data-slot=chip-remove]:last-child]:gap-0.5 [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -79,7 +79,7 @@ function ChipAction({ className, ...props }: ButtonPrimitive.Props) {
       data-slot="chip-action"
       className={cn(
         CHIP_CONTROL,
-        "flex h-full min-w-0 items-center gap-1 pr-1 pl-2 text-left last:pr-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span]:truncate",
+        "flex h-full min-w-0 items-center gap-1 pr-1 pl-2 text-left last:pr-2 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>span]:fade-truncate",
         className
       )}
       {...props}

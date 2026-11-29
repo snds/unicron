@@ -139,13 +139,13 @@ function TitleRow({
                   aria-label={`${current}, menu`}
                   className="hit-area flex min-w-0 items-center gap-1 rounded-sm px-1 type-subtitle text-text-body transition-[background-color] duration-(--motion-fast) ease-(--motion-ease) hover:bg-state-hover data-[popup-open]:bg-state-pressed"
                 >
-                  <span className="min-w-0 truncate">{current}</span>
+                  <span className="min-w-0 fade-truncate">{current}</span>
                   <Icon name="chevron--down" size="sm" className="shrink-0 text-text-label" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">{currentMenu}</DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <span data-slot="title-row-current" aria-current="page" className="type-subtitle min-w-0 truncate text-text-body">
+              <span data-slot="title-row-current" aria-current="page" className="type-subtitle min-w-0 fade-truncate text-text-body">
                 {current}
               </span>
             )}

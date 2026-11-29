@@ -33,7 +33,7 @@ describe("NavItem (Figma 15:487)", () => {
     const link = screen.getByRole("link")
     expect(classesOf(link)).toEqual(expect.arrayContaining(["min-h-8", "gap-2.5", "py-1.5", "pe-2.5", "rounded"]))
     expect(link.className).toContain("ps-[calc(--spacing(2.5)")
-    expect(classesOf(link.querySelector('[data-slot="nav-item-label"]')!)).toEqual(expect.arrayContaining(["type-ui", "text-text-secondary", "truncate"]))
+    expect(classesOf(link.querySelector('[data-slot="nav-item-label"]')!)).toEqual(expect.arrayContaining(["type-ui", "text-text-secondary", "fade-truncate"]))
     expect(classesOf(link.querySelector('[data-slot="nav-item-index"]')!)).toEqual(expect.arrayContaining(["type-caption", "text-text-label"]))
     expect(classesOf(link.querySelector('[data-slot="nav-mark"]')!)).toEqual(expect.arrayContaining(["type-caption", "text-text-label"]))
     expect(classesOf(link.querySelector('[data-slot="nav-item-count"]')!)).toEqual(expect.arrayContaining(["h-(--c-nav-item-trailing)", "min-w-(--c-nav-item-trailing)", "justify-center"]))
