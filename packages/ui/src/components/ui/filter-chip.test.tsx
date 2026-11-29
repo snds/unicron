@@ -271,14 +271,15 @@ describe("FilterChipGroup overflow (Chip Overflow)", () => {
     const media = window.matchMedia
     window.matchMedia = ((query: string) => ({ matches: query === "(pointer: fine)", media: query, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia
     restore.push(() => (window.matchMedia = media))
-    // Four 60 px chips, 8 apart, in a 200 px row.
+    // Four 60 px chips, 8 apart, in a 200 px row that starts 300 px in (a panel off the page's left edge).
     const index = (el: HTMLElement) => Array.from(el.parentElement?.children ?? []).indexOf(el)
-    stub(HTMLElement.prototype, "offsetWidth", function () {
-      return this.dataset.slot === "filter-chip" ? 60 : 0
-    })
-    stub(HTMLElement.prototype, "offsetLeft", function () {
-      return this.dataset.slot === "filter-chip" ? index(this) * 68 : 0
-    })
+    const rect = HTMLElement.prototype.getBoundingClientRect
+    HTMLElement.prototype.getBoundingClientRect = function () {
+      const left = this.dataset.slot === "filter-chip" ? 300 + index(this) * 68 : this.dataset.slot === "filter-chip-list" ? 300 : 0
+      const width = this.dataset.slot === "filter-chip" ? 60 : this.dataset.slot === "filter-chip-list" ? 200 : 0
+      return { left, right: left + width, width, top: 0, bottom: 0, height: 0, x: left, y: 0, toJSON() {} } as DOMRect
+    }
+    restore.push(() => (HTMLElement.prototype.getBoundingClientRect = rect))
     stub(HTMLElement.prototype, "clientWidth", function () {
       return this.dataset.slot === "filter-chip-list" ? 200 : 0
     })

@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.19.1
+
+### Patch Changes
+
+- `FilterChipGroup` `overflow` measures each chip from the row's own start. It read positions from the nearest positioned ancestor, so a row inside an offset panel (Warpcore's project Threads) folded every chip into "+N".
+
 ## 2.19.0
 
 ### Minor Changes
