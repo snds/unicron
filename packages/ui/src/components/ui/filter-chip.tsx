@@ -387,12 +387,16 @@ function useFolds(on: boolean, rootRef: React.RefObject<HTMLDivElement | null>, 
     if (!on || !fine || !root) return
     const measure = () => {
       const width = root.clientWidth
+      // Where each chip ends, from the row's own start. Not offsetLeft: that counts from the nearest
+      // positioned ancestor, so a row inside a panel read every chip as past its end and folded them all.
+      const start = root.getBoundingClientRect().left
+      const end = (el: HTMLElement) => el.getBoundingClientRect().right - start
       const all = chips.filter((c) => c.element)
-      const fits = all.every((c) => c.element!.offsetLeft + c.element!.offsetWidth <= width)
+      const fits = all.every((c) => end(c.element!) <= width)
       const next: { value: string; label: string }[] = []
       for (const c of all) {
         const el = c.element!
-        const fold = !fits && el.offsetLeft + el.offsetWidth > width - FOLD_ROOM
+        const fold = !fits && end(el) > width - FOLD_ROOM
         el.toggleAttribute("data-folded", fold)
         el.inert = fold
         if (fold) next.push({ value: c.value, label: el.textContent ?? c.value })
