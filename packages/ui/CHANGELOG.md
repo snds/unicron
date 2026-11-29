@@ -5,6 +5,7 @@
 ### Minor Changes
 
 - `ChatMessage` takes `actionsAt="top"`: an agent reply's actions (Copy, Retry, More) float as one frosted group at the reply's top right, over its first line, shown on hover and focus with a fine pointer. On touch they stay under the reply. A person's message keeps them under it. Warpcore page review, 2026-11-28: message actions in a hover group at the top right of the reply block.
+- `FilterChipGroup` takes `overflow` (Chip Overflow, the shared pattern from 2026-11-23): one line, and chips that don't fit fold into a "+N" chip at the end. Its menu lists them, checked as they are, and the "+N" chip draws a dot when a folded chip is on. With a fine pointer only; on touch the row scrolls. Warpcore page review: filter rows stay on one line.
 
 ## 2.18.0
 

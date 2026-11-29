@@ -9,6 +9,7 @@ import { cva } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 import { Icon } from "../icon"
 import { formatListCount } from "./list-row"
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "./dropdown-menu"
 
 export type FilterChipGroupType = "single" | "multiple"
 /**
@@ -193,6 +194,12 @@ export type FilterChipGroupProps = Omit<React.ComponentProps<"div">, "defaultVal
   (SingleProps | MultipleProps) & {
     /** One line that scrolls sideways, cut at the column's edge with no fade. Default: chips wrap. */
     scroll?: boolean
+    /**
+     * Chip Overflow: one line, and the chips that don't fit fold into a "+N" chip at the end whose
+     * menu lists them, checked as they are. The "+N" chip draws a dot when a folded chip is on. With a
+     * fine pointer only: on touch the row scrolls, as `scroll` does.
+     */
+    overflow?: boolean
     /** One control after the chips, outside the scroll (a severity filter, a "More" menu). */
     action?: React.ReactNode
     /** The group's name ("Filter tasks"), when no visible heading names it. */
@@ -212,7 +219,8 @@ function FilterChipGroup(props: FilterChipGroupProps) {
     value: valueProp,
     defaultValue,
     onValueChange,
-    scroll = false,
+    scroll: scrollProp = false,
+    overflow = false,
     action,
     label,
     children,
@@ -244,6 +252,9 @@ function FilterChipGroup(props: FilterChipGroupProps) {
   }, [])
 
   const rootRef = React.useRef<HTMLDivElement>(null)
+  const folds = useFolds(overflow, rootRef, chips)
+  // Touch, or a host that can't tell: the row scrolls instead.
+  const scroll = scrollProp || (overflow && !folds.fine)
   const checked = !multiple && typeof value === "string" ? value : null
   const enabled = chips.filter((c) => !c.disabled)
   const tabStop = checked !== null && enabled.some((c) => c.value === checked) ? checked : (enabled[0]?.value ?? null)
@@ -311,11 +322,46 @@ function FilterChipGroup(props: FilterChipGroupProps) {
             "flex min-w-0 items-center gap-2",
             // One line that scrolls; room above and below for a 44px touch target, which a
             // scroller would otherwise clip.
-            scroll ? "no-scrollbar flex-1 flex-nowrap overflow-x-auto overscroll-x-contain pointer-coarse:-my-2.5 pointer-coarse:py-2.5" : "flex-wrap"
+            scroll
+              ? "no-scrollbar flex-1 flex-nowrap overflow-x-auto overscroll-x-contain pointer-coarse:-my-2.5 pointer-coarse:py-2.5"
+              : overflow
+                ? "flex-1 flex-nowrap overflow-hidden [&>[data-folded]]:invisible"
+                : "flex-wrap"
           )}
         >
           {children}
         </div>
+        {overflow && folds.fine && folds.hidden.length > 0 ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <FilterChip kind="trigger" keepCase aria-label={`${folds.hidden.length} more${folds.hidden.some((c) => selected.includes(c.value)) ? ", one on" : ""}`}>
+                  <span data-slot="filter-chip-overflow" className="inline-flex items-center gap-1">
+                    {`+${folds.hidden.length}`}
+                    {folds.hidden.some((c) => selected.includes(c.value)) ? <span aria-hidden data-slot="filter-chip-overflow-dot" className="bg-info-fill size-1.5 rounded-full" /> : null}
+                  </span>
+                </FilterChip>
+              }
+            />
+            <DropdownMenuContent align="end">
+              {multiple ? (
+                folds.hidden.map((c) => (
+                  <DropdownMenuCheckboxItem key={c.value} checked={selected.includes(c.value)} onCheckedChange={() => ctx.toggle(c.value)}>
+                    {c.label}
+                  </DropdownMenuCheckboxItem>
+                ))
+              ) : (
+                <DropdownMenuRadioGroup value={checked ?? ""} onValueChange={(next) => ctx.toggle(String(next))}>
+                  {folds.hidden.map((c) => (
+                    <DropdownMenuRadioItem key={c.value} value={c.value}>
+                      {c.label}
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : null}
         {action ? (
           <span data-slot="filter-chip-group-action" className="inline-flex shrink-0 items-center">
             {action}
@@ -324,6 +370,42 @@ function FilterChipGroup(props: FilterChipGroupProps) {
       </div>
     </GroupContext.Provider>
   )
+}
+
+/** Room kept at the row's end for the "+N" chip, so the last chip that shows never sits under it. */
+const FOLD_ROOM = 56
+
+/**
+ * Which chips don't fit on one line (Chip Overflow): measured on every resize, marked `data-folded`
+ * (hidden, out of the tab order), and returned with their words for the "+N" menu.
+ */
+function useFolds(on: boolean, rootRef: React.RefObject<HTMLDivElement | null>, chips: { value: string; element: HTMLElement | null }[]) {
+  const [fine] = React.useState(() => on && typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches)
+  const [hidden, setHidden] = React.useState<{ value: string; label: string }[]>([])
+  React.useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!on || !fine || !root) return
+    const measure = () => {
+      const width = root.clientWidth
+      const all = chips.filter((c) => c.element)
+      const fits = all.every((c) => c.element!.offsetLeft + c.element!.offsetWidth <= width)
+      const next: { value: string; label: string }[] = []
+      for (const c of all) {
+        const el = c.element!
+        const fold = !fits && el.offsetLeft + el.offsetWidth > width - FOLD_ROOM
+        el.toggleAttribute("data-folded", fold)
+        el.inert = fold
+        if (fold) next.push({ value: c.value, label: el.textContent ?? c.value })
+      }
+      setHidden((now) => (now.length === next.length && now.every((c, i) => c.value === next[i].value) ? now : next))
+    }
+    measure()
+    if (typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(measure)
+    observer.observe(root)
+    return () => observer.disconnect()
+  }, [on, fine, rootRef, chips])
+  return { fine, hidden }
 }
 
 export { FilterChip, FilterChipGroup, filterChipVariants }
