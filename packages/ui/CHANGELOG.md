@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.19.0
+
+### Minor Changes
+
+- `ChatMessage` takes `actionsAt="top"`: an agent reply's actions (Copy, Retry, More) float as one frosted group at the reply's top right, over its first line, shown on hover and focus with a fine pointer. On touch they stay under the reply. A person's message keeps them under it. Warpcore page review, 2026-11-28: message actions in a hover group at the top right of the reply block.
+
 ## 2.18.0
 
 ### Minor Changes

@@ -110,6 +110,27 @@ describe("ChatMessage", () => {
     expect(end.className).toContain("type-overline")
   })
 
+  it("with actionsAt top, floats an agent reply's actions as one frosted group at its top right for a fine pointer", () => {
+    const { container } = render(
+      <ChatMessage role="agent" meta="General // 14:03" actionsAt="top" actions={<button type="button">Copy</button>}>
+        Done.
+      </ChatMessage>
+    )
+    const article = container.querySelector('[data-slot="chat-message"]')!
+    const actions = container.querySelector('[data-slot="chat-message-actions"]')!
+    expect(article.className).toContain("relative")
+    for (const c of ["pointer-fine:absolute", "pointer-fine:top-0", "pointer-fine:right-0", "pointer-fine:surface-frost", "pointer-fine:opacity-0", "group-hover/message:opacity-100"]) expect(actions.className).toContain(c)
+  })
+
+  it("keeps a person's message actions under it, even with actionsAt top", () => {
+    const { container } = render(
+      <ChatMessage role="user" actionsAt="top" actions={<button type="button">Copy</button>}>
+        Hi
+      </ChatMessage>
+    )
+    expect(container.querySelector('[data-slot="chat-message-actions"]')!.className).not.toContain("pointer-fine:absolute")
+  })
+
   it("puts actions under the message: hidden from a fine pointer until hover or focus, always on touch", () => {
     const { container } = render(
       <ChatMessage role="agent" meta="General // 14:03" actions={<button type="button">Copy</button>}>

@@ -54,6 +54,12 @@ export interface ChatMessageProps extends Omit<React.ComponentProps<"article">, 
    * they always show.
    */
   actions?: React.ReactNode
+  /**
+   * Where the actions sit. `foot` (default): under the message. `top`: an agent reply's actions float
+   * as one frosted group at the reply's top right, over its first line, shown on hover and focus with a
+   * fine pointer; on touch they stay under the message, since nothing hovers there (Warpcore page review).
+   */
+  actionsAt?: "foot" | "top"
   /** The body. A string for the person's words; for an agent, whatever the host renders (Prose, CodeBlock, an ArtifactCard, a RunTrace). */
   children?: React.ReactNode
 }
@@ -81,6 +87,7 @@ export function ChatMessage({
   error,
   retry,
   actions,
+  actionsAt = "foot",
   children,
   className,
   ...props
@@ -109,7 +116,7 @@ export function ChatMessage({
       data-slot="chat-message"
       data-role={role}
       data-state={state}
-      className={cn("group/message flex w-full min-w-0 flex-col gap-1", user ? "items-end" : "items-start", className)}
+      className={cn("group/message flex w-full min-w-0 flex-col gap-1", user ? "items-end" : "items-start", actionsAt === "top" && !user && "relative", className)}
       {...props}
     >
       {meta || (streaming && phase) ? (
@@ -166,7 +173,7 @@ export function ChatMessage({
             "flex items-center gap-1 transition-opacity duration-(--motion-fast) ease-(--motion-ease)",
             // A fine pointer sees them on hover and on focus; touch always sees them.
             "pointer-fine:opacity-0 group-hover/message:opacity-100 group-focus-within/message:opacity-100",
-            user ? "-mr-2 justify-end" : "-ml-2"
+            user ? "-mr-2 justify-end" : actionsAt === "top" ? "-ml-2 pointer-fine:surface-frost pointer-fine:absolute pointer-fine:top-0 pointer-fine:right-0 pointer-fine:z-10 pointer-fine:ml-0 pointer-fine:rounded-full pointer-fine:p-0.5" : "-ml-2"
           )}
         >
           {actions}
