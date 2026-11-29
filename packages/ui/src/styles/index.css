@@ -1030,6 +1030,83 @@ html:has([data-slot="app-frame"]) body {
 }
 
 /*
+ * Fades (decision 11): content fades out where it meets sticky chrome or runs out of room,
+ * instead of a hard cut or an ellipsis. Both fades show only when there is something hidden:
+ * a scroll-driven animation sets the fade's length, and a box that does not overflow has no
+ * active scroll timeline, so it gets no fade. An engine without scroll timelines keeps a plain
+ * edge (fade-y) or the ellipsis (truncate).
+ */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes unicron-fade-y {
+  0% {
+    --fade-top: 0px;
+    --fade-bottom: calc(var(--spacing) * 9);
+  }
+  4%,
+  96% {
+    --fade-top: calc(var(--spacing) * 9);
+    --fade-bottom: calc(var(--spacing) * 9);
+  }
+  100% {
+    --fade-top: calc(var(--spacing) * 9);
+    --fade-bottom: 0px;
+  }
+}
+@keyframes unicron-fade-end {
+  from {
+    --fade-end: calc(var(--spacing) * 7);
+  }
+  to {
+    --fade-end: 0px;
+  }
+}
+
+/* A vertical scroller: 36 px fades at the top once scrolled, and at the bottom while more is below. */
+@utility fade-y {
+  @supports (animation-timeline: scroll()) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black var(--fade-top), black calc(100% - var(--fade-bottom)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, black var(--fade-top), black calc(100% - var(--fade-bottom)), transparent);
+    animation: unicron-fade-y linear both;
+    animation-timeline: scroll(self block);
+  }
+}
+
+/*
+ * One line that runs out of room fades over its last 28 px, with no ellipsis. This adds to
+ * Tailwind's truncate, so every truncate in the library and the apps fades the same way.
+ */
+@utility truncate {
+  /* :not(.no-fade) outranks Tailwind's own ellipsis, which the build puts later; no-fade opts out. */
+  @supports (animation-timeline: scroll()) {
+    &:not(.no-fade) {
+      text-overflow: clip;
+      -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--fade-end)), transparent);
+      mask-image: linear-gradient(to right, black calc(100% - var(--fade-end)), transparent);
+      animation: unicron-fade-end linear both;
+      animation-timeline: scroll(self inline);
+    }
+    &:not(.no-fade):dir(rtl) {
+      -webkit-mask-image: linear-gradient(to left, black calc(100% - var(--fade-end)), transparent);
+      mask-image: linear-gradient(to left, black calc(100% - var(--fade-end)), transparent);
+    }
+  }
+}
+
+/*
  * SecretField edit mode over several lines (docs/specs/security/secret-field.md): a textarea has
  * no type="password", so the field marks it data-masked until Show. -webkit-text-security draws
  * it as dots in Chromium and WebKit, the desktop webviews included (WebView2, WKWebView,
