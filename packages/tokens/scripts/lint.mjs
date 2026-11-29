@@ -303,8 +303,13 @@ const ROUND_ALLOWED = [
   },
   {
     file: "packages/ui/src/components/ui/filter-chip.tsx",
+    count: 2,
+    why: "the 2.0 Filter Chip is a pill in the published Figma library (Components page, Filter Chip), so a filter never reads as a button; and Chip Overflow's 6px dot when a folded chip is on, the round info/fill unread mark",
+  },
+  {
+    file: "packages/ui/src/components/ui/chat-message.tsx",
     count: 1,
-    why: "the 2.0 Filter Chip is a pill in the published Figma library (Components page, Filter Chip), so a filter never reads as a button",
+    why: "a reply's top-right actions float as one round frosted group, like the round controls (Sean, 2026-11-28: circular corners on controls; page review: hover group at the reply's top right)",
   },
   {
     file: "packages/ui/src/components/ui/task-row.tsx",
