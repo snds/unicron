@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { FilterChip, FilterChipGroup, filterChipVariants } from "./filter-chip"
 
@@ -257,5 +257,66 @@ describe("FilterChip keepCase (Vale 8)", () => {
     const plain = screen.getByRole("button", { name: "All" })
     expect(plain).not.toHaveAttribute("data-keep-case")
     expect(plain.querySelector('[data-slot="filter-chip-label"]')).not.toHaveClass("normal-case")
+  })
+})
+
+describe("FilterChipGroup overflow (Chip Overflow)", () => {
+  const restore: (() => void)[] = []
+  const stub = (target: object, key: string, get: (this: HTMLElement) => number) => {
+    const before = Object.getOwnPropertyDescriptor(target, key)
+    Object.defineProperty(target, key, { configurable: true, get })
+    restore.push(() => (before ? Object.defineProperty(target, key, before) : delete (target as Record<string, unknown>)[key]))
+  }
+  beforeEach(() => {
+    const media = window.matchMedia
+    window.matchMedia = ((query: string) => ({ matches: query === "(pointer: fine)", media: query, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia
+    restore.push(() => (window.matchMedia = media))
+    // Four 60 px chips, 8 apart, in a 200 px row.
+    const index = (el: HTMLElement) => Array.from(el.parentElement?.children ?? []).indexOf(el)
+    stub(HTMLElement.prototype, "offsetWidth", function () {
+      return this.dataset.slot === "filter-chip" ? 60 : 0
+    })
+    stub(HTMLElement.prototype, "offsetLeft", function () {
+      return this.dataset.slot === "filter-chip" ? index(this) * 68 : 0
+    })
+    stub(HTMLElement.prototype, "clientWidth", function () {
+      return this.dataset.slot === "filter-chip-list" ? 200 : 0
+    })
+  })
+  afterEach(() => {
+    while (restore.length) restore.pop()!()
+  })
+
+  it("folds the chips that don't fit into a +N chip whose menu lists them, with a dot when one of them is on", async () => {
+    const onValueChange = vi.fn()
+    render(
+      <FilterChipGroup type="multiple" label="Status" overflow defaultValue={["done"]} onValueChange={onValueChange}>
+        <FilterChip value="open">Open</FilterChip>
+        <FilterChip value="waiting">Waiting</FilterChip>
+        <FilterChip value="done">Done</FilterChip>
+        <FilterChip value="failed">Failed</FilterChip>
+      </FilterChipGroup>
+    )
+    const more = await screen.findByRole("button", { name: "2 more, one on" })
+    expect(more.querySelector('[data-slot="filter-chip-overflow-dot"]')).toBeTruthy()
+    const folded = document.querySelectorAll('[data-slot="filter-chip"][data-folded]')
+    expect(Array.from(folded).map((el) => el.textContent)).toEqual(["Done", "Failed"])
+    fireEvent.click(more)
+    const failed = await screen.findByRole("menuitemcheckbox", { name: "Failed" })
+    expect(screen.getByRole("menuitemcheckbox", { name: "Done" })).toHaveAttribute("aria-checked", "true")
+    fireEvent.click(failed)
+    expect(onValueChange).toHaveBeenLastCalledWith(["done", "failed"])
+  })
+
+  it("scrolls instead on touch", () => {
+    window.matchMedia = ((query: string) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia
+    render(
+      <FilterChipGroup label="Status" overflow>
+        <FilterChip value="open">Open</FilterChip>
+        <FilterChip value="done">Done</FilterChip>
+      </FilterChipGroup>
+    )
+    expect(screen.getByRole("radiogroup").className).toContain("overflow-x-auto")
+    expect(screen.queryByRole("button", { name: /more/ })).toBeNull()
   })
 })

@@ -476,7 +476,7 @@ function NavItem({
       ) : null}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="flex min-w-0 items-center gap-0.5">
-          <span data-slot="nav-item-label" className={cn("truncate", current ? "type-ui-emphasis" : "type-ui", ink.label)}>
+          <span data-slot="nav-item-label" className={cn("fade-truncate", current ? "type-ui-emphasis" : "type-ui", ink.label)}>
             {label}
           </span>
           {selfDisclosure ? (

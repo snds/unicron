@@ -1,5 +1,13 @@
 # @unicron/ui
 
+## 2.19.0
+
+### Minor Changes
+
+- `ChatMessage` takes `actionsAt="top"`: an agent reply's actions (Copy, Retry, More) float as one frosted group at the reply's top right, over its first line, shown on hover and focus with a fine pointer. On touch they stay under the reply. A person's message keeps them under it. Warpcore page review, 2026-11-28: message actions in a hover group at the top right of the reply block.
+- `FilterChipGroup` takes `overflow` (Chip Overflow, the shared pattern from 2026-11-23): one line, and chips that don't fit fold into a "+N" chip at the end. Its menu lists them, checked as they are, and the "+N" chip draws a dot when a folded chip is on. With a fine pointer only; on touch the row scrolls. Warpcore page review: filter rows stay on one line.
+- Fades (decision 11): a new `fade-truncate` utility fades a line that runs out of room over its last 28 px, with no ellipsis; nav item labels, chips and the title row use it. A new `fade-y` utility fades a scroller's content 36 px at the top once scrolled and at the bottom while more is below, where it meets sticky chrome. Both show only when something is hidden (a scroll-driven animation); an engine without scroll timelines keeps the ellipsis and a plain edge. Plain `truncate` is unchanged: a mask makes a stacking context, which could lift text over a list row's stretched click target.
+
 ## 2.18.0
 
 ### Minor Changes

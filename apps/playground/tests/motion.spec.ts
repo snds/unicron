@@ -175,6 +175,21 @@ test.beforeEach(async ({ page, browserName }) => {
     await devtools.send("Animation.enable")
     await devtools.send("Animation.setPlaybackRate", { playbackRate: 0.02 })
   }
+  // The fades (decision 11: truncate and fade-y) are scroll-driven animations: they follow a
+  // box's scroll, not the clock, so they are no motion of a contract. Leave them out of every read.
+  await page.addInitScript(() => {
+    // ScrollTimeline isn't in TypeScript's DOM types yet: reach it by name.
+    const Scroll = (window as unknown as { ScrollTimeline?: new () => AnimationTimeline }).ScrollTimeline
+    const timed = (list: Animation[]) => list.filter((a) => !(Scroll && a.timeline instanceof Scroll))
+    const own = Element.prototype.getAnimations
+    Element.prototype.getAnimations = function (this: Element, options?: GetAnimationsOptions) {
+      return timed(own.call(this, options))
+    }
+    const all = Document.prototype.getAnimations
+    Document.prototype.getAnimations = function (this: Document) {
+      return timed(all.call(this))
+    }
+  })
   await page.goto("/?view=motion")
   await expect(page.locator('[data-slot="motion-view"]')).toBeVisible()
 })

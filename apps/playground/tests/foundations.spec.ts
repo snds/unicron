@@ -514,8 +514,9 @@ test("one glass: nothing in the built stylesheet blurs what is behind it but the
         if (rule instanceof CSSStyleRule) {
           const style = rule.style
           const values = ["backdrop-filter", "-webkit-backdrop-filter", "--tw-backdrop-blur"].map((name) => style.getPropertyValue(name))
-          // The frosted menu (2.0) is the one blur, and only through its utility.
-          if (values.some((value) => /blur\(/.test(value)) && rule.selectorText !== ".surface-frost") found.push(rule.selectorText)
+          // The frosted menu (2.0) is the one blur, and only through its utility, with or without a
+          // variant (a reply's actions take it under pointer-fine:, 2.19.0).
+          if (values.some((value) => /blur\(/.test(value)) && !/^\.([\w-]+\\:)*surface-frost$/.test(rule.selectorText)) found.push(rule.selectorText)
         } else if ("cssRules" in rule) walk((rule as CSSGroupingRule).cssRules)
       }
     }
