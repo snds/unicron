@@ -571,6 +571,7 @@ function ListRow({
     render,
     props: mergeProps<"div">(
       {
+        ...({ "data-slot": "list-row" } as React.HTMLAttributes<HTMLDivElement>),
         className: cn(ROW({ layout, size, metaStyle, selected, interactive, disabled }), className),
         onKeyDown: openMenuKeys,
         onContextMenu: openMenuOnRightClick,
