@@ -117,7 +117,7 @@ describe("SettingsFrame (decisions §5)", () => {
     render(<Landing />)
     const cards = document.querySelectorAll('[data-slot="settings-landing-group"]')
     expect(cards).toHaveLength(3)
-    expect(cards[0]!.className).toEqual(expect.stringContaining("rounded-xl"))
+    expect(cards[0]!.className).toEqual(expect.stringContaining("row-group"))
     expect(cards[0]!.className).not.toMatch(/rule-|divide-/)
     expect(screen.getByRole("heading", { level: 2, name: "Agents" })).toHaveClass("type-overline")
     const models = screen.getByRole("button", { name: /^Models/ })

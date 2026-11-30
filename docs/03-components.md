@@ -45,7 +45,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `top-tabs` | `TopTabs` (`label`), `TopTab` (`label`, `index`, `icon`, `current`, `mark`, `href` or `render`) | Shell · Navigation | nav of links (useRender). 1.0 |
 | `rail` | `Rail` (`edge`), `RailItem` (`label`, `icon`, `state`: default, active, live; `mark` or `count`, `liveLabel`), `railItemVariants`. The shared mark: `NavMark`, `NavMarkTooltipKeys`, `formatNavCount`, types `NavMarkProp`, `NavMarkTone`, `NavMarkResolved`, `NavMarkPlacement` | Shell · Navigation | toolbar of Tooltip + Base UI Button. 1.0 |
 | `page-head` | `PageHead` (`title`, `overline`, `size`: lg, md, sm, xs; `count`, `meta`, `metaPosition`, `onMetaClick`, `metaLabel`, `status`, `actions`, `switcher`, `collapsed`) | Shell | h1 + Base UI Button. 1.0 |
-| `top-bar` | `TopBar` (`title`, `titleAs`, `onBack`, `backLabel`, `start`, `actions`): a phone's pushed screen | Shell | FloatButton. 1.0 |
+| `top-bar` | `TopBar` (`title`, `titleAs`, `onBack`, `backLabel`, `start`, `actions`, `align`: leading (default since 2.20, a plain chevron and the title after it), centred): a phone's pushed screen | Shell | Button, FloatButton. 1.0 |
 
 ### Actions
 
@@ -110,7 +110,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 |---|---|---|---|
 | `needs-you` | `NeedsYou` (`title`, `more`, `body`, `action`, `secondaryAction`, `secondaryActions` (two at most), `size`: default, compact; `announce`), `NeedsYouProvider`, `useNeedsYouCompactShowing` | Feedback | section + a status region. 1.0 |
 | `banner` | `Banner` (`tone`: critical, info, warning, success; `size`: default, compact; `icon`, `title`, `body`, `action`, `onDismiss`), `bannerVariants`, `bannerIcons` | Feedback | div (alert or status). 1.0 |
-| `empty` | `EmptyState` (`overline`, `title`, `body`, `action` or `actionLabel` with `onAction`, `tone`: neutral, critical; `size`); the parts: `Empty` (`size`), `EmptyHeader`, `EmptyOverline`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyVariants` | Feedback | div |
+| `empty` | `EmptyState` (`overline`, `title`, `body`, `action` or `actionLabel` with `onAction` and `actionIcon`, `tone`: neutral, critical; `size`; `align`: start, centred; `icon`); the parts: `Empty` (`size`), `EmptyHeader`, `EmptyOverline`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyVariants` | Feedback | div |
 | `progress` | `Progress` (`variant`: bar, segmented; `segments`, 32 by default; `tone`: default, neutral, primary, live, warning, critical, budget; `tick`), `ProgressTrack`, `ProgressIndicator`, `ProgressLabel`, `ProgressValue`, `progressBudgetThresholds`, `progressDefaultSegments` | Feedback | Base UI Progress |
 | `skeleton` | `Skeleton` (`variant`: default, row), `skeletonVariants` | Feedback | div |
 | `spinner` | `Spinner` (svg props, plus `label`, "Loading" by default). One eased turn a second; still under reduced motion | Feedback | an SVG arc on the icons' 32 grid |
@@ -670,7 +670,7 @@ no shell CSS and no media query, and puts no `className` on a system component t
   runs it once on lift. Keep a plain "Check again" beside it.
 - **`PageHead`** is the page's `h1`: an overline, a large title, a count on the baseline.
   `AppFramePageHead` gives it the frames' spacing and registers its title as the phone's small
-  title. `TopBar` is a pushed phone screen's row: back, a small centred title, up to two actions.
+  title. `TopBar` is a pushed phone screen's row: a chevron back, a small title just after it, up to two actions (`align="centred"` keeps the older round back and centred title).
 - **`SettingsFrame`** is the settings layout: a section list (204) beside one column up to 720;
   groups under overlines past seven sections; "Find a setting" from ten. On a phone the list
   pushes each section.

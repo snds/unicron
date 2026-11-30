@@ -52,4 +52,15 @@ describe("EmptyState (Figma 32:64)", () => {
     )
     expect(screen.getByText("Nothing open.").className).toContain("group-data-[size=sm]/empty:type-subtitle")
   })
+
+  it("centred: the icon above the title, everything centred, the action the primary button with its icon", () => {
+    const { container } = render(<EmptyState align="centred" icon="timer" title="Nothing scheduled yet" body="Reminders show here." actionLabel="New automation" actionIcon="add" />)
+    const root = container.querySelector('[data-slot="empty"]')!
+    expect(root).toHaveAttribute("data-align", "centred")
+    expect(root.className).toContain("items-center")
+    expect(root.querySelector('[data-icon-name="timer"]')).not.toBeNull()
+    const button = screen.getByRole("button", { name: "New automation" })
+    expect(button.querySelector('[data-icon-name="add"]')).not.toBeNull()
+    expect(button).not.toHaveAttribute("data-variant", "secondary")
+  })
 })

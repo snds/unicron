@@ -8,11 +8,12 @@ import { TopBar } from "./top-bar"
 const classesOf = (el: Element) => el.className.split(/\s+/)
 
 describe("TopBar", () => {
-  it("a 48 high row: the back float button (48, arrow--left) at the start, actions at the end 8px apart", async () => {
+  it("centred: a 48 high row, the back float button (48, arrow--left) at the start, actions at the end 8px apart", async () => {
     const user = userEvent.setup()
     const onBack = vi.fn()
     const { container } = render(
       <TopBar
+        align="centred"
         onBack={onBack}
         actions={
           <>
@@ -35,10 +36,25 @@ describe("TopBar", () => {
     expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument()
   })
 
+  it("leading, the default: a plain chevron back, the title just after it at the start", async () => {
+    const user = userEvent.setup()
+    const onBack = vi.fn()
+    const { container } = render(<TopBar onBack={onBack} title="Library" />)
+    const bar = container.querySelector('[data-slot="top-bar"]')!
+    expect(bar).toHaveAttribute("data-align", "leading")
+    const back = screen.getByRole("button", { name: "Back" })
+    expect(back).toHaveAttribute("data-slot", "top-bar-back")
+    expect(back.querySelector('[data-icon-name="chevron--left"]')).not.toBeNull()
+    await user.click(back)
+    expect(onBack).toHaveBeenCalledTimes(1)
+    const title = container.querySelector('[data-slot="top-bar-title"]')!
+    expect(classesOf(title)).toEqual(expect.arrayContaining(["type-nav-title", "truncate", "text-start"]))
+  })
+
   it("the small centred title is the subtitle role, cut before it reaches the ends; no title until asked", () => {
-    const { container, rerender } = render(<TopBar onBack={() => {}} />)
+    const { container, rerender } = render(<TopBar align="centred" onBack={() => {}} />)
     expect(container.querySelector('[data-slot="top-bar-title"]')).toBeNull()
-    rerender(<TopBar onBack={() => {}} title="Migrate vault login to OPAQUE" />)
+    rerender(<TopBar align="centred" onBack={() => {}} title="Migrate vault login to OPAQUE" />)
     const title = container.querySelector('[data-slot="top-bar-title"]')!
     expect(title.tagName).toBe("P")
     expect(classesOf(title)).toEqual(expect.arrayContaining(["type-nav-title", "truncate", "text-center", "text-text-body", "motion-pop"]))

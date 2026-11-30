@@ -1022,6 +1022,16 @@ html:has([data-slot="app-frame"]) body {
   --ring: var(--needs-you-on-fill);
 }
 
+/*
+ * Row Group: rows in one rounded card with no dividers (the Settings landing's group, and every phone list since the
+ * 2026-11-28 page review). It also tells a SwipeRow inside to paint the card's surface, not the page's, so a swipeable
+ * row doesn't cut a ground-coloured band through the card.
+ */
+@utility row-group {
+  @apply flex flex-col rounded-xl bg-surface-sunken py-1;
+  --swipe-row-surface: var(--color-surface-sunken);
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {

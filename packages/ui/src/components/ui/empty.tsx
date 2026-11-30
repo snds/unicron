@@ -5,7 +5,7 @@ import type * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 
-import { Icon } from "../icon"
+import { Icon, type IconName } from "../icon"
 import { Button } from "./button"
 
 // Figma 32:64: a column, left aligned, 32 / 16 in, 12 between the parts. `sm` is the same grammar
@@ -100,16 +100,33 @@ export type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> &
      * and leads with the warning icon; the action is usually "Try again".
      */
     tone?: "neutral" | "critical"
+    /**
+     * `centred` (page review, 2026-11-29: a list screen with nothing in it yet, such as Automations): the
+     * thing's icon, then the title, the line and the action, all centred, the action the primary
+     * button. `start`, the default: Figma 32:64, left aligned, the action secondary.
+     */
+    align?: "start" | "centred"
+    /** The icon that names the thing (`timer` for automations), drawn muted above the title. */
+    icon?: IconName
+    /** An icon at the start of the `actionLabel` button (`add` for a create action). */
+    actionIcon?: IconName
   }
 
 /**
  * Empty State (Figma 32:64): an overline, a title, a line of body and one secondary action, left
- * aligned, no illustration. `tone="critical"` for a list that could not be read.
+ * aligned, no illustration. `tone="critical"` for a list that could not be read. `align="centred"`
+ * with an `icon`: the page review's empty list screen, centred, the action primary.
  */
-function EmptyState({ overline, title, body, action, actionLabel, onAction, tone = "neutral", size, ...props }: EmptyStateProps) {
+function EmptyState({ overline, title, body, action, actionLabel, onAction, tone = "neutral", size, align = "start", icon, actionIcon, className, ...props }: EmptyStateProps) {
+  const centred = align === "centred"
   return (
-    <Empty data-tone={tone} size={size} {...props}>
-      <EmptyHeader>
+    <Empty data-tone={tone} data-align={align} size={size} className={cn(centred && "items-center text-center", className)} {...props}>
+      <EmptyHeader className={cn(centred && "items-center")}>
+        {icon ? (
+          <EmptyMedia>
+            <Icon name={icon} tone="muted" />
+          </EmptyMedia>
+        ) : null}
         {overline ? (
           <EmptyOverline>
             {tone === "critical" ? <Icon name="warning--alt" size="sm" /> : null}
@@ -120,9 +137,10 @@ function EmptyState({ overline, title, body, action, actionLabel, onAction, tone
         {body ? <EmptyDescription>{body}</EmptyDescription> : null}
       </EmptyHeader>
       {action || actionLabel ? (
-        <EmptyContent>
+        <EmptyContent className={cn(centred && "justify-center")}>
           {action ?? (
-            <Button variant="secondary" onClick={onAction}>
+            <Button variant={centred ? "default" : "secondary"} onClick={onAction}>
+              {actionIcon ? <Icon name={actionIcon} data-icon="inline-start" /> : null}
               {actionLabel}
             </Button>
           )}
