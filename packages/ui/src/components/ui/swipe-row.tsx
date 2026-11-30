@@ -559,7 +559,7 @@ function SwipeRow({
         <div
           ref={contentRef}
           data-slot="swipe-row-content"
-          className={cn("relative bg-background", settleMotion)}
+          className={cn("relative bg-(--swipe-row-surface,var(--color-background))", settleMotion)}
           style={{ transform: offset === 0 ? undefined : `translateX(${offset}px)` }}
         >
           {children}

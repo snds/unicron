@@ -1,5 +1,13 @@
 # @unicron/ui
 
+## 2.20.0
+
+### Minor Changes
+
+- `TopBar` takes `align`, and `leading` is the new default: a plain chevron back (44 touch target, no raised disc) with the small title just after it at the start, actions at the end. `align="centred"` keeps the round back float button and the centred title. Warpcore page review, 2026-11-29: every app's pushed phone screens, like the phone frames.
+- `EmptyState` takes `align="centred"`, `icon` and `actionIcon`: the icon that names the thing, muted, above the title; the title, line and action centred; the action the primary button. The default stays Figma 32:64 (left aligned, secondary action). For a list screen with nothing in it yet (Warpcore's Automations).
+- A new `row-group` utility: rows in one rounded card on the sunken surface, no dividers (the Settings landing's group; every phone list since the page review). It also sets `--swipe-row-surface`, which `SwipeRow` now paints behind its row instead of the page's background, so a swipeable row in a card no longer cuts a ground-coloured band through it. `SettingsFrame`'s landing groups use it.
+
 ## 2.19.1
 
 ### Patch Changes

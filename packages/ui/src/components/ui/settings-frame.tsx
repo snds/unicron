@@ -94,7 +94,7 @@ function SettingsLanding({ sections, onOpen, foot }: { sections: SettingsSection
               {group.title}
             </h2>
           ) : null}
-          <ul role="list" data-slot="settings-landing-group" className="flex flex-col rounded-xl bg-surface-sunken py-1">
+          <ul role="list" data-slot="settings-landing-group" className="row-group">
             {group.items.map((section) => {
               const icon = section.icon ? (
                 <span aria-hidden className="flex size-7.5 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary-text">
