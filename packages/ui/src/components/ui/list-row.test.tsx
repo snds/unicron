@@ -150,12 +150,13 @@ describe("ListRow (Figma 9:181)", () => {
     expect(slot(container, "list-row-preview")!.className).toContain("line-clamp-2")
   })
 
-  it("leading takes the 40px column in place of the index; marks follow the title; a badge follows the status", () => {
+  it("leading hugs what it holds, in place of the index; marks follow the title; a badge follows the status", () => {
     const { container } = render(
       <ListRow {...TASK} leading={<input type="checkbox" aria-label="Done" />} marks={<span>★</span>} badge={<span>Stale</span>} />
     )
     expect(slot(container, "list-row-index")).toBeNull()
-    expect(slot(container, "list-row-leading")!.className).toContain("w-(--c-list-row-leading-width)")
+    expect(slot(container, "list-row-leading")!.className).not.toContain("w-(--c-list-row-leading-width)")
+    expect(slot(container, "list-row-leading")!.className).toContain("justify-start")
     expect(screen.getByRole("checkbox", { name: "Done" })).toBeInTheDocument()
     expect(slot(container, "list-row-title")).toContainElement(slot(container, "list-row-marks"))
     expect(slot(container, "list-row-trailing")).toContainElement(slot(container, "list-row-badge"))

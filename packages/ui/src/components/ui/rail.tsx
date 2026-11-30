@@ -155,9 +155,11 @@ export function NavMark({
         data-tone={mark.tone}
         aria-hidden="true"
         className={cn(
-          "inline-block size-(--c-nav-mark-square) shrink-0",
+          // A dot (Sean, 2026-11-30: everything is rounded now). At a corner it wears a ring of the ground, so it
+          // stands out on a photo or a filled button as well as on the plain ground.
+          "inline-block size-(--c-nav-mark-square) shrink-0 rounded-full",
           SQUARE[mark.tone],
-          placement === "corner" && "absolute -top-0.5 -right-0.5",
+          placement === "corner" && "absolute top-0 right-0 ring-(length:--stroke-emphasis) ring-surface-ground",
           className
         )}
       />
@@ -174,7 +176,7 @@ export function NavMark({
         aria-hidden="true"
         className={cn(
           // One overline line high, the digits set tight: a count, not a badge with its own box rules.
-          "type-overline absolute -top-2 left-3 inline-flex h-(--c-nav-mark-badge-height) min-w-(--c-nav-mark-badge-height) items-center justify-center rounded-sm px-0.5",
+          "type-overline absolute -top-2 left-3 inline-flex h-(--c-nav-mark-badge-height) min-w-(--c-nav-mark-badge-height) items-center justify-center rounded-full px-1 ring-(length:--stroke-emphasis) ring-surface-ground",
           // Inverted ink, as a current float button is; the yellow when it waits on the person.
           needsYou ? "on-needs-you bg-needs-you-fill text-needs-you-on-fill" : "bg-foreground text-background",
           className
@@ -194,7 +196,7 @@ export function NavMark({
         COUNT_TYPE[type ?? (placement === "inline" ? "folio" : "overline")],
         "shrink-0",
         // Waiting on the person: the yellow behind the number, its own ink on it (any ink the host passed gives way).
-        needsYou ? "on-needs-you rounded-sm bg-needs-you-fill px-1 text-needs-you-on-fill" : className
+        needsYou ? "on-needs-you rounded-full bg-needs-you-fill px-1.5 text-needs-you-on-fill" : className
       )}
     >
       {text}

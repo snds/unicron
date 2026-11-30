@@ -1,5 +1,29 @@
 # @unicron/ui
 
+## 2.23.0
+
+### Minor Changes
+
+- `ListRow`'s leading slot hugs what it holds, at the row's inset and 12 px from its words, instead of a fixed 40 px column. On an inline row it stands in the middle of the row's height, and a trailing part with no status words (a chevron, a button) does too, so the leading visual and the chevron line up and balance the whole text block.
+- `AppFrameTopRow` takes `headed`: the row takes its headed shape (no lockup) from the first draw, instead of flashing the lockup until the page's `AppFramePageHead` mounts.
+- The nav mark is round: the dot and the counts are `rounded-full`, and at a corner they wear a 2 px ring of the ground, so they stand out on a photo or a filled button.
+
+## 2.22.1
+
+### Patch Changes
+
+- `SecretField` in edit mode has the Text Field's height and inset (32 tall, 44 on touch, 10px from the sides), so an API key field lines up with the fields around it instead of standing taller.
+
+## 2.22.0
+
+### Minor Changes
+
+- `Composer`'s chip row scrolls sideways only. On touch each chip's 44 px hit area reached past its 28 px pill, so the row also scrolled up and down and cut the chips off; it now pads by the difference and hides vertical overflow.
+- `DialogFooter` and `SheetFooter` line their buttons up along the top, so a button with a `disabledReason` line under it no longer sits higher than Cancel. On a bottom sheet the buttons share the width in equal halves (`flex-1`), the reason line included.
+- `row-group` rows meet the card's edges: no 4 px band above the first row or under the last, and rows inside it have square corners, so a hovered or selected row's fill reaches the card's rounded corners.
+- `ListRow`'s leading slot centres what it holds in its 40 px column: a 20 px icon or an orb no longer sits at the row's edge, 32 px from its title.
+- The desktop sidebar's scrolling middle leaves 6 px on every side, so the focus ring on its first row (Search) isn't cut off.
+
 ## 2.21.0
 
 ### Minor Changes

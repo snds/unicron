@@ -1225,8 +1225,10 @@ function SecretFieldEdit({
         data-slot="secret-field-control"
         className={cn(
           // The box: raised, a 1px hairline inside; 2px primary on focus, 2px critical on error (both inside, so the box never grows).
-          "bg-surface-raised flex min-h-control gap-2 rounded px-4 py-3",
-          multiline ? "items-start" : "items-center",
+          // The Text Field's height and inset (32 tall, 44 on touch, 10 in from the sides), so a key field lines up with
+          // the fields around it (Sean, 2026-11-29: Add endpoint's API key box stood taller than Name and Base URL).
+          "bg-surface-raised flex min-h-control-m pointer-coarse:min-h-touch-min gap-2 rounded px-2.5",
+          multiline ? "items-start py-1.5" : "items-center",
           error ? "rule-box-emphasis [--rule-color:var(--line-invalid)]" : "rule-box focus-within:rule-box-emphasis",
           disabled && "opacity-50"
         )}
