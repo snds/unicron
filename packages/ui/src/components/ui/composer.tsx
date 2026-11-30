@@ -397,7 +397,10 @@ export function Composer({
         </div>
       ) : null}
       {chips ? (
-        <div data-slot="composer-chips" className="no-scrollbar -mx-1 mb-3 flex min-w-0 items-center gap-2 overflow-x-auto px-1 py-0.5">
+        // Sideways only. On touch each chip's 44px hit area reaches past its 28px pill, so the row pads by the
+        // difference (and pulls its margins in to stay put): otherwise that overflow made the row scroll up and
+        // down and cut the chips (Sean, phone, 2026-11-29).
+        <div data-slot="composer-chips" className="no-scrollbar -mx-1 mb-3 flex min-w-0 shrink-0 touch-pan-x items-center gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 py-0.5 pointer-coarse:-mt-1.5 pointer-coarse:mb-1.5 pointer-coarse:py-2">
           {chips}
         </div>
       ) : null}

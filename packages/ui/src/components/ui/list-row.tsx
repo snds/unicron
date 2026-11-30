@@ -411,8 +411,10 @@ function ListRow({
       {action}
     </span>
   ) : null
+  // The leading column is 40px for an avatar or a tile; a 20px icon or an orb sits in its middle, so it isn't
+  // stranded at the row's edge 32px from its title (Sean, 2026-11-29).
   const leadingSlot = has(leading) ? (
-    <span data-slot="list-row-leading" className={cn(ON_LINE, lineBox, message ? "self-start" : "w-(--c-list-row-leading-width)")}>
+    <span data-slot="list-row-leading" className={cn(ON_LINE, lineBox, message ? "self-start" : "w-(--c-list-row-leading-width) justify-center")}>
       {leading}
     </span>
   ) : null

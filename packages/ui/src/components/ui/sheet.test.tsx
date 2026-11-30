@@ -146,7 +146,7 @@ describe("SheetContent size and anatomy", () => {
     expect(document.querySelector('[data-slot="sheet-title"]')?.className).toContain("break-words")
     const footer = document.querySelector('[data-slot="sheet-footer"]') as HTMLElement
     expect(footer.className.split(" ")).toEqual(
-      expect.arrayContaining(["flex", "justify-end", "gap-4", "in-data-[side=bottom]:*:flex-auto", "in-data-[side=adaptive]:max-sm:*:flex-auto"])
+      expect.arrayContaining(["flex", "justify-end", "gap-4", "in-data-[side=bottom]:*:flex-1", "in-data-[side=adaptive]:max-sm:*:flex-1"])
     )
   })
 })

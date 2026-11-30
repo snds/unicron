@@ -1028,7 +1028,12 @@ html:has([data-slot="app-frame"]) body {
  * row doesn't cut a ground-coloured band through the card.
  */
 @utility row-group {
-  @apply flex flex-col rounded-xl bg-surface-sunken py-1;
+  /* Rows meet the card's edges: a hovered or selected row's fill reaches its corners, with no 4px band of card
+     above the first row or under the last (Sean, 2026-11-29: the hover left a strip under a Done row). */
+  @apply flex flex-col overflow-hidden rounded-xl bg-surface-sunken;
+  & :where([data-slot="list-row"]) {
+    border-radius: 0;
+  }
   --swipe-row-surface: var(--color-surface-sunken);
   /* A hairline between rows, across the card (Sean, 2026-11-28 and 2026-11-29: dividers segment content).
      It overlaps the row above by its own width, so the card stays on the 4px grid. */
