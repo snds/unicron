@@ -816,7 +816,7 @@ describe("SecretField 1.0: edit mode in the Text Field box", () => {
   it("the box is raised with a hairline, 2px primary on focus, 2px critical on error", () => {
     const { container, rerender } = render(<SecretField mode="edit" label="Password" value="" onChange={() => {}} />)
     const box = container.querySelector('[data-slot="secret-field-control"]')!
-    expect(box).toHaveClass("bg-surface-raised", "rule-box", "focus-within:rule-box-emphasis", "min-h-control")
+    expect(box).toHaveClass("bg-surface-raised", "rule-box", "focus-within:rule-box-emphasis", "min-h-control-m", "px-2.5")
     rerender(<SecretField mode="edit" label="Password" value="" onChange={() => {}} error="That isn't the master password." />)
     expect(box).toHaveClass("rule-box-emphasis")
     expect(box.className).toContain("[--rule-color:var(--line-invalid)]")
