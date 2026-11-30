@@ -6,10 +6,11 @@ import { Button } from "./button"
 import { Empty, EmptyContent, EmptyDescription, EmptyState, EmptyTitle } from "./empty"
 
 describe("EmptyState (Figma 32:64)", () => {
-  it("overline, title, body and one secondary action, left aligned", async () => {
+  it("align start: overline, title, body and one secondary action, left aligned", async () => {
     const onAction = vi.fn()
     const { container } = render(
       <EmptyState
+        align="start"
         overline="Inbox // 000 unread"
         title="Nothing left today."
         body="New mail lands here. Snoozed messages come back at 8:00 AM."
@@ -27,6 +28,14 @@ describe("EmptyState (Figma 32:64)", () => {
     await userEvent.click(action)
     expect(onAction).toHaveBeenCalledTimes(1)
     expect(container.querySelector("img, [data-slot=empty-icon]")).toBeNull()
+  })
+
+  it("centred by default: the icon, the title and the action centred, the action primary", () => {
+    const { container } = render(<EmptyState icon="chat" title="No chats yet" body="Your chats show here." actionLabel="New chat" />)
+    const root = container.querySelector('[data-slot="empty"]')!
+    expect(root).toHaveAttribute("data-align", "centred")
+    for (const name of ["items-center", "text-center", "justify-center"]) expect(root.className).toContain(name)
+    expect(screen.getByRole("button", { name: "New chat" })).toHaveAttribute("data-variant", "default")
   })
 
   it("tone critical: the overline turns critical and leads with the warning icon", () => {

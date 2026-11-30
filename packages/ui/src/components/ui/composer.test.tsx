@@ -386,7 +386,7 @@ describe("Composer", () => {
     const slots = [...container.querySelector('[data-slot="composer"]')!.children].map((el) => el.getAttribute("data-slot"))
     expect(slots).toEqual(["composer-status", "composer-chips", "composer-box"])
     expect(container.querySelector('[data-slot="composer-status"]')!.className).toContain("mb-4")
-    expect(container.querySelector('[data-slot="composer-chips"]')!.className).toContain("mb-5")
+    expect(container.querySelector('[data-slot="composer-chips"]')!.className).toContain("mb-3")
     const box = container.querySelector('[data-slot="composer-box"]')!
     expect([...box.children].map((el) => el.getAttribute("data-slot"))).toEqual(["composer-field", "composer-tools"])
     const tools = container.querySelector('[data-slot="composer-tools"]')!

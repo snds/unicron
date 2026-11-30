@@ -390,7 +390,16 @@ export type SearchFieldProps = Omit<TextFieldTextProps, "type" | "leading" | "va
   clearLabel?: string
   /** The key that jumps here ("/", "⌘K"), shown as a Kbd while the field is empty (Figma Search Field 171:493). */
   shortcut?: string
+  /**
+   * `composer` (visual QA, 2026-11-29): the chat box's shape, 48 high with its round corners, for a search
+   * that docks where a composer would (a phone's Search, above the tab bar). `box`, the default: a Text Field.
+   */
+  shape?: "box" | "composer"
 }
+
+// The Composer box's corner and height, so a docked search and the chat box read as one family.
+const COMPOSER_SHAPE =
+  "[&_[data-slot=text-field-box]]:min-h-12 [&_[data-slot=text-field-box]]:rounded-[calc(var(--radius-xl)*1.5)] [&_[data-slot=text-field-box]]:pl-4 [&_[data-slot=text-field-box]]:pr-2 [&_[data-slot=text-field-box]]:gap-2.5"
 
 /**
  * SearchField (contract 5.1a): a Text Field with the `search` icon before the words and a clear
@@ -407,6 +416,8 @@ function SearchField({
   clearLabel = "Clear search",
   shortcut,
   trailing,
+  shape = "box",
+  className,
   ref,
   ...props
 }: SearchFieldProps) {
@@ -423,6 +434,7 @@ function SearchField({
   return (
     <TextField
       {...props}
+      className={cn(shape === "composer" && COMPOSER_SHAPE, className)}
       aria-label={props.label ? props["aria-label"] : (props["aria-label"] ?? "Search")}
       type="search"
       value={words}

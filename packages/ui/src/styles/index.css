@@ -1030,6 +1030,10 @@ html:has([data-slot="app-frame"]) body {
 @utility row-group {
   @apply flex flex-col rounded-xl bg-surface-sunken py-1;
   --swipe-row-surface: var(--color-surface-sunken);
+  /* A hairline between rows, across the card (Sean, 2026-11-28 and 2026-11-29: dividers segment content). */
+  & > :where(* + *) {
+    border-top: var(--stroke-rule) solid var(--line-rule);
+  }
 }
 
 @utility no-scrollbar {
