@@ -128,6 +128,12 @@ export type AppFrameTopRowProps = Omit<React.ComponentProps<"div">, "title" | "c
    * A `TopBar` with no `title` gets the page head's title once the page has scrolled.
    */
   children?: React.ReactNode
+  /**
+   * The place draws an `AppFramePageHead`. The row takes its headed shape (no lockup) from the first
+   * draw, instead of showing the lockup until the page's head arrives, which flashed the lockup on
+   * every lazy page (Sean, 2026-11-30). Default: headed once a page head is mounted.
+   */
+  headed?: boolean
 }
 
 /** The small centred title: the page's name, or the switcher button. The page head below stays the h1. */
@@ -164,7 +170,7 @@ function SmallTitle({ title, switcher }: { title: string; switcher?: PageHeadSwi
  * trailing column, and a `TopBar` passed as children stays at the top of the content.
  * It hides while a keyboard leaves too little room.
  */
-function AppFrameTopRow({ lockup, actions, title, switcher, children, className, ...props }: AppFrameTopRowProps) {
+function AppFrameTopRow({ lockup, actions, title, switcher, children, headed: headedProp, className, ...props }: AppFrameTopRowProps) {
   const frame = useAppFrame()
   const [band, setBand] = React.useState<HTMLDivElement | null>(null)
   const rail = frame.layout === "rail"
@@ -176,7 +182,7 @@ function AppFrameTopRow({ lockup, actions, title, switcher, children, className,
   // A tab root with a page head (Sean, 2026-11-27): no lockup, and while the page rests the row's
   // actions stand on the head's title row; once it has scrolled, the row shows the small title
   // and the actions. The content's clearance is only the band's top, so nothing moves on scroll.
-  const headed = !hasChildren && !rail && frame.topSlot !== null
+  const headed = !hasChildren && !rail && (headedProp === true || frame.topSlot !== null)
   const [rest, setRest] = React.useState<HTMLDivElement | null>(null)
   // The content starts 16 below the row: the band reaches 12 below it, so 4 more.
   useClearance(headed ? rest : band, "top", shows, null, headed ? 0 : bare ? 0 : 4)
