@@ -292,6 +292,11 @@ const CLASS_RULES = [
 // `rounded-full` by name: file, how many times, and why it is round.
 const ROUND_ALLOWED = [
   {
+    file: "packages/ui/src/components/ui/accessory.tsx",
+    count: 1,
+    why: "the running strip's live mark: a round 8px status dot, like the needs-you and unread dots (Warpcore visual QA, 2026-11-29)",
+  },
+  {
     file: "packages/ui/src/components/ui/needs-you.tsx",
     count: 1,
     why: "the card look's needs-you dot: a round 8px status mark in the yellow, like the unread dot (Warpcore page review, 2026-11-28)",
