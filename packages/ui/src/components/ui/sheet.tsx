@@ -453,8 +453,10 @@ function SheetFooter({
       data-sticky={sticky || undefined}
       className={cn(
         // At the right on a side panel; on a bottom sheet the buttons share the width (Lockdown 11).
-        "mt-auto flex flex-wrap items-center justify-end gap-4 px-4 pt-2 pb-4",
-        "in-data-[side=bottom]:*:flex-auto in-data-[side=adaptive]:max-sm:*:flex-auto",
+        "mt-auto flex flex-wrap items-start justify-end gap-4 px-4 pt-2 pb-4",
+        "in-data-[side=bottom]:*:flex-1 in-data-[side=adaptive]:max-sm:*:flex-1",
+        // A button with its reason under it fills its half too.
+        "in-data-[side=bottom]:[&>[data-slot=button-with-reason]]:items-stretch in-data-[side=adaptive]:max-sm:[&>[data-slot=button-with-reason]]:items-stretch",
         sticky && "bg-surface-raised rule-t sticky bottom-0 z-10",
         className
       )}

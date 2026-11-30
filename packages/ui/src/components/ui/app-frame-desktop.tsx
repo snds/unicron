@@ -305,7 +305,9 @@ function AppFrameSidebar({
       <div
         data-slot="app-frame-sidebar-middle"
         className={cn(
-          "-mx-1 mt-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1",
+          // A scroller clips at its padding: 6px of it on every side holds the 2px focus ring and its 2px offset
+          // (Sean, 2026-11-29: the ring on Search, the first row, was cut off). The margins give the room back.
+          "-mx-1.5 mt-0.5 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1.5 pt-1.5",
           "pb-8 [mask-image:linear-gradient(to_bottom,black_calc(100%-var(--spacing)*8),transparent)] [-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%-var(--spacing)*8),transparent)]"
         )}
       >
@@ -357,7 +359,9 @@ function AppFrameSidebar({
       <div
         data-slot="app-frame-sidebar-middle"
         className={cn(
-          "-mx-1 mt-6 flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto px-1",
+          // A scroller clips at its padding: 6px of it on every side holds the 2px focus ring and its 2px offset
+          // (Sean, 2026-11-29: the ring on Search, the first row, was cut off). The margins give the room back.
+          "-mx-1.5 mt-4.5 flex min-h-0 flex-1 flex-col gap-7 overflow-y-auto px-1.5 pt-1.5",
           // Where the sections run past the foot they scroll, and the last 32 fade into the ground
           // (the scroll edge, a mask: rules.md 6.6) instead of cutting a row's words in half. The
           // same 32 of padding at the end lets the last row scroll clear of the fade.

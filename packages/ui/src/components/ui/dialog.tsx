@@ -230,7 +230,7 @@ function DialogFooter({
       className={cn(
         // A band of its own (Figma 76:139): a rule edge to edge, then the actions at the right, the
         // one primary last, 12 apart, 16 above and below. It takes the dialog's bottom padding.
-        "rule-t -mx-(--c-dialog-padding) -mb-(--c-dialog-padding-top) flex flex-wrap items-center justify-end gap-3 px-(--c-dialog-padding) py-4",
+        "rule-t -mx-(--c-dialog-padding) -mb-(--c-dialog-padding-top) flex flex-wrap items-start justify-end gap-3 px-(--c-dialog-padding) py-4",
         // Pinned to the bottom while the content scrolls under it.
         sticky && "bg-surface-popover sticky -bottom-(--c-dialog-padding-top) z-10",
         className
