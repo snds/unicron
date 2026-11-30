@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.22.1
+
+### Patch Changes
+
+- `SecretField` in edit mode has the Text Field's height and inset (32 tall, 44 on touch, 10px from the sides), so an API key field lines up with the fields around it instead of standing taller.
+
 ## 2.22.0
 
 ### Minor Changes
