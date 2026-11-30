@@ -411,10 +411,12 @@ function ListRow({
       {action}
     </span>
   ) : null
-  // The leading column is 40px for an avatar or a tile; a 20px icon or an orb sits in its middle, so it isn't
-  // stranded at the row's edge 32px from its title (Sean, 2026-11-29).
+  // The leading slot hugs what it holds, at the row's inset and 12px from its words, and stands in the middle of
+  // the row's height, level with a trailing chevron or control: a visual that balances the whole text block, not
+  // the title line (Sean, 2026-11-30). A fixed 40px column left the icon floating, off the card's inset and far
+  // from its words. A message row keeps its avatar at the top, beside the sender.
   const leadingSlot = has(leading) ? (
-    <span data-slot="list-row-leading" className={cn(ON_LINE, lineBox, message ? "self-start" : "w-(--c-list-row-leading-width) justify-center")}>
+    <span data-slot="list-row-leading" className={cn(message ? cn(ON_LINE, lineBox, "self-start") : "inline-flex shrink-0 items-center justify-start self-center")}>
       {leading}
     </span>
   ) : null
@@ -529,7 +531,9 @@ function ListRow({
     !message && (words || controls) ? (
       <div
         data-slot="list-row-trailing"
-        className="flex shrink-0 items-baseline gap-3 pointer-coarse:flex-col pointer-coarse:items-end pointer-coarse:gap-1"
+        // Controls alone (a chevron, a button) stand in the middle of the row, level with the leading visual;
+        // status words stay on the title line.
+        className={cn("flex shrink-0 items-baseline gap-3 pointer-coarse:flex-col pointer-coarse:items-end pointer-coarse:gap-1", !words && "self-center")}
       >
         {words ? (
           <span data-slot="list-row-words" className={cn("flex items-baseline gap-3", underMenu)}>

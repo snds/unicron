@@ -1,5 +1,13 @@
 # @unicron/ui
 
+## 2.23.0
+
+### Minor Changes
+
+- `ListRow`'s leading slot hugs what it holds, at the row's inset and 12 px from its words, instead of a fixed 40 px column. On an inline row it stands in the middle of the row's height, and a trailing part with no status words (a chevron, a button) does too, so the leading visual and the chevron line up and balance the whole text block.
+- `AppFrameTopRow` takes `headed`: the row takes its headed shape (no lockup) from the first draw, instead of flashing the lockup until the page's `AppFramePageHead` mounts.
+- The nav mark is round: the dot and the counts are `rounded-full`, and at a corner they wear a 2 px ring of the ground, so they stand out on a photo or a filled button.
+
 ## 2.22.1
 
 ### Patch Changes

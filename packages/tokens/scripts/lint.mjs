@@ -292,6 +292,11 @@ const CLASS_RULES = [
 // `rounded-full` by name: file, how many times, and why it is round.
 const ROUND_ALLOWED = [
   {
+    file: "packages/ui/src/components/ui/rail.tsx",
+    count: 3,
+    why: "the nav mark: the update dot and the corner and needs-you counts are round, like every other status dot and count (Sean, 2026-11-30: everything is rounded now)",
+  },
+  {
     file: "packages/ui/src/components/ui/accessory.tsx",
     count: 1,
     why: "the running strip's live mark: a round 8px status dot, like the needs-you and unread dots (Warpcore visual QA, 2026-11-29)",

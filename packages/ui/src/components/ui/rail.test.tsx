@@ -41,11 +41,11 @@ describe("the nav mark (contract 5.1b #7)", () => {
     expect(mark.className).not.toContain("text-text-label")
   })
 
-  it("a square is a square: a fixed knob size, no radius; the needs-you square keeps an ink edge for stone", () => {
+  it("the mark is a dot: a fixed knob size, round, ringed in the ground at a corner; the needs-you dot keeps an ink edge for stone", () => {
     const { container } = render(<NavMark mark={resolveNavMark({ square: true, tone: "needs-you", label: "Waiting" })} placement="corner" />)
     const mark = container.querySelector('[data-slot="nav-mark"]')!
     expect(mark.className.split(/\s+/)).toEqual(expect.arrayContaining(["size-(--c-nav-mark-square)", "bg-needs-you-fill", "inset-ring-needs-you-on-fill"]))
-    expect(mark.className).not.toMatch(/rounded/)
+    expect(mark.className.split(/\s+/)).toEqual(expect.arrayContaining(["rounded-full", "ring-surface-ground"]))
   })
 
   it("a corner count caps at 99+ and is one overline line high", () => {

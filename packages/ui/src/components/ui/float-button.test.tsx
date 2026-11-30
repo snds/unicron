@@ -213,6 +213,8 @@ describe("FloatButton (Figma 20:1690)", () => {
     const square = screen.getByRole("button", { name: "Settings, Update ready" }).querySelector('[data-slot="nav-mark"]')!
     expect(square.className.split(/\s+/)).toContain("bg-background")
     expect(square.className.split(/\s+/)).not.toContain("bg-foreground")
+    // A round dot, ringed in the ground so it shows on a photo (Sean, 2026-11-30).
+    expect(square.className.split(/\s+/)).toEqual(expect.arrayContaining(["rounded-full", "ring-surface-ground"]))
     const count = screen.getByRole("button", { name: "Comments, 3" }).querySelector('[data-slot="nav-mark"]')!
     expect(count.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-background", "text-foreground"]))
     // The yellow stays the yellow.

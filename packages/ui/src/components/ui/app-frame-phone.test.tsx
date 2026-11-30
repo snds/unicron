@@ -89,6 +89,17 @@ describe("AppFrameTopRow", () => {
     expect(document.querySelector('[data-slot="top-bar-title"]')).toHaveTextContent("Steam")
   })
 
+  it("headed: no lockup from the first draw, before the page's head has mounted (no flash of the lockup)", () => {
+    setViewport(390, 844)
+    render(
+      <AppFrame>
+        <AppFrameTopRow headed lockup={<AppLockup name="Warpcore" />} />
+      </AppFrame>
+    )
+    expect(document.querySelector('[data-slot="app-frame-top-row"]')).toBeInTheDocument()
+    expect(screen.queryByText("Warpcore")).toBeNull()
+  })
+
   it("draws nothing on a desktop", () => {
     setViewport(1440, 900)
     render(
