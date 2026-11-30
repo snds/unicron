@@ -62,6 +62,13 @@ export type SettingsFrameProps = Omit<React.ComponentProps<"div">, "title"> & {
   foot?: React.ReactNode
   /** The open section's rows: `FieldRow`, `ToggleRow`, `SectionHeader`. */
   children?: React.ReactNode
+  /**
+   * Where a pushed section's title shows on a phone (2.24). `"page"` (default) draws it big at the top of
+   * the section. `"bar"` leaves it to the app's `TopBar`, which names the pushed screen, as every pushed
+   * screen does (one rule for pushed screens); the heading stays for screen readers, and the line under it shows.
+   * A desktop always draws it on the page.
+   */
+  phoneTitle?: "page" | "bar"
 }
 
 /** A phone's landing: groups in the order they first appear, sections without a group in one unnamed group. */
@@ -169,7 +176,7 @@ function grouped(sections: SettingsSection[]): { title?: string; items: Settings
  *
  * Place it in `AppFrameMain`.
  */
-function SettingsFrame({ label = "Settings sections", sections: allSections, value, onValueChange, search, overview, head, foot, className, children, ...props }: SettingsFrameProps) {
+function SettingsFrame({ label = "Settings sections", sections: allSections, value, onValueChange, search, overview, head, foot, phoneTitle = "page", className, children, ...props }: SettingsFrameProps) {
   const frame = useAppFrame()
   // A control row is the phone landing's only; everywhere else the list holds sections that open.
   const sections = frame.split ? allSections.filter((s) => !s.control) : allSections
@@ -227,10 +234,17 @@ function SettingsFrame({ label = "Settings sections", sections: allSections, val
       <AppFrameDetail open={value !== null} onBack={() => onValueChange(null)} aria-label={current?.label}>
         {current ? (
           <div data-slot="settings-frame-content" className="flex max-w-(--c-app-frame-reading) flex-col">
-            <AppFrameInset data-slot="settings-frame-head" className="flex flex-col gap-1 pb-8">
-              <h2 className="type-title text-text-body">{current.label}</h2>
-              {current.description ? <p className="type-body text-text-secondary">{current.description}</p> : null}
-            </AppFrameInset>
+            {!frame.split && phoneTitle === "bar" ? (
+              <AppFrameInset data-slot="settings-frame-head" data-title="bar" className={cn("flex flex-col", current.description ? "pb-6" : "")}>
+                <h2 className="sr-only">{current.label}</h2>
+                {current.description ? <p className="type-body text-text-secondary">{current.description}</p> : null}
+              </AppFrameInset>
+            ) : (
+              <AppFrameInset data-slot="settings-frame-head" className="flex flex-col gap-1 pb-8">
+                <h2 className="type-title text-text-body">{current.label}</h2>
+                {current.description ? <p className="type-body text-text-secondary">{current.description}</p> : null}
+              </AppFrameInset>
+            )}
             {children}
           </div>
         ) : null}

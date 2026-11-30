@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.24.0
+
+### Minor Changes
+
+- `SettingsFrame` takes `phoneTitle`: `"bar"` leaves a pushed section's title to the app's `TopBar` on a phone, so Settings sections follow the one rule for pushed screens (title in the top bar, no big page title under a bare back chevron). The heading stays for screen readers and the section's line still shows. `"page"` (default) keeps today's look; a desktop always draws the title on the page.
+
 ## 2.23.0
 
 ### Minor Changes

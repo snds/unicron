@@ -35,7 +35,7 @@ const MANY: SettingsSection[] = [
   { value: "about", label: "About", group: "About", mark: { square: true, label: "Update ready" } },
 ]
 
-function Settings({ sections = FEW, initial = null }: { sections?: SettingsSection[]; initial?: string | null }) {
+function Settings({ sections = FEW, initial = null, phoneTitle }: { sections?: SettingsSection[]; initial?: string | null; phoneTitle?: "page" | "bar" }) {
   const [value, setValue] = React.useState<string | null>(initial)
   return (
     <AppFrame>
@@ -46,6 +46,7 @@ function Settings({ sections = FEW, initial = null }: { sections?: SettingsSecti
           onValueChange={setValue}
           search={<Input aria-label="Find a setting" />}
           overview={<p>Accounts 02</p>}
+          phoneTitle={phoneTitle}
         >
           {`Rows of ${value ?? "the first section"}`}
         </SettingsFrame>
@@ -131,6 +132,21 @@ describe("SettingsFrame (decisions §5)", () => {
     expect(screen.getByRole("button", { name: "Sign out" }).closest('[data-slot="settings-landing-foot"]')).not.toBeNull()
     fireEvent.click(models)
     expect(document.querySelector('[data-slot="app-frame-detail"]')).toHaveAttribute("data-pushed")
+  })
+
+  it("on a phone leaves a pushed section's title to the top bar when asked, keeping its heading for screen readers (2.24)", () => {
+    setViewport(390, 844)
+    render(<Settings phoneTitle="bar" />)
+    fireEvent.click(screen.getByRole("button", { name: "Mail" }))
+    const heading = screen.getByRole("heading", { level: 2, name: "Mail" })
+    expect(heading).toHaveClass("sr-only")
+    expect(document.querySelector('[data-slot="settings-frame-head"]')).toHaveAttribute("data-title", "bar")
+  })
+
+  it("on a desktop draws the section title on the page whatever phoneTitle says", () => {
+    setViewport(1280, 800)
+    render(<Settings phoneTitle="bar" />)
+    expect(screen.getAllByRole("heading", { level: 2 }).find((h) => h.className.includes("type-title"))).toBeTruthy()
   })
 
   it("on a desktop a control row is not a section of the list", () => {
