@@ -127,6 +127,11 @@ function EmptyState({ overline, title, body, action, actionLabel, onAction, tone
           <EmptyMedia>
             <Icon name={icon} tone="muted" />
           </EmptyMedia>
+        ) : centred && tone === "critical" ? (
+          // A read that failed leads with the warning glyph in critical text (coverage canvas, States: error).
+          <EmptyMedia className="text-critical-text">
+            <Icon name="warning--alt" />
+          </EmptyMedia>
         ) : null}
         {overline ? (
           <EmptyOverline>

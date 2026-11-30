@@ -5,7 +5,7 @@
 ### Minor Changes
 
 - `row-group` draws a hairline (`--line-rule`) between its rows again, across the card. Sean, 2026-11-28 and 2026-11-29: dividers that segment content belong; the page review had dropped them from the cards.
-- `EmptyState` is centred by default: the thing's icon, the title, the line and a primary action, centred in the space it is given (it grows to fill a flex column). Every empty state now looks the same, as the coverage canvas's States board draws it. `align="start"` keeps Figma 32:64's left-aligned block with a secondary action, for a small pane.
+- `EmptyState` is centred by default (and a centred `tone="critical"` one leads with the warning glyph in critical text): the thing's icon, the title, the line and a primary action, centred in the space it is given (it grows to fill a flex column). Every empty state now looks the same, as the coverage canvas's States board draws it. `align="start"` keeps Figma 32:64's left-aligned block with a secondary action, for a small pane.
 - `Composer`'s `chips` row is one line just above the box (12 px), scrolling sideways when it runs out of room, as the New chat frames draw the ways to start.
 - `SearchField` takes `shape="composer"`: the chat box's height (48) and round corners, for a search docked where a composer would be (a phone's Search above the tab bar).
 - `SettingsFrame`'s landing group titles line up with the card's edge, like every other list's group titles.
