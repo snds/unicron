@@ -1036,6 +1036,12 @@ html:has([data-slot="app-frame"]) body {
     border-top: var(--stroke-rule) solid var(--line-rule);
     margin-top: calc(var(--stroke-rule) * -1);
   }
+  /* A selected or highlighted row's fill sits on the sunken card, a step darker than on the ground: its
+     secondary words take the stronger secondary ink so they still read at 4.5:1 (axe, light, 2026-11-30). */
+  & :where([data-selected], [data-highlighted]) {
+    --muted-foreground: var(--text-secondary);
+    --text-label: var(--text-secondary);
+  }
 }
 
 @utility no-scrollbar {
