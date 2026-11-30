@@ -9,6 +9,7 @@
 - `Composer`'s `chips` row is one line just above the box (12 px), scrolling sideways when it runs out of room, as the New chat frames draw the ways to start.
 - `SearchField` takes `shape="composer"`: the chat box's height (48) and round corners, for a search docked where a composer would be (a phone's Search above the tab bar).
 - `SettingsFrame`'s landing group titles line up with the card's edge, like every other list's group titles.
+- `Accessory` (the status strip) says status one way, as the page review's shared fix 8 asks: a round 8 px dot in the live colour, and the meta as a quiet caption instead of a live-blue overline.
 
 ## 2.20.0
 
