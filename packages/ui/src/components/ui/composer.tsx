@@ -90,7 +90,7 @@ export interface ComposerProps extends Omit<React.ComponentProps<"form">, "onSub
   size?: ComposerSize
   /** Default `enter`. */
   sendKey?: ComposerSendKey
-  /** A row above the box for chips: the model, the repository, the machine. 20px above the box. */
+  /** One row of chips just above the box (ways to start, the repository, the machine): 12px above it, scrolling sideways when it runs out of room. */
   chips?: React.ReactNode
   /** A status strip above the chips (an Accessory): a finished background task, "Sends when you're back online." */
   status?: React.ReactNode
@@ -397,7 +397,7 @@ export function Composer({
         </div>
       ) : null}
       {chips ? (
-        <div data-slot="composer-chips" className="mb-5 flex min-w-0 flex-wrap items-center gap-1">
+        <div data-slot="composer-chips" className="no-scrollbar -mx-1 mb-3 flex min-w-0 items-center gap-2 overflow-x-auto px-1 py-0.5">
           {chips}
         </div>
       ) : null}

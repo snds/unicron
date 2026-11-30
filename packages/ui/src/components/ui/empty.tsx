@@ -101,9 +101,10 @@ export type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> &
      */
     tone?: "neutral" | "critical"
     /**
-     * `centred` (page review, 2026-11-29: a list screen with nothing in it yet, such as Automations): the
-     * thing's icon, then the title, the line and the action, all centred, the action the primary
-     * button. `start`, the default: Figma 32:64, left aligned, the action secondary.
+     * `centred`, the default since ui 2.21 (visual QA, 2026-11-29: every empty state looks the same, as the
+     * coverage canvas's States board draws it): the thing's icon, then the title, the line and the action,
+     * all centred in the space it is given, the action the primary button. `start`: Figma 32:64, left
+     * aligned, the action secondary, for a small pane where a centred block would float.
      */
     align?: "start" | "centred"
     /** The icon that names the thing (`timer` for automations), drawn muted above the title. */
@@ -113,18 +114,23 @@ export type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> &
   }
 
 /**
- * Empty State (Figma 32:64): an overline, a title, a line of body and one secondary action, left
- * aligned, no illustration. `tone="critical"` for a list that could not be read. `align="centred"`
- * with an `icon`: the page review's empty list screen, centred, the action primary.
+ * Empty State: the thing's icon, a title, a line of body and one primary action, centred in the space
+ * it is given (coverage canvas, States). `tone="critical"` for a list that could not be read.
+ * `align="start"`: Figma 32:64, left aligned, the action secondary.
  */
-function EmptyState({ overline, title, body, action, actionLabel, onAction, tone = "neutral", size, align = "start", icon, actionIcon, className, ...props }: EmptyStateProps) {
+function EmptyState({ overline, title, body, action, actionLabel, onAction, tone = "neutral", size, align = "centred", icon, actionIcon, className, ...props }: EmptyStateProps) {
   const centred = align === "centred"
   return (
-    <Empty data-tone={tone} data-align={align} size={size} className={cn(centred && "items-center text-center", className)} {...props}>
+    <Empty data-tone={tone} data-align={align} size={size} className={cn(centred && "flex-1 items-center justify-center text-center", className)} {...props}>
       <EmptyHeader className={cn(centred && "items-center")}>
         {icon ? (
           <EmptyMedia>
             <Icon name={icon} tone="muted" />
+          </EmptyMedia>
+        ) : centred && tone === "critical" ? (
+          // A read that failed leads with the warning glyph in critical text (coverage canvas, States: error).
+          <EmptyMedia className="text-critical-text">
+            <Icon name="warning--alt" />
           </EmptyMedia>
         ) : null}
         {overline ? (

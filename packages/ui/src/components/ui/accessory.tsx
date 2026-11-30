@@ -67,7 +67,8 @@ const strip = cva(
 /** Meta ink, title ink and the wash under the text area, per tone (Figma: Meta, Title). */
 const INK: Record<AccessoryTone, { meta: string; title: string; wash: string }> = {
   neutral: { meta: "text-text-label", title: "text-text-body", wash: "hover:bg-state-hover active:bg-state-pressed" },
-  live: { meta: "text-secondary-live", title: "text-text-body", wash: "hover:bg-state-hover active:bg-state-pressed" },
+  // One status style everywhere (Warpcore page review, shared fix 8): the dot carries the live colour, the words stay quiet.
+  live: { meta: "text-text-secondary", title: "text-text-body", wash: "hover:bg-state-hover active:bg-state-pressed" },
   // The yellow's own ink, and the 5% and 9% washes Button uses on it.
   "needs-you": {
     meta: "text-needs-you-on-fill",
@@ -232,7 +233,7 @@ function Accessory({
 
   const text = (
     <>
-      {tone === "live" ? <span data-slot="accessory-live-mark" aria-hidden="true" className="size-(--c-accessory-live-mark) shrink-0 bg-secondary-live" /> : null}
+      {tone === "live" ? <span data-slot="accessory-live-mark" aria-hidden="true" className="size-2 shrink-0 rounded-full bg-secondary-live" /> : null}
       {tone === "critical" ? (
         // The critical Banner's glyph: warning--alt in critical text.
         <span data-slot="accessory-glyph" aria-hidden="true" className="inline-flex shrink-0 text-critical-text">
@@ -241,7 +242,7 @@ function Accessory({
       ) : null}
       <span className="flex min-w-0 flex-1 flex-col">
         {meta || countdown !== undefined ? (
-          <span data-slot="accessory-meta" className={cn("type-overline truncate", ink.meta)}>
+          <span data-slot="accessory-meta" className={cn("type-caption truncate tabular-nums", ink.meta)}>
             {meta}
             {countdown !== undefined ? (
               <span data-slot="accessory-countdown" aria-hidden="true" className="tabular-nums">

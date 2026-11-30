@@ -90,7 +90,7 @@ function SettingsLanding({ sections, onOpen, foot }: { sections: SettingsSection
       {landingGroups(sections).map((group, i) => (
         <section key={group.title ?? `group-${i}`} aria-labelledby={group.title ? `${headingId}-${i}` : undefined} className="flex flex-col gap-2">
           {group.title ? (
-            <h2 id={`${headingId}-${i}`} className="type-overline px-4">
+            <h2 id={`${headingId}-${i}`} className="type-overline">
               {group.title}
             </h2>
           ) : null}

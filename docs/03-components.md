@@ -64,7 +64,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 
 | Module | Exports | Family | Base |
 |---|---|---|---|
-| `text-field` | `TextField` (`label`, `helper`, `error`, `invalid`, `leading`, `trailing`, `disabledReason`; `multiline` with `minRows` and `maxRows`; `type="number"` with steppers), `SearchField` (search glyph, clear, Escape) | Form | input / textarea; Base UI NumberField. 1.0 |
+| `text-field` | `TextField` (`label`, `helper`, `error`, `invalid`, `leading`, `trailing`, `disabledReason`; `multiline` with `minRows` and `maxRows`; `type="number"` with steppers), `SearchField` (search glyph, clear, Escape; `shape`: box, composer) | Form | input / textarea; Base UI NumberField. 1.0 |
 | `chip-field` | `ChipField` (values as chips in the field box; Enter, comma, paste, Backspace; `isInvalid`, `renderChip`) | Form | input. 1.0 |
 | `input` | `Input`, `fieldBoxVariants` (the Text Field box, for a part that draws its own field) | Form | Base UI Input |
 | `textarea` | `Textarea` (as tall as `rows`; for a field that grows, `TextField multiline`) | Form | textarea |
@@ -110,7 +110,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 |---|---|---|---|
 | `needs-you` | `NeedsYou` (`title`, `more`, `body`, `action`, `secondaryAction`, `secondaryActions` (two at most), `size`: default, compact; `announce`), `NeedsYouProvider`, `useNeedsYouCompactShowing` | Feedback | section + a status region. 1.0 |
 | `banner` | `Banner` (`tone`: critical, info, warning, success; `size`: default, compact; `icon`, `title`, `body`, `action`, `onDismiss`), `bannerVariants`, `bannerIcons` | Feedback | div (alert or status). 1.0 |
-| `empty` | `EmptyState` (`overline`, `title`, `body`, `action` or `actionLabel` with `onAction` and `actionIcon`, `tone`: neutral, critical; `size`; `align`: start, centred; `icon`); the parts: `Empty` (`size`), `EmptyHeader`, `EmptyOverline`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyVariants` | Feedback | div |
+| `empty` | `EmptyState` (`overline`, `title`, `body`, `action` or `actionLabel` with `onAction` and `actionIcon`, `tone`: neutral, critical; `size`; `align`: centred (default), start; `icon`); the parts: `Empty` (`size`), `EmptyHeader`, `EmptyOverline`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`, `emptyVariants` | Feedback | div |
 | `progress` | `Progress` (`variant`: bar, segmented; `segments`, 32 by default; `tone`: default, neutral, primary, live, warning, critical, budget; `tick`), `ProgressTrack`, `ProgressIndicator`, `ProgressLabel`, `ProgressValue`, `progressBudgetThresholds`, `progressDefaultSegments` | Feedback | Base UI Progress |
 | `skeleton` | `Skeleton` (`variant`: default, row), `skeletonVariants` | Feedback | div |
 | `spinner` | `Spinner` (svg props, plus `label`, "Loading" by default). One eased turn a second; still under reduced motion | Feedback | an SVG arc on the icons' 32 grid |

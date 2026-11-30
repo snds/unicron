@@ -15,21 +15,20 @@ describe("Accessory (Figma 20:1713)", () => {
     expect(classesOf(strip)).toEqual(expect.arrayContaining(["h-control", "px-4", "py-1", "gap-3", "rounded-sm", "rule-box", "bg-surface-raised"]))
   })
 
-  it("meta is the overline and title the ui role, one line each, cut with an ellipsis; neutral inks as drawn", () => {
+  it("meta is a caption and title the ui role, one line each, cut with an ellipsis; neutral inks as drawn", () => {
     const { container } = render(<Accessory meta="SEA-48 // Running 04:12" title="Add baseline drift check" />)
     const meta = container.querySelector('[data-slot="accessory-meta"]')!
     const title = container.querySelector('[data-slot="accessory-title"]')!
-    expect(classesOf(meta)).toEqual(expect.arrayContaining(["type-overline", "truncate", "text-text-label"]))
+    expect(classesOf(meta)).toEqual(expect.arrayContaining(["type-caption", "truncate", "text-text-label"]))
     expect(classesOf(title)).toEqual(expect.arrayContaining(["type-ui", "truncate", "text-text-body"]))
   })
 
-  it("live: the 8px square live mark first, the meta in the live ink", () => {
+  it("live: the 8px round live dot first, the meta in quiet ink (one status style: a dot and a word)", () => {
     const { container } = render(<Accessory tone="live" meta="SEA-48 // Running 04:12" title="Add baseline drift check" />)
     const mark = container.querySelector('[data-slot="accessory-live-mark"]')!
     expect(mark).toHaveAttribute("aria-hidden", "true")
-    expect(classesOf(mark)).toEqual(expect.arrayContaining(["size-(--c-accessory-live-mark)", "bg-secondary-live"]))
-    expect(mark.className).not.toMatch(/rounded/)
-    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-secondary-live")
+    expect(classesOf(mark)).toEqual(expect.arrayContaining(["size-2", "rounded-full", "bg-secondary-live"]))
+    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-text-secondary")
   })
 
   it("needs-you: the yellow with no border, its own ink, and the solid dark action", () => {
