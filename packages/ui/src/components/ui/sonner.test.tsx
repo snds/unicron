@@ -180,6 +180,9 @@ describe("the phone's status-strip slot (contract 5.1c C6)", () => {
     expect(stripStateFor("neutral", false)).toBe("live")
     expect(stripStateFor("needs-you", true)).toBe("needs-you")
     expect(stripStateFor("critical", true)).toBe("needs-you")
+    // An app can override: a shortcut action never holds toasts, an explicit hold always does.
+    expect(stripStateFor("neutral", true, false)).toBe("live")
+    expect(stripStateFor("needs-you", false, true)).toBe("live-action")
   })
 
   const tabs = (
