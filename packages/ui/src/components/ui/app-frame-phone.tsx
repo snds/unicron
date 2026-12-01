@@ -429,6 +429,12 @@ export type AppFrameAccessoryProps = AccessoryProps & {
    * when nothing is live ("INBOX // 012 UNREAD" over the newest subject).
    */
   scrolledOnly?: boolean
+  /**
+   * Whether new toasts wait until this strip ends. Default: a strip with an action that is not
+   * needs-you (undo send). Pass false for a strip whose action is only a shortcut, such as a
+   * needs-you strip drawn in the neutral look, so toasts stack above it instead of waiting.
+   */
+  holdsToasts?: boolean
 }
 
 /**
@@ -443,7 +449,7 @@ export type AppFrameAccessoryProps = AccessoryProps & {
  * them: one with an action (undo send) is never covered, so toasts wait; any other strip (needs-you,
  * offline, a sync) stays shown, and the toast stacks just above it (Synapse 10, Vale 15).
  */
-function AppFrameAccessory({ scrolledOnly = false, compact, className, ...props }: AppFrameAccessoryProps) {
+function AppFrameAccessory({ scrolledOnly = false, holdsToasts, compact, className, ...props }: AppFrameAccessoryProps) {
   const frame = useAppFrame()
   const [alone, setAlone] = React.useState<HTMLDivElement | null>(null)
   const slots = frame.bottom
@@ -454,7 +460,7 @@ function AppFrameAccessory({ scrolledOnly = false, compact, className, ...props 
   // The frame tells the Toaster what this strip means for a toast (C6).
   const id = React.useId()
   const hasAction = props.action !== undefined && props.action !== null && props.action !== false
-  const state = stripStateFor(props.tone, hasAction)
+  const state = stripStateFor(props.tone, hasAction, holdsToasts)
   const { setStrip } = frame
   React.useLayoutEffect(() => {
     if (!shows) return

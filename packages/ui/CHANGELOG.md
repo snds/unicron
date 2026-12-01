@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.25.0
+
+### Minor Changes
+
+- `AppFrameAccessory` takes `holdsToasts`. By default a phone strip with an action that is not needs-you holds new toasts until it ends (undo send). Pass `false` when the action is only a shortcut, such as Synapse's needs-you strip drawn in the neutral look, so toasts stack above the strip instead of never showing.
+
 ## 2.24.0
 
 ### Minor Changes

@@ -168,9 +168,15 @@ export function shrinkFor(input: ShrinkInput): AppFrameShrink {
 export type AppFrameStripState = "none" | "live-action" | "live" | "needs-you"
 
 /** A strip's state from its tone and whether it holds an action. */
-export function stripStateFor(tone: "neutral" | "live" | "needs-you" | "critical" | undefined, hasAction: boolean): AppFrameStripState {
+export function stripStateFor(
+  tone: "neutral" | "live" | "needs-you" | "critical" | undefined,
+  hasAction: boolean,
+  holdsToasts?: boolean,
+): AppFrameStripState {
+  if (holdsToasts === true) return "live-action"
   if (tone === "needs-you" || tone === "critical") return "needs-you"
-  return hasAction ? "live-action" : "live"
+  // An app can say a strip's action is only a shortcut (holdsToasts false): toasts stack above it.
+  return hasAction && holdsToasts !== false ? "live-action" : "live"
 }
 
 /**
