@@ -46,6 +46,18 @@ override means one copy of the tokens, so the app and `@unicron/ui` read the sam
   field with a warning, and the install then fails as above. Only pnpm 10 and older read it;
   before 10.6 it is the one place that works.
 - **npm needs no override.** The tokens tarball you install also serves `@unicron/ui`'s dependency.
+- **Tests that run in Node need one more line.** pnpm names a tarball's store folder after its
+  URL, so the path carries the encoded `/` (`%2F`). Node's own module loader refuses such a path
+  (`Invalid module … must not include encoded "/"`), which breaks tests that import `@unicron/ui`
+  through Node, such as Vitest's default. The app's Vite build is unaffected. Have Vite load the
+  packages instead, in `vitest.config.ts`:
+
+  ```ts
+  test: { server: { deps: { inline: [/@unicron\//, /@unicron\+/] } } }
+  ```
+
+  The first pattern matches the import, the second the store folder. Installs from npm don't
+  have this problem.
 
 Bumping is then editing the two URLs (and the override, when tokens moved too). The lockfile
 records each tarball's hash, so a later install cannot pick up different bytes. Pin exact versions and bump inside the
