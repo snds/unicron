@@ -18,18 +18,18 @@ const GROUNDS = ["graphite", "stone"] as const
  * prove both axes switch. Since 2.0 a theme is the accent only, so the ground, the ink and the live
  * blue are the same in every app. */
 const MODES: Record<string, Record<string, string>> = {
-  "warpcore/graphite": { "surface-ground": "#16171A", "primary-fill": "#5B54E8", "secondary-live": "#6CA8F5", "text-body": "#ECEDEF" },
+  "warpcore/graphite": { "surface-ground": "#171717", "primary-fill": "#5B54E8", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
   "warpcore/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#4F46E5", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
-  "vale/graphite": { "surface-ground": "#16171A", "primary-fill": "#27728F", "secondary-live": "#6CA8F5", "text-body": "#ECEDEF" },
+  "vale/graphite": { "surface-ground": "#171717", "primary-fill": "#27728F", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
   "vale/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#186683", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
-  "lockdown/graphite": { "surface-ground": "#16171A", "primary-fill": "#8A6A5E", "secondary-live": "#6CA8F5", "text-body": "#ECEDEF" },
+  "lockdown/graphite": { "surface-ground": "#171717", "primary-fill": "#8A6A5E", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
   "lockdown/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#7D5E54", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
-  "synapse/graphite": { "surface-ground": "#16171A", "primary-fill": "#B42A72", "secondary-live": "#6CA8F5", "text-body": "#ECEDEF" },
+  "synapse/graphite": { "surface-ground": "#171717", "primary-fill": "#B42A72", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
   "synapse/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#A8226A", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
 }
 /** Unicron's own default theme, no data-theme (Unicron 1). */
 const DEFAULT: Record<(typeof GROUNDS)[number], Record<string, string>> = {
-  graphite: { "surface-ground": "#16171A", "primary-fill": "#4778B5", "secondary-live": "#6CA8F5", "text-body": "#ECEDEF" },
+  graphite: { "surface-ground": "#171717", "primary-fill": "#4778B5", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
   stone: { "surface-ground": "#FFFFFF", "primary-fill": "#255B9C", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
 }
 /** The same in every app: one set per ground, and the amber that never changes. */

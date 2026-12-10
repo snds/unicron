@@ -106,7 +106,7 @@
       "$description": "Figma surface/ground. The page: the main content and the chat.",
       "graphite": {
         "$type": "color",
-        "$value": "#16171A",
+        "$value": "#171717",
         "$description": "Figma surface/ground, every graphite mode."
       },
       "stone": {
@@ -119,7 +119,7 @@
       "$description": "Figma surface/sunken. Window edge and sidebar, a step below surface/ground.",
       "graphite": {
         "$type": "color",
-        "$value": "#0F1012",
+        "$value": "#101010",
         "$description": "Figma surface/sunken, every graphite mode."
       },
       "stone": {
@@ -132,7 +132,7 @@
       "$description": "Figma surface/raised. Cards, the right panel, the composer. On stone it equals the ground; a hairline separates them.",
       "graphite": {
         "$type": "color",
-        "$value": "#1C1D20",
+        "$value": "#1D1D1D",
         "$description": "Figma surface/raised, every graphite mode."
       },
       "stone": {
@@ -145,7 +145,7 @@
       "$description": "Figma surface/popover. Menus, popovers, dialogs: the only layer with a shadow.",
       "graphite": {
         "$type": "color",
-        "$value": "#232428",
+        "$value": "#242424",
         "$description": "Figma surface/popover, every graphite mode."
       },
       "stone": {
@@ -158,7 +158,7 @@
       "$description": "Figma surface/popover-frost. Frosted menus and floating bars (Sean, 2026-11-23: frosted glass is the default for menus): the popover at 72%, under a 24px backdrop blur.",
       "graphite": {
         "$type": "color",
-        "$value": "#232428B8",
+        "$value": "#242424B8",
         "$description": "Figma surface/popover-frost, every graphite mode."
       },
       "stone": {
@@ -171,7 +171,7 @@
       "$description": "Figma surface/hover. A row or quiet button under the pointer: the body ink at 5%.",
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF0D",
+        "$value": "#EDEDED0D",
         "$description": "Figma surface/hover, every graphite mode."
       },
       "stone": {
@@ -184,7 +184,7 @@
       "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the body ink at 8%.",
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF14",
+        "$value": "#EDEDED14",
         "$description": "Figma surface/selected, every graphite mode."
       },
       "stone": {
@@ -197,7 +197,7 @@
       "$description": "Figma line/rule. Hairlines and 1px borders: the body ink at 8%.",
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF14",
+        "$value": "#EDEDED14",
         "$description": "Figma line/rule, every graphite mode."
       },
       "stone": {
@@ -210,7 +210,7 @@
       "$description": "Figma line/strong. Inputs, scrollbar thumbs and a stronger hairline: the body ink at 14%.",
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF24",
+        "$value": "#EDEDED24",
         "$description": "Figma line/strong, every graphite mode."
       },
       "stone": {
@@ -223,7 +223,7 @@
       "$description": "Figma line/field. A field's resting border: the body ink at 14%, as Figma draws it. Below 3:1 by design (Unicron 2.0); focus draws line-focus.",
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF24",
+        "$value": "#EDEDED24",
         "$description": "Figma line/field, every graphite mode."
       },
       "stone": {
@@ -236,7 +236,7 @@
       "$description": "Figma line/grid-dot. The dot grid and the sheet grabber: the body ink at 14%.",
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF24",
+        "$value": "#EDEDED24",
         "$description": "Figma line/grid-dot, every graphite mode."
       },
       "stone": {
@@ -249,7 +249,7 @@
       "$description": "Figma text/body. Body ink.",
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF",
+        "$value": "#EDEDED",
         "$description": "Figma text/body, every graphite mode."
       },
       "stone": {
@@ -262,7 +262,7 @@
       "$description": "Figma text/secondary. Secondary ink: support text.",
       "graphite": {
         "$type": "color",
-        "$value": "#D3D4D7",
+        "$value": "#D4D4D4",
         "$description": "Lightened from Figma's first 2.0 value so it holds the APCA floor (Sean, 2026-11-24): Lc 75 on every everyday surface, in Figma since its republish the same day."
       },
       "stone": {
@@ -275,7 +275,7 @@
       "$description": "Figma text/label. Muted ink: labels, meta, icons at rest. 4.5:1 on every layer.",
       "graphite": {
         "$type": "color",
-        "$value": "#B9BABE",
+        "$value": "#BABABA",
         "$description": "Lightened from Figma's first 2.0 value so it holds the APCA floor (Sean, 2026-11-24): Lc 60 on every everyday surface, in Figma since its republish the same day."
       },
       "stone": {
@@ -288,7 +288,7 @@
       "$description": "Figma text/faint. Disabled and placeholder ink.",
       "graphite": {
         "$type": "color",
-        "$value": "#5E6066",
+        "$value": "#606060",
         "$description": "Figma text/faint, every graphite mode."
       },
       "stone": {
@@ -908,7 +908,7 @@
     "grid": {
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF14",
+        "$value": "#EDEDED14",
         "$description": "Figma viz/grid, graphite."
       },
       "stone": {
@@ -920,7 +920,7 @@
     "axis": {
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF24",
+        "$value": "#EDEDED24",
         "$description": "Figma viz/axis, graphite."
       },
       "stone": {
@@ -944,7 +944,7 @@
     "focus": {
       "graphite": {
         "$type": "color",
-        "$value": "#ECEDEF",
+        "$value": "#EDEDED",
         "$description": "Figma viz/focus, graphite."
       },
       "stone": {
