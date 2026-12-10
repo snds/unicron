@@ -29,6 +29,7 @@
     "bin",
     "!bin/**/*.test.mjs",
     "codemod",
+    "ghost",
     "!codemod/test",
     "!codemod/sync.mjs",
     "README.md",

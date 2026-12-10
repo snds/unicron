@@ -15,6 +15,7 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "oxlint",
     "lint:tokens": "node packages/tokens/scripts/lint.mjs",
+    "ghost:validate": "ghost validate --package packages/ui/ghost",
     "test": "pnpm -r test",
     "tokens:build": "pnpm --filter @unicron/tokens build",
     "dev": "pnpm --filter @unicron/ui... build && pnpm --filter playground dev",
@@ -29,6 +30,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",
+    "@design-intelligence/ghost": "0.37.0",
     "@snds/dsa": "git+https://github.com/snds/dsa.git#aaa8fe355875eb3afc116bd7a225f81aa7331d54",
     "oxlint": "^1.88.0",
     "typescript": "~5.9.3"

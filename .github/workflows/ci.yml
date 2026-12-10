@@ -27,6 +27,8 @@ jobs:
       - run: pnpm lint
       # Token lint: tiers 2/3 alias lower tiers; no colour literals in packages/ui/src.
       - run: pnpm lint:tokens
+      # The shared direction for agents (packages/ui/ghost, Ghost's package format) is well formed.
+      - run: pnpm ghost:validate
       - run: pnpm build
       - run: pnpm test
       # Design-system analytics ratchet: fails when correct-use violations grow

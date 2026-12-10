@@ -1,0 +1,1 @@
+{"ts":"2026-12-10T02:05:26.229Z","event":"pull","ids":["unicron","foundation.shape"],"requested":["foundation.shape"],"provenance":{"package":{"id":"unicron","version":"2.0.0","hash":"sha256:dba6596e88b5c25bf0ff27bef5106254ac27a1fd587d37d14515c4958dbb076f"},"universal":null},"inlinedMaterials":2,"omittedMaterials":3}
