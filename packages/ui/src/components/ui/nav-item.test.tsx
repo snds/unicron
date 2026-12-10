@@ -245,7 +245,7 @@ describe("NavSection", () => {
     expect(screen.getByRole("group", { name: "Recents" })).toBeInTheDocument()
   })
 
-  it("names its group with an overline heading and its count, and lists its items", () => {
+  it("names its group with a quiet heading on the icon column and its count, and lists its items", () => {
     render(
       <NavSection title="Apps" count={4}>
         <NavItem href="/mail" label="Mail" icon="email" count={12} current />
@@ -254,7 +254,9 @@ describe("NavSection", () => {
     )
     const group = screen.getByRole("group", { name: "Apps, 4" })
     const heading = within(group).getByText("Apps")
-    expect(classesOf(heading)).toEqual(expect.arrayContaining(["type-overline", "text-text-label"]))
+    expect(classesOf(heading)).toEqual(expect.arrayContaining(["type-label", "text-text-label"]))
+    // 2.26: the heading sits on the rows' icon column, 10 in.
+    expect(classesOf(heading.closest('[data-slot="nav-section-head"]')!)).toContain("ps-2.5")
     expect(heading).toHaveTextContent("Apps · 4")
     const list = within(group).getByRole("list")
     expect(within(list).getAllByRole("listitem")).toHaveLength(2)
@@ -521,5 +523,27 @@ describe("NavSection tree (contract 5.1c C4)", () => {
     expect(screen.getByRole("list")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "2026" })).not.toHaveAttribute("aria-level")
     expect(screen.getByRole("button", { name: "Collapse Receipts" })).toHaveAttribute("aria-expanded", "true")
+  })
+})
+
+describe("NavItem 2.26: one text column and a state in the trailing slot", () => {
+  it("draws a project's mark as its bare glyph in its colour, with no square", () => {
+    const { container } = render(<NavItem href="#p" label="Lockdown" tile={{ icon: "folder", swatch: 3 }} />)
+    const mark = container.querySelector('[data-slot="nav-item-tile"]')!
+    expect(mark).toHaveAttribute("data-swatch", "03")
+    expect(mark.className).toContain("var(--swatch-03)")
+    expect(mark.className).not.toMatch(/\bbg-|rounded/)
+    expect(container.querySelector('[data-slot="icon-tile"]')).toBeNull()
+  })
+
+  it("shows a state as the Status Mark, or unread as the blue dot, and says it in the name", () => {
+    const { container, rerender } = render(<NavItem href="#c" label="Fix Safari export" icon="chat" mark={{ state: "needs-you" }} />)
+    expect(screen.getByRole("link", { name: "Fix Safari export, needs you" })).toBeInTheDocument()
+    expect(container.querySelector('[data-slot="status-orb"][data-state="needs-you"]')).toHaveAttribute("aria-hidden", "true")
+    rerender(<NavItem href="#c" label="Fix Safari export" icon="chat" mark={{ state: "working" }} />)
+    expect(screen.getByRole("link", { name: "Fix Safari export, working" })).toBeInTheDocument()
+    rerender(<NavItem href="#c" label="Fix Safari export" icon="chat" mark={{ state: "unread" }} />)
+    expect(screen.getByRole("link", { name: "Fix Safari export, unread" })).toBeInTheDocument()
+    expect(container.querySelector('[data-slot="nav-mark"][data-state="unread"]')).toHaveClass("bg-info-fill", "rounded-full")
   })
 })

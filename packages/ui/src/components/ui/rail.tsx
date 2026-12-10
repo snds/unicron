@@ -11,6 +11,7 @@ import { cn } from "../../lib/utils"
 import { formatCount } from "../../lib/format"
 import { Icon, type IconName } from "../icon"
 import { Kbd } from "./kbd"
+import { StatusOrb, statusOrbCopy, type StatusOrbState } from "./status-orb"
 import { Tooltip, TooltipContent } from "./tooltip"
 
 /* ── The mark ────────────────────────────────────────────────────────────────────────────────── */
@@ -30,6 +31,11 @@ export type NavMarkTone = "neutral" | "needs-you"
  *   `aria-keyshortcuts` (`shortcut`, when the drawn keys are not the ARIA form: "⌘K" is "Meta+K"),
  *   not in the name, so the name stays the visible label a voice user says.
  *
+ * - `{ state, label? }` (2.26): what the place is doing, as one mark in the trailing slot: a Status
+ *   Mark (`StatusOrb`: needs you, working, failed …) or `"unread"`, a blue dot. A recent chat or
+ *   task shows its worst state here (needs you, then failed, then working, then unread); the host
+ *   picks which one.
+ *
  * The words join the item's accessible name ("Inbox, 12 unread"): `label` when given, otherwise
  * the number, or "{n} waiting on you" in the needs-you tone. A count of 0 draws nothing.
  */
@@ -38,10 +44,16 @@ export type NavMarkProp =
   | { count: number; tone?: NavMarkTone; label?: string }
   | { square: true; tone?: NavMarkTone; label: string }
   | { keys: string; shortcut?: string; label?: string }
+  | { state: NavMarkState; label?: string }
+
+/** A state a place can show in its trailing slot: a Status Mark state, or unread (a blue dot). */
+export type NavMarkState = StatusOrbState | "unread"
 
 /** A mark, read once: what to draw and what to say. */
 export interface NavMarkResolved {
-  kind: "count" | "square" | "keys"
+  kind: "count" | "square" | "keys" | "state"
+  /** The state, for a state mark. */
+  state?: NavMarkState
   tone: NavMarkTone
   /** The number, for a count. */
   count?: number
@@ -68,6 +80,10 @@ export function resolveNavMark(mark: NavMarkProp | undefined | null): NavMarkRes
   if ("keys" in mark) {
     if (!mark.keys) return null
     return { kind: "keys", tone: "neutral", keys: mark.keys, shortcut: mark.shortcut ?? mark.keys, words: mark.label ?? "" }
+  }
+  if ("state" in mark) {
+    const words = mark.label ?? (mark.state === "unread" ? "unread" : statusOrbCopy[mark.state].toLowerCase())
+    return { kind: "state", tone: mark.state === "needs-you" ? "needs-you" : "neutral", state: mark.state, words }
   }
   if ("square" in mark) {
     return { kind: "square", tone: mark.tone ?? "neutral", words: mark.label }
@@ -145,6 +161,18 @@ export function NavMark({
       <Kbd data-kind="keys" aria-hidden="true">
         {mark.keys}
       </Kbd>
+    )
+  }
+  if (mark.kind === "state") {
+    const where = placement === "corner" ? "absolute top-0 right-0" : undefined
+    if (mark.state === "unread") {
+      // Unread: the blue dot every app's list uses (info/fill), 8 across.
+      return <span data-slot="nav-mark" data-kind="state" data-state="unread" aria-hidden="true" className={cn("inline-block size-2 shrink-0 rounded-full bg-info-fill", where)} />
+    }
+    // The Status Mark itself, 12 across, so a sidebar row and a list row show a state the same way.
+    return (
+      // The host's ink (a count's) is not passed: the mark keeps its own colours (the yellow for needs you).
+      <StatusOrb data-kind="state" aria-hidden="true" state={mark.state ?? "idle"} size="xs" tooltip={false} className={where} />
     )
   }
   if (mark.kind === "square") {

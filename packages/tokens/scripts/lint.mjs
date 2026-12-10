@@ -293,8 +293,8 @@ const CLASS_RULES = [
 const ROUND_ALLOWED = [
   {
     file: "packages/ui/src/components/ui/rail.tsx",
-    count: 3,
-    why: "the nav mark: the update dot and the corner and needs-you counts are round, like every other status dot and count (Sean, 2026-11-30: everything is rounded now)",
+    count: 4,
+    why: "the nav mark: the update dot, the unread dot (2.26) and the corner and needs-you counts are round, like every other status dot and count (Sean, 2026-11-30: everything is rounded now)",
   },
   {
     file: "packages/ui/src/components/ui/accessory.tsx",

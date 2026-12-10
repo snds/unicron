@@ -25,6 +25,28 @@ const tint: Record<SwatchId, string> = {
   "12": "bg-[color-mix(in_oklab,var(--swatch-12)_16%,var(--surface-raised))] text-[color-mix(in_oklab,var(--swatch-12)_70%,var(--text-body))]",
 }
 
+// The glyph's ink alone, for a project's mark drawn as a bare glyph (a sidebar row since 2.26).
+const glyphInk: Record<SwatchId, string> = {
+  "01": "text-[color-mix(in_oklab,var(--swatch-01)_70%,var(--text-body))]",
+  "02": "text-[color-mix(in_oklab,var(--swatch-02)_70%,var(--text-body))]",
+  "03": "text-[color-mix(in_oklab,var(--swatch-03)_70%,var(--text-body))]",
+  "04": "text-[color-mix(in_oklab,var(--swatch-04)_70%,var(--text-body))]",
+  "05": "text-[color-mix(in_oklab,var(--swatch-05)_70%,var(--text-body))]",
+  "06": "text-[color-mix(in_oklab,var(--swatch-06)_70%,var(--text-body))]",
+  "07": "text-[color-mix(in_oklab,var(--swatch-07)_70%,var(--text-body))]",
+  "08": "text-[color-mix(in_oklab,var(--swatch-08)_70%,var(--text-body))]",
+  "09": "text-[color-mix(in_oklab,var(--swatch-09)_70%,var(--text-body))]",
+  "10": "text-[color-mix(in_oklab,var(--swatch-10)_70%,var(--text-body))]",
+  "11": "text-[color-mix(in_oklab,var(--swatch-11)_70%,var(--text-body))]",
+  "12": "text-[color-mix(in_oklab,var(--swatch-12)_70%,var(--text-body))]",
+}
+
+/** The tinted ink for a bare project glyph (no square): the tile's glyph colour. Body ink with no swatch. */
+export function iconGlyphInk(swatch: IconTileSwatch | null | undefined): string {
+  const id = iconTileSwatch(swatch)
+  return id ? glyphInk[id] : "text-text-body"
+}
+
 /** Every swatch an icon tile can take, in order: what a colour picker offers. */
 export const ICON_TILE_SWATCHES = Object.keys(tint) as SwatchId[]
 
