@@ -22,15 +22,15 @@ import {
 import { FrameBox, Specimen } from "./_frame-boxes"
 
 const ITEMS = [
-  { name: "Steam", meta: "mira.chen // steampowered.com", status: "Reused" },
+  { name: "Steam", meta: "mira.chen · steampowered.com", status: "Reused" },
   { name: "Fastmail", meta: "mira.chen@fastmail.com", status: "Strong" },
-  { name: "Ledger Bank", meta: "mchen // ledger.co", status: "Strong" },
-  { name: "Figma", meta: "mira@ledger.co // figma.com", status: "Weak" },
-  { name: "Pine Hollow Cabins", meta: "mira.chen // pinehollow.com", status: "Strong" },
-  { name: "Northwind Air", meta: "mchen // northwind.aero", status: "Strong" },
-  { name: "Harbor Library", meta: "mira.chen // harborlib.org", status: "Reused" },
+  { name: "Ledger Bank", meta: "mchen · ledger.co", status: "Strong" },
+  { name: "Figma", meta: "mira@ledger.co · figma.com", status: "Weak" },
+  { name: "Pine Hollow Cabins", meta: "mira.chen · pinehollow.com", status: "Strong" },
+  { name: "Northwind Air", meta: "mchen · northwind.aero", status: "Strong" },
+  { name: "Harbor Library", meta: "mira.chen · harborlib.org", status: "Reused" },
   { name: "Juniper Health", meta: "mira.chen@fastmail.com", status: "Strong" },
-  { name: "Old Mill Hardware", meta: "mchen // oldmill.shop", status: "Weak" },
+  { name: "Old Mill Hardware", meta: "mchen · oldmill.shop", status: "Weak" },
 ]
 
 /** Lockdown's Health list: a pull checks for breaches again; so does the plain action in the head. */
@@ -41,7 +41,7 @@ function Health({ onRefresh, checking }: { onRefresh: () => unknown; checking: b
       <AppFrameMain>
         <AppFrameList aria-label="Health" onRefresh={onRefresh}>
           <AppFramePageHead
-            overline="Health // 248 items"
+            overline="Health · 248 items"
             title="Health"
             actions={
               <Button variant="ghost" size="sm" loading={checking} onClick={() => void onRefresh()}>
@@ -56,7 +56,7 @@ function Health({ onRefresh, checking }: { onRefresh: () => unknown; checking: b
           </ul>
         </AppFrameList>
       </AppFrameMain>
-      {checking ? <AppFrameAccessory tone="live" meta="Checking // 248 items" title="Checking for breaches" announce="Checking 248 items for breaches." /> : null}
+      {checking ? <AppFrameAccessory tone="live" meta="Checking · 248 items" title="Checking for breaches" announce="Checking 248 items for breaches." /> : null}
       <AppFrameBottomRow
         start={<FloatButton label="Search" icon="search" size="l" />}
         tabs={
@@ -124,10 +124,10 @@ export default function AppFramePullView() {
     <div className="flex flex-col gap-10 p-4 sm:p-6">
       <Specimen label="Pull to refresh // from the top of a phone column; a plain Check again beside it">
         <Row>
-          <Held label="At rest // pull down from the top, or press Check again" travel={0} />
-          <Held label="Pulling // short of the line: the down arrow" travel={44} />
-          <Held label="Past 64 // let go to check: the renew glyph" travel={110} />
-          <Held label="Let go // the strip shows the app's live status while it runs" travel={110} release />
+          <Held label="At rest · pull down from the top, or press Check again" travel={0} />
+          <Held label="Pulling · short of the line: the down arrow" travel={44} />
+          <Held label="Past 64 · let go to check: the renew glyph" travel={110} />
+          <Held label="Let go · the strip shows the app's live status while it runs" travel={110} release />
         </Row>
       </Specimen>
     </div>

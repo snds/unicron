@@ -45,7 +45,7 @@ export default function SelectView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Select // placeholder, chosen, invalid">
+      <Specimen label="Select · placeholder, chosen, invalid">
         <Column>
           <Field>
             <FieldLabel htmlFor="view-select-empty">Model</FieldLabel>

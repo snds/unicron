@@ -14,7 +14,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function LogRowView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Activity // a mono time and a line, 40 tall (Warpcore, SEA-48)">
+      <Specimen label="Activity · a mono time and a line, 40 tall (Warpcore, SEA-48)">
         <SectionHeader title="Activity" count={6} level={3} />
         <ol className="flex flex-col">
           <LogRow render={<li />} time="14:20" dateTime="2026-11-12T14:20">
@@ -35,8 +35,8 @@ export default function LogRowView() {
         </ol>
       </Specimen>
 
-      <Specimen label="As links // each line opens what it is about (Synapse overview)">
-        <SectionHeader title="Activity // today" count={4} level={3} />
+      <Specimen label="As links · each line opens what it is about (Synapse overview)">
+        <SectionHeader title="Activity · today" count={4} level={3} />
         <ul className="flex flex-col">
           <li>
             <LogRow href="#knowledge" time="14:02">
@@ -63,7 +63,7 @@ export default function LogRowView() {
 
       <Specimen label="A long line // wraps, never cut; the row grows by 20">
         <div className="w-80">
-          <LogRow time="14:24">Running tests // 41 of 57 in harness/visual-qa, baseline/drift.ts first</LogRow>
+          <LogRow time="14:24">Running tests · 41 of 57 in harness/visual-qa, baseline/drift.ts first</LogRow>
         </div>
       </Specimen>
     </div>

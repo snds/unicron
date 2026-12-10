@@ -53,7 +53,7 @@ export default function FileChipView() {
         />
       </Specimen>
 
-      <Specimen label="No type given // the tag is the name's extension">
+      <Specimen label="No type given · the tag is the name's extension">
         <FileChip name="0042_opaque.sql" size="2 KB" href="#migration" />
         <FileChip name="auth.md" size="6 KB" href="#auth" />
       </Specimen>

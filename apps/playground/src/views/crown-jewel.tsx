@@ -18,7 +18,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function CrownJewelView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Mark // after a title in rows, headings and search results">
+      <Specimen label="Mark · after a title in rows, headings and search results">
         <p className="type-title text-text-body inline-flex items-center gap-2">
           Ledger <CrownJewelMark />
         </p>
@@ -37,7 +37,7 @@ export default function CrownJewelView() {
         </CrownJewelSurface>
       </Specimen>
 
-      <Specimen label="Surface // loading, and an item that could not be decrypted">
+      <Specimen label="Surface · loading, and an item that could not be decrypted">
         <CrownJewelSurface host="app" title="Ledger recovery phrase" loading requestProof={() => Promise.resolve(true)} />
         <CrownJewelSurface host="app" title="Ledger recovery phrase" error="This item could not be decrypted." requestProof={() => Promise.resolve(true)} />
       </Specimen>

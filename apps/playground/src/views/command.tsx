@@ -34,7 +34,7 @@ function Palette() {
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Items // 03">
+        <CommandGroup heading="Items · 3">
           <CommandItem value="Steam" keywords={["store.steampowered.com"]}>
             <Icon name="password" />
             Steam
@@ -70,7 +70,7 @@ function Palette() {
 export default function CommandView() {
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
-      <Specimen label="Inline // quick access in its own window">
+      <Specimen label="Inline · quick access in its own window">
         <div className="rule-box w-[560px] max-w-full">
           <Command label="Quick access">
             <Palette />
@@ -78,7 +78,7 @@ export default function CommandView() {
         </div>
       </Specimen>
 
-      <Stage label="⌘K // the command menu, form size, a third of the way down" width={1392} height={720} app="lockdown">
+      <Stage label="⌘K · the command menu, form size, a third of the way down" width={1392} height={720} app="lockdown">
         {(container) => (
           <CommandDialog open modal={false} container={container} title="Command menu" description="Do or go by name">
             <Command label="Command menu">

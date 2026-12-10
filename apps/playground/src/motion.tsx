@@ -117,7 +117,7 @@ function PullReleaseSpecimen() {
         <FrameBox width={280} height={200} layout="phone" label="A phone column">
           <AppFrameMain>
             <AppFrameList aria-label="Health" onRefresh={() => new Promise<void>((done) => setTimeout(done, 600))}>
-              <AppFramePageHead size="sm" overline="Health // 248 items" title="Health" />
+              <AppFramePageHead size="sm" overline="Health · 248 items" title="Health" />
             </AppFrameList>
           </AppFrameMain>
         </FrameBox>

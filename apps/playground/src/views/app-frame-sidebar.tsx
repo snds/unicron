@@ -30,7 +30,7 @@ function ValeSections() {
         <NavItem label="Contacts" icon="user--multiple" href="#contacts" />
         <NavItem label="Notes" icon="notebook" href="#notes" />
       </NavSection>
-      <NavSection title="Mail // folders">
+      <NavSection title="Mail · folders">
         <NavItem label="Inbox" icon="email" count={12} current href="#inbox" />
         <NavItem label="Starred" icon="star" count={4} href="#starred" />
         <NavItem label="Drafts" icon="edit" count={2} href="#drafts" />
@@ -49,7 +49,7 @@ function Content() {
   return (
     <>
       <AppFrameStatusLine crumbs={[{ label: "Mail", href: "#mail" }, { label: "Inbox" }]}>
-        <StatusItem text="Synced // 09:16" />
+        <StatusItem text="Synced · 09:16" />
       </AppFrameStatusLine>
       <AppFrameMain>
         <AppFrameColumn aria-label="Inbox">
@@ -63,9 +63,9 @@ function Content() {
 const settings = <NavItem label="Settings" icon="settings" mark={{ square: true, label: "Update ready" }} href="#settings" />
 
 const WORKSPACES = [
-  { value: "personal", label: "Personal", detail: "sean-mbp // 145 skills" },
-  { value: "studio", label: "Studio", detail: "build-01 // 38 skills" },
-  { value: "client", label: "Client work", detail: "Cloud sandbox // 12 skills" },
+  { value: "personal", label: "Personal", detail: "sean-mbp · 145 skills" },
+  { value: "studio", label: "Studio", detail: "build-01 · 38 skills" },
+  { value: "client", label: "Client work", detail: "Cloud sandbox · 12 skills" },
 ]
 
 export default function AppFrameSidebarView() {
@@ -75,7 +75,7 @@ export default function AppFrameSidebarView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
       <Specimen label="Vale // lockup, Compose, Search with its key, three sections, Settings pinned; the collapse control">
-        <FrameBox width={1280} height={1000} layout="expanded" label={collapsed ? "Collapsed by choice // ⌘\\ or the control" : "Expanded // 204 wide"}>
+        <FrameBox width={1280} height={1000} layout="expanded" label={collapsed ? "Collapsed by choice · ⌘\\ or the control" : "Expanded · 204 wide"}>
           <AppFrameSidebar lockup={<AppLockup name="Vale" />} action={{ label: "Compose", icon: "edit" }} footer={settings} collapsed={collapsed} onCollapsedChange={setCollapsed}>
             <ValeSections />
           </AppFrameSidebar>
@@ -127,7 +127,7 @@ export default function AppFrameSidebarView() {
             }
             leadingInset={{ start: 40 }}
           >
-            <NavSection title="Items // 06 types">
+            <NavSection title="Items · 6 types">
               <NavItem label="All items" icon="folder" count={248} current href="#all" />
               <NavItem label="Logins" icon="password" count={142} href="#logins" />
             </NavSection>
@@ -141,13 +141,13 @@ export default function AppFrameSidebarView() {
       </Specimen>
       <Specimen label="Medium // always the rail; expanding lays the drawer over the content with the menu scrim">
         <div className="flex flex-wrap gap-6">
-          <FrameBox width={820} height={760} layout="medium" label="Medium // the rail">
+          <FrameBox width={820} height={760} layout="medium" label="Medium · the rail">
             <AppFrameSidebar lockup={<AppLockup name="Vale" />} action={{ label: "Compose", icon: "edit" }} footer={settings}>
               <ValeSections />
             </AppFrameSidebar>
             <Content />
           </FrameBox>
-          <FrameBox width={820} height={760} layout="medium" label="Medium // the drawer open">
+          <FrameBox width={820} height={760} layout="medium" label="Medium · the drawer open">
             <AppFrameSidebar lockup={<AppLockup name="Vale" />} action={{ label: "Compose", icon: "edit" }} footer={settings} drawerOpen onDrawerOpenChange={() => {}}>
               <ValeSections />
             </AppFrameSidebar>

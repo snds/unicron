@@ -15,13 +15,13 @@ export default function HighlightView() {
   const [query, setQuery] = useState("drift")
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="In rows // the match in the title and in the meta, any role, any ink">
+      <Specimen label="In rows · the match in the title and in the meta, any role, any ink">
         <Input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Search" />
         <div className="flex flex-col">
           <ListRow
-            index="02"
+            index="2"
             title={<Highlight text="Add baseline drift check" query={query} />}
-            meta={<Highlight text="SEA-48 // Workspace // Codex" query={query} />}
+            meta={<Highlight text="SEA-48 · Workspace · Codex" query={query} />}
             status="Running 04:12"
             tone="live"
             href="#sea-48"
@@ -30,7 +30,7 @@ export default function HighlightView() {
             selected
             index="H-09"
             title={<Highlight text="Visual QA: baseline drift check" query={query} />}
-            meta={<Highlight text="Claude Code // 3 files" query={query} />}
+            meta={<Highlight text="Claude Code · 3 files" query={query} />}
             metaStyle="plain"
             status="Review"
             href="#h-09"
@@ -46,7 +46,7 @@ export default function HighlightView() {
         </div>
       </Specimen>
 
-      <Specimen label="Marked as given // the children are the match">
+      <Specimen label="Marked as given · the children are the match">
         <p className="type-body">
           Found in <Highlight>harness/visual-qa</Highlight>/config.ts
         </p>

@@ -74,7 +74,7 @@ export default function LiveLayersView() {
           <DialogTrigger render={<Button variant="secondary" />}>Open a long settings dialog</DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogOverline>Settings // mail</DialogOverline>
+              <DialogOverline>Settings · mail</DialogOverline>
               <DialogTitle>Notifications</DialogTitle>
             </DialogHeader>
             <DialogBody>
@@ -96,7 +96,7 @@ export default function LiveLayersView() {
           <DialogTrigger render={<Button variant="secondary" />}>Open an editor</DialogTrigger>
           <DialogContent size="review">
             <DialogHeader>
-              <DialogOverline>Note // cabin trip</DialogOverline>
+              <DialogOverline>Note · cabin trip</DialogOverline>
               <DialogTitle>Packing list</DialogTitle>
             </DialogHeader>
             <DialogBody>
@@ -121,7 +121,7 @@ export default function LiveLayersView() {
           <SheetTrigger render={<Button variant="secondary" />}>Open sheet</SheetTrigger>
           <SheetContent>
             <SheetHeader>
-              <SheetOverline>Items // filter</SheetOverline>
+              <SheetOverline>Items · filter</SheetOverline>
               <SheetTitle>Show these kinds</SheetTitle>
             </SheetHeader>
             <SheetBody>
@@ -139,7 +139,7 @@ export default function LiveLayersView() {
         </Sheet>
       </Specimen>
 
-      <Specimen label="Popover // closed by a press outside, by Escape, or by its own Done">
+      <Specimen label="Popover · closed by a press outside, by Escape, or by its own Done">
         <Popover>
           <PopoverTrigger render={<Button variant="secondary" />}>Route details</PopoverTrigger>
           <PopoverContent align="start">
@@ -193,7 +193,7 @@ export default function LiveLayersView() {
         </DropdownMenu>
       </Specimen>
 
-      <Specimen label="Toast // raised by a press: one action, then gone by itself">
+      <Specimen label="Toast · raised by a press: one action, then gone by itself">
         <Button variant="secondary" onClick={() => toast("Archived Budget for audits", { action: { label: "Undo", onClick: () => {} } })}>
           Archive, with Undo
         </Button>

@@ -14,20 +14,20 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function SectionHeaderView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="As drawn // 390 wide, 16 at each side (inset), 32 tall">
+      <Specimen label="As drawn · 390 wide, 16 at each side (inset), 32 tall">
         <div className="w-full max-w-98">
-          <SectionHeader inset title="Mail // folders" count={12} />
+          <SectionHeader inset title="Mail · folders" count={12} />
         </div>
       </Specimen>
 
-      <Specimen label="In a column // flush with the column's edge, the default">
-        <SectionHeader title="Failing checks" count="03 of 06" level={3} />
+      <Specimen label="In a column · flush with the column's edge, the default">
+        <SectionHeader title="Failing checks" count="3 of 6" level={3} />
         <SectionHeader title="Activity" count={6} level={3} />
         <SectionHeader title="Knowledge" count={1204} level={3} />
       </Specimen>
 
-      <Specimen label="With an action // a text button after the rule">
-        <SectionHeader title="Results // newest first" count={14} action={<Button variant="ghost" size="sm">Show all</Button>} />
+      <Specimen label="With an action · a text button after the rule">
+        <SectionHeader title="Results · newest first" count={14} action={<Button variant="ghost" size="sm">Show all</Button>} />
         <SectionHeader title="Changes" count={6} action={<Button variant="ghost" size="sm">Patch</Button>} />
       </Specimen>
 
@@ -35,7 +35,7 @@ export default function SectionHeaderView() {
         <SectionHeader
           collapsible
           title="Runs with"
-          summary="Coding // $2.00 cap // 06 files"
+          summary="Coding · $2.00 cap · 6 files"
         >
           <p className="type-body pt-2">Alias Coding, a $2.00 cap, and six files of context.</p>
         </SectionHeader>
@@ -46,7 +46,7 @@ export default function SectionHeaderView() {
         </SectionHeader>
       </Specimen>
 
-      <Specimen label="Index // letter headers that stay in view while their rows scroll (Vale, Lockdown)">
+      <Specimen label="Index · letter headers that stay in view while their rows scroll (Vale, Lockdown)">
         <div className="h-72 overflow-y-auto">
           <SectionHeader variant="index" inset title="Favorites" count={2} />
           <ListRow title="Mira Chen" meta="mira.chen@fastmail.com" metaStyle="plain" status="Favorite" />

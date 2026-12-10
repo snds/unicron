@@ -17,15 +17,15 @@ const POINTS = ["Two-bedroom cabin is booked for Nov 20 to 22.", "Check-in is af
 export default function SummaryBlockView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Ready // as Vale draws it (desktop inbox, stone)">
-        <SummaryBlock overline="Summary // 03 points" lines={POINTS} />
+      <Specimen label="Ready · as Vale draws it (desktop inbox, stone)">
+        <SummaryBlock overline="Summary · 3 points" lines={POINTS} />
       </Specimen>
 
-      <Specimen label="Ready // with the footer, the caption and the actions">
+      <Specimen label="Ready · with the footer, the caption and the actions">
         <SummaryBlock
-          overline="Summary // 03 points"
+          overline="Summary · 3 points"
           lines={POINTS}
-          footer="Newest 12 of 30 messages // qwen3.6:35b"
+          footer="Newest 12 of 30 messages · qwen3.6:35b"
           caption="It can be wrong. Check what matters."
           actions={
             <>
@@ -40,7 +40,7 @@ export default function SummaryBlockView() {
         <SummaryBlock overline="Summary" state="loading" />
       </Specimen>
 
-      <Specimen label="Error // one critical line and the ways out">
+      <Specimen label="Error · one critical line and the ways out">
         <SummaryBlock
           overline="Summary"
           state="error"
@@ -59,7 +59,7 @@ export default function SummaryBlockView() {
       </Specimen>
 
       <Specimen label="Children // suggested replies as button rows; picking one fills the composer">
-        <SummaryBlock overline="Replies // 03" caption="Nothing is sent until you send it.">
+        <SummaryBlock overline="Replies · 3" caption="Nothing is sent until you send it.">
           <div className="flex flex-col items-start gap-1">
             <Button variant="link" size="inline">
               Sounds good, see you on the 20th.
@@ -76,7 +76,7 @@ export default function SummaryBlockView() {
 
       <Specimen label="Phone width">
         <div className="w-full max-w-90">
-          <SummaryBlock overline="Summary // 03 points" lines={POINTS} />
+          <SummaryBlock overline="Summary · 3 points" lines={POINTS} />
         </div>
       </Specimen>
     </div>

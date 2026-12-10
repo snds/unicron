@@ -18,7 +18,7 @@ export default function ResizablePanesView() {
             <ResizableHandle label="Resize the conversation" withGrip />
             <ResizablePane defaultSize="55%" minSize="25%">
               <div className="flex h-full flex-col gap-1 p-4">
-                <p className="type-overline">Artifact // diff</p>
+                <p className="type-overline">Artifact · diff</p>
                 <p className="type-ui">OPAQUE migration diff</p>
               </div>
             </ResizablePane>

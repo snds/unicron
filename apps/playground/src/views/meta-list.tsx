@@ -14,16 +14,16 @@ function Specimen({ label, children, width = "max-w-[648px]" }: { label: string;
 export default function MetaListView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Message head // as on the Vale desktop frame">
+      <Specimen label="Message head · as on the Vale desktop frame">
         <MetaList>
           <MetaItem label="From">Mira Chen</MetaItem>
           <MetaItem label="Received">09:14</MetaItem>
-          <MetaItem label="Attached">01</MetaItem>
+          <MetaItem label="Attached">1</MetaItem>
         </MetaList>
         <h2 className="type-title">Cabin for the 20th, confirmed</h2>
       </Specimen>
 
-      <Specimen label="More facts // the columns wrap on a phone" width="max-w-[358px]">
+      <Specimen label="More facts · the columns wrap on a phone" width="max-w-[358px]">
         <MetaList>
           <MetaItem label="From">
             <Button variant="link" size="inline">
@@ -31,13 +31,13 @@ export default function MetaListView() {
             </Button>
           </MetaItem>
           <MetaItem label="To">You, Theo Park</MetaItem>
-          <MetaItem label="Received">Thu 11.12 // 09:14</MetaItem>
+          <MetaItem label="Received">Thu 11.12 · 09:14</MetaItem>
           <MetaItem label="Account">Personal</MetaItem>
-          <MetaItem label="Attached">01</MetaItem>
+          <MetaItem label="Attached">1</MetaItem>
         </MetaList>
       </Specimen>
 
-      <Specimen label="A task head // Warpcore">
+      <Specimen label="A task head · Warpcore">
         <MetaList>
           <MetaItem label="Task">SEA-51</MetaItem>
           <MetaItem label="Agent">Claude Code</MetaItem>

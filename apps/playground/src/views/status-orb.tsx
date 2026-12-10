@@ -32,10 +32,10 @@ function Grid() {
 export default function StatusOrbView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Every state // xs 12, sm 16, md 20, on the ground">
+      <Specimen label="Every state · xs 12, sm 16, md 20, on the ground">
         <Grid />
       </Specimen>
-      <Specimen label="Every state // on a raised panel">
+      <Specimen label="Every state · on a raised panel">
         <div className="bg-surface-raised rule-box p-4">
           <Grid />
         </div>

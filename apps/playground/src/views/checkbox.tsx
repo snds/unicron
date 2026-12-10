@@ -20,22 +20,22 @@ export default function CheckboxView() {
 
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="State // unchecked, checked, some">
+      <Specimen label="State · unchecked, checked, some">
         <Checkbox aria-label="Sleeping bags" />
         <Checkbox aria-label="Sleeping bags" defaultChecked />
         <Checkbox aria-label="Cabin packing list" indeterminate />
       </Specimen>
 
-      <Specimen label="State // disabled">
+      <Specimen label="State · disabled">
         <Checkbox aria-label="Sleeping bags" disabled />
         <Checkbox aria-label="Sleeping bags" defaultChecked disabled />
       </Specimen>
 
-      <Specimen label="State // invalid">
+      <Specimen label="State · invalid">
         <Checkbox aria-label="Accept the terms" aria-invalid />
       </Specimen>
 
-      <Specimen label="Note // Edited 08:40">
+      <Specimen label="Note · Edited 08:40">
         <div className="flex w-full max-w-sm flex-col">
           <div className="flex items-center gap-3 py-3">
             <Checkbox

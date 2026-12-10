@@ -37,7 +37,7 @@ export default function FieldRowView() {
   const phone = useViewport().widthClass === "compact"
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Size // default 52, display 64, stacked 64">
+      <Specimen label="Size · default 52, display 64, stacked 64">
         <FieldRow label="Username" action={<FieldRowAction>Copy</FieldRowAction>}>
           kestrel.04
         </FieldRow>
@@ -49,14 +49,14 @@ export default function FieldRowView() {
         </FieldRow>
       </Specimen>
 
-      <Specimen label="Item // Steam: masked value, no action, a badge after the value">
+      <Specimen label="Item · Steam: masked value, no action, a badge after the value">
         <FieldRow label="Username" action={<FieldRowAction>Copy</FieldRowAction>}>
           kestrel.04
         </FieldRow>
         <FieldRow label="Password" badge={<Badge tone="warning">Weak</Badge>} action={<FieldRowAction>Reveal</FieldRowAction>}>
           ••••••••••••••
         </FieldRow>
-        <FieldRow label="Passkey">Lockdown // 2026.10.02</FieldRow>
+        <FieldRow label="Passkey">Lockdown · 2026.10.02</FieldRow>
         <FieldRow
           label="Website"
           action={
@@ -70,7 +70,7 @@ export default function FieldRowView() {
         </FieldRow>
       </Specimen>
 
-      <Specimen label="Settings // a menu behind Change, chips in the value slot (stacked on a phone), a Toggle Row between">
+      <Specimen label="Settings · a menu behind Change, chips in the value slot (stacked on a phone), a Toggle Row between">
         <FieldRow
           label="Auto-lock"
           action={
@@ -116,14 +116,14 @@ export default function FieldRowView() {
         </FieldRow>
       </Specimen>
 
-      <Specimen label="Kbd in the label // the keys list">
+      <Specimen label="Kbd in the label · the keys list">
         <FieldRow label={<>Quick access <Kbd>⌘K</Kbd></>} action={<FieldRowAction>Change</FieldRowAction>}>
           Items, places and Lock, by name
         </FieldRow>
         <FieldRow label={<>Keys list <Kbd>?</Kbd></>}>Every key, in one list</FieldRow>
       </Specimen>
 
-      <Specimen label="Disabled with a reason // the action stays focusable">
+      <Specimen label="Disabled with a reason · the action stays focusable">
         <FieldRow
           label="Sharing link"
           disabledReason="Needs the server. You're offline."
@@ -152,7 +152,7 @@ export default function FieldRowView() {
         </FieldRow>
       </Specimen>
 
-      <Specimen label="More // the trailing ⋯ after the text actions, always shown: a menu on a desktop, a sheet on a phone (Lockdown LA5)">
+      <Specimen label="More · the trailing ⋯ after the text actions, always shown: a menu on a desktop, a sheet on a phone (Lockdown LA5)">
         <FieldRow
           size={phone ? "stacked" : "default"}
           label="Network"
@@ -195,7 +195,7 @@ export default function FieldRowView() {
         </FieldRow>
       </Specimen>
 
-      <Specimen label="Phone // stacked, inset, full bleed" width="max-w-[390px]">
+      <Specimen label="Phone · stacked, inset, full bleed" width="max-w-[390px]">
         <FieldRow size="stacked" inset label="Auto-lock" action={<FieldRowAction>Change</FieldRowAction>}>
           After 5 minutes
         </FieldRow>

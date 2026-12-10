@@ -24,21 +24,21 @@ function Part({ overline, children, edge = false }: { overline: string; children
 export default function FoldPanesView() {
   return (
     <Page>
-      <Specimen label="Columns // a fold down the middle (book pose): the first part left of it, the second right" column>
+      <Specimen label="Columns · a fold down the middle (book pose): the first part left of it, the second right" column>
         <Screen>
           <FoldPanes split="columns">
-            <Part overline="Inbox // 12 unread">The list stays on the left screen.</Part>
-            <Part overline="Mira Chen // 09:14" edge="start">
+            <Part overline="Inbox · 12 unread">The list stays on the left screen.</Part>
+            <Part overline="Mira Chen · 09:14" edge="start">
               Cabin for the 20th, confirmed. The message opens on the right screen.
             </Part>
           </FoldPanes>
         </Screen>
       </Specimen>
 
-      <Specimen label="Rows // a fold across the middle (tabletop pose): what you read stands up, what you touch lies flat" column>
+      <Specimen label="Rows · a fold across the middle (tabletop pose): what you read stands up, what you touch lies flat" column>
         <Screen>
           <FoldPanes split="rows">
-            <Part overline="SEA-48 // running 04:12">Add baseline drift check. The run's steps fill the upright half.</Part>
+            <Part overline="SEA-48 · running 04:12">Add baseline drift check. The run's steps fill the upright half.</Part>
             <Part overline="Reply" edge="top">
               The composer sits on the flat half, under the fold.
             </Part>

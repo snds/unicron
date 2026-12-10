@@ -6,7 +6,7 @@ import { Column, Page, Specimen } from "./_primitives"
 export default function RadioGroupView() {
   return (
     <Page>
-      <Specimen label="RadioRow // a choice that needs a sentence (Vale, Remote images)">
+      <Specimen label="RadioRow · a choice that needs a sentence (Vale, Remote images)">
         <Column wide>
           <RadioGroup aria-label="Remote images" defaultValue="ask">
             <RadioRow value="ask" label="Ask" description="Blocked until you load them, message by message. Images can tell a sender you opened their mail, and when." />

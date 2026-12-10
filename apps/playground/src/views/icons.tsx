@@ -47,7 +47,7 @@ export default function IconsView() {
   return (
     <div className="flex flex-col gap-12 p-6">
       <header className="flex flex-col gap-1">
-        <p className="type-overline font-mono text-muted-foreground">Icons // Material Symbols Rounded // {count(total)}</p>
+        <p className="type-overline font-mono text-muted-foreground">Icons · Material Symbols Rounded · {count(total)}</p>
         <p className="type-measure text-muted-foreground">
           Each tile shows one icon at 20 px and at 16 px, then its name. The drawing is Material Symbols Rounded (outlined, 400), scaled, filled with the
           text color.
@@ -61,30 +61,30 @@ export default function IconsView() {
         <div className="flex flex-wrap items-end gap-8">
           <figure data-specimen="icon-size" data-size="md" className="flex flex-col gap-2">
             <Icon name="arrow--right" />
-            <figcaption className="type-meta font-mono text-muted-foreground">md // 20 // default</figcaption>
+            <figcaption className="type-meta font-mono text-muted-foreground">md · 20 · default</figcaption>
           </figure>
           <figure data-specimen="icon-size" data-size="sm" className="flex flex-col gap-2">
             <Icon name="arrow--right" size="sm" />
-            <figcaption className="type-meta font-mono text-muted-foreground">sm // 16 // compact controls</figcaption>
+            <figcaption className="type-meta font-mono text-muted-foreground">sm · 16 · compact controls</figcaption>
           </figure>
           <figure data-specimen="icon-size" data-size="32" className="flex flex-col gap-2">
             <Icon name="arrow--right" size={32} />
-            <figcaption className="type-meta font-mono text-muted-foreground">32 // a number, as drawn</figcaption>
+            <figcaption className="type-meta font-mono text-muted-foreground">32 · a number, as drawn</figcaption>
           </figure>
           <figure data-specimen="icon-in-button" className="flex flex-col gap-2">
             <Button>
               <Icon name="add" data-icon="inline-start" />
               New item
             </Button>
-            <figcaption className="type-meta font-mono text-muted-foreground">in a button // the button sets 16</figcaption>
+            <figcaption className="type-meta font-mono text-muted-foreground">in a button · the button sets 16</figcaption>
           </figure>
           <figure data-specimen="icon-label" className="flex flex-col gap-2">
             <Icon name="warning--alt" label="Warning" tone="destructive" />
-            <figcaption className="type-meta font-mono text-muted-foreground">label="Warning" // role img</figcaption>
+            <figcaption className="type-meta font-mono text-muted-foreground">label="Warning" · role img</figcaption>
           </figure>
           <figure data-specimen="icon-tone" className="flex flex-col gap-2">
             <Icon name="time" tone="muted" />
-            <figcaption className="type-meta font-mono text-muted-foreground">tone="muted" // standing alone, outside a control</figcaption>
+            <figcaption className="type-meta font-mono text-muted-foreground">tone="muted" · standing alone, outside a control</figcaption>
           </figure>
         </div>
       </section>
@@ -108,7 +108,7 @@ export default function IconsView() {
       <section className="flex flex-col gap-4" aria-labelledby="icons-registered">
         <div className="flex flex-col gap-1">
           <h2 id="icons-registered" className="type-overline font-mono text-muted-foreground">
-            Registered by an app // {count(1)}
+            Registered by an app · {count(1)}
           </h2>
           <p className="type-meta text-muted-foreground">
             Not in the core. Vale registers forward as Carbon's reply, mirrored (docs/03-components.md, Icons).

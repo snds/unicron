@@ -21,11 +21,11 @@ export default function ComposerView() {
 
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Empty // Send dimmed to 50%, still reached by Tab, a press does nothing (Unicron 51)">
+      <Specimen label="Empty · Send dimmed to 50%, still reached by Tab, a press does nothing (Unicron 51)">
         <Composer placeholder="Reply to Mira" onSend={(text) => setSent(text)} />
       </Specimen>
 
-      <Specimen label="Typing // Enter sends, Shift+Enter makes a line">
+      <Specimen label="Typing · Enter sends, Shift+Enter makes a line">
         <Composer
           placeholder="Ask about SEA-51"
           defaultValue="Split the OPAQUE migration into a diff I can review, and run the full test suite in the background."
@@ -36,7 +36,7 @@ export default function ComposerView() {
         </p>
       </Specimen>
 
-      <Specimen label="Typing // grows to ten lines, then scrolls inside">
+      <Specimen label="Typing · grows to ten lines, then scrolls inside">
         <Composer
           placeholder="Reply to Mira"
           defaultValue={[
@@ -55,11 +55,11 @@ export default function ComposerView() {
         />
       </Specimen>
 
-      <Specimen label="Sending // Send keeps its name and is busy">
+      <Specimen label="Sending · Send keeps its name and is busy">
         <Composer placeholder="Ask about SEA-51" defaultValue="Does an old app version still log in?" sending />
       </Specimen>
 
-      <Specimen label="Streaming // the button is Stop while a reply is written">
+      <Specimen label="Streaming · the button is Stop while a reply is written">
         <Composer
           placeholder="Ask about SEA-51"
           value={draft}
@@ -81,16 +81,16 @@ export default function ComposerView() {
           </Button>
           {/* What the composers of this view did, in order: Stop must never be followed by a send it did not ask for. */}
           <p data-composer-log="" className="type-meta text-text-label">
-            {log.length ? log.join(" // ") : "Nothing yet"}
+            {log.length ? log.join(" · ") : "Nothing yet"}
           </p>
         </div>
       </Specimen>
 
-      <Specimen label="Streaming // Stop pressed, the reply is ending">
+      <Specimen label="Streaming · Stop pressed, the reply is ending">
         <Composer placeholder="Ask about SEA-51" streaming stopping />
       </Specimen>
 
-      <Specimen label="Waiting // offline: a clock that cancels, and the status slot says why">
+      <Specimen label="Waiting · offline: a clock that cancels, and the status slot says why">
         <Composer
           placeholder="Ask anything"
           defaultValue="Draw the new login flow so I can share it with the team."
@@ -100,7 +100,7 @@ export default function ComposerView() {
             setWaiting(false)
           }}
           onSend={(text) => note(`send: ${text}`)}
-          status={waiting ? <Accessory meta="Offline // waiting to send" title="Sends when you're back online." /> : undefined}
+          status={waiting ? <Accessory meta="Offline · waiting to send" title="Sends when you're back online." /> : undefined}
         />
         {waiting ? null : (
           <div>
@@ -126,14 +126,14 @@ export default function ComposerView() {
         />
       </Specimen>
 
-      <Specimen label="Disabled // the whole box">
+      <Specimen label="Disabled · the whole box">
         <Composer placeholder="Reply to Mira" disabled />
       </Specimen>
 
       <Specimen label="Slots // status strip, chips, then the box; attach and expand lead the field">
         <Composer
           placeholder="Ask about SEA-51, or @ a file"
-          status={<Accessory tone="live" meta="Background // finished 14:26 // $0.61" title="Full test suite passed: 128 of 128" />}
+          status={<Accessory tone="live" meta="Background · finished 14:26 · $0.61" title="Full test suite passed: 128 of 128" />}
           chips={
             <>
               <Badge>snds/lockdown</Badge>
@@ -146,11 +146,11 @@ export default function ComposerView() {
         />
       </Specimen>
 
-      <Specimen label="One-line size // a phone held sideways">
+      <Specimen label="One-line size · a phone held sideways">
         <Composer size="line" placeholder="Ask about SEA-51" defaultValue="Does an old app version still log in?" />
       </Specimen>
 
-      <Specimen label="Phone width // 358, as drawn">
+      <Specimen label="Phone width · 358, as drawn">
         <div className="w-full max-w-90">
           <Composer placeholder="Reply to Mira" />
         </div>

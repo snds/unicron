@@ -5,7 +5,7 @@ import { Column, Page, Specimen } from "./_primitives"
 export default function SearchFieldView() {
   return (
     <Page>
-      <Specimen label="Search // empty, with words (clear shows), labelled">
+      <Specimen label="Search · empty, with words (clear shows), labelled">
         <Column>
           <SearchField placeholder="Search mail" />
         </Column>
@@ -19,7 +19,7 @@ export default function SearchFieldView() {
           <SearchField label="Find a setting" placeholder="Theme, signature, relay" />
         </Column>
       </Specimen>
-      <Specimen label="Search // focus, disabled">
+      <Specimen label="Search · focus, disabled">
         <Column>
           <SearchField placeholder="Search items" defaultValue="ticketmaster" autoFocus />
         </Column>

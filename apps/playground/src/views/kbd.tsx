@@ -14,7 +14,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function KbdView() {
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Kbd // one key, a run of keys">
+      <Specimen label="Kbd · one key, a run of keys">
         <Kbd>Esc</Kbd>
         <Kbd>E</Kbd>
         <KbdGroup>
@@ -23,7 +23,7 @@ export default function KbdView() {
         </KbdGroup>
       </Specimen>
 
-      <Specimen label="Kbd // beside the words it belongs to">
+      <Specimen label="Kbd · beside the words it belongs to">
         <p className="type-caption flex items-center gap-2">
           Quick create
           <KbdGroup>
@@ -33,7 +33,7 @@ export default function KbdView() {
         </p>
       </Specimen>
 
-      <Specimen label="Separator // horizontal">
+      <Specimen label="Separator · horizontal">
         <div className="flex w-full max-w-sm flex-col gap-3">
           <p className="type-ui">Mail</p>
           <Separator />
@@ -41,7 +41,7 @@ export default function KbdView() {
         </div>
       </Specimen>
 
-      <Specimen label="Separator // vertical">
+      <Specimen label="Separator · vertical">
         <div className="flex h-5 items-center gap-3">
           <span className="type-meta">SEA-48</span>
           <Separator orientation="vertical" />

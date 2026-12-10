@@ -15,7 +15,7 @@ export default function IconButtonView() {
         <IconButton icon="time" label="Snooze" tooltip="Snooze until tomorrow, 08:00" />
       </Specimen>
 
-      <Specimen label="Sizes // Button's icon sizes: 32, 40, 48">
+      <Specimen label="Sizes · Button's icon sizes: 32, 40, 48">
         <IconButton icon="search" label="Search" size="icon-sm" />
         <IconButton icon="search" label="Search" />
         <IconButton icon="search" label="Search" size="icon-lg" />
@@ -37,7 +37,7 @@ export default function IconButtonView() {
         </IconButton>
       </Specimen>
 
-      <Specimen label="As a menu's trigger // the menu's trigger renders it, so the tooltip and the menu share one button">
+      <Specimen label="As a menu's trigger · the menu's trigger renders it, so the tooltip and the menu share one button">
         <DropdownMenu>
           <DropdownMenuTrigger render={<IconButton icon="overflow-menu--horizontal" label="More actions for Steam" />} />
           <DropdownMenuContent width="auto" align="start">

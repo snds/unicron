@@ -9,7 +9,7 @@ export default function ApprovalSheetView() {
   const [at] = useState(() => Date.now() + 100_000)
   return (
     <div className="flex flex-col items-start gap-4 p-6">
-      <p className="type-body text-text-secondary">Sign-in request // Steam on a Windows PC</p>
+      <p className="type-body text-text-secondary">Sign-in request · Steam on a Windows PC</p>
       <Button variant="secondary" onClick={() => setOpen(true)}>
         Review sign-in
       </Button>
@@ -24,7 +24,7 @@ export default function ApprovalSheetView() {
         expiresAt={at}
         context={[
           { label: "Account", value: "kestrel.04" },
-          { label: "Device", value: "Windows 11 // Edge 131" },
+          { label: "Device", value: "Windows 11 · Edge 131" },
           { label: "Near", value: "Sacramento, CA" },
           { label: "Time", value: "14:31" },
         ]}

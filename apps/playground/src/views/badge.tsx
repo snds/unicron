@@ -14,7 +14,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function BadgeView() {
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Tone // neutral, live, needs-you, critical, warning, success">
+      <Specimen label="Tone · neutral, live, needs-you, critical, warning, success">
         <Badge>No triggers</Badge>
         <Badge tone="live">Running</Badge>
         <Badge tone="needs-you">Needs you</Badge>
@@ -23,7 +23,7 @@ export default function BadgeView() {
         <Badge tone="success">Passing</Badge>
       </Specimen>
 
-      <Specimen label="With an icon // 12px">
+      <Specimen label="With an icon · 12px">
         <Badge tone="live">
           <Icon name="terminal" />
           Running 04:12
@@ -34,33 +34,33 @@ export default function BadgeView() {
         </Badge>
       </Specimen>
 
-      <Specimen label="In a row // the word carries it, the tone backs it up">
+      <Specimen label="In a row · the word carries it, the tone backs it up">
         <div className="flex w-full max-w-md flex-col">
           <div className="rule-t flex items-center justify-between gap-3 py-3">
             <div className="min-w-0">
               <p className="type-ui truncate">ux-copy</p>
-              <p className="type-meta truncate">spoke // lead-ui-designer // 14 uses</p>
+              <p className="type-meta truncate">spoke · lead-ui-designer · 14 uses</p>
             </div>
             <Badge>No triggers</Badge>
           </div>
           <div className="rule-t flex items-center justify-between gap-3 py-3">
             <div className="min-w-0">
               <p className="type-ui truncate">Add baseline drift check</p>
-              <p className="type-meta truncate">SEA-48 // Claude Code</p>
+              <p className="type-meta truncate">SEA-48 · Claude Code</p>
             </div>
             <Badge tone="live">Running</Badge>
           </div>
           <div className="rule-t flex items-center justify-between gap-3 py-3">
             <div className="min-w-0">
               <p className="type-ui truncate">OPAQUE migration diff</p>
-              <p className="type-meta truncate">SEA-51 // 6 files</p>
+              <p className="type-meta truncate">SEA-51 · 6 files</p>
             </div>
             <Badge tone="needs-you">Needs you</Badge>
           </div>
         </div>
       </Specimen>
 
-      <Specimen label="Names from before 1.0 // each draws as a tone">
+      <Specimen label="Names from before 1.0 · each draws as a tone">
         <Badge variant="default">Default</Badge>
         <Badge variant="secondary">Secondary</Badge>
         <Badge variant="outline">Outline</Badge>

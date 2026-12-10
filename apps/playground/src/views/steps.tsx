@@ -27,7 +27,7 @@ export default function StepsView() {
               status={status(i)}
               live={i === 2}
               statusLabel={i === 2 ? "Reading" : undefined}
-              detail={i === 2 ? "Pass 02 of 05" : undefined}
+              detail={i === 2 ? "Pass 2 of 5" : undefined}
               disabled={i > 2}
               onClick={() => setAt(i)}
             />
@@ -36,7 +36,7 @@ export default function StepsView() {
         <p className="type-caption text-support-foreground">{`Showing step ${at + 1}.`}</p>
       </Specimen>
 
-      <Specimen label="Warpcore task // states in the task's own words">
+      <Specimen label="Warpcore task · states in the task's own words">
         <Steps aria-label="Steps">
           <Step title="Plan the change" detail="Claude Code" status="done" />
           <Step title="Edit 6 files" detail="Claude Code" status="done" />
@@ -46,7 +46,7 @@ export default function StepsView() {
         </Steps>
       </Specimen>
 
-      <Specimen label="Failed // a step that stopped">
+      <Specimen label="Failed · a step that stopped">
         <Steps aria-label="Steps">
           <Step title="Scan lockfiles" detail="Codex" status="done" />
           <Step title="Resolve 31 updates" detail="Codex" status="failed" statusLabel="17 of 31" />
@@ -54,7 +54,7 @@ export default function StepsView() {
         </Steps>
       </Specimen>
 
-      <Specimen label="Lockdown // a checklist: a checkbox, a Next badge, a text action">
+      <Specimen label="Lockdown · a checklist: a checkbox, a Next badge, a text action">
         <Steps aria-label="Something happened? Steps">
           <Step
             leading={<Checkbox defaultChecked aria-label="Change the Steam password" />}
@@ -80,7 +80,7 @@ export default function StepsView() {
         </Steps>
       </Specimen>
 
-      <Specimen label="Phone // one folio line under the top row" width="max-w-[358px]">
+      <Specimen label="Phone · one folio line under the top row" width="max-w-[358px]">
         <StepsFolio current={2} total={7} title="Apps" />
         <StepsFolio current={3} total={5} title="Deep scan" />
       </Specimen>

@@ -9,7 +9,7 @@ function Unlock() {
   return (
     <AppFrameFocus lockup={<AppLockup name="Lockdown" />}>
       <div className="flex flex-col gap-2">
-        <p className="type-overline text-text-label">Personal vault // locked</p>
+        <p className="type-overline text-text-label">Personal vault · locked</p>
         <h1 className="type-title text-text-body">Unlock Personal</h1>
       </div>
       <TextField label="Master password" type="password" autoComplete="current-password" />
@@ -22,7 +22,7 @@ function Unlock() {
 
 function FirstRun() {
   return (
-    <AppFrameFocus lockup={<AppLockup name="Vale" />} folio="Step 01 // 02">
+    <AppFrameFocus lockup={<AppLockup name="Vale" />} folio="Step 1 · 2">
       <div className="flex flex-col gap-2">
         <p className="type-overline text-text-label">Welcome</p>
         <h1 className="type-title text-text-body">Add your first account.</h1>
@@ -39,7 +39,7 @@ function FirstRun() {
 export default function AppFrameFocusView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
-      <Specimen label="Unlock // one step, no folio (Lockdown Phone 13 and Desktop 10)">
+      <Specimen label="Unlock · one step, no folio (Lockdown Phone 13 and Desktop 10)">
         <div className="flex flex-wrap gap-6">
           <FrameBox width={1180} height={560} layout="expanded" label="Desktop">
             <Unlock />
@@ -49,8 +49,8 @@ export default function AppFrameFocusView() {
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="First run // the folio at the end of the lockup's row">
-        <FrameBox width={1180} height={480} layout="expanded" label="Vale // step 01 of 02">
+      <Specimen label="First run · the folio at the end of the lockup's row">
+        <FrameBox width={1180} height={480} layout="expanded" label="Vale · step 1 of 2">
           <FirstRun />
         </FrameBox>
       </Specimen>

@@ -155,7 +155,7 @@ export default function PlainCssView() {
   return (
     <Page
       slot="plain-css"
-      overline="Foundation // Plain CSS // @unicron/tokens/plain.css"
+      overline="Foundation · Plain CSS · @unicron/tokens/plain.css"
       title="Plain CSS"
       lead="Every role and knob on both grounds, as plain custom properties: no Tailwind, nothing nested, nothing to fetch. Each card is a frame that allows only style-src 'self' and links this sheet, and an app's own theme sheet for an app's frame; its colours are read inside the frame and compared with this page's tokens.css."
     >

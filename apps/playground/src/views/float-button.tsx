@@ -25,25 +25,25 @@ export default function FloatButtonView() {
         <FloatButton label="Search" icon="search" kind="primary" size="l" />
       </Specimen>
 
-      <Specimen label="Current // inverted ink, never a second primary fill">
+      <Specimen label="Current · inverted ink, never a second primary fill">
         <FloatButton label="Search" icon="search" size="l" current="page" />
         <FloatButton label="Filter" icon="filter" size="l" current={filtering} onClick={() => setFiltering((on) => !on)} />
         <FloatButton label="Context panel" icon="settings" size="l" aria-pressed={panel} onClick={() => setPanel((on) => !on)} />
       </Specimen>
 
-      <Specimen label="State // disabled">
+      <Specimen label="State · disabled">
         <FloatButton label="Search" icon="search" size="l" disabled />
         <FloatButton label="New task" icon="add" kind="primary" size="l" disabled />
       </Specimen>
 
-      <Specimen label="Extended // a phone button that approves, allows or spends shows its word">
+      <Specimen label="Extended · a phone button that approves, allows or spends shows its word">
         <FloatButton label="Approve" icon="checkmark" kind="primary" size="l" extended />
         <FloatButton label="Share" icon="share" kind="primary" size="l" extended />
         <FloatButton label="Reject" icon="close" size="l" extended />
         <FloatButton label="Stop" icon="stop--filled" size="m" extended />
       </Specimen>
 
-      <Specimen label="Mark // the nav items' mark: the update square on Settings, open comments, a filter on">
+      <Specimen label="Mark · the nav items' mark: the update square on Settings, open comments, a filter on">
         <FloatButton label="Settings" icon="settings" size="l" mark={{ square: true, label: "Update ready" }} />
         <FloatButton label="Comments" icon="chat" size="l" mark={{ count: 3, label: "3 open" }} />
         <FloatButton label="View options" icon="filter" size="l" mark={{ square: true, label: "A filter is on" }} />
@@ -52,13 +52,13 @@ export default function FloatButtonView() {
         <FloatButton label="Search" icon="search" size="m" mark={{ keys: "/" }} />
       </Specimen>
 
-      <Specimen label="Mark on the phone's top row // Settings with the update mark, M 44 and L 48">
+      <Specimen label="Mark on the phone's top row · Settings with the update mark, M 44 and L 48">
         <FloatButton label="Settings" icon="settings" size="m" mark={{ square: true, label: "Update ready" }} />
         <FloatButton label="Settings" icon="settings" size="l" current="page" mark={{ square: true, label: "Update ready" }} />
         <FloatButton label="Comments" icon="chat" size="m" kind="primary" mark={12} />
       </Specimen>
 
-      <Specimen label="Close // the close button of a sheet or a dialog">
+      <Specimen label="Close · the close button of a sheet or a dialog">
         <FloatButton label="Close" icon="close" size="l" />
       </Specimen>
 

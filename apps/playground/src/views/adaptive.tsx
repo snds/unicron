@@ -23,7 +23,7 @@ function NewEvent({ presentation, container }: { presentation: AdaptivePresentat
       open
       presentation={presentation}
       container={container}
-      overline="New event // personal"
+      overline="New event · personal"
       title="Cabin trip"
       footer={
         <>
@@ -47,7 +47,7 @@ function Folders({ presentation, container }: { presentation: AdaptivePresentati
       open
       presentation={presentation}
       container={container}
-      overline="Mail // personal"
+      overline="Mail · personal"
       title="Folders"
       width="auto"
       align="end"
@@ -69,7 +69,7 @@ function Folders({ presentation, container }: { presentation: AdaptivePresentati
         Spam
       </AdaptiveMenuItem>
       <AdaptiveMenuSeparator />
-      <AdaptiveMenuGroup label="Accounts // 02">
+      <AdaptiveMenuGroup label="Accounts · 2">
         <AdaptiveMenuItem icon="user--avatar" count={12} current>
           Personal
         </AdaptiveMenuItem>
@@ -87,7 +87,7 @@ function Legend({ presentation, container }: { presentation: AdaptivePresentatio
       open
       presentation={presentation}
       container={container}
-      overline="Graph // 04 kinds"
+      overline="Graph · 4 kinds"
       title="Legend"
       align="end"
       trigger={<FloatButton label="Legend" icon="information" size="l" />}
@@ -115,14 +115,14 @@ export default function AdaptiveView() {
     // pictured where the window is.
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
       <div className="flex flex-wrap gap-6">
-        <Stage label="AdaptiveMenu // desktop: a dropdown menu" width={960} height={560} app="vale">
+        <Stage label="AdaptiveMenu · desktop: a dropdown menu" width={960} height={560} app="vale">
           {(container) => (
             <div className="absolute top-4 right-6">
               <Folders presentation="desktop" container={container} />
             </div>
           )}
         </Stage>
-        <Stage label="AdaptiveMenu // phone: a sheet of rows (Vale 05)" width={390} height={844} app="vale">
+        <Stage label="AdaptiveMenu · phone: a sheet of rows (Vale 5)" width={390} height={844} app="vale">
           {(container) => (
             <div className="absolute top-4 right-4">
               <Folders presentation="sheet" container={container} />
@@ -132,23 +132,23 @@ export default function AdaptiveView() {
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <Stage label="AdaptiveDialog // desktop: a form dialog" width={960} height={560} app="vale">
+        <Stage label="AdaptiveDialog · desktop: a form dialog" width={960} height={560} app="vale">
           {(container) => <NewEvent presentation="desktop" container={container} />}
         </Stage>
-        <Stage label="AdaptiveDialog // phone: a sheet" width={390} height={844} app="vale">
+        <Stage label="AdaptiveDialog · phone: a sheet" width={390} height={844} app="vale">
           {(container) => <NewEvent presentation="sheet" container={container} />}
         </Stage>
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <Stage label="AdaptivePopover // desktop: a popover with its header" width={960} height={560} app="synapse">
+        <Stage label="AdaptivePopover · desktop: a popover with its header" width={960} height={560} app="synapse">
           {(container) => (
             <div className="absolute top-4 right-6">
               <Legend presentation="desktop" container={container} />
             </div>
           )}
         </Stage>
-        <Stage label="AdaptivePopover // phone: a sheet" width={390} height={844} app="synapse">
+        <Stage label="AdaptivePopover · phone: a sheet" width={390} height={844} app="synapse">
           {(container) => (
             <div className="absolute top-4 right-4">
               <Legend presentation="sheet" container={container} />

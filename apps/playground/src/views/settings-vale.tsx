@@ -59,7 +59,7 @@ function Rows({ section }: { section: string | null }) {
       <FieldRow label="Personal" action={<FieldRowAction>Manage</FieldRowAction>}>
         Fastmail
       </FieldRow>
-      <FieldRow label="Work" description="Google // sign-in needed" action={<FieldRowAction>Sign in</FieldRowAction>}>
+      <FieldRow label="Work" description="Google · sign-in needed" action={<FieldRowAction>Sign in</FieldRowAction>}>
         Google
       </FieldRow>
     </>
@@ -101,7 +101,7 @@ function Settings() {
           sections={SECTIONS}
           value={section ?? (frame.split ? "accounts" : null)}
           onValueChange={setSection}
-          head={frame.split ? <AppFramePageHead overline="Settings // Personal + Work" title="Settings" /> : undefined}
+          head={frame.split ? <AppFramePageHead overline="Settings · Personal + Work" title="Settings" /> : undefined}
           search={<SearchField aria-label="Find a setting" placeholder="Find a setting" />}
           overview={
             <AppFrameInset>

@@ -12,19 +12,19 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const SECTIONS = [
-  { id: "chat", index: "01", label: "Chat", icon: "chat" },
-  { id: "docs", index: "02", label: "Docs", icon: "document" },
-  { id: "tasks", index: "03", label: "Tasks", icon: "task" },
+  { id: "chat", index: "1", label: "Chat", icon: "chat" },
+  { id: "docs", index: "2", label: "Docs", icon: "document" },
+  { id: "tasks", index: "3", label: "Tasks", icon: "task" },
 ] as const
 
 export default function TopTabsView() {
   const [current, setCurrent] = useState<string>("tasks")
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Figma // default, active">
+      <Specimen label="Figma · default, active">
         <TopTabs label="Figma specimen">
-          <TopTab href="#tasks" index="03" label="Tasks" />
-          <TopTab href="#tasks" index="03" label="Tasks" current />
+          <TopTab href="#tasks" index="3" label="Tasks" />
+          <TopTab href="#tasks" index="3" label="Tasks" current />
         </TopTabs>
       </Specimen>
 
@@ -49,9 +49,9 @@ export default function TopTabsView() {
 
       <Specimen label="Mark // the Tasks count in the needs-you tone; an update square">
         <TopTabs label="Sections with marks">
-          <TopTab href="#chat" index="01" label="Chat" icon="chat" />
-          <TopTab href="#docs" index="02" label="Docs" icon="document" mark={{ square: true, label: "Edited since you looked" }} />
-          <TopTab href="#tasks" index="03" label="Tasks" icon="task" current mark={{ count: 1, tone: "needs-you" }} />
+          <TopTab href="#chat" index="1" label="Chat" icon="chat" />
+          <TopTab href="#docs" index="2" label="Docs" icon="document" mark={{ square: true, label: "Edited since you looked" }} />
+          <TopTab href="#tasks" index="3" label="Tasks" icon="task" current mark={{ count: 1, tone: "needs-you" }} />
         </TopTabs>
       </Specimen>
 

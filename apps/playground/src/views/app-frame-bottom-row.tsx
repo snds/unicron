@@ -56,48 +56,48 @@ export default function AppFrameBottomRowView() {
     <div className="flex flex-col gap-10 p-4 sm:p-6">
       <Specimen label="Tabs // search, the tab bar filling, create; content fades into the ground under it">
         <div className="flex flex-wrap gap-6">
-          <FrameBox width={390} height={420} layout="phone" label="Vale // no strip">
+          <FrameBox width={390} height={420} layout="phone" label="Vale · no strip">
             <Rows />
             <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
           </FrameBox>
-          <FrameBox width={390} height={420} layout="phone" label="Vale // a live strip above the row">
+          <FrameBox width={390} height={420} layout="phone" label="Vale · a live strip above the row">
             <Rows />
-            <AppFrameAccessory tone="live" meta="Syncing // Personal + Work" title="Checking 2 accounts" />
+            <AppFrameAccessory tone="live" meta="Syncing · Personal + Work" title="Checking 2 accounts" />
             <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
           </FrameBox>
-          <FrameBox width={390} height={420} layout="phone" label="Lockdown // the needs-you strip">
+          <FrameBox width={390} height={420} layout="phone" label="Lockdown · the needs-you strip">
             <Rows />
-            <AppFrameAccessory tone="needs-you" meta="Sign-in request // 00:40 ago" title="Steam on a Windows PC" action={{ label: "Review" }} />
-            <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
-          </FrameBox>
-        </div>
-      </Specimen>
-      <Specimen label="Scrolled // the tab bar shrinks to the active tab and the strip joins the row: one bar">
-        <div className="flex flex-wrap gap-6">
-          <FrameBox width={390} height={300} layout="phone" minimized label="Vale // the place strip (only once scrolled)">
-            <Rows />
-            <AppFrameAccessory scrolledOnly meta="Inbox // 012 unread" title="Cabin for the 20th" />
-            <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
-          </FrameBox>
-          <FrameBox width={390} height={300} layout="phone" minimized label="Warpcore // a live strip, compact">
-            <Rows />
-            <AppFrameAccessory tone="live" meta="Tasks // 03 running" title="SEA-48 running 04:12" />
-            <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
-          </FrameBox>
-          <FrameBox width={390} height={300} layout="phone" minimized label="Synapse // needs-you keeps its yellow">
-            <Rows />
-            <AppFrameAccessory tone="needs-you" meta="Awaiting your review // 02" title="Harness changes from agents" />
+            <AppFrameAccessory tone="needs-you" meta="Sign-in request · 00:40 ago" title="Steam on a Windows PC" action={{ label: "Review" }} />
             <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="Detail // a pushed screen: start, fill, end, no tab bar">
+      <Specimen label="Scrolled · the tab bar shrinks to the active tab and the strip joins the row: one bar">
         <div className="flex flex-wrap gap-6">
-          <FrameBox width={390} height={300} layout="phone" label="Vale // the reply field fills">
+          <FrameBox width={390} height={300} layout="phone" minimized label="Vale · the place strip (only once scrolled)">
+            <Rows />
+            <AppFrameAccessory scrolledOnly meta="Inbox · 12 unread" title="Cabin for the 20th" />
+            <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
+          </FrameBox>
+          <FrameBox width={390} height={300} layout="phone" minimized label="Warpcore · a live strip, compact">
+            <Rows />
+            <AppFrameAccessory tone="live" meta="Tasks · 3 running" title="SEA-48 running 04:12" />
+            <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
+          </FrameBox>
+          <FrameBox width={390} height={300} layout="phone" minimized label="Synapse · needs-you keeps its yellow">
+            <Rows />
+            <AppFrameAccessory tone="needs-you" meta="Awaiting your review · 2" title="Harness changes from agents" />
+            <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
+          </FrameBox>
+        </div>
+      </Specimen>
+      <Specimen label="Detail · a pushed screen: start, fill, end, no tab bar">
+        <div className="flex flex-wrap gap-6">
+          <FrameBox width={390} height={300} layout="phone" label="Vale · the reply field fills">
             <Rows />
             <AppFrameBottomRow variant="detail" fill={<Composer size="line" placeholder="Reply to Mira" />} />
           </FrameBox>
-          <FrameBox width={390} height={300} layout="phone" label="Lockdown // two ends, the primary says its word">
+          <FrameBox width={390} height={300} layout="phone" label="Lockdown · two ends, the primary says its word">
             <Rows />
             <AppFrameBottomRow
               variant="detail"
@@ -105,21 +105,21 @@ export default function AppFrameBottomRowView() {
               end={<FloatButton label="Copy password" icon="copy" kind="primary" size="l" extended />}
             />
           </FrameBox>
-          <FrameBox width={390} height={300} layout="phone" label="Vale // undo send above a detail row">
+          <FrameBox width={390} height={300} layout="phone" label="Vale · undo send above a detail row">
             <Rows />
-            <AppFrameAccessory tone="live" meta="Sending // 08 S" title="Board games for the cabin" action={{ label: "Undo" }} progress={{ value: 2, max: 10 }} />
+            <AppFrameAccessory tone="live" meta="Sending · 8 S" title="Board games for the cabin" action={{ label: "Undo" }} progress={{ value: 2, max: 10 }} />
             <AppFrameBottomRow variant="detail" fill={<Composer size="line" placeholder="Reply to Mira" />} />
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="No bottom row // the strip floats alone at the foot, 16 from each side (Settings, a form)">
-        <FrameBox width={390} height={300} layout="phone" label="Vale // sending from a full-screen form">
+      <Specimen label="No bottom row · the strip floats alone at the foot, 16 from each side (Settings, a form)">
+        <FrameBox width={390} height={300} layout="phone" label="Vale · sending from a full-screen form">
           <Rows />
-          <AppFrameAccessory tone="live" meta="Sending // 08 S" title="Board games for the cabin" action={{ label: "Undo" }} />
+          <AppFrameAccessory tone="live" meta="Sending · 8 S" title="Board games for the cabin" action={{ label: "Undo" }} />
         </FrameBox>
       </Specimen>
       <Specimen label="Short screen // search, the tab bar turned vertical and create stand in the trailing column; the strip is compact at the foot">
-        <FrameBox width={844} height={390} layout="rail" label="Vale // 844 × 390">
+        <FrameBox width={844} height={390} layout="rail" label="Vale · 844 × 390">
           <Rows />
           <AppFrameAccessory tone="live" meta="Syncing" title="Checking 2 accounts" />
           <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />

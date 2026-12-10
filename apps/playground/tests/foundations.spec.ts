@@ -423,7 +423,7 @@ test("each rule draws its own line, in its own color", async ({ page }) => {
   expect(await shadow("rule-r")).toContain(`${rule} -1px 0px 0px 0px inset`)
   expect(await shadow("rule-box")).toContain(`${rule} 0px 0px 0px 1px inset`)
   expect(await shadow("rule-box-emphasis")).toContain(`${primary} 0px 0px 0px 2px inset`)
-  expect(await shadow("rule-box-emphasis // --rule-color")).toContain(`${critical} 0px 0px 0px 2px inset`)
+  expect(await shadow("rule-box-emphasis · --rule-color")).toContain(`${critical} 0px 0px 0px 2px inset`)
   expect(await shadow("edge-l")).toContain(`${primary} 2px 0px 0px 0px inset`)
   // They compose: two utilities, two lines, one box-shadow.
   const both = await shadow("rule-t rule-b")
@@ -434,16 +434,16 @@ test("each rule draws its own line, in its own color", async ({ page }) => {
   expect(selected).toContain(`${rule} 0px -1px 0px 0px inset`)
   // A ring or an inset ring that arrives with a state keeps the rules beside it: a state only
   // changes Tailwind's ring variables, and the rule's list draws every layer.
-  const onState = await shadow("rule-b // + a ring on a state")
+  const onState = await shadow("rule-b · + a ring on a state")
   expect(onState).toContain(`${rule} 0px -1px 0px 0px inset`)
   expect(onState).toContain(`${primary} 0px 0px 0px 1px`)
-  const invalid = await shadow("rule-box // + an invalid edge")
+  const invalid = await shadow("rule-box · + an invalid edge")
   expect(invalid).toContain(`${critical} 0px 0px 0px 2px inset`)
   expect(invalid).toContain(`${rule} 0px 0px 0px 1px inset`)
-  const pointer = page.locator('[data-rule="edge-l // + a ring under the pointer"] > :first-child')
-  expect(await shadow("edge-l // + a ring under the pointer")).not.toContain(`${primary} 0px 0px 0px 1px,`)
+  const pointer = page.locator('[data-rule="edge-l · + a ring under the pointer"] > :first-child')
+  expect(await shadow("edge-l · + a ring under the pointer")).not.toContain(`${primary} 0px 0px 0px 1px,`)
   await pointer.hover()
-  const hovered = await shadow("edge-l // + a ring under the pointer")
+  const hovered = await shadow("edge-l · + a ring under the pointer")
   expect(hovered).toContain(`${primary} 2px 0px 0px 0px inset`)
   expect(hovered).toMatch(new RegExp(`${primary.replace(/[()]/g, "\\$&")} 0px 0px 0px 1px(,|$)`))
   // A parent's rule does not leak into a child that has a rule of its own.
@@ -471,7 +471,7 @@ test("on graphite the focus border, the selected edge and an error edge take the
   expect(await roleColor(page, "line-invalid")).toBe(critical)
   const shadow = (name: string) => page.locator(`[data-rule="${name}"] > :first-child`).evaluate((el) => getComputedStyle(el).boxShadow)
   expect(await shadow("rule-box-emphasis")).toContain(`${text} 0px 0px 0px 2px inset`)
-  expect(await shadow("rule-box-emphasis // --rule-color")).toContain(`${critical} 0px 0px 0px 2px inset`)
+  expect(await shadow("rule-box-emphasis · --rule-color")).toContain(`${critical} 0px 0px 0px 2px inset`)
   expect(await shadow("edge-l")).toContain(`${text} 2px 0px 0px 0px inset`)
 })
 

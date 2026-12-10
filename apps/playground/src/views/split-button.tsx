@@ -14,7 +14,7 @@ const LATER = (
 export default function SplitButtonView() {
   return (
     <Page>
-      <Specimen label="Send // M 40, S 32, L 48">
+      <Specimen label="Send · M 40, S 32, L 48">
         <SplitButton menuLabel="Send later" menu={LATER}>
           Send
         </SplitButton>
@@ -25,7 +25,7 @@ export default function SplitButtonView() {
           Send
         </SplitButton>
       </Specimen>
-      <Specimen label="State // sending, scheduled, disabled with a reason">
+      <Specimen label="State · sending, scheduled, disabled with a reason">
         <SplitButton loading menuLabel="Send later" menu={LATER}>
           Send
         </SplitButton>

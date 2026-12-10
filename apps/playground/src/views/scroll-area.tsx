@@ -3,12 +3,12 @@ import { ScrollArea } from "@unicron/ui"
 
 import { Page, Specimen } from "./_primitives"
 
-const FOLDERS = ["Inbox", "Starred", "Drafts", "Sent", "Archive", "Receipts", "Travel", "Cabin 2026", "Newsletters", "Family", "School", "Taxes", "Work // Studio", "Work // Clients", "Recently deleted"]
+const FOLDERS = ["Inbox", "Starred", "Drafts", "Sent", "Archive", "Receipts", "Travel", "Cabin 2026", "Newsletters", "Family", "School", "Taxes", "Work · Studio", "Work · Clients", "Recently deleted"]
 
 export default function ScrollAreaView() {
   return (
     <Page>
-      <Specimen label="ScrollArea // a list taller than its box">
+      <Specimen label="ScrollArea · a list taller than its box">
         <div className="grid h-60 w-72 grid-rows-[minmax(0,1fr)] rule-box">
           <ScrollArea>
             <ul className="type-ui flex flex-col">

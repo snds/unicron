@@ -49,12 +49,12 @@ export default function SettingsFrameView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
       <Specimen label="Ten sections · grouped; Find a setting">
-        <FrameBox width={1280} height={640} layout="expanded" label="Synapse // Profile">
+        <FrameBox width={1280} height={640} layout="expanded" label="Synapse · Profile">
           <Many />
         </FrameBox>
       </Specimen>
       <Specimen label="Phone · the landing: group cards, each row with its state">
-        <FrameBox width={390} height={844} layout="phone" label="Synapse // the list">
+        <FrameBox width={390} height={844} layout="phone" label="Synapse · the list">
           <Many phone />
         </FrameBox>
       </Specimen>

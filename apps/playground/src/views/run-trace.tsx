@@ -17,7 +17,7 @@ function sampleRuns(t0: number) {
   const live: RunStep[] = [
     { id: "a", label: "Read sdk/src/login.ts", state: "done", startedAt: t0, endedAt: t0 + 2_000 },
     { id: "b", label: "Edit sdk/src/login.ts", state: "done", startedAt: t0 + 2_000, endedAt: t0 + 19_000 },
-    { id: "c", label: "Run full test suite", state: "running", startedAt: t0 + 19_000, detail: <p className="type-caption">41 of 128 // cloud sandbox</p> },
+    { id: "c", label: "Run full test suite", state: "running", startedAt: t0 + 19_000, detail: <p className="type-caption">41 of 128 · cloud sandbox</p> },
   ]
   const waiting: RunStep[] = [
     { id: "a", label: "Read package.json", state: "done", startedAt: t0, endedAt: t0 + 1_000 },
@@ -25,7 +25,7 @@ function sampleRuns(t0: number) {
   ]
   const failed: RunStep[] = [
     { id: "a", label: "Read package.json", state: "done", startedAt: t0, endedAt: t0 + 2_000 },
-    { id: "b", label: "Run tests", state: "failed", startedAt: t0 + 2_000, endedAt: t0 + 9_000, detail: <p className="type-caption">exit 1 // 1 test failed in sdk/src/login.test.ts</p> },
+    { id: "b", label: "Run tests", state: "failed", startedAt: t0 + 2_000, endedAt: t0 + 9_000, detail: <p className="type-caption">exit 1 · 1 test failed in sdk/src/login.test.ts</p> },
     { id: "c", label: "Fix import", state: "done", startedAt: t0 + 9_000, endedAt: t0 + 12_000 },
   ]
   const stopped: RunStep[] = [
@@ -44,7 +44,7 @@ export default function RunTraceView() {
         <RunTrace live steps={live} reasoning={"The suite is long, so I started it in the sandbox.\nWhile it runs I'll read the auth service's handshake.\nThe server side keeps both flows until Dec 12."} />
       </Specimen>
 
-      <Specimen label="Live, waiting on you // the yellow square with its ink outline">
+      <Specimen label="Live, waiting on you · the yellow square with its ink outline">
         <RunTrace live steps={waiting} marks={[{ id: "m", after: "a", label: "Asked to run pnpm install", icon: "user--feedback" }]} />
       </Specimen>
 

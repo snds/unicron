@@ -46,7 +46,7 @@ const MESSAGES = [
   { id: "theo", sender: "Theo Park", time: "WED", subject: "Re: Saturday carpool", preview: "I can take both kids this week if you grab them next Saturday.", unread: true },
   { id: "figma", sender: "Figma", time: "WED", subject: "3 comments on Theme Studies", preview: "New comments on the Swiss frame from your team." },
   { id: "calendar", sender: "Calendar", time: "TUE", subject: "Dentist moved to 4:30 PM", preview: "Your appointment on Nov 18 has a new time." },
-  { id: "pine", sender: "Pine Hollow Cabins", time: "TUE", subject: "Booking confirmation PH-20817", preview: "Fri 11.20 – Sun 11.22 // 2 nights. Check-in after 15:00." },
+  { id: "pine", sender: "Pine Hollow Cabins", time: "TUE", subject: "Booking confirmation PH-20817", preview: "Fri 11.20 – Sun 11.22 · 2 nights. Check-in after 15:00." },
   { id: "ben", sender: "Ben Ortiz", time: "MON", subject: "Lunch Thursday?", preview: "The new place on 5th has a patio. Noon works for me." },
   { id: "library", sender: "Harbor Library", time: "MON", subject: "Two holds are ready", preview: "Pick them up at the front desk by Saturday." },
   { id: "school", sender: "Maple Street School", time: "SUN", subject: "Field trip forms due Friday", preview: "Sign and return the permission slip for the aquarium visit." },
@@ -94,7 +94,7 @@ export function ValeInbox({ toasterId }: { toasterId?: string } = {}) {
           <NavItem label="Contacts" icon="user--multiple" href="#contacts" />
           <NavItem label="Notes" icon="notebook" href="#notes" />
         </NavSection>
-        <NavSection title="Mail // folders">
+        <NavSection title="Mail · folders">
           <NavItem label="Inbox" icon="email" count={12} current href="#inbox" />
           <NavItem label="Starred" icon="star" count={4} href="#starred" />
           <NavItem label="Drafts" icon="edit" count={2} href="#drafts" />
@@ -108,7 +108,7 @@ export function ValeInbox({ toasterId }: { toasterId?: string } = {}) {
       </AppFrameSidebar>
 
       <AppFrameStatusLine crumbs={[{ label: "Mail", href: "#mail" }, { label: "Inbox" }]}>
-        <StatusItem text="Synced // 09:16" />
+        <StatusItem text="Synced · 09:16" />
       </AppFrameStatusLine>
 
       {message && !frame.split ? (
@@ -129,7 +129,7 @@ export function ValeInbox({ toasterId }: { toasterId?: string } = {}) {
 
       <AppFrameMain>
         <AppFrameList aria-label="Inbox">
-          <AppFramePageHead overline="Inbox // 12 unread" title="Today" meta="THU 11.12" />
+          <AppFramePageHead overline="Inbox · 12 unread" title="Today" meta="THU 11.12" />
           <ul aria-label="Messages" className="flex flex-col">
             {messages.map((m) => (
               <ListRow
@@ -156,11 +156,11 @@ export function ValeInbox({ toasterId }: { toasterId?: string } = {}) {
                 <MetaList>
                   <MetaItem label="From">{message.sender}</MetaItem>
                   <MetaItem label="Received">{message.time}</MetaItem>
-                  <MetaItem label="Attached">01</MetaItem>
+                  <MetaItem label="Attached">1</MetaItem>
                 </MetaList>
                 <AppFramePageHead size="sm" title={message.subject} gap="none" />
                 <SummaryBlock
-                  overline="Summary // 03 points"
+                  overline="Summary · 3 points"
                   lines={["Two-bedroom cabin is booked for Nov 20 to 22.", "Check-in is after 3 PM. No chains needed.", "Mira asks you to bring the board games."]}
                 />
                 <Prose variant="response">
@@ -188,7 +188,7 @@ export function ValeInbox({ toasterId }: { toasterId?: string } = {}) {
       </AppFrameMain>
 
       {/* Nothing live: once the page has scrolled, the place strip (States / 02). */}
-      <AppFrameAccessory scrolledOnly meta="Inbox // 12 unread" title="Cabin for the 20th" />
+      <AppFrameAccessory scrolledOnly meta="Inbox · 12 unread" title="Cabin for the 20th" />
 
       {message && !frame.split ? (
         <AppFrameBottomRow variant="detail" fill={<Composer size="line" placeholder="Reply to Mira" />} />

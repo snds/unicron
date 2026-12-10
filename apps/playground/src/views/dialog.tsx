@@ -24,18 +24,18 @@ export default function DialogView() {
   const rowSize = useViewport().widthClass === "compact" ? "stacked" : "default"
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
-      <Stage label="Form // 640, the default (Lockdown D05)" width={1392} height={720} app="lockdown">
+      <Stage label="Form · 640, the default (Lockdown D05)" width={1392} height={720} app="lockdown">
         {(container) => (
           <Dialog open modal={false}>
             <DialogContent container={container}>
               <DialogHeader>
-                <DialogOverline>New login // personal vault</DialogOverline>
+                <DialogOverline>New login · personal vault</DialogOverline>
                 <DialogTitle>github.com</DialogTitle>
               </DialogHeader>
               <DialogBody>
                 <TextField label="Website" defaultValue="github.com" />
                 <TextField label="Username" defaultValue="kestrel04" />
-                <TextField label="Password" defaultValue="q7#Vw2!mLx9@Rk4$Tz8&Hn3p" helper="Generated // 24 characters, symbols on. Strong." />
+                <TextField label="Password" defaultValue="q7#Vw2!mLx9@Rk4$Tz8&Hn3p" helper="Generated · 24 characters, symbols on. Strong." />
                 <ToggleRow label="Add a one-time code" description="Scan the QR code GitHub shows after sign-in." rule="bottom" defaultChecked />
               </DialogBody>
               <DialogFooter>
@@ -50,18 +50,18 @@ export default function DialogView() {
         )}
       </Stage>
 
-      <Stage label="Review // 560 (Lockdown D09)" width={1392} height={640} app="lockdown">
+      <Stage label="Review · 560 (Lockdown D09)" width={1392} height={640} app="lockdown">
         {(container) => (
           <Dialog open modal={false}>
             <DialogContent size="review" container={container}>
               <DialogHeader>
-                <DialogOverline>Sign-in request // 00:40 ago</DialogOverline>
+                <DialogOverline>Sign-in request · 00:40 ago</DialogOverline>
                 <DialogTitle>Steam on a Windows PC</DialogTitle>
               </DialogHeader>
               <DialogBody>
                 <div className="flex flex-col">
                   <FieldRow size={rowSize} label="Account">kestrel.04</FieldRow>
-                  <FieldRow size={rowSize} label="Device">Windows 11 // Edge 131</FieldRow>
+                  <FieldRow size={rowSize} label="Device">Windows 11 · Edge 131</FieldRow>
                   <FieldRow size={rowSize} label="Near">Sacramento, CA</FieldRow>
                   <FieldRow size={rowSize} label="Time">14:31</FieldRow>
                 </div>
@@ -82,12 +82,12 @@ export default function DialogView() {
         )}
       </Stage>
 
-      <Stage label="Compose // 720, with a sticky footer (Vale D02)" width={1392} height={480} app="vale">
+      <Stage label="Compose · 720, with a sticky footer (Vale D02)" width={1392} height={480} app="vale">
         {(container) => (
           <Dialog open modal={false}>
             <DialogContent size="compose" container={container}>
               <DialogHeader>
-                <DialogOverline>New message // personal</DialogOverline>
+                <DialogOverline>New message · personal</DialogOverline>
                 <DialogTitle>Board games for the cabin</DialogTitle>
               </DialogHeader>
               <DialogBody>
@@ -112,10 +112,10 @@ export default function DialogView() {
       </Stage>
 
       <div className="flex flex-wrap gap-6">
-        <Stage label="Viewer // 960 in a window of 1100 (it fits: 960 + 48)" width={1100} height={480} app="synapse">
+        <Stage label="Viewer · 960 in a window of 1100 (it fits: 960 + 48)" width={1100} height={480} app="synapse">
           {(container) => <MergeDialog container={container} />}
         </Stage>
-        <Stage label="Viewer // the same dialog in a window of 760: narrower than 960 + 48, so it draws full (Synapse SNA5)" width={760} height={480} app="synapse">
+        <Stage label="Viewer · the same dialog in a window of 760: narrower than 960 + 48, so it draws full (Synapse SNA5)" width={760} height={480} app="synapse">
           {(container) => <MergeDialog container={container} />}
         </Stage>
       </div>
@@ -149,7 +149,7 @@ function MergeDialog({ container }: { container: HTMLElement }) {
     <Dialog open modal={false}>
       <DialogContent size="viewer" container={container}>
         <DialogHeader>
-          <DialogOverline>Merge // knowledge</DialogOverline>
+          <DialogOverline>Merge · knowledge</DialogOverline>
           <DialogTitle>Merge two notes into memory-tiers.md</DialogTitle>
         </DialogHeader>
         <DialogBody>

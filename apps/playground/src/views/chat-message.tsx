@@ -26,26 +26,26 @@ const REPLY = "Login now runs a two-message handshake. The SDK sends the first m
 export default function ChatMessageView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Role // user and agent, as Figma 32:96 and 32:100 (phone, Chat — conversation)">
-        <ChatMessage role="user" meta="You // 14:02">
+      <Specimen label="Role · user and agent, as Figma 32:96 and 32:100 (phone, Chat — conversation)">
+        <ChatMessage role="user" meta="You · 14:02">
           Why did the OPAQUE migration touch the client SDK?
         </ChatMessage>
-        <ChatMessage role="agent" meta="Claude Code // 14:03">
+        <ChatMessage role="agent" meta="Claude Code · 14:03">
           {REPLY}
         </ChatMessage>
-        <ChatMessage role="user" meta="You // 14:05">
+        <ChatMessage role="user" meta="You · 14:05">
           Does an old app version still log in?
         </ChatMessage>
-        <ChatMessage role="agent" meta="Claude Code // 14:05">
+        <ChatMessage role="agent" meta="Claude Code · 14:05">
           Yes, for 30 days. The server accepts both flows until Dec 12, then rejects the old one.
         </ChatMessage>
       </Specimen>
 
-      <Specimen label="Bubble // hugs a short message, wraps at 300">
-        <ChatMessage role="user" meta="You // 14:06">
+      <Specimen label="Bubble · hugs a short message, wraps at 300">
+        <ChatMessage role="user" meta="You · 14:06">
           Ship it.
         </ChatMessage>
-        <ChatMessage role="user" meta="You // 14:05">
+        <ChatMessage role="user" meta="You · 14:05">
           Draw the new login flow so I can share it with the team.
         </ChatMessage>
       </Specimen>
@@ -56,12 +56,12 @@ export default function ChatMessageView() {
         <ChatMessage role="agent" meta="General" phase="writing" state="streaming">
           Yes, for 30 days. The server accepts both flows
         </ChatMessage>
-        <ChatMessage role="agent" meta="General" phase="stopping // fallback" state="streaming">
+        <ChatMessage role="agent" meta="General" phase="stopping · fallback" state="streaming">
           Yes, for 30 days.
         </ChatMessage>
       </Specimen>
 
-      <Specimen label="Finished // meta as a button, end marks, actions (hover or focus with a pointer, always on touch)">
+      <Specimen label="Finished · meta as a button, end marks, actions (hover or focus with a pointer, always on touch)">
         <ChatMessage
           role="agent"
           meta={
@@ -69,10 +69,10 @@ export default function ChatMessageView() {
               <Popover>
                 <PopoverTrigger render={<ChatMessageMetaButton aria-label="Answered by General. Show details." />}>General</PopoverTrigger>
                 <PopoverContent>
-                  <p className="type-caption">Model qwen3.6:35b // Your desktop // 1,204 in, 380 out // $0.00</p>
+                  <p className="type-caption">Model qwen3.6:35b · Your desktop · 1,204 in, 380 out · $0.00</p>
                 </PopoverContent>
               </Popover>
-              {" // 14:03 // cloud"}
+              {" · 14:03 · cloud"}
             </>
           }
           endMarks={["cut off"]}
@@ -82,7 +82,7 @@ export default function ChatMessageView() {
         </ChatMessage>
         <ChatMessage
           role="user"
-          meta="You // 14:05"
+          meta="You · 14:05"
           actions={
             <>
               <IconButton icon="edit" label="Edit" size="icon-sm" />
@@ -92,15 +92,15 @@ export default function ChatMessageView() {
         >
           Does an old app version still log in?
         </ChatMessage>
-        <ChatMessage role="agent" meta="General // 14:07" endMarks={["stopped"]}>
+        <ChatMessage role="agent" meta="General · 14:07" endMarks={["stopped"]}>
           The server keeps both flows until
         </ChatMessage>
       </Specimen>
 
-      <Specimen label="Error // the newest message got no reply: the server's words and Try again">
+      <Specimen label="Error · the newest message got no reply: the server's words and Try again">
         <ChatMessage
           role="user"
-          meta="You // 14:08"
+          meta="You · 14:08"
           state="error"
           error="No reply came. The model took too long to answer."
           retry={
@@ -113,7 +113,7 @@ export default function ChatMessageView() {
         </ChatMessage>
         <ChatMessage
           role="agent"
-          meta="General // 14:09"
+          meta="General · 14:09"
           state="error"
           error="Spend is paused at the daily cap of $10.00."
           retry={
@@ -124,8 +124,8 @@ export default function ChatMessageView() {
         />
       </Specimen>
 
-      <Specimen label="Rich body // the host renders Markdown with Prose">
-        <ChatMessage role="agent" meta="Codex // 13:12">
+      <Specimen label="Rich body · the host renders Markdown with Prose">
+        <ChatMessage role="agent" meta="Codex · 13:12">
           <Prose variant="response">
             <p>Two changes keep old clients working:</p>
             <ul>
