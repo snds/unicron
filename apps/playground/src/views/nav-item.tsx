@@ -77,6 +77,23 @@ export default function NavItemView() {
         </div>
       </Column>
 
+      <Column label="Warpcore · projects and recents, one text column (2.26)">
+        <nav aria-label="Warpcore" className="flex flex-col gap-4">
+          <NavSection title="Projects">
+            <NavItem href="#lockdown" label="Lockdown" tile={{ icon: "folder", swatch: 3 }} current />
+            <NavItem href="#vale" label="Vale" tile={{ icon: "folder", swatch: 7 }} />
+            <NavItem href="#synapse" label="Synapse" tile={{ icon: "folder", swatch: 10 }} />
+          </NavSection>
+          <NavSection title="Recents">
+            <NavItem href="#c1" label="Fix Safari export button" icon="chat" mark={{ state: "needs-you" }} />
+            <NavItem href="#c2" label="Migrate vault login to OPAQUE" icon="task" mark={{ state: "working" }} />
+            <NavItem href="#c3" label="Baseline drift check" icon="task" mark={{ state: "failed" }} />
+            <NavItem href="#c4" label="Release notes for 2.26" icon="document" mark={{ state: "unread" }} />
+            <NavItem href="#c5" label="Phone task detail review" icon="chat" />
+          </NavSection>
+        </nav>
+      </Column>
+
       <Column label="Vale · the sidebar">
         <div className="flex flex-col gap-7">
           <NavSection title="Apps" count={4}>

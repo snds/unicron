@@ -22,7 +22,7 @@ import {
   rovingTarget,
   type NavMarkProp,
 } from "./rail"
-import { IconTile, type IconTileSwatch } from "./icon-tile"
+import { iconGlyphInk, iconTileSwatch, type IconTileSwatch } from "./icon-tile"
 import { swatchFillClasses, type SwatchId } from "./tile"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card"
 import { Tooltip, TooltipContent } from "./tooltip"
@@ -218,7 +218,9 @@ function NavSection({ title, count, action, collapsed: collapsedProp, checkable,
         className={cn("flex min-w-0 flex-col gap-1", collapsed && "items-center gap-2", className)}
         {...props}
       >
-        <div data-slot="nav-section-head" className={cn("flex min-h-4 items-center gap-2", collapsed && "sr-only")}>
+        {/* The heading sits on the rows' icon column (10 in), in the label role and ink (2.26): a
+            quiet name for the group, not a Swiss overline. */}
+        <div data-slot="nav-section-head" className={cn("flex min-h-5 items-center gap-2 ps-2.5 pe-1", collapsed && "sr-only")}>
           {foldable ? (
             <p className="min-w-0 flex-1">
               <button
@@ -226,7 +228,7 @@ function NavSection({ title, count, action, collapsed: collapsedProp, checkable,
                 id={headingId}
                 aria-expanded={open}
                 onClick={() => onOpenChange?.(!open)}
-                className="type-overline text-text-label hover:text-text-secondary -mx-1 inline-flex max-w-full items-center gap-0.5 rounded-sm px-1 outline-none focus-visible:ring-2 focus-visible:ring-(--line-focus)"
+                className="type-label text-text-label hover:text-text-secondary -mx-1 inline-flex max-w-full items-center gap-0.5 rounded-sm px-1 outline-none focus-visible:ring-2 focus-visible:ring-(--line-focus)"
               >
                 <span className="truncate">{heading}</span>
                 <span data-slot="nav-section-chevron" aria-hidden="true" className={cn("inline-flex shrink-0 transition-[rotate] duration-(--motion-fast) ease-(--motion-ease)", !open && "-rotate-90")}>
@@ -235,12 +237,12 @@ function NavSection({ title, count, action, collapsed: collapsedProp, checkable,
               </button>
             </p>
           ) : (
-            <p id={headingId} className="type-overline text-text-label min-w-0 flex-1 truncate">
+            <p id={headingId} className="type-label text-text-label min-w-0 flex-1 truncate">
               {heading}
             </p>
           )}
           {action && !collapsed ? (
-            // Out of the heading's line box, so a 32px button keeps the heading 16px high.
+            // Out of the heading's line box, so a 32px button keeps the heading 20px high.
             <div data-slot="nav-section-action" className="-my-2 flex shrink-0 items-center">
               {action}
             </div>
@@ -343,7 +345,7 @@ export type NavItemProps = Omit<useRender.ComponentProps<"a">, "children" | "ari
   toneLabel?: string
   /** A colour square in the icon's place: a calendar, a persona. */
   swatch?: NavItemSwatch
-  /** A project's mark in the icon's place: its glyph on a tinted square (Icon Tile). */
+  /** A project's mark in the icon's place: its glyph in its colour, with no square since 2.26 (the Icon Tile stays for heads and rows). */
   tile?: { icon: IconName; swatch?: IconTileSwatch | null }
   /** Off: half strength, still in the tab order so its `description` (the reason) can be read. */
   disabled?: boolean
@@ -468,7 +470,13 @@ function NavItem({
       ) : null}
       {checkable ? <CheckMark checked={Boolean(checked)} radio={Boolean(radio)} /> : null}
       {icon && !tile ? <Icon name={icon} /> : null}
-      {tile ? <IconTile data-slot="nav-item-tile" icon={tile.icon} swatch={tile.swatch} size="s" /> : null}
+      {/* A project's mark, drawn as its bare glyph in its colour (2.26): no square, so every row's
+          text starts on one column, 40 from the row's edge. */}
+      {tile ? (
+        <span data-slot="nav-item-tile" data-swatch={iconTileSwatch(tile.swatch) ?? undefined} aria-hidden="true" className={cn("inline-flex shrink-0", iconGlyphInk(tile.swatch))}>
+          <Icon name={tile.icon} />
+        </span>
+      ) : null}
       {swatch ? (
         <span data-slot="nav-item-swatch" aria-hidden="true" className="inline-flex size-5 shrink-0 items-center justify-center">
           <span className={cn("size-2", swatchFill(swatch))} />
@@ -542,7 +550,13 @@ function NavItem({
             style={style}
             {...(mergeProps<"a">(props, { ...ownProps, type: undefined }) as TooltipPrimitive.Trigger.Props)}
           >
-            {tile ? <IconTile icon={tile.icon} swatch={tile.swatch} size="s" /> : icon ? <Icon name={icon} /> : null}
+            {tile ? (
+              <span data-slot="nav-item-tile" aria-hidden="true" className={cn("inline-flex shrink-0", iconGlyphInk(tile.swatch))}>
+                <Icon name={tile.icon} />
+              </span>
+            ) : icon ? (
+              <Icon name={icon} />
+            ) : null}
             <NavMark mark={resolved} placement="below" className="text-text-label" />
           </TooltipPrimitive.Trigger>
           <TooltipContent side="right">
