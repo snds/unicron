@@ -71,14 +71,14 @@ export default function ProseView() {
         </Prose>
       </Specimen>
 
-      <Specimen label='Variant "response" // a code block from the host is a CodeBlock'>
+      <Specimen label='Variant "response" · a code block from the host is a CodeBlock'>
         <Prose variant="response">
           <p>Run the migration down, then the suite:</p>
         </Prose>
         <CodeBlock language="shell" code={"pnpm --filter auth migrate:down\npnpm --filter @unicron/ui test"} />
       </Specimen>
 
-      <Specimen label='Variant "body" // a note in Lockdown'>
+      <Specimen label='Variant "body" · a note in Lockdown'>
         <Prose>
           <h1>Router admin</h1>
           <p>

@@ -18,10 +18,10 @@ export default function TopBarView() {
     <div className="flex flex-col gap-10 p-6">
       <Specimen label="Task detail // back and more; the head below holds the title (Warpcore)">
         <TopBar onBack={() => setSaid("Back to Tasks")} actions={<FloatButton label="More" icon="overflow-menu--horizontal" size="l" />} />
-        <PageHead size="sm" overline="SEA-51 // Lockdown // Risk 2" title="Migrate vault login to OPAQUE" />
+        <PageHead size="sm" overline="SEA-51 · Lockdown · Risk 2" title="Migrate vault login to OPAQUE" />
       </Specimen>
 
-      <Specimen label="Item detail // back, edit and more (Lockdown)">
+      <Specimen label="Item detail · back, edit and more (Lockdown)">
         <TopBar
           onBack={() => setSaid("Back to Items")}
           actions={
@@ -31,10 +31,10 @@ export default function TopBarView() {
             </>
           }
         />
-        <PageHead overline="Login // passkey + code" title="Steam" meta="store.steampowered.com" />
+        <PageHead overline="Login · passkey + code" title="Steam" meta="store.steampowered.com" />
       </Specimen>
 
-      <Specimen label="Scrolled // the small centred title arrives in the bar">
+      <Specimen label="Scrolled · the small centred title arrives in the bar">
         <TopBar
           onBack={() => setSaid("Back to Items")}
           title="Steam"

@@ -112,7 +112,7 @@ export default function SwipeRowView() {
             { label: "Review", menuLabel: "Review the failing check", icon: "review", reversible: true, onAction: say("Review the failing check") },
           ]}
         >
-          <ListRow title="Baseline drift check failed" meta="synapse // checks // 3 files" metaStyle="plain" status="Failed" onClick={say("Opened: baseline drift")} />
+          <ListRow title="Baseline drift check failed" meta="synapse · checks · 3 files" metaStyle="plain" status="Failed" onClick={say("Opened: baseline drift")} />
         </SwipeRow>
       </Specimen>
 
@@ -125,9 +125,9 @@ export default function SwipeRowView() {
           ]}
         >
           <ListRow
-            index="02"
+            index="2"
             title="Add baseline drift check"
-            meta="SEA-48 // Workspace // Codex // Risk 1"
+            meta="SEA-48 · Workspace · Codex · Risk 1"
             status="Running 04:12"
             tone="live"
             progress={19 / 32}
@@ -140,9 +140,9 @@ export default function SwipeRowView() {
           trailing={[{ label: "Review", icon: "review", tone: "needs-you", confirm: true, onReview: say("Review opened: sign-in request") }]}
         >
           <ListRow
-            index="01"
+            index="1"
             title="Migrate vault login to OPAQUE"
-            meta="SEA-51 // Lockdown // Claude Code // Risk 2"
+            meta="SEA-51 · Lockdown · Claude Code · Risk 2"
             status="Needs you"
             onClick={say("Opened: SEA-51")}
           />

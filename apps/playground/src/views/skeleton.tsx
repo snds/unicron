@@ -14,7 +14,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function SkeletonView() {
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Inbox // 012 unread">
+      <Specimen label="Inbox · 12 unread">
         <div aria-busy="true" aria-label="Loading mail">
           <Skeleton variant="row" />
           <Skeleton variant="row" />

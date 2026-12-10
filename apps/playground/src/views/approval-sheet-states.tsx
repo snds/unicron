@@ -10,7 +10,7 @@ import { Page, Specimen } from "./_primitives"
 
 const SIGN_IN: ApprovalContextRow[] = [
   { label: "Account", value: "kestrel.04" },
-  { label: "Device", value: "MacBook Air // macOS 26" },
+  { label: "Device", value: "MacBook Air · macOS 26" },
   { label: "Near", value: "Sacramento, CA" },
   { label: "Time", value: "14:31" },
 ]

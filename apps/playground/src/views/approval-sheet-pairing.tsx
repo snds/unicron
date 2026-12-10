@@ -8,7 +8,7 @@ export default function ApprovalSheetPairingView() {
   const [at] = useState(() => Date.now() + 100_000)
   return (
     <div className="flex flex-col items-start gap-4 p-6">
-      <p className="type-body text-text-secondary">Pairing request // Chrome on Linux</p>
+      <p className="type-body text-text-secondary">Pairing request · Chrome on Linux</p>
       <Button variant="secondary" onClick={() => setOpen(true)}>
         Review pairing
       </Button>

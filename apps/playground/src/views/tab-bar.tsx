@@ -61,7 +61,7 @@ export default function TabBarView() {
         </div>
       </Specimen>
 
-      <Specimen label="Phone bottom row // search, the tab bar filling, create">
+      <Specimen label="Phone bottom row · search, the tab bar filling, create">
         <div className="flex w-full max-w-sm items-center gap-2">
           <FloatButton label="Search" icon="search" size="l" />
           <ValeTabs value={vale} onValueChange={setVale} onReselect={(v) => setSaid(`Back to the top of ${v}`)} />
@@ -80,12 +80,12 @@ export default function TabBarView() {
         <div className="flex w-full max-w-sm items-center gap-2">
           <FloatButton label="Search" icon="search" size="l" />
           <ValeTabs value={vale} onValueChange={setVale} minimized={scrolled} onReselect={() => setScrolled(false)} />
-          {scrolled ? <Accessory compact meta="Inbox // 012 unread" title="Cabin for the 20th, confirmed" /> : null}
+          {scrolled ? <Accessory compact meta="Inbox · 12 unread" title="Cabin for the 20th, confirmed" /> : null}
           <FloatButton label="New message" icon="edit" kind="primary" size="l" />
         </div>
       </Specimen>
 
-      <Specimen label="Short screen // the bar turned vertical in the trailing column, 44 tall tabs (Unicron 64)">
+      <Specimen label="Short screen · the bar turned vertical in the trailing column, 44 tall tabs (Unicron 64)">
         <div className="flex flex-col items-start gap-2">
           <FloatButton label="Search" icon="search" size="l" />
           <TabBar label="Sections" orientation="vertical" value={short} onValueChange={setShort}>
@@ -97,7 +97,7 @@ export default function TabBarView() {
         </div>
       </Specimen>
 
-      <Specimen label="Too short for four // the vertical bar scrolls, every tab keeps 44, create stays on screen (Unicron 29)">
+      <Specimen label="Too short for four · the vertical bar scrolls, every tab keeps 44, create stays on screen (Unicron 29)">
         <div data-testid="short-column" className="flex h-64 flex-col items-start gap-2">
           <FloatButton label="Search" icon="search" size="l" />
           <ValeTabs value={vale} onValueChange={setVale} orientation="vertical" />
@@ -116,7 +116,7 @@ export default function TabBarView() {
         </div>
       </Specimen>
 
-      <Specimen label="One section // nothing to switch between, so no bar">
+      <Specimen label="One section · nothing to switch between, so no bar">
         <div className="flex w-full max-w-sm">
           <TabBar label="Sections" value="mail">
             <TabBarItem value="mail" icon="email" label="Mail" />

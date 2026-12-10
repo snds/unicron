@@ -53,9 +53,9 @@ const ITEMS = [
   { letter: "S", id: "signal", title: "Signal", meta: "signal.org", status: "Passkey" },
   { letter: "S", id: "slack", title: "Slack", meta: "app.slack.com", status: "Login + Code" },
   { letter: "S", id: "soundcloud", title: "SoundCloud", meta: "soundcloud.com", status: "Login" },
-  { letter: "S", id: "substack", title: "Substack", meta: "substack.com", status: "Login // Reused" },
+  { letter: "S", id: "substack", title: "Substack", meta: "substack.com", status: "Login · Reused" },
   { letter: "T", id: "tailscale", title: "Tailscale", meta: "login.tailscale.com", status: "Passkey" },
-  { letter: "T", id: "ticketmaster", title: "Ticketmaster", meta: "ticketmaster.com", status: "Login // Weak" },
+  { letter: "T", id: "ticketmaster", title: "Ticketmaster", meta: "ticketmaster.com", status: "Login · Weak" },
   { letter: "T", id: "todoist", title: "Todoist", meta: "app.todoist.com", status: "Login" },
   { letter: "T", id: "trello", title: "Trello", meta: "trello.com", status: "Passkey" },
   { letter: "T", id: "tumblr", title: "Tumblr", meta: "tumblr.com", status: "Login" },
@@ -92,7 +92,7 @@ function Items() {
         footer={<NavItem label="Settings" icon="settings" href="#settings" />}
       >
         <NavItem label="Search" icon="search" mark={{ keys: "/" }} href="#search" />
-        <NavSection title="Items // 06 types">
+        <NavSection title="Items · 6 types">
           <NavItem label="All items" icon="folder" count={248} current href="#all" />
           <NavItem label="Logins" icon="password" count={142} href="#logins" />
           <NavItem label="Passkeys" icon="locked" count={61} href="#passkeys" />
@@ -110,7 +110,7 @@ function Items() {
       </AppFrameSidebar>
 
       <AppFrameStatusLine crumbs={[{ label: "Items", href: "#items" }, { label: "All" }]}>
-        <StatusItem text="Health // 92 // 03 weak" />
+        <StatusItem text="Health · 92 · 3 weak" />
       </AppFrameStatusLine>
 
       {pushed ? (
@@ -133,7 +133,7 @@ function Items() {
             </AppFrameInset>
           ) : (
             <>
-              <AppFramePageHead overline="Personal vault // 6 types" title="Items" count={248} />
+              <AppFramePageHead overline="Personal vault · 6 types" title="Items" count={248} />
               <AppFrameInset>
                 <div className="pb-4">
                   <FilterChipGroup label="Show" scroll value={show} onValueChange={setShow}>
@@ -173,11 +173,11 @@ function Items() {
           {open ? (
             <AppFrameInset>
               {/* The head, then 16 to what belongs with it (the request, or the fields); the blocks under it are 24 apart (Desktop / 01). */}
-              <AppFramePageHead size={frame.split ? "lg" : "md"} overline="Login // Passkey + Code // Steam Guard" title="Steam" meta="store.steampowered.com // added 2024.03.11" metaPosition="below" gap="sm" />
+              <AppFramePageHead size={frame.split ? "lg" : "md"} overline="Login · Passkey + Code · Steam Guard" title="Steam" meta="store.steampowered.com · added 2024.03.11" metaPosition="below" gap="sm" />
               <div className="flex flex-col gap-6">
               {frame.split ? (
                 <NeedsYou
-                  title="Sign-in request // 00:40 ago"
+                  title="Sign-in request · 00:40 ago"
                   body="Steam on a Windows PC is asking to sign in as kestrel.04."
                   action={<Button variant="needs-you">Review sign-in</Button>}
                   secondaryAction={<Button variant="needs-you-text">Deny</Button>}
@@ -199,7 +199,7 @@ function Items() {
                     </>
                   }
                 />
-                <FieldRow size={frame.split ? "default" : "stacked"} label="Passkey">Lockdown // 2026.10.02</FieldRow>
+                <FieldRow size={frame.split ? "default" : "stacked"} label="Passkey">Lockdown · 2026.10.02</FieldRow>
                 <CodeDisplay
                   layout="field"
                   label="Steam Guard"
@@ -230,7 +230,7 @@ function Items() {
 
       <AppFrameAccessory
         tone="needs-you"
-        meta={frame.minimized ? "Personal // 1 request" : "Sign-in request // 00:40 ago"}
+        meta={frame.minimized ? "Personal · 1 request" : "Sign-in request · 00:40 ago"}
         title="Steam on a Windows PC"
         action={{ label: "Review" }}
         announce="Steam on a Windows PC is asking to sign in."

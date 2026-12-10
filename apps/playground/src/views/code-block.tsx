@@ -18,24 +18,24 @@ const LOG = "14:06 test-suite  PASS  sdk/src/login.test.ts (128 tests, 41.2s) 鈥
 export default function CodeBlockView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Label and copy // a tool call's arguments in Synapse">
-        <CodeBlock label="What the agent wrote // not checked" code={ARGS} />
+      <Specimen label="Label and copy 路 a tool call's arguments in Synapse">
+        <CodeBlock label="What the agent wrote 路 not checked" code={ARGS} />
       </Specimen>
 
-      <Specimen label="Language as the label // a command to copy">
+      <Specimen label="Language as the label 路 a command to copy">
         <CodeBlock language="shell" code="pnpm --filter @unicron/ui test" />
       </Specimen>
 
       <Specimen label="A long line // scrolls sideways inside; or wraps">
-        <CodeBlock label="Output // stdout" code={LOG} />
-        <CodeBlock label="Output // stdout, wrapped" code={LOG} wrap />
+        <CodeBlock label="Output 路 stdout" code={LOG} />
+        <CodeBlock label="Output 路 stdout, wrapped" code={LOG} wrap />
       </Specimen>
 
-      <Specimen label="No header // copy off, no label">
+      <Specimen label="No header 路 copy off, no label">
         <CodeBlock code={"exit 1\nerror: 1 test failed in sdk/src/login.test.ts"} copy={false} />
       </Specimen>
 
-      <Specimen label="Copy button // alone: Copied for two seconds, no toast">
+      <Specimen label="Copy button 路 alone: Copied for two seconds, no toast">
         <div className="flex items-center gap-3">
           <CopyButton text="claude/opaque-login" label="Copy branch name" />
           <span className="type-code-inline">claude/opaque-login</span>

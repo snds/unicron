@@ -16,10 +16,10 @@ const EDGES: { name: string; paint: string }[] = [
   { name: "rule-b edge-t", paint: "rule-b edge-t" },
   { name: "rule-t edge-b", paint: "rule-t edge-b" },
   { name: "rule-box edge-t", paint: "rule-box edge-t bg-surface-raised" },
-  { name: "rule-b edge-l // selected", paint: "rule-b edge-l bg-primary-soft" },
-  { name: "edge-b // --edge-color: secondary-live", paint: "edge-b [--edge-color:var(--secondary-live)]" },
-  { name: "edge-t // --edge-color: swatch-07", paint: "edge-t [--edge-color:var(--swatch-07)] bg-surface-raised" },
-  { name: "edge-b // + a ring under the pointer", paint: "edge-b hover:ring-1 hover:ring-primary-fill" },
+  { name: "rule-b edge-l · selected", paint: "rule-b edge-l bg-primary-soft" },
+  { name: "edge-b · --edge-color: secondary-live", paint: "edge-b [--edge-color:var(--secondary-live)]" },
+  { name: "edge-t · --edge-color: swatch-07", paint: "edge-t [--edge-color:var(--swatch-07)] bg-surface-raised" },
+  { name: "edge-b · + a ring under the pointer", paint: "edge-b hover:ring-1 hover:ring-primary-fill" },
 ]
 
 /** How many lines the box-shadow draws: one per inset layer that is not transparent. */
@@ -48,7 +48,7 @@ function EdgeRow({ name, paint }: { name: string; paint: string }) {
 
 const WEEKS: { day: string; date: string; muted?: boolean }[][] = [
   [
-    { day: "MON", date: "09" },
+    { day: "MON", date: "9" },
     { day: "TUE", date: "10" },
     { day: "WED", date: "11" },
     { day: "THU", date: "12" },
@@ -91,7 +91,7 @@ function MonthGrid() {
   return (
     <figure data-edge-use="month" className="min-w-0">
       <div ref={ref} className="bg-surface-ground rule-box px-2 py-2">
-        <p className="type-overline px-2 pb-2">Calendar // November 2026</p>
+        <p className="type-overline px-2 pb-2">Calendar · November 2026</p>
         {WEEKS.map((week) => (
           <div key={week[0]!.date} className="grid grid-cols-7 gap-1">
             {week.map((cell) => (
@@ -131,7 +131,7 @@ function SwatchTile() {
   return (
     <figure data-edge-use="tile" className="min-w-0">
       <div className="edge-t [--edge-color:var(--swatch-07)] bg-surface-raised rule-box px-4 pt-5 pb-4">
-        <p className="type-overline">Event // Wed 11.18</p>
+        <p className="type-overline">Event · Wed 11.18</p>
         <p className="type-subtitle">Dentist</p>
         <p className="type-caption text-text-secondary">Sierra Dental, Roseville</p>
       </div>
@@ -156,7 +156,7 @@ export default function EdgesView() {
           ))}
         </div>
       </Block>
-      <Block id="uses" overline="Uses // 03" title="Where the briefs use them">
+      <Block id="uses" overline="Uses · 3" title="Where the briefs use them">
         <div className="grid gap-x-6 gap-y-8 lg:grid-cols-3">
           <MonthGrid />
           <SelectedRow />

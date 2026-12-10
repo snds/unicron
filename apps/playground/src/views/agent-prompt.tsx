@@ -59,13 +59,13 @@ export default function AgentPromptView() {
         </div>
       </Specimen>
 
-      <Specimen label="Adaptive (the default) // on a phone an Answer button opens the options in a sheet">
-        <AgentPrompt kind="continue" overline="Continue? // SEA-48" listen={false} autoFocus={false} onAnswer={() => {}}>
+      <Specimen label="Adaptive (the default) · on a phone an Answer button opens the options in a sheet">
+        <AgentPrompt kind="continue" overline="Continue? · SEA-48" listen={false} autoFocus={false} onAnswer={() => {}}>
           The run reached 40 of 60 files. Keep going?
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="Keys follow the meaning, not the place // the same three options, Always first: 3 still answers Always, Y Allow once, N Deny">
+      <Specimen label="Keys follow the meaning, not the place · the same three options, Always first: 3 still answers Always, Y Allow once, N Deny">
         <AgentPrompt kind="permission" overline="Question" layout="inline" listen={false} autoFocus={false} options={[TASK_OPTIONS[2], TASK_OPTIONS[1], TASK_OPTIONS[0]]} onAnswer={() => {}}>
           Push the fix to snds/lockdown main?
         </AgentPrompt>
@@ -74,7 +74,7 @@ export default function AgentPromptView() {
       <Specimen label="What the call carries // its arguments between the question and the options, not capped; Synapse's marks 60, 30, 10 (Synapse 18)">
         <AgentPrompt
           kind="permission"
-          overline="Ask first // GitHub"
+          overline="Ask first · GitHub"
           expiresAt={expiresAt}
           safeAnswer="deny"
           announceAt={[60, 30, 10]}
@@ -94,14 +94,14 @@ export default function AgentPromptView() {
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="Permission // more wait after this one">
-        <AgentPrompt kind="permission" overline="Ask first // GitHub" more={1} listen={false} autoFocus={false} onAnswer={() => {}}>
+      <Specimen label="Permission · more wait after this one">
+        <AgentPrompt kind="permission" overline="Ask first · GitHub" more={1} listen={false} autoFocus={false} onAnswer={() => {}}>
           create_pull_request on GitHub, as sean-work, the identity your rules chose.
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="Countdown under a minute // NN S">
-        <AgentPrompt kind="permission" overline="Ask first // Figma" expiresAt={soon} safeAnswer="deny" onExpire={() => {}} listen={false} autoFocus={false} onAnswer={() => {}}>
+      <Specimen label="Countdown under a minute · NN S">
+        <AgentPrompt kind="permission" overline="Ask first · Figma" expiresAt={soon} safeAnswer="deny" onExpire={() => {}} listen={false} autoFocus={false} onAnswer={() => {}}>
           get_design_context on Figma, as sean, the identity your rules chose.
         </AgentPrompt>
       </Specimen>
@@ -123,7 +123,7 @@ export default function AgentPromptView() {
       <Specimen label="Choice // long options become numbered rows; the safe one is solid">
         <AgentPrompt
           kind="choice"
-          overline="Choose // SEA-48"
+          overline="Choose · SEA-48"
           listen={false}
           autoFocus={false}
           onAnswer={() => {}}
@@ -143,10 +143,10 @@ export default function AgentPromptView() {
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="Failed // the line says why, and it can be answered again">
+      <Specimen label="Failed · the line says why, and it can be answered again">
         <AgentPrompt
           kind="permission"
-          overline="Ask first // GitHub"
+          overline="Ask first · GitHub"
           error="That call is no longer waiting."
           listen={false}
           autoFocus={false}
@@ -156,7 +156,7 @@ export default function AgentPromptView() {
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="Answered // quiet: the raised surface, the answer marked">
+      <Specimen label="Answered · quiet: the raised surface, the answer marked">
         <AgentPrompt kind="permission" overline="Question" answer="deny" options={TASK_OPTIONS} onAnswer={() => {}}>
           Run pnpm install in the cloud sandbox for SEA-51?
         </AgentPrompt>

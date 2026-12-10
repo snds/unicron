@@ -40,7 +40,7 @@ export default function DiffBlockView() {
         <DiffBlock path="server/auth/login.ts" state="modified" additions={34} deletions={41} lines={LOGIN} />
       </Specimen>
 
-      <Specimen label="Wrap // Synapse H-09 at 360 wide: wrapped, then scrolling sideways">
+      <Specimen label="Wrap · Synapse H-09 at 360 wide: wrapped, then scrolling sideways">
         <div className="w-90">
           <DiffBlock path="harness/visual-qa/config.ts" state="modified" diff={CONFIG} defaultWrap />
         </div>
@@ -49,7 +49,7 @@ export default function DiffBlockView() {
         </div>
       </Specimen>
 
-      <Specimen label="File states // the four words">
+      <Specimen label="File states · the four words">
         <div className="flex flex-wrap gap-3">
           <Badge>Added</Badge>
           <Badge>Modified</Badge>

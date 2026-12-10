@@ -23,7 +23,7 @@ export default function FieldView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Field // beside a checkbox or a switch, the label is the choice">
+      <Specimen label="Field · beside a checkbox or a switch, the label is the choice">
         <Column>
           <FieldSet>
             <FieldLegend>Backups</FieldLegend>

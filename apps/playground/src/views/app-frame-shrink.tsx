@@ -25,9 +25,9 @@ import {
 import { FrameBox, Specimen } from "./_frame-boxes"
 
 const CHECKS = [
-  { id: "k14", index: "K-14", title: "A knowledge note links to a missing file", meta: "Knowledge // legion // 2 links", status: "Failing" },
-  { id: "s03", index: "S-03", title: "Two skills claim the same trigger", meta: "Skills // review, critique", status: "Failing" },
-  { id: "a07", index: "A-07", title: "An agent prompt has no owner", meta: "Agents // release", status: "Stale" },
+  { id: "k14", index: "K-14", title: "A knowledge note links to a missing file", meta: "Knowledge · legion · 2 links", status: "Failing" },
+  { id: "s03", index: "S-03", title: "Two skills claim the same trigger", meta: "Skills · review, critique", status: "Failing" },
+  { id: "a07", index: "A-07", title: "An agent prompt has no owner", meta: "Agents · release", status: "Stale" },
 ]
 
 function Screen({ open, onOpen }: { open: string | null; onOpen: (id: string | null) => void }) {
@@ -44,11 +44,11 @@ function Screen({ open, onOpen }: { open: string | null; onOpen: (id: string | n
         </NavSection>
       </AppFrameSidebar>
       <AppFrameStatusLine crumbs={[{ label: "Personal", href: "#personal" }, { label: "Checks" }]}>
-        <StatusItem text="Checked // 09:16" />
+        <StatusItem text="Checked · 09:16" />
       </AppFrameStatusLine>
       <AppFrameMain>
         <AppFrameList aria-label="Checks">
-          <AppFramePageHead overline="Checks // 03 failing" title="Checks" size="sm" />
+          <AppFramePageHead overline="Checks · 3 failing" title="Checks" size="sm" />
           <ul aria-label="Checks" className="flex flex-col">
             {CHECKS.map((c) => (
               <ListRow
@@ -97,7 +97,7 @@ function ShrinkBox({ width, label, knobs, start = "k14" }: { width: number; labe
 /** A screen with no list + detail (Synapse's overview): one column under the status line. */
 function Overview() {
   return (
-    <FrameBox width={1060} height={480} label="1060, one column // the sidebar is its rail here too">
+    <FrameBox width={1060} height={480} label="1060, one column · the sidebar is its rail here too">
       <AppFrameSidebar lockup={<AppLockup name="Synapse" />} action={{ label: "New skill", icon: "add" }}>
         <NavSection title="Workspace" count={5}>
           <NavItem label="Search" icon="search" mark={{ keys: "/" }} href="#search" />
@@ -108,11 +108,11 @@ function Overview() {
         </NavSection>
       </AppFrameSidebar>
       <AppFrameStatusLine crumbs={[{ label: "Personal", href: "#personal" }, { label: "Overview" }]}>
-        <StatusItem text="Checked // 09:16" />
+        <StatusItem text="Checked · 09:16" />
       </AppFrameStatusLine>
       <AppFrameMain>
         <AppFrameColumn aria-label="Overview">
-          <AppFramePageHead overline="Personal // 03 failing" title="Overview" size="sm" />
+          <AppFramePageHead overline="Personal · 3 failing" title="Overview" size="sm" />
           <Prose>
             <p>Three checks are failing. The newest is a knowledge note that links to a renamed file.</p>
           </Prose>
@@ -125,20 +125,20 @@ function Overview() {
 export default function AppFrameShrinkView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
-      <Specimen label="Room for both // the full sidebar, list 320 + 12, the rule, the detail">
-        <ShrinkBox width={1180} label="1180 // content 904: nothing to give up" />
+      <Specimen label="Room for both · the full sidebar, list 320 + 12, the rule, the detail">
+        <ShrinkBox width={1180} label="1180 · content 904: nothing to give up" />
       </Specimen>
-      <Specimen label="Step 1 // content under 824 with the full sidebar: the sidebar shows as its rail (expand opens it as a drawer)">
-        <ShrinkBox width={1050} label="1050 // content 774 with the sidebar, 930 with its rail" />
+      <Specimen label="Step 1 · content under 824 with the full sidebar: the sidebar shows as its rail (expand opens it as a drawer)">
+        <ShrinkBox width={1050} label="1050 · content 774 with the sidebar, 930 with its rail" />
       </Specimen>
-      <Specimen label="Step 2 // still too narrow with the rail: the detail is pushed over the list, its back in the status line">
+      <Specimen label="Step 2 · still too narrow with the rail: the detail is pushed over the list, its back in the status line">
         <ShrinkBox
           width={1050}
-          label="1050, the least detail at 640 // 930 < 320 + 24 + 640: pushed as at medium"
+          label="1050, the least detail at 640 · 930 < 320 + 24 + 640: pushed as at medium"
           knobs={{ "--c-app-frame-detail-min": "40rem" } as CSSProperties}
         />
       </Specimen>
-      <Specimen label="1024 to 1099 // the sidebar is its rail on every screen, so it does not change width from one section to the next">
+      <Specimen label="1024 to 1099 · the sidebar is its rail on every screen, so it does not change width from one section to the next">
         <Overview />
       </Specimen>
     </div>

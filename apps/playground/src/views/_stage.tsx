@@ -24,7 +24,7 @@ export function PageBehind({ app = "lockdown" }: { app?: "lockdown" | "vale" | "
       ["Stripe", "dashboard.stripe.com", "Login"],
       ["Synology", "quickconnect.to", "Login + code"],
       ["Tailscale", "login.tailscale.com", "Passkey"],
-      ["Ticketmaster", "ticketmaster.com", "Login // weak"],
+      ["Ticketmaster", "ticketmaster.com", "Login · weak"],
     ],
     vale: [
       ["Mira Chen", "Cabin for the 20th, confirmed", "09:14"],
@@ -53,7 +53,7 @@ export function PageBehind({ app = "lockdown" }: { app?: "lockdown" | "vale" | "
   }[app]
   return (
     <div aria-hidden className="flex flex-col px-4 pt-4 sm:px-6">
-      <p className="type-overline">{app === "vale" ? "Inbox // 012 unread" : app === "lockdown" ? "Items // all" : app === "warpcore" ? "Tasks // 06" : "Checks // 06"}</p>
+      <p className="type-overline">{app === "vale" ? "Inbox · 12 unread" : app === "lockdown" ? "Items · all" : app === "warpcore" ? "Tasks · 6" : "Checks · 6"}</p>
       <p className="type-display-compact pb-4">{app === "vale" ? "Today" : app === "lockdown" ? "Items" : app === "warpcore" ? "Tasks" : "Checks"}</p>
       {rows.map(([title, meta, status]) => (
         <div key={title} className="rule-t flex items-baseline justify-between gap-4 py-4">

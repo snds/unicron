@@ -261,7 +261,7 @@ test.describe("toasts on a desktop (C6)", () => {
   test("stay at the bottom left of the content", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await open(page, "app-frame-toasts", "vale")
-    const frame = contained(page, "Vale // beside")
+    const frame = contained(page, "Vale · beside")
     const toast = frame.locator("[data-sonner-toast]")
     await expect(toast).toBeVisible()
     const main = (await frame.locator('[data-slot="app-frame-main"]').boundingBox())!
@@ -280,7 +280,7 @@ test.describe("list + detail shrink order (C8)", () => {
     await expect(room).not.toHaveAttribute("data-shrink")
     await expect(room.locator('nav[data-slot="app-frame-sidebar"]')).toHaveAttribute("data-state", "expanded")
 
-    const rail = contained(page, "1050 // content")
+    const rail = contained(page, "1050 · content")
     await expect(rail).toHaveAttribute("data-shrink", "rail")
     const sidebar = rail.locator('nav[data-slot="app-frame-sidebar"]')
     await expect(sidebar).toHaveAttribute("data-state", "rail")
@@ -719,8 +719,9 @@ test.describe("the desktop demos against their Figma frames (1440 wide)", () => 
     expect(tabs[1].left - tabs[0].right).toBeCloseTo(28, 1)
     expect(tabs[2].left - tabs[1].right).toBeCloseTo(28, 1)
     // CHAT and DOCS are 70 wide in the frames; TASKS carries a count and is wider.
-    // 2.0 type draws the index in the sans, not mono: about 74 wide (73 and 76 here), held within 4.
-    for (const tab of tabs.slice(0, 2)) expect(Math.abs(tab.width - 74)).toBeLessThanOrEqual(4)
+    // 2.0 type draws the index in the sans, not mono. 2.26 writes it unpadded ("1", not "01"):
+    // about 66 wide here, held within 4.
+    for (const tab of tabs.slice(0, 2)) expect(Math.abs(tab.width - 66)).toBeLessThanOrEqual(4)
     const list = page.locator('[data-slot="app-frame-list"]')
     const head = await box(list.locator('[data-slot="page-head"]'))
     const chips = await box(list.locator('[data-slot="filter-chip-group"]'))

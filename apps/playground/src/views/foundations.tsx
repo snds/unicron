@@ -157,7 +157,7 @@ const COLOR_GROUPS: { title: string; roles: [role: string, paint: string][] }[] 
     ],
   },
   {
-    title: "Small text // Lc 75 and 4.5:1, under 16px",
+    title: "Small text · Lc 75 and 4.5:1, under 16px",
     roles: [
       ["small-label", "bg-small-label"],
       ["small-primary", "bg-small-primary"],
@@ -166,7 +166,7 @@ const COLOR_GROUPS: { title: string; roles: [role: string, paint: string][] }[] 
     ],
   },
   {
-    title: "Primary // the app's identity",
+    title: "Primary · the app's identity",
     roles: [
       ["primary-fill", "bg-primary-fill"],
       ["primary-on-fill", "bg-primary-on-fill"],
@@ -177,11 +177,11 @@ const COLOR_GROUPS: { title: string; roles: [role: string, paint: string][] }[] 
     ],
   },
   {
-    title: "Secondary // live activity and agents",
+    title: "Secondary · live activity and agents",
     roles: [["secondary-live", "bg-secondary-live"]],
   },
   {
-    title: "Needs you // the same in every app",
+    title: "Needs you · the same in every app",
     roles: [
       ["needs-you-fill", "bg-needs-you-fill"],
       ["needs-you-on-fill", "bg-needs-you-on-fill"],
@@ -226,7 +226,7 @@ const COLOR_GROUPS: { title: string; roles: [role: string, paint: string][] }[] 
     ],
   },
   {
-    title: "Aliases // the shadcn names, kept",
+    title: "Aliases · the shadcn names, kept",
     roles: [
       ["background", "bg-background"],
       ["foreground", "bg-foreground"],
@@ -311,16 +311,16 @@ const TYPE_ROLES: { role: string; paint: string; sample: string | ((app: string)
   { role: "ui-emphasis", paint: "type-ui-emphasis", sample: "Mira Chen" },
   { role: "label", paint: "type-label", sample: "Username" },
   { role: "caption", paint: "type-caption", sample: "Also locks when the screen sleeps." },
-  { role: "overline", paint: "type-overline", sample: "Inbox // 012 unread" },
-  { role: "folio", paint: "type-folio", sample: "012" },
-  { role: "meta", paint: "type-meta", sample: "PDF // Pine Hollow booking.pdf // 84 KB" },
-  { role: "mono-row", paint: "type-mono-row", sample: "mira.chen // fastmail.com" },
+  { role: "overline", paint: "type-overline", sample: "Inbox · 12 unread" },
+  { role: "folio", paint: "type-folio", sample: "12" },
+  { role: "meta", paint: "type-meta", sample: "PDF · Pine Hollow booking.pdf · 84 KB" },
+  { role: "mono-row", paint: "type-mono-row", sample: "mira.chen · fastmail.com" },
   { role: "code-inline", paint: "type-code-inline", sample: "mira.chen@fastmail.com" },
   { role: "code-display", paint: "type-code-display", sample: "R7K2N" },
   { role: "number-hero", paint: "type-number-hero", sample: "94" },
   { role: "number-metric", paint: "type-number-metric", sample: "218" },
   { role: "number-index", paint: "type-number-index", sample: "S" },
-  { role: "number-count", paint: "type-number-count", sample: "04" },
+  { role: "number-count", paint: "type-number-count", sample: "4" },
   { role: "control", paint: "type-control", sample: "Run tests" },
   { role: "control-strong", paint: "type-control-strong", sample: "Approve" },
   { role: "crumb", paint: "type-crumb", sample: "Settings" },
@@ -394,7 +394,7 @@ function Type({ app }: { app: string }) {
       {TYPE_ROLES.map(({ role, paint, sample }) => (
         <Specimen key={role} role={role} paint={paint} sample={typeof sample === "string" ? sample : sample(app)} />
       ))}
-      <h3 className="type-overline mt-10 mb-3">Kept names // deprecated</h3>
+      <h3 className="type-overline mt-10 mb-3">Kept names · deprecated</h3>
       {KEPT_NAMES.map(({ name, paint, role, sample }) => (
         <Specimen key={name} role={role} alias={name} paint={paint} sample={sample} />
       ))}
@@ -421,7 +421,7 @@ function SpacingStep({ value }: { value: number }) {
         <div ref={ref} className="bg-text-body h-2 shrink-0" style={{ width: `calc(var(--spacing) * ${value / 4})` }} />
         <p className="type-meta">
           {value / 4}
-          {HALF_STEPS.has(value) ? " // inside a component only" : ""}
+          {HALF_STEPS.has(value) ? " · inside a component only" : ""}
         </p>
       </div>
     </div>
@@ -477,7 +477,7 @@ const RADIUS_SCALE: [name: string, paint: string][] = [
 function Shape() {
   return (
     <>
-      <Block id="radius" overline="Radius // 07" title="Radius">
+      <Block id="radius" overline="Radius · 7" title="Radius">
         <div className="mb-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
           <Measured name="radius/none" paint="bg-surface-raised rule-box size-12 rounded-none" read={(style) => radius(style.borderTopLeftRadius)} />
           <Measured name="radius/xs" paint="bg-surface-raised rule-box size-12 rounded-(--radius-xs)" note="badges, kbd" read={(style) => radius(style.borderTopLeftRadius)} />
@@ -493,7 +493,7 @@ function Shape() {
           <Measured
             name="radius/round"
             paint="bg-surface-raised rule-box size-12 rounded-full"
-            note="rounded-full // pills, chips, dots"
+            note="rounded-full · pills, chips, dots"
             read={(style) => radius(style.borderTopLeftRadius)}
           />
         </div>
@@ -506,7 +506,7 @@ function Shape() {
         </Group>
       </Block>
 
-      <Block id="stroke" overline="Stroke // 02" title="Strokes">
+      <Block id="stroke" overline="Stroke · 2" title="Strokes">
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
           <Measured name="stroke-rule" paint="bg-text-body h-(--stroke-rule) w-full" note="rules and borders" read={(style) => px(style.height)} />
           <Measured
@@ -518,7 +518,7 @@ function Shape() {
         </div>
       </Block>
 
-      <Block id="size" overline="Size // 02" title="Sizes">
+      <Block id="size" overline="Size · 2" title="Sizes">
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
           <Measured name="size/control" paint="bg-surface-raised rule-box size-control" note="h-control, size-control" read={(style) => px(style.height)} />
           <Measured
@@ -546,12 +546,12 @@ const RULES: { name: string; paint: string; on?: boolean }[] = [
   { name: "rule-t rule-b", paint: "rule-t rule-b" },
   { name: "rule-box", paint: "rule-box" },
   { name: "rule-box-emphasis", paint: "rule-box-emphasis" },
-  { name: "rule-box-emphasis // --rule-color", paint: "rule-box-emphasis [--rule-color:var(--line-invalid)]" },
+  { name: "rule-box-emphasis · --rule-color", paint: "rule-box-emphasis [--rule-color:var(--line-invalid)]" },
   { name: "edge-l", paint: "edge-l bg-primary-soft" },
   { name: "rule-b edge-l", paint: "rule-b edge-l bg-primary-soft" },
-  { name: "rule-b // + a ring on a state", paint: "rule-b data-[state=on]:ring-1 data-[state=on]:ring-primary-fill", on: true },
-  { name: "rule-box // + an invalid edge", paint: "rule-box data-[state=on]:inset-ring-2 data-[state=on]:inset-ring-line-invalid", on: true },
-  { name: "edge-l // + a ring under the pointer", paint: "edge-l bg-primary-soft hover:ring-1 hover:ring-primary-fill" },
+  { name: "rule-b · + a ring on a state", paint: "rule-b data-[state=on]:ring-1 data-[state=on]:ring-primary-fill", on: true },
+  { name: "rule-box · + an invalid edge", paint: "rule-box data-[state=on]:inset-ring-2 data-[state=on]:inset-ring-line-invalid", on: true },
+  { name: "edge-l · + a ring under the pointer", paint: "edge-l bg-primary-soft hover:ring-1 hover:ring-primary-fill" },
 ]
 
 /** A line of text that hugs its height, with and without a rule: the two heights must match. */
@@ -597,7 +597,7 @@ function Scrim({ name, paint, use }: { name: string; paint: string; use: string 
     <figure data-scrim={name} className="min-w-0">
       <div className="bg-surface-ground rule-box relative">
         <div className="px-4 py-3">
-          <p className="type-overline">Inbox // 012 unread</p>
+          <p className="type-overline">Inbox · 12 unread</p>
           <p className="type-subtitle">Cabin for the 20th, confirmed</p>
           <p className="type-caption text-text-label">Booked the two-bedroom. Check-in is after 3.</p>
         </div>
@@ -633,7 +633,7 @@ function Layers() {
         </div>
       </Block>
 
-      <Block id="focus" overline="Focus // keyboard only" title="Focus and touch">
+      <Block id="focus" overline="Focus · keyboard only" title="Focus and touch">
         <div className="flex flex-wrap items-start gap-x-8 gap-y-6">
           <figure>
             <div className="flex h-16 items-center px-4">
@@ -670,7 +670,7 @@ export default function FoundationsView() {
     <Reading.Provider value={tick}>
       <div data-slot="foundations" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <header className="pt-10">
-          <p className="type-overline">Unicron // {app}</p>
+          <p className="type-overline">Unicron · {app}</p>
           <h1 className="type-display-compact md:type-display mt-1">Foundations</h1>
         </header>
         <Colors />

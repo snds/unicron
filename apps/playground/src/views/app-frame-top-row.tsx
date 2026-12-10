@@ -14,7 +14,7 @@ import {
 
 import { FrameBox, Specimen } from "./_frame-boxes"
 
-function Head({ title = "Today", overline = "Inbox // 012 unread", meta, switcher }: { title?: string; overline?: string; meta?: string; switcher?: boolean }) {
+function Head({ title = "Today", overline = "Inbox · 12 unread", meta, switcher }: { title?: string; overline?: string; meta?: string; switcher?: boolean }) {
   return (
     <AppFrameMain>
       <AppFrameList aria-label={title}>
@@ -27,13 +27,13 @@ function Head({ title = "Today", overline = "Inbox // 012 unread", meta, switche
 export default function AppFrameTopRowView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="At rest // the lockup, one float button, 16 from the edges, 48 high">
+      <Specimen label="At rest · the lockup, one float button, 16 from the edges, 48 high">
         <div className="flex flex-wrap gap-6">
-          <FrameBox width={390} height={240} layout="phone" label="Vale // lockup and profile">
+          <FrameBox width={390} height={240} layout="phone" label="Vale · lockup and profile">
             <AppFrameTopRow lockup={<AppLockup name="Vale" />} actions={<FloatButton label="Settings" icon="user--avatar" size="l" />} />
             <Head meta="THU 11.12" />
           </FrameBox>
-          <FrameBox width={390} height={240} layout="phone" label="Warpcore // two float buttons">
+          <FrameBox width={390} height={240} layout="phone" label="Warpcore · two float buttons">
             <AppFrameTopRow
               lockup={<AppLockup name="Warpcore" />}
               actions={
@@ -43,40 +43,40 @@ export default function AppFrameTopRowView() {
                 </>
               }
             />
-            <Head title="Tasks" overline="Tasks // 03 running // 01 waiting on you" />
+            <Head title="Tasks" overline="Tasks · 3 running · 1 waiting on you" />
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="Scrolled // the wordmark hides, the small centred title shows, a hairline under the row">
+      <Specimen label="Scrolled · the wordmark hides, the small centred title shows, a hairline under the row">
         <div className="flex flex-wrap gap-6">
-          <FrameBox width={390} height={160} layout="phone" minimized label="Vale // Inbox">
+          <FrameBox width={390} height={160} layout="phone" minimized label="Vale · Inbox">
             <AppFrameTopRow lockup={<AppLockup name="Vale" />} title="Inbox" actions={<FloatButton label="Settings" icon="user--avatar" size="l" />} />
             <Head />
           </FrameBox>
-          <FrameBox width={390} height={160} layout="phone" minimized label="Synapse // the small title is the switcher">
+          <FrameBox width={390} height={160} layout="phone" minimized label="Synapse · the small title is the switcher">
             <AppFrameTopRow lockup={<AppLockup name="Synapse" />} actions={<FloatButton label="Settings" icon="user--avatar" size="l" />} />
-            <Head title="Overview" overline="Personal // Workspace health" switcher />
+            <Head title="Overview" overline="Personal · Workspace health" switcher />
           </FrameBox>
         </div>
       </Specimen>
       <Specimen label="A pushed screen // TopBar in the row; the head's title arrives once it has scrolled away">
         <div className="flex flex-wrap gap-6">
-          <FrameBox width={390} height={240} layout="phone" label="Lockdown // Steam, at rest">
+          <FrameBox width={390} height={240} layout="phone" label="Lockdown · Steam, at rest">
             <AppFrameTopRow>
               <TopBar onBack={() => {}} actions={<FloatButton label="Edit" icon="edit" size="l" />} />
             </AppFrameTopRow>
-            <Head title="Steam" overline="Login // Passkey + Code" />
+            <Head title="Steam" overline="Login · Passkey + Code" />
           </FrameBox>
-          <FrameBox width={390} height={160} layout="phone" minimized label="Lockdown // Steam, scrolled">
+          <FrameBox width={390} height={160} layout="phone" minimized label="Lockdown · Steam, scrolled">
             <AppFrameTopRow>
               <TopBar onBack={() => {}} actions={<FloatButton label="Edit" icon="edit" size="l" />} />
             </AppFrameTopRow>
-            <Head title="Steam" overline="Login // Passkey + Code" />
+            <Head title="Steam" overline="Login · Passkey + Code" />
           </FrameBox>
         </div>
       </Specimen>
       <Specimen label="Short screen // no top row: its buttons lead the trailing column; the head is its small title">
-        <FrameBox width={844} height={390} layout="rail" label="Vale // 844 × 390">
+        <FrameBox width={844} height={390} layout="rail" label="Vale · 844 × 390">
           <AppFrameTopRow lockup={<AppLockup name="Vale" />} actions={<FloatButton label="Settings" icon="user--avatar" size="l" />} />
           <Head />
         </FrameBox>

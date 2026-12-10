@@ -12,19 +12,19 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const ARTIFACTS = [
-  { id: "diff", icon: "code", title: "OPAQUE migration diff", meta: "Diff // 6 files // +212 −48 // v2" },
-  { id: "flow", icon: "flow", title: "Login flow", meta: "Diagram // 2 messages // v1" },
-  { id: "doc", icon: "document", title: "auth.md draft", meta: "Doc // edited 14:04" },
-  { id: "report", icon: "checkmark", title: "Test report", meta: "Report // 128 of 128 pass // 13:58" },
+  { id: "diff", icon: "code", title: "OPAQUE migration diff", meta: "Diff · 6 files · +212 −48 · v2" },
+  { id: "flow", icon: "flow", title: "Login flow", meta: "Diagram · 2 messages · v1" },
+  { id: "doc", icon: "document", title: "auth.md draft", meta: "Doc · edited 14:04" },
+  { id: "report", icon: "checkmark", title: "Test report", meta: "Report · 128 of 128 pass · 13:58" },
 ] as const
 
 export default function ArtifactCardView() {
   const [open, setOpen] = useState<string>("flow")
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Default // Figma 44:85 at its drawn 420">
+      <Specimen label="Default · Figma 44:85 at its drawn 420">
         <div className="w-full max-w-105">
-          <ArtifactCard title="OPAQUE migration diff" meta="Diff // 6 files // v2" />
+          <ArtifactCard title="OPAQUE migration diff" meta="Diff · 6 files · v2" />
         </div>
       </Specimen>
 
@@ -34,26 +34,26 @@ export default function ArtifactCardView() {
         ))}
       </Specimen>
 
-      <Specimen label="Open // the one beside the chat: soft fill, 2px edge (press another to move it)">
+      <Specimen label="Open · the one beside the chat: soft fill, 2px edge (press another to move it)">
         {ARTIFACTS.map((a) => (
           <ArtifactCard key={a.id} icon={a.icon} title={a.title} meta={a.meta} selected={open === a.id} onClick={() => setOpen(a.id)} />
         ))}
       </Specimen>
 
-      <Specimen label="Writing // a reply is still writing the block: the meta in the live tone after a StatusOrb (Warpcore NA3, U-10)">
-        <ArtifactCard icon="code" title="Page" meta="HTML // writing" state="writing" />
-        <ArtifactCard icon="code" title="Sign-in page" meta="HTML // writing" state="writing" selected />
-        <ArtifactCard icon="code" title="Sign-in page" meta="HTML // 124 lines" />
+      <Specimen label="Writing · a reply is still writing the block: the meta in the live tone after a StatusOrb (Warpcore NA3, U-10)">
+        <ArtifactCard icon="code" title="Page" meta="HTML · writing" state="writing" />
+        <ArtifactCard icon="code" title="Sign-in page" meta="HTML · writing" state="writing" selected />
+        <ArtifactCard icon="code" title="Sign-in page" meta="HTML · 124 lines" />
       </Specimen>
 
       <Specimen label="As a link, and off">
-        <ArtifactCard href="?view=artifact-card" icon="document" title="auth.md draft" meta="Doc // edited 14:04" />
-        <ArtifactCard disabled icon="code" title="OPAQUE migration diff" meta="Diff // 6 files // v2" />
+        <ArtifactCard href="?view=artifact-card" icon="document" title="auth.md draft" meta="Doc · edited 14:04" />
+        <ArtifactCard disabled icon="code" title="OPAQUE migration diff" meta="Diff · 6 files · v2" />
       </Specimen>
 
-      <Specimen label="A long title // cut to one line">
+      <Specimen label="A long title · cut to one line">
         <div className="w-full max-w-90">
-          <ArtifactCard title="Nightly dependency audit for every package in the monorepo" meta="Report // 03:12 // cap hit" />
+          <ArtifactCard title="Nightly dependency audit for every package in the monorepo" meta="Report · 03:12 · cap hit" />
         </div>
       </Specimen>
     </div>

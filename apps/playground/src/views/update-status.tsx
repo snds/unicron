@@ -31,11 +31,11 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function UpdateStatusView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="This app // up to date, and the automatic check">
+      <Specimen label="This app · up to date, and the automatic check">
         <UpdateStatusRow status={{ ...base, state: "up_to_date" }} appName="Lockdown" onCheck={noop} onRestart={noop} onReload={noop} />
         <AutoCheckSwitch status={base} onCheckedChange={noop} />
       </Specimen>
-      <Specimen label="States // downloading, ready, available by hand, failed, off">
+      <Specimen label="States · downloading, ready, available by hand, failed, off">
         <UpdateStatusRow status={{ ...base, state: "downloading", offered: "0.1.0-main.20261112081500", percent: 42 }} appName="Lockdown" onCheck={noop} onRestart={noop} onReload={noop} />
         <UpdateStatusRow
           status={{ ...base, state: "ready", offered: "0.1.0-main.20261112081500" }}
@@ -55,7 +55,7 @@ export default function UpdateStatusView() {
         <UpdateStatusRow status={{ ...base, state: "failed", error: "The update server didn't answer." }} appName="Lockdown" onCheck={noop} onRestart={noop} onReload={noop} />
         <UpdateStatusRow status={{ ...base, channel: "local", enabled: false, off: "Updates are off in a build made on this Mac." }} appName="Synapse" onCheck={noop} onRestart={noop} onReload={noop} />
       </Specimen>
-      <Specimen label="Server // the same row for a server, in its own words">
+      <Specimen label="Server · the same row for a server, in its own words">
         <UpdateStatusRow
           status={{ ...base, channel: "stable", version: "2.3.1", state: "up_to_date" }}
           appName="Lockdown server"

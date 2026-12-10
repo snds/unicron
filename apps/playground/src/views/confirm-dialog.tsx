@@ -9,13 +9,13 @@ export default function ConfirmDialogView() {
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
       <div className="flex flex-wrap gap-6">
-        <Stage label="Destructive // question 480 (Lockdown X5)" width={960} height={480} app="lockdown">
+        <Stage label="Destructive · question 480 (Lockdown X5)" width={960} height={480} app="lockdown">
           {(container) => (
             <ConfirmDialog
               open
               presentation="desktop"
               container={container}
-              overline="Steam // personal vault"
+              overline="Steam · personal vault"
               title="Delete Steam for good?"
               description="It can't be brought back from Recently deleted."
               confirmLabel="Delete"
@@ -42,13 +42,13 @@ export default function ConfirmDialogView() {
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <Stage label="Default // a choice worth a second look, with one more control (Lockdown LA3)" width={960} height={520} app="lockdown">
+        <Stage label="Default · a choice worth a second look, with one more control (Lockdown LA3)" width={960} height={520} app="lockdown">
           {(container) => (
             <ConfirmDialog
               open
               presentation="desktop"
               container={container}
-              overline="Settings // backups"
+              overline="Settings · backups"
               title="Turn off backups?"
               description="Lockdown stops saving a copy of your vault to the server."
               confirmLabel="Turn off"
@@ -61,13 +61,13 @@ export default function ConfirmDialogView() {
             </ConfirmDialog>
           )}
         </Stage>
-        <Stage label="A failed yes // the server's words in one critical line" width={960} height={520} app="warpcore">
+        <Stage label="A failed yes · the server's words in one critical line" width={960} height={520} app="warpcore">
           {(container) => (
             <ConfirmDialog
               open
               presentation="desktop"
               container={container}
-              overline="Providers // OpenRouter"
+              overline="Providers · OpenRouter"
               title="Remove OpenRouter?"
               description="Chats that use its models switch to the default model."
               confirmLabel="Remove"
@@ -80,16 +80,16 @@ export default function ConfirmDialogView() {
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <Stage label="RadioRows // which events of a series (Vale NA4, X6)" width={960} height={600} app="vale">
+        <Stage label="RadioRows · which events of a series (Vale NA4, X6)" width={960} height={600} app="vale">
           {(container) => <SeriesDelete container={container} />}
         </Stage>
-        <Stage label="Consequences // an icon and one sentence each (Vale NA4, T5)" width={960} height={600} app="vale">
+        <Stage label="Consequences · an icon and one sentence each (Vale NA4, T5)" width={960} height={600} app="vale">
           {(container) => (
             <ConfirmDialog
               open
               presentation="desktop"
               container={container}
-              overline="Settings // notes"
+              overline="Settings · notes"
               title="Turn on end-to-end encryption?"
               description="Only your devices will be able to read your notes. The relay keeps them, but can't open them."
               confirmLabel="Turn on"
@@ -106,14 +106,14 @@ export default function ConfirmDialogView() {
       </div>
 
       <div className="flex flex-wrap gap-6">
-        <Stage label="Arming Text Field // off, with its reason, until the word matches (Lockdown LA3, T10)" width={960} height={600} app="lockdown">
+        <Stage label="Arming Text Field · off, with its reason, until the word matches (Lockdown LA3, T10)" width={960} height={600} app="lockdown">
           {(container) => <DeveloperReset container={container} typed="" />}
         </Stage>
-        <Stage label="Arming Text Field // armed: reset typed" width={960} height={600} app="lockdown">
+        <Stage label="Arming Text Field · armed: reset typed" width={960} height={600} app="lockdown">
           {(container) => <DeveloperReset container={container} typed="reset" />}
         </Stage>
       </div>
-      <Stage label="Phone // the arming field in a sheet" width={390} height={844} app="lockdown">
+      <Stage label="Phone · the arming field in a sheet" width={390} height={844} app="lockdown">
         {(container) => <DeveloperReset container={container} typed="res" presentation="sheet" />}
       </Stage>
     </div>
@@ -128,7 +128,7 @@ function SeriesDelete({ container }: { container: HTMLElement }) {
       open
       presentation="desktop"
       container={container}
-      overline="Calendar // personal"
+      overline="Calendar · personal"
       title="Delete Standup?"
       description="It repeats every weekday."
       confirmLabel="Delete"
@@ -153,7 +153,7 @@ function DeveloperReset({ container, typed: initial, presentation = "desktop" }:
       open
       presentation={presentation}
       container={container}
-      overline="Developer tools // this Mac"
+      overline="Developer tools · this Mac"
       title="Reset Lockdown on this computer?"
       description="Erases the vault cache, the device key and every setting on this Mac. Your vaults on the server stay."
       confirmLabel="Erase and restart"

@@ -21,13 +21,13 @@ const VCARD = ["BEGIN:VCARD", "VERSION:3.0", "N:Chen;Mira;;;", "FN:Mira Chen", "
 export default function QrCodeView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Wi-Fi guest card // 240, the default size">
+      <Specimen label="Wi-Fi guest card · 240, the default size">
         <div className="flex flex-col gap-3">
           <QrCode value="WIFI:T:WPA;S:PineHollow-Guest;P:cedar-lantern-42;;" label="QR code to join PineHollow-Guest" />
           <p className="type-caption text-text-secondary">Scan with a phone camera to join.</p>
         </div>
       </Specimen>
-      <Specimen label="A contact, and a device code at 160 // drawn from the host's own grid too">
+      <Specimen label="A contact, and a device code at 160 · drawn from the host's own grid too">
         <QrCode value={VCARD} label="QR code to add Mira Chen" size={160} />
         <QrCode
           label="QR code to add this device"

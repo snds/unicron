@@ -6,7 +6,7 @@ import { Column, Page, Specimen } from "./_primitives"
 export default function InputView() {
   return (
     <Page>
-      <Specimen label="Input // rest, invalid, disabled, read-only">
+      <Specimen label="Input · rest, invalid, disabled, read-only">
         <Column>
           <div className="flex flex-col gap-1">
             <Label htmlFor="view-input-email">Email</Label>
@@ -29,7 +29,7 @@ export default function InputView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Textarea // starts at its rows">
+      <Specimen label="Textarea · starts at its rows">
         <Column wide>
           <div className="flex flex-col gap-1">
             <Label htmlFor="view-textarea">The fix as you'd have it</Label>
@@ -38,7 +38,7 @@ export default function InputView() {
         </Column>
       </Specimen>
 
-      <Specimen label="InputGroup // add-ons inside the box, 8px apart">
+      <Specimen label="InputGroup · add-ons inside the box, 8px apart">
         <Column>
           <InputGroup>
             <InputGroupAddon>

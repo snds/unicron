@@ -26,19 +26,19 @@ export default function AppLockupView() {
   const app = APP[theme]
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Lockup // mark 32 and wordmark, 10 apart, 48 high">
+      <Specimen label="Lockup · mark 32 and wordmark, 10 apart, 48 high">
         <AppLockup name={app.name} />
       </Specimen>
 
-      <Specimen label="Show name // off: the mark stays, the name is still its name">
+      <Specimen label="Show name · off: the mark stays, the name is still its name">
         <AppLockup name={app.name} showName={false} />
       </Specimen>
 
-      <Specimen label="As the way home // a link">
+      <Specimen label="As the way home · a link">
         <AppLockup name={app.name} render={<a href="#home" />} />
       </Specimen>
 
-      <Specimen label="Phone top row // at rest, then scrolled">
+      <Specimen label="Phone top row · at rest, then scrolled">
         <div className="flex w-full max-w-sm flex-col gap-4">
           <div className="flex items-center justify-between">
             <AppLockup name={app.name} />

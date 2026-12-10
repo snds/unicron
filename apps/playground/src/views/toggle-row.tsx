@@ -20,14 +20,14 @@ export default function ToggleRowView() {
         <ToggleRow inset rule="bottom" label="Lock after 5 minutes" defaultChecked />
       </Specimen>
 
-      <Specimen label="In a settings list // rule on top, as the other rows" width="max-w-[534px]">
+      <Specimen label="In a settings list · rule on top, as the other rows" width="max-w-[534px]">
         <ToggleRow label="Summaries" description="Short summary above long messages." defaultChecked />
         <ToggleRow label="Undo send" description="10 seconds to take a message back." defaultChecked />
         <ToggleRow label="Week numbers" description="Shows ISO week in the day header." />
         <ToggleRow label="Follow system" description="Switches to Stone in daylight." defaultChecked rule="both" />
       </Specimen>
 
-      <Specimen label="Disabled // and disabled with a reason, still focusable" width="max-w-[534px]">
+      <Specimen label="Disabled · and disabled with a reason, still focusable" width="max-w-[534px]">
         <ToggleRow label="Lockdown as passkey provider" description="Apps and sites save passkeys here." defaultChecked disabled />
         <ToggleRow
           label="Quick unlock"

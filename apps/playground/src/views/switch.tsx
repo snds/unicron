@@ -15,21 +15,21 @@ export default function SwitchView() {
   const [lock, setLock] = useState(true)
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="State // on, off">
+      <Specimen label="State · on, off">
         <Switch aria-label="Lock after 5 minutes" defaultChecked />
         <Switch aria-label="Lock after 5 minutes" />
       </Specimen>
 
-      <Specimen label="State // disabled on, disabled off">
+      <Specimen label="State · disabled on, disabled off">
         <Switch aria-label="Lock after 5 minutes" defaultChecked disabled />
         <Switch aria-label="Lock after 5 minutes" disabled />
       </Specimen>
 
-      <Specimen label="State // invalid">
+      <Specimen label="State · invalid">
         <Switch aria-label="Accept the terms" aria-invalid />
       </Specimen>
 
-      <Specimen label="With a label // the label turns it too">
+      <Specimen label="With a label · the label turns it too">
         <div className="flex w-full max-w-sm items-center justify-between gap-4 py-3">
           <div className="flex min-w-0 flex-col">
             <Label htmlFor="view-switch-lock">Lock after 5 minutes</Label>

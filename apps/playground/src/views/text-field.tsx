@@ -9,7 +9,7 @@ export default function TextFieldView() {
   const [shown, setShown] = useState(false)
   return (
     <Page>
-      <Specimen label="State // default, focus, error (Figma 32:48)">
+      <Specimen label="State · default, focus, error (Figma 32:48)">
         <Column>
           <TextField label="Email" defaultValue="mira.chen@fastmail.com" helper="Used for replies from this account." />
         </Column>
@@ -21,7 +21,7 @@ export default function TextFieldView() {
         </Column>
       </Specimen>
 
-      <Specimen label="State // placeholder, error with its own words, read-only">
+      <Specimen label="State · placeholder, error with its own words, read-only">
         <Column>
           <TextField label="Display name" placeholder="Mira Chen" helper="Shown on mail you send." />
         </Column>
@@ -33,7 +33,7 @@ export default function TextFieldView() {
         </Column>
       </Specimen>
 
-      <Specimen label="State // disabled, disabled with a reason (stays in the tab order)">
+      <Specimen label="State · disabled, disabled with a reason (stays in the tab order)">
         <Column>
           <TextField label="Relay" defaultValue="relay.vale.dev" disabled />
         </Column>
@@ -42,7 +42,7 @@ export default function TextFieldView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Slots // leading icon, trailing button">
+      <Specimen label="Slots · leading icon, trailing button">
         <Column>
           <TextField
             label="Fastmail password"
@@ -62,7 +62,7 @@ export default function TextFieldView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Number // steppers, 8 to 128 (Lockdown's generator)">
+      <Specimen label="Number · steppers, 8 to 128 (Lockdown's generator)">
         <Column>
           <TextField type="number" label="Length" min={8} max={128} value={length} onValueChange={setLength} helper="8 to 128 characters." />
         </Column>
@@ -71,7 +71,7 @@ export default function TextFieldView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Multiline // a message field starts at 6 lines and grows with its text">
+      <Specimen label="Multiline · a message field starts at 6 lines and grows with its text">
         <Column wide>
           <TextField
             multiline

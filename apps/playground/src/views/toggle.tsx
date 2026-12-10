@@ -26,7 +26,7 @@ export default function ToggleView() {
         <Toggle disabled>Unlinked notes</Toggle>
       </Specimen>
 
-      <Specimen label="Toggle // outline">
+      <Specimen label="Toggle · outline">
         <Toggle variant="outline" aria-label="Filter">
           <Icon name="filter" />
         </Toggle>
@@ -35,7 +35,7 @@ export default function ToggleView() {
         </Toggle>
       </Specimen>
 
-      <Specimen label="ToggleGroup // apart (2px), joined outline (one edge between)">
+      <Specimen label="ToggleGroup · apart (2px), joined outline (one edge between)">
         <ToggleGroup defaultValue={["pen"]} aria-label="Sketch tools">
           <ToggleGroupItem value="pen">Pen</ToggleGroupItem>
           <ToggleGroupItem value="marker">Marker</ToggleGroupItem>

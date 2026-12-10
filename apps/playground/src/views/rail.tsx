@@ -22,19 +22,19 @@ export default function RailView() {
   const [open, setOpen] = useState<string>("artifacts")
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Figma // default, active, live (Figma: Alert)">
+      <Specimen label="Figma · default, active, live (Figma: Alert)">
         <RailItem label="Tasks" icon="task" count={3} />
         <RailItem label="Tasks" icon="task" count={3} state="active" />
         <RailItem label="Tasks" icon="task" count={3} state="live" />
         <RailItem label="Files" icon="document" />
       </Specimen>
 
-      <Specimen label="Marks // a needs-you count, an update square">
+      <Specimen label="Marks · a needs-you count, an update square">
         <RailItem label="Tasks" icon="task" mark={{ count: 1, tone: "needs-you" }} />
         <RailItem label="Settings" icon="settings" mark={{ square: true, label: "Update ready" }} />
       </Specimen>
 
-      <Specimen label="Warpcore context panel, collapsed // a toolbar: one tab stop, arrows move">
+      <Specimen label="Warpcore context panel, collapsed · a toolbar: one tab stop, arrows move">
         <div className="flex flex-col items-center gap-4">
           <FloatButton label="Open the context panel" icon="open-panel--right" />
           <Rail aria-label="Context panel">

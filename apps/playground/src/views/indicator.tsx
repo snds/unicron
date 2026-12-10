@@ -28,20 +28,20 @@ function Marks() {
 export default function IndicatorView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Marks // unread dot, attention dot, then counts on the ground">
+      <Specimen label="Marks · unread dot, attention dot, then counts on the ground">
         <Marks />
       </Specimen>
-      <Specimen label="Marks // on a raised panel">
+      <Specimen label="Marks · on a raised panel">
         <div className="bg-surface-raised rule-box flex items-center gap-6 p-4">
           <Marks />
         </div>
       </Specimen>
-      <Specimen label="Marks // on a selected row (primary-soft)">
+      <Specimen label="Marks · on a selected row (primary-soft)">
         <div className="bg-primary-soft flex items-center gap-6 p-4">
           <Marks />
         </div>
       </Specimen>
-      <Specimen label="On a control // the mark in the corner, the words in the name">
+      <Specimen label="On a control · the mark in the corner, the words in the name">
         <Button variant="secondary" indicator={{ kind: "attention", count: 2 }}>
           Tasks
         </Button>

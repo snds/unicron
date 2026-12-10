@@ -6,7 +6,7 @@ import { Page, Specimen } from "./_primitives"
 export default function ButtonGroupView() {
   return (
     <Page>
-      <Specimen label="Outlined // one edge between">
+      <Specimen label="Outlined · one edge between">
         <ButtonGroup aria-label="Zoom">
           <Button variant="secondary" size="sm" aria-label="Zoom out">
             <Icon name="subtract" />

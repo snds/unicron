@@ -22,62 +22,62 @@ function Line({ children, crumbs, badge }: { children?: ReactNode; crumbs: strin
 }
 
 export default function AppFrameStatusLineView() {
-  const [said, setSaid] = useState("Checked // 15:37")
+  const [said, setSaid] = useState("Checked · 15:37")
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
-      <Specimen label="Steady // the screen's own fact (Vale, Lockdown)">
+      <Specimen label="Steady · the screen's own fact (Vale, Lockdown)">
         <div className="flex flex-col gap-4">
-          <FrameBox width={1180} height={120} layout="expanded" label="Vale // Mail // Inbox">
+          <FrameBox width={1180} height={120} layout="expanded" label="Vale · Mail · Inbox">
             <Line crumbs={["Mail", "Inbox"]}>
-              <StatusItem text="Synced // 09:16" />
+              <StatusItem text="Synced · 09:16" />
             </Line>
           </FrameBox>
-          <FrameBox width={1180} height={120} layout="expanded" label="Lockdown // the item as a button">
+          <FrameBox width={1180} height={120} layout="expanded" label="Lockdown · the item as a button">
             <Line crumbs={["Items", "All"]}>
-              <StatusItem text="Health // 03 to fix" label="Open Health" onClick={() => {}} />
+              <StatusItem text="Health · 3 to fix" label="Open Health" onClick={() => {}} />
             </Line>
           </FrameBox>
         </div>
       </Specimen>
       <Specimen label="Live // the live one first, then the screen's fact; two at most">
         <div className="flex flex-col gap-4">
-          <FrameBox width={1180} height={120} layout="expanded" label="Synapse // checking, then Check again">
+          <FrameBox width={1180} height={120} layout="expanded" label="Synapse · checking, then Check again">
             <Line crumbs={["Personal", "Overview"]} badge={<Badge tone="neutral">Sample</Badge>}>
-              <StatusItem tone="live" mark="square" text="Checking // Personal // 41 of 218" progress={{ value: 41, max: 218, segments: 16 }} announce="Checking Personal." />
-              <StatusItem text={said} label="Check again" onClick={() => setSaid("Checked // 15:38")} />
+              <StatusItem tone="live" mark="square" text="Checking · Personal · 41 of 218" progress={{ value: 41, max: 218, segments: 16 }} announce="Checking Personal." />
+              <StatusItem text={said} label="Check again" onClick={() => setSaid("Checked · 15:38")} />
             </Line>
           </FrameBox>
-          <FrameBox width={1180} height={120} layout="expanded" label="Vale // sending, with its countdown and UNDO">
+          <FrameBox width={1180} height={120} layout="expanded" label="Vale · sending, with its countdown and UNDO">
             <Line crumbs={["Mail", "Inbox"]}>
               <StatusItem tone="live" mark="square" text="Sending" countdown={8} progress={{ value: 2, max: 10 }} action={{ label: "Undo", onClick: () => {} }} announce="Sending. 10 seconds to undo." />
-              <StatusItem text="Synced // 09:16" />
+              <StatusItem text="Synced · 09:16" />
             </Line>
           </FrameBox>
-          <FrameBox width={1180} height={120} layout="expanded" label="Lockdown // the idle lock's countdown, a text action">
+          <FrameBox width={1180} height={120} layout="expanded" label="Lockdown · the idle lock's countdown, a text action">
             <Line crumbs={["Items", "All"]}>
               <StatusItem tone="live" mark="time" text="Locks" countdown={252} action={{ label: "Stay unlocked", onClick: () => {} }} announce="Lockdown locks in 4 minutes." />
             </Line>
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="Warning and critical // never yellow: the status line is not where something waits on you">
+      <Specimen label="Warning and critical · never yellow: the status line is not where something waits on you">
         <div className="flex flex-col gap-4">
-          <FrameBox width={1180} height={120} layout="expanded" label="Vale // an account stopped syncing">
+          <FrameBox width={1180} height={120} layout="expanded" label="Vale · an account stopped syncing">
             <Line crumbs={["Mail", "Inbox"]}>
-              <StatusItem tone="critical" mark="warning--alt" text="Work // not syncing since 09:16" />
+              <StatusItem tone="critical" mark="warning--alt" text="Work · not syncing since 09:16" />
             </Line>
           </FrameBox>
-          <FrameBox width={1180} height={120} layout="expanded" label="Warpcore // spend near the cap, a link">
+          <FrameBox width={1180} height={120} layout="expanded" label="Warpcore · spend near the cap, a link">
             <Line crumbs={["Tasks", "All"]}>
-              <StatusItem tone="warning" mark="warning--alt" text="Spend // $8.20 of $10.00" href="#spend" />
+              <StatusItem tone="warning" mark="warning--alt" text="Spend · $8.20 of $10.00" href="#spend" />
             </Line>
           </FrameBox>
         </div>
       </Specimen>
       <Specimen label="Medium // a pushed detail's way back takes the leading slot; the crumbs stay links">
-        <FrameBox width={820} height={160} layout="medium" label="Vale // a message pushed at 820">
+        <FrameBox width={820} height={160} layout="medium" label="Vale · a message pushed at 820">
           <AppFrameStatusLine crumbs={[{ label: "Mail", href: "#mail" }, { label: "Inbox", href: "#inbox" }, { label: "Cabin for the 20th" }]}>
-            <StatusItem text="Synced // 09:16" />
+            <StatusItem text="Synced · 09:16" />
           </AppFrameStatusLine>
           <AppFrameMain>
             <AppFrameList aria-label="Inbox" />

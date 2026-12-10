@@ -9,13 +9,13 @@ export default function TabsView() {
       <Specimen label="Pill Tab with an index and icons" column>
         <Tabs defaultValue="tasks">
           <TabsList variant="line" aria-label="Warpcore">
-            <TabsTrigger value="chat" index="01">
+            <TabsTrigger value="chat" index="1">
               Chat
             </TabsTrigger>
-            <TabsTrigger value="tasks" index="03">
+            <TabsTrigger value="tasks" index="3">
               Tasks
             </TabsTrigger>
-            <TabsTrigger value="spend" index="04">
+            <TabsTrigger value="spend" index="4">
               Spend
             </TabsTrigger>
           </TabsList>

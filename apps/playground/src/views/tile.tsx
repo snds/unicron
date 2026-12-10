@@ -14,7 +14,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 function CardArt() {
   return (
     <>
-      <p className="type-overline">Visa // personal</p>
+      <p className="type-overline">Visa · personal</p>
       <p className="type-number-count">•••• •••• •••• 4417</p>
       <div className="flex gap-8">
         <div className="flex flex-col gap-1">
@@ -40,7 +40,7 @@ export default function TileView() {
   const [open, setOpen] = useState("cabin")
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Card art // desktop 420 wide, 24 in">
+      <Specimen label="Card art · desktop 420 wide, 24 in">
         <div className="w-full max-w-[420px]">
           <Tile>
             <CardArt />
@@ -48,7 +48,7 @@ export default function TileView() {
         </div>
       </Specimen>
 
-      <Specimen label="Card art // phone 358 wide, 20 in">
+      <Specimen label="Card art · phone 358 wide, 20 in">
         <div className="w-full max-w-[358px]">
           <Tile size="compact">
             <CardArt />
@@ -75,10 +75,10 @@ export default function TileView() {
         </div>
       </Specimen>
 
-      <Specimen label="Guest card // around a QR code (QrCode arrives with the security work)">
+      <Specimen label="Guest card · around a QR code (QrCode arrives with the security work)">
         <div className="w-full max-w-[358px]">
           <Tile size="compact">
-            <p className="type-overline">Wi-Fi // guest card</p>
+            <p className="type-overline">Wi-Fi · guest card</p>
             <p className="type-subtitle">PineHollow-Guest</p>
             <p className="type-caption text-support-foreground">Scan with a phone camera to join.</p>
           </Tile>

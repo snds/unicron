@@ -8,7 +8,7 @@ export default function TooltipView() {
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
       <div className="flex flex-wrap gap-x-16 gap-y-10 pt-16">
-        <Specimen label="Plain // a name for an icon-only control">
+        <Specimen label="Plain · a name for an icon-only control">
           <Tooltip open>
             <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Archive" />}>
               <Icon name="archive" />
@@ -17,7 +17,7 @@ export default function TooltipView() {
           </Tooltip>
         </Specimen>
 
-        <Specimen label="With keys // a Kbd takes the tip's ink">
+        <Specimen label="With keys · a Kbd takes the tip's ink">
           <Tooltip open>
             <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Search" />}>
               <Icon name="search" />
@@ -28,7 +28,7 @@ export default function TooltipView() {
           </Tooltip>
         </Specimen>
 
-        <Specimen label="Long // wraps at 320 (--c-tooltip-max-width)">
+        <Specimen label="Long · wraps at 320 (--c-tooltip-max-width)">
           <Tooltip open>
             <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Sample data" />}>
               <Icon name="information" />
@@ -39,7 +39,7 @@ export default function TooltipView() {
           </Tooltip>
         </Specimen>
 
-        <Specimen label="Theme // light and dark appear only here (decisions §5)">
+        <Specimen label="Theme · light and dark appear only here (decisions §5)">
           <Tooltip open>
             <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Stone" />}>
               <Icon name="settings" />

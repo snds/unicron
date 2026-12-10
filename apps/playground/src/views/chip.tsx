@@ -6,7 +6,7 @@ import { Page, Specimen } from "./_primitives"
 export default function ChipView() {
   return (
     <Page>
-      <Specimen label="Variant // muted, secondary, outline">
+      <Specimen label="Variant · muted, secondary, outline">
         <Chip>Work</Chip>
         <Chip variant="secondary">trip</Chip>
         <Chip variant="outline">Mira Chen</Chip>
@@ -30,7 +30,7 @@ export default function ChipView() {
           <ChipRemove label="Remove Theo Park" />
         </Chip>
       </Specimen>
-      <Specimen label="Tone // critical (an address that is not one)">
+      <Specimen label="Tone · critical (an address that is not one)">
         <Chip variant="outline" tone="critical">
           <span>mira.chen@</span>
           <ChipRemove label="Remove mira.chen@" />

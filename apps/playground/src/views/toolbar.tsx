@@ -5,7 +5,7 @@ import { Page, Specimen } from "./_primitives"
 export default function ToolbarView() {
   return (
     <Page>
-      <Specimen label="Message actions // on the meta line (Vale M4)">
+      <Specimen label="Message actions · on the meta line (Vale M4)">
         <Toolbar aria-label="Message actions">
           <ToolbarButton label="Archive" icon="archive" shortcut="E" />
           <ToolbarToggle label="Snooze" icon="time" />
@@ -16,7 +16,7 @@ export default function ToolbarView() {
         </Toolbar>
       </Specimen>
 
-      <Specimen label="Format bar // toggles in groups, size default (40)">
+      <Specimen label="Format bar · toggles in groups, size default (40)">
         <Toolbar aria-label="Format" size="default">
           <ToolbarGroup>
             <ToolbarToggle label="Bold" icon="text--bold" shortcut="⌘B" defaultPressed />
@@ -38,7 +38,7 @@ export default function ToolbarView() {
         </Toolbar>
       </Specimen>
 
-      <Specimen label="Map // zoom, vertical">
+      <Specimen label="Map · zoom, vertical">
         <Toolbar aria-label="Map" orientation="vertical">
           <ToolbarButton label="Zoom in" icon="add" />
           <ToolbarButton label="Zoom out" icon="subtract" />

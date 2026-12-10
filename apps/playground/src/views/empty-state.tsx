@@ -21,21 +21,21 @@ export default function EmptyStateView() {
       <Specimen label="Empty State // as Figma draws it; tone critical">
         <Column>
           <EmptyState
-            overline="Inbox // 000 unread"
+            overline="Inbox · 0 unread"
             title="Nothing left today."
             body="New mail lands here. Snoozed messages come back at 8:00 AM."
             actionLabel="Open snoozed"
           />
         </Column>
         <Column>
-          <EmptyState tone="critical" overline="Tasks // 00" title="Can't reach Warpcore." body="The server didn't answer. Your tasks are safe there." actionLabel="Try again" />
+          <EmptyState tone="critical" overline="Tasks · 0" title="Can't reach Warpcore." body="The server didn't answer. Your tasks are safe there." actionLabel="Try again" />
         </Column>
       </Specimen>
-      <Specimen label="Empty, sm // a column with nothing open">
+      <Specimen label="Empty, sm · a column with nothing open">
         <Column>
           <Empty size="sm">
             <EmptyHeader>
-              <EmptyOverline>Mail // inbox</EmptyOverline>
+              <EmptyOverline>Mail · inbox</EmptyOverline>
               <EmptyTitle>Nothing open.</EmptyTitle>
               <EmptyDescription>Pick a message to see it here.</EmptyDescription>
             </EmptyHeader>
@@ -43,7 +43,7 @@ export default function EmptyStateView() {
           </Empty>
         </Column>
       </Specimen>
-      <Specimen label="Empty, composed // the parts by hand: a glyph tile, a title, a line, one action">
+      <Specimen label="Empty, composed · the parts by hand: a glyph tile, a title, a line, one action">
         <Column>
           <Empty size="sm">
             <EmptyHeader>

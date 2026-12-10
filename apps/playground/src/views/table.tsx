@@ -38,9 +38,9 @@ export default function TableView() {
   const [node, setNode] = useState("skills/close-out/SKILL.md")
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="A table // overline head, hairline rows, numbers in mono (Synapse workspace)">
+      <Specimen label="A table · overline head, hairline rows, numbers in mono (Synapse workspace)">
         <Table>
-          <TableCaption>Workspace // Personal, checked 15:37.</TableCaption>
+          <TableCaption>Workspace · Personal, checked 15:37.</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead>Area</TableHead>
@@ -85,7 +85,7 @@ export default function TableView() {
         </Table>
       </Specimen>
 
-      <Specimen label="Graph list // Synapse Y-15: the header stays in view, the chosen node's row is marked (SNA2)">
+      <Specimen label="Graph list · Synapse Y-15: the header stays in view, the chosen node's row is marked (SNA2)">
         <Table selectable stickyHeader label="Files in the graph" containerClassName="max-h-60">
           <TableHeader>
             <TableRow>
@@ -116,12 +116,12 @@ export default function TableView() {
 }
 
 const FILES = [
-  { file: "decisions/memory-tiers.md", type: "decision", region: "context", out: "06", in: "14", issues: "00" },
-  { file: "skills/close-out/SKILL.md", type: "skill", region: "skills", out: "11", in: "31", issues: "01" },
-  { file: "frameworks/13-domain-rigor-stack.md", type: "framework", region: "frameworks", out: "09", in: "27", issues: "00" },
-  { file: "knowledge/legion/_INDEX.md", type: "index", region: "knowledge", out: "42", in: "03", issues: "02" },
-  { file: "projects/32-warpcore/SESSION-STATE.md", type: "baton", region: "projects", out: "08", in: "05", issues: "00" },
-  { file: "skills/ux-copy/SKILL.md", type: "skill", region: "skills", out: "04", in: "12", issues: "01" },
-  { file: "preferences/user-preferences.md", type: "preference", region: "preferences", out: "03", in: "48", issues: "00" },
-  { file: "shared/workspace-ontology.md", type: "reference", region: "shared", out: "19", in: "36", issues: "00" },
+  { file: "decisions/memory-tiers.md", type: "decision", region: "context", out: "6", in: "14", issues: "0" },
+  { file: "skills/close-out/SKILL.md", type: "skill", region: "skills", out: "11", in: "31", issues: "1" },
+  { file: "frameworks/13-domain-rigor-stack.md", type: "framework", region: "frameworks", out: "9", in: "27", issues: "0" },
+  { file: "knowledge/legion/_INDEX.md", type: "index", region: "knowledge", out: "42", in: "3", issues: "2" },
+  { file: "projects/32-warpcore/SESSION-STATE.md", type: "baton", region: "projects", out: "8", in: "5", issues: "0" },
+  { file: "skills/ux-copy/SKILL.md", type: "skill", region: "skills", out: "4", in: "12", issues: "1" },
+  { file: "preferences/user-preferences.md", type: "preference", region: "preferences", out: "3", in: "48", issues: "0" },
+  { file: "shared/workspace-ontology.md", type: "reference", region: "shared", out: "19", in: "36", issues: "0" },
 ]

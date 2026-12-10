@@ -18,7 +18,7 @@ import { Column, Page, Specimen } from "./_primitives"
 export default function ItemView() {
   return (
     <Page>
-      <Specimen label="Rows // at rest, selected, as links (hover and press wash)">
+      <Specimen label="Rows · at rest, selected, as links (hover and press wash)">
         <Column wide>
           <ItemGroup>
             <Item render={<a href="#mira-chen" />}>
@@ -78,7 +78,7 @@ export default function ItemView() {
                 </ItemMedia>
                 <ItemContent>
                   <ItemTitle>Design crit</ItemTitle>
-                  <ItemDescription>Thu 11.12 // 16:30 – 17:15</ItemDescription>
+                  <ItemDescription>Thu 11.12 · 16:30 – 17:15</ItemDescription>
                 </ItemContent>
               </ItemMain>
               <ItemActions>

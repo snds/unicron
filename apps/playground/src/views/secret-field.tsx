@@ -49,12 +49,12 @@ export default function SecretFieldView() {
   const [key, setKey] = useState("ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL0ck0wn\nkestrel.04@lockdown")
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Read // Field Row, default size: masked, hold to show, copy">
+      <Specimen label="Read · Field Row, default size: masked, hold to show, copy">
         <SecretField label="Password" size="default" getSecret={encode("larch-ember-quartz-17")} host={host()} />
         <SecretField label="Security code" size="default" revealMode="toggle" getSecret={encode("4417")} host={host()} />
       </Specimen>
 
-      <Specimen label="Read // shown, then copied: the clipboard's countdown in the live colour">
+      <Specimen label="Read · shown, then copied: the clipboard's countdown in the live colour">
         <Pressed slot="reveal">
           <SecretField label="Password" size="default" revealMode="toggle" revealLifetime={600} getSecret={encode("larch-ember-quartz-17")} host={host()} />
         </Pressed>
@@ -63,7 +63,7 @@ export default function SecretFieldView() {
         </Pressed>
       </Specimen>
 
-      <Specimen label="Read // gated (a lock on each action), loading, an error with Retry">
+      <Specimen label="Read · gated (a lock on each action), loading, an error with Retry">
         <SecretField label="Secret Key" size="default" gate="biometric" getSecret={encode("A3-KX9P2M-7RT4Q")} host={host()} />
         <Pressed slot="reveal">
           <SecretField label="Recovery code" size="default" revealMode="toggle" getSecret={() => new Promise<Uint8Array>(() => {})} host={host()} />
@@ -104,17 +104,17 @@ export default function SecretFieldView() {
         <SecretField label="Password" fillOnly menu={<AdaptiveMenuItem icon="time">History</AdaptiveMenuItem>} />
       </Specimen>
 
-      <Specimen label="Read // fill only: a share that fills in the browser, never shown or copied">
+      <Specimen label="Read · fill only: a share that fills in the browser, never shown or copied">
         <SecretField label="Password" size="default" fillOnly />
       </Specimen>
 
-      <Specimen label="Read // inside a crown jewel: every reveal and copy asks first">
+      <Specimen label="Read · inside a crown jewel: every reveal and copy asks first">
         <CrownJewelSurface host="app" title="Steam recovery code" requestProof={() => Promise.resolve(true)}>
           <SecretField label="Recovery code" size="default" getSecret={encode("R7K2N-4HQ8T-XW3PL")} host={host()} />
         </CrownJewelSurface>
       </Specimen>
 
-      <Specimen label="Phone // stacked rows and the bottom row's eye and copy, bound to the password" narrow>
+      <Specimen label="Phone · stacked rows and the bottom row's eye and copy, bound to the password" narrow>
         <SecretField label="Password" getSecret={encode("larch-ember-quartz-17")} host={host()} remote={remote} />
         <SecretField label="Wi-Fi password" fillOnly />
         <div className="flex items-center justify-between pt-6">
@@ -123,7 +123,7 @@ export default function SecretFieldView() {
         </div>
       </Specimen>
 
-      <Specimen label="Edit // Text Field box: typed with the strength rule, made on save, kept, removed, a passkey">
+      <Specimen label="Edit · Text Field box: typed with the strength rule, made on save, kept, removed, a passkey">
         <div className="flex flex-col gap-6">
           <SecretField
             mode="edit"
@@ -139,7 +139,7 @@ export default function SecretFieldView() {
             value=""
             onChange={() => {}}
             stateText="Made when you save"
-            description="20 characters: letters, digits and symbols // Strong"
+            description="20 characters: letters, digits and symbols · Strong"
             actions={[
               { label: "Options", onClick: () => {} },
               { label: "Type one instead", onClick: () => {} },
@@ -161,7 +161,7 @@ export default function SecretFieldView() {
         </div>
       </Specimen>
 
-      <Specimen label="Edit // several lines, an error, disabled">
+      <Specimen label="Edit · several lines, an error, disabled">
         <div className="flex flex-col gap-6">
           <SecretField mode="edit" multiline rows={3} label="Private key" value={key} onChange={setKey} />
           <SecretField mode="edit" label="Master password" value="ticketmaster" onChange={() => {}} strength="weak" error="That isn't the master password." />

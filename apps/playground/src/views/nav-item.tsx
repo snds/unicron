@@ -70,14 +70,14 @@ export default function NavItemView() {
 
   return (
     <div className="flex flex-wrap items-start gap-x-12 gap-y-10 p-6">
-      <Column label="Figma // default, active">
+      <Column label="Figma · default, active">
         <div className="flex flex-col gap-1">
-          <NavItem href="#mail" index="01" label="Mail" count={12} />
-          <NavItem href="#mail" index="01" label="Mail" count={12} current />
+          <NavItem href="#mail" index="1" label="Mail" count={12} />
+          <NavItem href="#mail" index="1" label="Mail" count={12} current />
         </div>
       </Column>
 
-      <Column label="Vale // the sidebar">
+      <Column label="Vale · the sidebar">
         <div className="flex flex-col gap-7">
           <NavSection title="Apps" count={4}>
             <NavItem href="#mail" label="Mail" icon="email" count={12} />
@@ -85,7 +85,7 @@ export default function NavItemView() {
             <NavItem href="#contacts" label="Contacts" icon="user--multiple" />
             <NavItem href="#notes" label="Notes" icon="notebook" />
           </NavSection>
-          <NavSection title="Mail // folders">
+          <NavSection title="Mail · folders">
             <NavItem href="#search" label="Search" icon="search" mark={{ keys: "/" }} />
             <NavItem href="#inbox" label="Inbox" icon="email" count={12} current />
             <NavItem href="#starred" label="Starred" icon="star" count={4} />
@@ -100,9 +100,9 @@ export default function NavItemView() {
         </div>
       </Column>
 
-      <Column label="Lockdown // a tree, a trailing action, a description">
+      <Column label="Lockdown · a tree, a trailing action, a description">
         <div className="flex flex-col gap-7">
-          <NavSection title="Items // 06 types">
+          <NavSection title="Items · 6 types">
             <NavItem href="#all" label="All items" icon="folder" count={248} current />
             <NavItem href="#logins" label="Logins" icon="password" count={142} expanded={folders} onExpandedChange={setFolders} />
             {folders ? (
@@ -146,7 +146,7 @@ export default function NavItemView() {
         </div>
       </Column>
 
-      <Column label="Toggles // checkboxes to show calendars, radios for one account">
+      <Column label="Toggles · checkboxes to show calendars, radios for one account">
         <div className="flex flex-col gap-7">
           <NavSection title="Calendars" count={3} checkable="multiple">
             <NavItem label="Personal" swatch={1} checked={shown.personal} onCheckedChange={(on) => setShown((s) => ({ ...s, personal: on }))} />
@@ -164,11 +164,11 @@ export default function NavItemView() {
         </div>
       </Column>
 
-      <Column label="Synapse // a tree: arrows move, right opens, left closes">
+      <Column label="Synapse · a tree: arrows move, right opens, left closes">
         <WorkspaceTree />
       </Column>
 
-      <Column label="Collapsed // the sidebar's rail">
+      <Column label="Collapsed · the sidebar's rail">
         <div className="flex flex-col gap-4">
           <NavSection title="Apps" count={4} collapsed>
             <NavItem href="#search" label="Search" icon="search" mark={{ keys: "/" }} />

@@ -494,7 +494,7 @@ test("Composer: Stop does not send the draft, and cancelling a wait does not sen
   await field.fill("a draft typed while the reply streams")
   // The host ends streaming inside the press: the same node is then the submit button.
   await streamingBox.getByRole("button", { name: "Stop" }).click()
-  await expect(log).toHaveText("send: first // stop")
+  await expect(log).toHaveText("send: first · stop")
   await expect(field).toHaveValue("a draft typed while the reply streams")
   await expect(streamingBox).not.toHaveAttribute("data-state", "streaming")
   // The same by keyboard: Enter on Stop is a click too.
@@ -503,7 +503,7 @@ test("Composer: Stop does not send the draft, and cancelling a wait does not sen
   await field.fill("next")
   await streamingBox.getByRole("button", { name: "Stop" }).focus()
   await page.keyboard.press("Enter")
-  await expect(log).toHaveText("send: first // stop // send: a draft typed while the reply streams // stop")
+  await expect(log).toHaveText("send: first · stop · send: a draft typed while the reply streams · stop")
   await expect(field).toHaveValue("next")
 
   // The clock that cancels a wait: the message it holds must stay unsent.
@@ -511,7 +511,7 @@ test("Composer: Stop does not send the draft, and cancelling a wait does not sen
   const held = await waiting.getByRole("textbox").inputValue()
   expect(held.length).toBeGreaterThan(0)
   await waiting.locator('[data-action="waiting"]').click()
-  await expect(log).toHaveText("send: first // stop // send: a draft typed while the reply streams // stop // cancel waiting")
+  await expect(log).toHaveText("send: first · stop · send: a draft typed while the reply streams · stop · cancel waiting")
 })
 
 // ── ink on the needs-you yellow ────────────────────────────────────────────────────────────────

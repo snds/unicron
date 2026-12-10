@@ -15,16 +15,16 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function RiskTierBadgeView() {
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Tiers // small, in a row">
+      <Specimen label="Tiers · small, in a row">
         <RiskTierBadge tier="standard" verified />
         <RiskTierBadge tier="official" verified />
         <RiskTierBadge tier="tolerated" verified />
       </Specimen>
-      <Specimen label="States // checking the manifest, and unverified">
+      <Specimen label="States · checking the manifest, and unverified">
         <RiskTierBadge tier="official" />
         <RiskTierBadge tier="official" verified={false} />
       </Specimen>
-      <Specimen label="Medium // in a detail or a sheet, with the explain control">
+      <Specimen label="Medium · in a detail or a sheet, with the explain control">
         <RiskTierBadge tier="standard" verified size="md" explain />
         <RiskTierBadge tier="official" verified size="md" explain />
         <RiskTierBadge tier="tolerated" verified size="md" explain disclosures={["Signs in with the vendor's private API.", "May stop working after a vendor update."]} />

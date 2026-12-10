@@ -119,7 +119,7 @@ export default function SwatchesView() {
           ))}
         </div>
       </Block>
-      <Block id="uses" overline="Uses // square // bar // edge-t // words" title="The ways a component draws one">
+      <Block id="uses" overline="Uses · square · bar · edge-t · words" title="The ways a component draws one">
         <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {SWATCHES.map((swatch) => (
             <Uses key={swatch.role} swatch={swatch} />

@@ -6,7 +6,7 @@ import { Page, Specimen } from "./_primitives"
 export default function InitialTileView() {
   return (
     <Page>
-      <Specimen label="Initial Tile // S 24, M 40, L 64">
+      <Specimen label="Initial Tile · S 24, M 40, L 64">
         <div className="flex items-end gap-4">
           <InitialTile initials="MC" size="s" />
           <InitialTile initials="MC" />

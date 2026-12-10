@@ -43,12 +43,12 @@ function Panel({ value }: { value: string }) {
       <div className="flex flex-col gap-2">
         <SectionHeader title="Running" count={2} level={3} />
         <ul aria-label="Running" className="flex flex-col">
-          <ListRow render={<li />} size="compact" title="Full test suite" meta="SEA-51 // Cloud sandbox // 41 of 128" status="+ 02:14" tone="live" progress={41 / 128} href="#full-test-suite" />
-          <ListRow render={<li />} size="compact" title="Add baseline drift check" meta="SEA-48 // Codex // Step 3 of 4" status="+ 04:12" tone="live" progress={3 / 4} href="#sea-48" />
+          <ListRow render={<li />} size="compact" title="Full test suite" meta="SEA-51 · Cloud sandbox · 41 of 128" status="+ 02:14" tone="live" progress={41 / 128} href="#full-test-suite" />
+          <ListRow render={<li />} size="compact" title="Add baseline drift check" meta="SEA-48 · Codex · Step 3 of 4" status="+ 04:12" tone="live" progress={3 / 4} href="#sea-48" />
         </ul>
         <SectionHeader title="Queued" count={1} level={3} />
         <ul aria-label="Queued" className="flex flex-col">
-          <ListRow render={<li />} size="compact" title="Index Vale decisions" meta="SEA-46 // Local model" status="Next" href="#sea-46" />
+          <ListRow render={<li />} size="compact" title="Index Vale decisions" meta="SEA-46 · Local model" status="Next" href="#sea-46" />
         </ul>
       </div>
     )
@@ -66,12 +66,12 @@ function Workspace({ initial, artifact = false, chats = true, ask = false }: { i
         lockup={<AppLockup name="Warpcore" />}
         tabs={
           <TopTabs label="Sections">
-            <TopTab label="Chat" index="01" icon="chat" current href="#chat" />
-            <TopTab label="Docs" index="02" icon="document" href="#docs" />
-            <TopTab label="Tasks" index="03" icon="task" href="#tasks" />
+            <TopTab label="Chat" index="1" icon="chat" current href="#chat" />
+            <TopTab label="Docs" index="2" icon="document" href="#docs" />
+            <TopTab label="Tasks" index="3" icon="task" href="#tasks" />
           </TopTabs>
         }
-        status={<StatusItem text="Spend // $3.40 of $10.00" short="$3.40" href="#spend" />}
+        status={<StatusItem text="Spend · $3.40 of $10.00" short="$3.40" href="#spend" />}
         action={{ label: "New chat", icon: "add" }}
         actions={<FloatButton label="Settings" icon="settings" />}
       />
@@ -79,18 +79,18 @@ function Workspace({ initial, artifact = false, chats = true, ask = false }: { i
         {chats ? (
           <AppFrameList size="narrow" aria-label="Chats">
             <ul aria-label="Chats" className="flex flex-col">
-              <ListRow render={<li />} size="compact" title="OPAQUE login" meta="Claude Code // 14:06" status="SEA-51" selected href="#opaque-login" />
-              <ListRow render={<li />} size="compact" title="Drift check scope" meta="Codex // 13:12" status="SEA-48" href="#drift-check" />
+              <ListRow render={<li />} size="compact" title="OPAQUE login" meta="Claude Code · 14:06" status="SEA-51" selected href="#opaque-login" />
+              <ListRow render={<li />} size="compact" title="Drift check scope" meta="Codex · 13:12" status="SEA-48" href="#drift-check" />
             </ul>
           </AppFrameList>
         ) : null}
         <AppFrameColumn reading={state !== "open" && !artifact} aria-label="Chat">
-          <AppFramePageHead size="xs" overline="Chat // SEA-51 // Claude Code" title="OPAQUE login" />
+          <AppFramePageHead size="xs" overline="Chat · SEA-51 · Claude Code" title="OPAQUE login" />
           <div className="flex flex-col gap-8">
-            <ChatMessage role="user" meta="You // 14:02">
+            <ChatMessage role="user" meta="You · 14:02">
               Split the OPAQUE migration into a diff I can review, and run the full test suite in the background.
             </ChatMessage>
-            <ChatMessage role="agent" meta="Claude Code // 14:03">
+            <ChatMessage role="agent" meta="Claude Code · 14:03">
               Done. The diff is ready, and the tests are running in the cloud sandbox. I&apos;ll post here when they finish.
             </ChatMessage>
             <Composer placeholder="Ask about SEA-51, or @ a file" />
@@ -106,7 +106,7 @@ function Workspace({ initial, artifact = false, chats = true, ask = false }: { i
           artifact={
             artifact ? (
               <div className="flex flex-col gap-4">
-                <AppFramePageHead size="sm" overline="Artifact // Diagram // v1 of 1" title="Login flow" actions={<FloatButton label="Close" icon="close" />} />
+                <AppFramePageHead size="sm" overline="Artifact · Diagram · v1 of 1" title="Login flow" actions={<FloatButton label="Close" icon="close" />} />
                 <p className="type-body text-text-secondary">The sequence diagram (Warpcore's own diagram theme).</p>
               </div>
             ) : undefined
@@ -135,27 +135,27 @@ export default function ContextPanelView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
       <Specimen label="Open // Right Panel (360): pill tabs with tab semantics (arrow keys, Home, End); collapse at the end">
-        <FrameBox width={1440} height={720} layout="expanded" label="Chat workspace 01 // Tasks">
+        <FrameBox width={1440} height={720} layout="expanded" label="Chat workspace 1 · Tasks">
           <Workspace initial="open" />
         </FrameBox>
       </Specimen>
-      <Specimen label="Open, with a docked composer // when the panel can be asked">
-        <FrameBox width={1440} height={720} layout="expanded" label="Right Panel // Ask">
+      <Specimen label="Open, with a docked composer · when the panel can be asked">
+        <FrameBox width={1440} height={720} layout="expanded" label="Right Panel · Ask">
           <Workspace initial="open" ask />
         </FrameBox>
       </Specimen>
       <Specimen label="Rail // icons and counts, the live ink where something runs; a rail item opens its tab">
-        <FrameBox width={1440} height={560} layout="expanded" label="Chat workspace 04 // the rail">
+        <FrameBox width={1440} height={560} layout="expanded" label="Chat workspace 4 · the rail">
           <Workspace initial="rail" />
         </FrameBox>
       </Specimen>
-      <Specimen label="Hidden // chat only">
-        <FrameBox width={1440} height={420} layout="expanded" label="Chat workspace 05 // focus">
+      <Specimen label="Hidden · chat only">
+        <FrameBox width={1440} height={420} layout="expanded" label="Chat workspace 5 · focus">
           <Workspace initial="hidden" chats={false} />
         </FrameBox>
       </Specimen>
       <Specimen label="An artifact takes the panel's place beside the chat (696)">
-        <FrameBox width={1440} height={480} layout="expanded" label="Chat workspace 06 // artifact open">
+        <FrameBox width={1440} height={480} layout="expanded" label="Chat workspace 6 · artifact open">
           <Workspace initial="open" artifact chats={false} />
         </FrameBox>
       </Specimen>

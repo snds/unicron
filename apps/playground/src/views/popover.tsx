@@ -29,12 +29,12 @@ export default function PopoverView() {
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
       <div className="flex flex-wrap gap-10">
-        <Specimen label="PopoverHeader // overline, title, and a close when asked for (Warpcore U-08)">
+        <Specimen label="PopoverHeader · overline, title, and a close when asked for (Warpcore U-08)">
           <div className="h-[340px] w-[360px] max-w-full">
             <Popover open modal={false}>
               <PopoverTrigger render={<Button variant="secondary" />}>Who answers</PopoverTrigger>
               <PopoverContent align="start">
-                <PopoverHeader overline="Who answers // 03" title="Pick a model" showCloseButton />
+                <PopoverHeader overline="Who answers · 3" title="Pick a model" showCloseButton />
                 <div className="flex flex-col">
                   <Choice name="Claude Opus 5.5" meta="Anthropic" />
                   <Choice name="qwen3-32b" meta="Local" />
@@ -45,7 +45,7 @@ export default function PopoverView() {
           </div>
         </Specimen>
 
-        <Specimen label="Composed // a title and a description, no close">
+        <Specimen label="Composed · a title and a description, no close">
           <div className="h-[340px] w-[360px] max-w-full">
             <Popover open modal={false}>
               <PopoverTrigger render={<Button variant="secondary" />}>Workspace context</PopoverTrigger>
@@ -64,16 +64,16 @@ export default function PopoverView() {
         </Specimen>
       </div>
 
-      <Stage label="Over the menu scrim, wide (420, as Figma draws it) // the environment picker opens from its chip in place" width={720} height={420} app="warpcore">
+      <Stage label="Over the menu scrim, wide (420, as Figma draws it) · the environment picker opens from its chip in place" width={720} height={420} app="warpcore">
         {(container) => (
           <div className="absolute bottom-6 left-6">
             <Popover open modal={false}>
               <PopoverTrigger render={<FloatButton label="Environment" icon="laptop" size="l" />} />
               <PopoverContent container={container} side="top" align="start" sideOffset={8} scrim width="wide">
-                <PopoverHeader overline="Environment // 03" title="Where it runs" />
+                <PopoverHeader overline="Environment · 3" title="Where it runs" />
                 <div className="flex flex-col">
                   <Choice name="sean-mbp" meta="This Mac" />
-                  <Choice name="build-01" meta="Linux // 64 GB" />
+                  <Choice name="build-01" meta="Linux · 64 GB" />
                   <Choice name="Cloud sandbox" meta="Anthropic" />
                 </div>
               </PopoverContent>

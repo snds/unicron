@@ -66,7 +66,7 @@ function Overview() {
     <>
       <AppFrameSidebar
         lockup={<AppLockup name="Synapse" />}
-        switcher={<AppFrameSwitcher overline="Workspace // 01 of 03" title="Personal" label="Switch workspace" />}
+        switcher={<AppFrameSwitcher overline="Workspace · 1 of 3" title="Personal" label="Switch workspace" />}
         action={{ label: "New skill", icon: "add" }}
         footer={<NavItem label="Settings" icon="settings" href="#settings" />}
       >
@@ -79,14 +79,14 @@ function Overview() {
           <NavItem label="Checks" icon="checkmark--outline" count={218} href="#checks" />
           <NavItem label="Personas" icon="user--avatar" count={3} href="#personas" />
         </NavSection>
-        <NavSection title="Agents // 02 found">
+        <NavSection title="Agents · 2 found">
           <NavItem label="Claude Code" icon="bot" href="#claude-code" />
           <NavItem label="Codex" icon="bot" href="#codex" />
         </NavSection>
       </AppFrameSidebar>
 
       <AppFrameStatusLine crumbs={[{ label: "Personal", href: "#personal" }, { label: "Overview" }]}>
-        <StatusItem text="Checked // 15:37 // No agent needed" label="Check again" onClick={() => {}} />
+        <StatusItem text="Checked · 15:37 · No agent needed" label="Check again" onClick={() => {}} />
       </AppFrameStatusLine>
 
       <AppFrameTopRow lockup={<AppLockup name="Synapse" />} title="Checks" actions={<FloatButton label="Settings" icon="user--avatar" size="l" />} />
@@ -106,7 +106,7 @@ function Overview() {
                   href="#checks"
                   size="hero"
                   valueTone="primary"
-                  label={frame.split ? "Workspace health // Score" : "Personal // Workspace health"}
+                  label={frame.split ? "Workspace health · Score" : "Personal · Workspace health"}
                   value="94"
                   unit="/100"
                 />
@@ -125,7 +125,7 @@ function Overview() {
               {frame.split ? (
                 <div className="pt-4">
                   <NeedsYou
-                    title="Awaiting your review // 02 harness changes"
+                    title="Awaiting your review · 2 harness changes"
                     body="Claude Code and Codex proposed changes to visual-qa and the UI harness."
                     action={<Button variant="needs-you">Review H-09</Button>}
                     secondaryAction={<Button variant="needs-you-text">See both</Button>}
@@ -133,7 +133,7 @@ function Overview() {
                 </div>
               ) : null}
               <div className={frame.split ? "-mt-1" : undefined}>
-                <SectionHeader title="Failing checks" count="03 of 06" level={2} />
+                <SectionHeader title="Failing checks" count="3 of 6" level={2} />
               </div>
             </div>
           </AppFrameInset>
@@ -146,7 +146,7 @@ function Overview() {
         {/* The activity stands beside the overview while the window has the room. With less room, and on a phone, the panel is a sheet that starts closed (the part hands `open` back). */}
         <AppFrameSidePanel open={activity} onOpenChange={setActivity} title="Activity" minContent="detail">
           <div className="flex flex-col gap-2">
-            <SectionHeader title="Activity // Today" count={ACTIVITY.length} level={2} />
+            <SectionHeader title="Activity · Today" count={ACTIVITY.length} level={2} />
             <ul aria-label="Activity today" className="flex flex-col">
               {ACTIVITY.map(([time, text]) => (
                 <LogRow key={time} render={<li />} time={time} dateTime={`2026-11-12T${time}`}>
@@ -160,7 +160,7 @@ function Overview() {
 
       <AppFrameAccessory
         tone="needs-you"
-        meta={frame.minimized ? "Checks // 06 failing" : "Awaiting your review // 02"}
+        meta={frame.minimized ? "Checks · 6 failing" : "Awaiting your review · 2"}
         title={frame.minimized ? "2 changes to review" : "Harness changes from agents"}
         action={{ label: "Review" }}
         announce="Two harness changes wait for your review."

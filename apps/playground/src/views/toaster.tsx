@@ -44,13 +44,13 @@ function Toasts({ id }: { id: string }) {
 export default function ToasterView() {
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
-      <Specimen label="Desktop // bottom left of the content column, beside a 204 sidebar">
+      <Specimen label="Desktop · bottom left of the content column, beside a 204 sidebar">
         {/* At its own width on any screen: a narrow window scrolls it sideways. */}
         <div className="max-w-full overflow-x-auto">
           <div className="w-max">
-            <FrameBox width={1392} height={560} layout="expanded" label="Lockdown // 24 above the foot, three at most">
+            <FrameBox width={1392} height={560} layout="expanded" label="Lockdown · 24 above the foot, three at most">
               <AppFrameSidebar lockup={<AppLockup name="Lockdown" />}>
-                <NavSection title="Items // 06 types">
+                <NavSection title="Items · 6 types">
                   <NavItem label="All items" icon="folder" count={248} current href="#all" />
                   <NavItem label="Logins" icon="password" count={142} href="#logins" />
                   <NavItem label="Passkeys" icon="locked" count={61} href="#passkeys" />
@@ -67,8 +67,8 @@ export default function ToasterView() {
         </div>
       </Specimen>
 
-      <Specimen label="Phone // the status-strip slot above the bottom row">
-        <FrameBox width={390} height={844} layout="phone" label="Warpcore // as wide as the strip, 8 above the bottom row">
+      <Specimen label="Phone · the status-strip slot above the bottom row">
+        <FrameBox width={390} height={844} layout="phone" label="Warpcore · as wide as the strip, 8 above the bottom row">
           <AppFrameTopRow lockup={<AppLockup name="Warpcore" />} actions={<FloatButton label="Settings" icon="settings" size="l" />} />
           <AppFrameMain>
             <AppFrameColumn aria-label="Tasks">

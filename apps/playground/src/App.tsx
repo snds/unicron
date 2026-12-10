@@ -40,10 +40,10 @@ function Mounted({ onMount }: { onMount: () => void }) {
 function Missing({ id }: { id: string }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <p className="type-overline">Views // {String(views.length).padStart(2, "0")}</p>
+      <p className="type-overline">Views · {String(views.length).padStart(2, "0")}</p>
       <h1 className="type-title mt-1">No view named “{id}”.</h1>
       <p className="type-body text-text-secondary mt-2">A view is a file in apps/playground/src/views. These exist:</p>
-      <p className="type-meta mt-2">{views.map((item) => item.id).join(" // ")}</p>
+      <p className="type-meta mt-2">{views.map((item) => item.id).join(" · ")}</p>
     </div>
   )
 }

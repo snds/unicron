@@ -36,12 +36,12 @@ export default function TruncatedTextView() {
               <span className="type-subtitle">
                 <TruncatedText side="top">Your November statement is ready to download</TruncatedText>
               </span>
-              <span className="type-meta">Ledger Bank // 08:02</span>
+              <span className="type-meta">Ledger Bank · 08:02</span>
             </Box>
           </div>
         </Specimen>
 
-        <Specimen label="Fits // plain text: no tab stop, no tooltip">
+        <Specimen label="Fits · plain text: no tab stop, no tooltip">
           <Box width={240}>
             <span className="type-subtitle">
               <TruncatedText>Steam</TruncatedText>
@@ -50,7 +50,7 @@ export default function TruncatedTextView() {
           </Box>
         </Specimen>
 
-        <Specimen label="Lines // row titles clamp at two (Synapse Y-03)">
+        <Specimen label="Lines · row titles clamp at two (Synapse Y-03)">
           <Box width={280}>
             <span className="type-ui-emphasis">
               <TruncatedText lines={2}>Every persona has one id, and two personas in this workspace share the id reviewer</TruncatedText>
@@ -60,7 +60,7 @@ export default function TruncatedTextView() {
       </div>
 
       <div className="flex flex-wrap gap-10">
-        <Specimen label="Middle // paths keep their file name (Warpcore U-09)">
+        <Specimen label="Middle · paths keep their file name (Warpcore U-09)">
           <Box width={240}>
             <span className="type-code-inline">
               <TruncatedText cut="middle">~/code/synapse/apps/desktop/src/features/graph/stage.tsx</TruncatedText>
@@ -68,7 +68,7 @@ export default function TruncatedTextView() {
           </Box>
         </Specimen>
 
-        <Specimen label="Middle // hosts keep their domain (Lockdown X6)">
+        <Specimen label="Middle · hosts keep their domain (Lockdown X6)">
           <Box width={200}>
             <span className="type-meta">
               <TruncatedText cut="middle">login.microsoftonline.com.accounts.example.org</TruncatedText>
@@ -76,7 +76,7 @@ export default function TruncatedTextView() {
           </Box>
         </Specimen>
 
-        <Specimen label="Middle, fits // drawn once">
+        <Specimen label="Middle, fits · drawn once">
           <Box width={200}>
             <span className="type-meta">
               <TruncatedText cut="middle">spotify.com</TruncatedText>

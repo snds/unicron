@@ -13,7 +13,8 @@
   "scripts": {
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "lint": "oxlint",
+    "lint": "oxlint && node scripts/lint-copy.mjs",
+    "lint:copy": "node scripts/lint-copy.mjs",
     "lint:tokens": "node packages/tokens/scripts/lint.mjs",
     "ghost:validate": "ghost validate --package packages/ui/ghost",
     "test": "pnpm -r test",

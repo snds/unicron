@@ -19,7 +19,7 @@ export default function FilterChipView() {
 
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="As drawn // default and active: inverted ink, square corners, 24 tall">
+      <Specimen label="As drawn · default and active: inverted ink, square corners, 24 tall">
         <div className="flex items-center gap-2">
           <FilterChip count={12}>All</FilterChip>
           <FilterChip count={12} active>
@@ -28,7 +28,7 @@ export default function FilterChipView() {
         </div>
       </Specimen>
 
-      <Specimen label="Single // a radio group: arrow keys move and choose (Warpcore tasks)">
+      <Specimen label="Single · a radio group: arrow keys move and choose (Warpcore tasks)">
         <FilterChipGroup label="Show tasks" value={tasks} onValueChange={setTasks}>
           <FilterChip value="all" count={12}>
             All
@@ -45,7 +45,7 @@ export default function FilterChipView() {
         </FilterChipGroup>
       </Specimen>
 
-      <Specimen label="Multiple // toggles, any of them (Vale search scopes)">
+      <Specimen label="Multiple · toggles, any of them (Vale search scopes)">
         <FilterChipGroup type="multiple" label="Search in" value={scopes} onValueChange={setScopes}>
           <FilterChip value="mail">Mail</FilterChip>
           <FilterChip value="calendar">Calendar</FilterChip>
@@ -54,7 +54,7 @@ export default function FilterChipView() {
         </FilterChipGroup>
       </Specimen>
 
-      <Specimen label="Scroll // one line, cut at the column's edge with no fade (Lockdown items, 320 wide)">
+      <Specimen label="Scroll · one line, cut at the column's edge with no fade (Lockdown items, 320 wide)">
         <div className="w-80">
           <FilterChipGroup scroll label="Show" value={items} onValueChange={setItems}>
             <FilterChip value="all" count={items === "all" ? 248 : undefined}>
@@ -70,7 +70,7 @@ export default function FilterChipView() {
         </div>
       </Specimen>
 
-      <Specimen label="Trailing action // after the chips, outside the scroll (Synapse checks)">
+      <Specimen label="Trailing action · after the chips, outside the scroll (Synapse checks)">
         <FilterChipGroup
           label="Show checks"
           defaultValue="failing"
@@ -92,7 +92,7 @@ export default function FilterChipView() {
         </FilterChipGroup>
       </Specimen>
 
-      <Specimen label="On its own // a toggle (aria-pressed)">
+      <Specimen label="On its own · a toggle (aria-pressed)">
         <div>
           <FilterChip active={own} onActiveChange={setOwn}>
             Unread
@@ -103,13 +103,13 @@ export default function FilterChipView() {
       <Specimen label="Kinds // trigger (chevron, aria-haspopup) and button: a chat's chips above the composer; neither is ever on (Warpcore NA2, U-08)">
         <div className="flex flex-wrap items-center gap-2">
           <Popover>
-            <PopoverTrigger render={<FilterChip kind="trigger">Auto // Coding</FilterChip>} />
+            <PopoverTrigger render={<FilterChip kind="trigger">Auto · Coding</FilterChip>} />
             <PopoverContent>
               <PopoverHeader title="Who answers" />
               <p className="type-caption">Coding for code, files or errors. General otherwise.</p>
             </PopoverContent>
           </Popover>
-          <FilterChip kind="button">snds/lockdown // main</FilterChip>
+          <FilterChip kind="button">snds/lockdown · main</FilterChip>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <FilterChip kind="trigger">General</FilterChip>
@@ -120,7 +120,7 @@ export default function FilterChipView() {
         </div>
       </Specimen>
 
-      <Specimen label="Open // a trigger draws inverted while its picker is open, and keeps aria-expanded (Unicron 50)">
+      <Specimen label="Open · a trigger draws inverted while its picker is open, and keeps aria-expanded (Unicron 50)">
         <div className="flex flex-wrap items-center gap-2">
           <FilterChip kind="trigger" aria-haspopup="dialog" aria-expanded={true}>
             Auto // Coding
@@ -131,7 +131,7 @@ export default function FilterChipView() {
         </div>
       </Specimen>
 
-      <Specimen label="Keep case // a person's name keeps its own case (Vale 8)">
+      <Specimen label="Keep case · a person's name keeps its own case (Vale 8)">
         <FilterChipGroup label="Assigned to" defaultValue="anyone">
           <FilterChip value="anyone">Anyone</FilterChip>
           <FilterChip value="ana" keepCase count={4}>

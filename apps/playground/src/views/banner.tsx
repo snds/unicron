@@ -30,7 +30,7 @@ export default function BannerView() {
         />
       </Specimen>
 
-      <Specimen label="At the top of a section // Vale, Warpcore" width="max-w-[1116px]">
+      <Specimen label="At the top of a section · Vale, Warpcore" width="max-w-[1116px]">
         <Banner
           tone="critical"
           title="Work account stopped syncing"
@@ -87,7 +87,7 @@ export default function BannerView() {
         />
       </Specimen>
 
-      <Specimen label="Compact // a server's long message in a 320 form column: every word shows, a long token breaks (Vale NA7)" width="max-w-[320px]">
+      <Specimen label="Compact · a server's long message in a 320 form column: every word shows, a long token breaks (Vale NA7)" width="max-w-[320px]">
         <Banner
           size="compact"
           tone="critical"

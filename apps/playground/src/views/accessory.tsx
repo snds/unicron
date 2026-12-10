@@ -38,14 +38,14 @@ export default function AccessoryView() {
 
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Neutral // raised, a hairline, label meta">
-        <Accessory meta="SEA-48 // Running 04:12" title="Add baseline drift check" action={{ label: "Review diff", onClick: () => setSaid("Review diff") }} />
+      <Specimen label="Neutral · raised, a hairline, label meta">
+        <Accessory meta="SEA-48 · Running 04:12" title="Add baseline drift check" action={{ label: "Review diff", onClick: () => setSaid("Review diff") }} />
       </Specimen>
 
-      <Specimen label="Live // the 8px square, live meta">
+      <Specimen label="Live · the 8px square, live meta">
         <Accessory
           tone="live"
-          meta="SEA-48 // Running 04:12"
+          meta="SEA-48 · Running 04:12"
           title="Add baseline drift check"
           action={{ label: "Review diff", onClick: () => setSaid("Review diff") }}
           onOpen={() => setSaid("Opened the task sheet")}
@@ -53,17 +53,17 @@ export default function AccessoryView() {
         />
       </Specimen>
 
-      <Specimen label="Needs you // the yellow, one solid action, never dismissed">
+      <Specimen label="Needs you · the yellow, one solid action, never dismissed">
         <Accessory
           tone="needs-you"
-          meta="SEA-48 // Running 04:12"
+          meta="SEA-48 · Running 04:12"
           title="Add baseline drift check"
           action={{ label: "Review diff", onClick: () => setSaid("Review diff") }}
           onDismiss={() => setSaid("This never runs")}
         />
       </Specimen>
 
-      <Specimen label="Broken // never a strip: a critical Banner at the top of its section (Unicron 67)">
+      <Specimen label="Broken · never a strip: a critical Banner at the top of its section (Unicron 67)">
         <Banner
           tone="critical"
           title="Spend paused at $10.00"
@@ -76,10 +76,10 @@ export default function AccessoryView() {
         />
       </Specimen>
 
-      <Specimen label="Progress // the undo-send window, 10 segments">
+      <Specimen label="Progress · the undo-send window, 10 segments">
         <Accessory
           tone="live"
-          meta="Sending // 08 s"
+          meta="Sending · 8 s"
           title="Cabin for the 20th, confirmed"
           action={{ label: "Undo", onClick: () => setSaid("Send undone") }}
           progress={{ value: 8, max: 10 }}
@@ -104,15 +104,15 @@ export default function AccessoryView() {
         <Accessory tone="needs-you" meta="Sign-in request" countdown={94} title="Chrome on Windows" action={{ label: "Review", onClick: () => setSaid("Review") }} onOpen={() => setSaid("Opened the request")} />
       </Specimen>
 
-      <Specimen label="Warned before time runs out // announceAt [60, 30, 10]: each mark is said once (Unicron 33)">
+      <Specimen label="Warned before time runs out · announceAt [60, 30, 10]: each mark is said once (Unicron 33)">
         <TickingRequest onReview={() => setSaid("Review")} />
       </Specimen>
 
-      <Specimen label="Dismissable // a finished background task">
+      <Specimen label="Dismissable · a finished background task">
         {finished ? (
           <Accessory
             tone="live"
-            meta="Background // Finished 14:26 // $0.61"
+            meta="Background · Finished 14:26 · $0.61"
             title="Full test suite passed: 128 of 128"
             action={{ label: "Open report", onClick: () => setSaid("Open report") }}
             onDismiss={() => setFinished(false)}
@@ -122,7 +122,7 @@ export default function AccessoryView() {
         )}
       </Specimen>
 
-      <Specimen label="Compact // inside the bottom row once scrolled: text cut, no action, or its glyph">
+      <Specimen label="Compact · inside the bottom row once scrolled: text cut, no action, or its glyph">
         <div className="flex items-center gap-2">
           <FloatButton label="Search" icon="search" size="l" />
           <TabBar label="Sections" value="tasks" minimized>
@@ -130,12 +130,12 @@ export default function AccessoryView() {
             <TabBarItem value="docs" icon="document" label="Docs" />
             <TabBarItem value="tasks" icon="task" label="Tasks" />
           </TabBar>
-          <Accessory compact tone="live" meta="Tasks // 03 running" title="SEA-48 running 04:12" onOpen={() => setSaid("Opened the task")} />
+          <Accessory compact tone="live" meta="Tasks · 3 running" title="SEA-48 running 04:12" onOpen={() => setSaid("Opened the task")} />
           <FloatButton label="New task" icon="add" kind="primary" size="l" />
         </div>
         <div className="flex items-center gap-2">
           <FloatButton label="Search" icon="search" size="l" />
-          <Accessory compact tone="needs-you" meta="Lockdown // Sign-in request" title="Steam on a Windows PC" action={{ label: "Review sign-in", icon: "launch" }} />
+          <Accessory compact tone="needs-you" meta="Lockdown · Sign-in request" title="Steam on a Windows PC" action={{ label: "Review sign-in", icon: "launch" }} />
           <FloatButton label="New item" icon="add" kind="primary" size="l" />
         </div>
       </Specimen>
