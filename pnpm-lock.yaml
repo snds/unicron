@@ -16,7 +16,7 @@ importers:
         version: 0.37.0
       '@snds/dsa':
         specifier: git+https://github.com/snds/dsa.git#aaa8fe355875eb3afc116bd7a225f81aa7331d54
-        version: git+https://git@github.com:snds/dsa.git#aaa8fe355875eb3afc116bd7a225f81aa7331d54
+        version: https://codeload.github.com/snds/dsa/tar.gz/aaa8fe355875eb3afc116bd7a225f81aa7331d54
       oxlint:
         specifier: ^1.88.0
         version: 1.88.0
@@ -802,8 +802,8 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
-  '@snds/dsa@git+https://git@github.com:snds/dsa.git#aaa8fe355875eb3afc116bd7a225f81aa7331d54':
-    resolution: {commit: aaa8fe355875eb3afc116bd7a225f81aa7331d54, repo: git@github.com:snds/dsa.git, type: git}
+  '@snds/dsa@https://codeload.github.com/snds/dsa/tar.gz/aaa8fe355875eb3afc116bd7a225f81aa7331d54':
+    resolution: {tarball: https://codeload.github.com/snds/dsa/tar.gz/aaa8fe355875eb3afc116bd7a225f81aa7331d54}
     version: 0.2.0
     engines: {node: '>=22'}
     hasBin: true
@@ -2327,7 +2327,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@snds/dsa@git+https://git@github.com:snds/dsa.git#aaa8fe355875eb3afc116bd7a225f81aa7331d54':
+  '@snds/dsa@https://codeload.github.com/snds/dsa/tar.gz/aaa8fe355875eb3afc116bd7a225f81aa7331d54':
     dependencies:
       commander: 14.0.3
       fast-glob: 3.3.3
