@@ -164,7 +164,7 @@ function readStoredStep(): number {
   }
 }
 
-/** The time left in the cross-app words (decisions §13): `NN s` up to a minute, `MM:SS` past it. */
+/** The time left in the cross-app words (decisions §13): `8s` up to a minute, `M:SS` past it. */
 function formatClock(s: number): string {
   return formatCountdown(s)
 }

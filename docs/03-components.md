@@ -258,7 +258,7 @@ transform (README → Regenerating components) rather than hand-writing.
   every Figma sidebar draws them (`007`, `012`, `248`), then `1,204` (1.1, Unicron 13). A mark at
   an icon's corner keeps a badge's two digits (`07`) and stops at `99+`. Zero draws nothing. A
   count inside a sentence is a plain number ("3 new senders"): write it yourself (Vale 6).
-- A countdown reads `08 S` under a minute and `01:34` from a minute up (`formatCountdown`). Its
+- A countdown reads `8s` under a minute and `1:34` from a minute up (`formatCountdown`; 2.26 dropped the zero padding and the caps `S`). Its
   ticking text is `aria-hidden`; a stable sentence goes to a polite region.
 - Labels in mono caps (`type-overline`) are typed in sentence case; CSS sets the capitals, so a
   screen reader reads a word. `//` separates facts on one line (`Inbox // 12 unread`).

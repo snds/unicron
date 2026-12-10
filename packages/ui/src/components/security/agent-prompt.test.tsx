@@ -204,26 +204,26 @@ describe("AgentPrompt", () => {
     afterEach(() => vi.useRealTimers())
     const T = 1_700_000_000_000
 
-    it("counts down to the safe answer and says what happens at zero: `// DENIES IN 01:05` (Unicron 92)", () => {
+    it("counts down to the safe answer and says what happens at zero: `// DENIES IN 1:05` (Unicron 92)", () => {
       vi.useFakeTimers({ now: T })
       render(<AgentPrompt kind="permission" overline="Question" expiresAt={T + 65_000} safeAnswer="deny" onAnswer={() => {}} />)
       const timer = screen.getByRole("timer")
       // Cross-app decisions §13: MM:SS with a leading zero. The overline's caps come from its type role.
-      expect(timer).toHaveTextContent("· Denies in 01:05")
-      expect(timer).toHaveAccessibleName("Denies in 01:05")
+      expect(timer).toHaveTextContent("· Denies in 1:05")
+      expect(timer).toHaveAccessibleName("Denies in 1:05")
       expect(timer.className).toContain("type-overline")
       act(() => vi.advanceTimersByTime(5_000))
-      expect(screen.getByRole("timer")).toHaveTextContent("Denies in 01:00")
+      expect(screen.getByRole("timer")).toHaveTextContent("Denies in 1:00")
       // Under a minute: NN S.
       act(() => vi.advanceTimersByTime(15_000))
-      expect(screen.getByRole("timer")).toHaveTextContent("Denies in 45 S")
-      expect(screen.getByRole("timer")).toHaveAccessibleName("Denies in 45 S")
+      expect(screen.getByRole("timer")).toHaveTextContent("Denies in 45s")
+      expect(screen.getByRole("timer")).toHaveAccessibleName("Denies in 45s")
     })
 
     it("names what the safe answer does whatever its word: Stop stops", () => {
       vi.useFakeTimers({ now: T })
       render(<AgentPrompt kind="continue" expiresAt={T + 30_000} safeAnswer="stop" onAnswer={() => {}} />)
-      expect(screen.getByRole("timer")).toHaveTextContent("Stops in 30 S")
+      expect(screen.getByRole("timer")).toHaveTextContent("Stops in 30s")
     })
 
     it("warns at the app's marks, once each, never every tick (Unicron 33); 60 s by default", () => {
@@ -452,13 +452,13 @@ describe("AgentPrompt in the needs-you look (2026-11)", () => {
 })
 
 describe("formatPromptCountdown", () => {
-  it("writes MM:SS with a leading zero, then NN S under a minute (decisions §13)", () => {
+  it("writes M:SS, then seconds under a minute (decisions §13)", () => {
     expect(formatPromptCountdown(28 * 60_000 + 14_000)).toBe("28:14")
-    expect(formatPromptCountdown(65_000)).toBe("01:05")
-    expect(formatPromptCountdown(60_000)).toBe("01:00")
-    expect(formatPromptCountdown(45_000)).toBe("45 S")
-    expect(formatPromptCountdown(4_200)).toBe("05 S")
-    expect(formatPromptCountdown(0)).toBe("00 S")
+    expect(formatPromptCountdown(65_000)).toBe("1:05")
+    expect(formatPromptCountdown(60_000)).toBe("1:00")
+    expect(formatPromptCountdown(45_000)).toBe("45s")
+    expect(formatPromptCountdown(4_200)).toBe("5s")
+    expect(formatPromptCountdown(0)).toBe("0s")
   })
 })
 

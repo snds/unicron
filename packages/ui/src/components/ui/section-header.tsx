@@ -35,7 +35,7 @@ const header = cva(
 )
 
 export type SectionHeaderProps = Omit<React.ComponentProps<"div">, "title" | "children"> & {
-  /** The overline: a section's name ("Mail // folders", "A – P"). Type it in sentence case. */
+  /** The overline: a section's name ("Mail · folders", "A – P"). Type it in sentence case. */
   title: React.ReactNode
   /** After the title, in the meta role. A number is written as decisions §13 says (`002`, `146`, `1,204`). */
   count?: number | React.ReactNode
@@ -52,7 +52,7 @@ export type SectionHeaderProps = Omit<React.ComponentProps<"div">, "title" | "ch
    * (`aria-expanded`). The rows go in `children`.
    */
   collapsible?: boolean
-  /** Collapsible: one line shown while the section is shut ("Coding // $2.00 cap // 06 files"). */
+  /** Collapsible: one line shown while the section is shut ("Coding · $2.00 cap · 6 files"). */
   summary?: React.ReactNode
   open?: boolean
   defaultOpen?: boolean
@@ -104,7 +104,7 @@ function SectionHeader({
   const letter = variant === "index" && typeof title === "string" && [...title.trim()].length <= 2
   const words = (
     <>
-      <span data-slot="section-header-title" className={cn(letter ? "type-number-index" : "type-overline", "text-muted-foreground")}>
+      <span data-slot="section-header-title" className={cn(letter ? "type-title" : "type-overline", "text-muted-foreground")}>
         {title}
       </span>
       {/* A space for the name ("Mail // folders 12"); the gap draws it. */}

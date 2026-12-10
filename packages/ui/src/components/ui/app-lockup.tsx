@@ -54,7 +54,7 @@ function AppLockup({ name, initial, showName = true, mark, size = "m", render, c
             >
               {mark ?? letter}
             </span>
-            <span data-slot="app-lockup-name" className={cn(small ? "type-control-strong" : "type-brand-wordmark uppercase", "text-text-body whitespace-nowrap", !showName && "sr-only")}>
+            <span data-slot="app-lockup-name" className={cn(small ? "type-control-strong" : "type-control-strong", "text-text-body whitespace-nowrap", !showName && "sr-only")}>
               {name}
             </span>
           </>

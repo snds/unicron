@@ -1073,7 +1073,7 @@ export type AppFramePeekProps = Omit<React.ComponentProps<"aside">, "title"> & {
   onOpenChange: (open: boolean) => void
   /** The item's name: the peek's heading and its label. */
   title: string
-  /** The kind, as the overline ("Check // K-14"). */
+  /** The kind, as the overline ("Check · K-14"). */
   overline?: React.ReactNode
   /** In the head before close: "Open in Checks" (a text Button with `launch`), an overflow menu, a back button. */
   actions?: React.ReactNode

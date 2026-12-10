@@ -101,18 +101,19 @@ describe("ListRow (Figma 9:181)", () => {
     expect(screen.getByRole("link", { name: TASK.title })).toHaveAttribute("data-router")
   })
 
-  it("progress is a real value on the segmented bar, up to 360 wide, named by the title", () => {
+  it("progress is a real value on a solid live bar, up to 360 wide, named by the title", () => {
     const { container, rerender } = render(<ListRow {...TASK} progress={19 / 32} />)
     const wrap = slot(container, "list-row-progress")!
     expect(wrap.className).toContain("max-w-(--c-list-row-progress-max-width)")
     expect(wrap.className).toContain("pt-1")
     const bar = screen.getByRole("progressbar", { name: TASK.title })
-    expect(bar).toHaveAttribute("data-variant", "segmented")
-    expect(container.querySelectorAll('[data-slot="progress-segment"][data-filled]')).toHaveLength(19)
+    expect(bar).toHaveAttribute("data-variant", "bar")
+    expect(bar).toHaveAttribute("data-fill", "live")
+    expect(bar).toHaveAttribute("aria-valuenow", String(19 / 32))
+    expect(container.querySelectorAll('[data-slot="progress-segment"]')).toHaveLength(0)
     rerender(<ListRow {...TASK} metaStyle="plain" progress={{ value: 3, max: 7, segments: 7 }} />)
     expect(slot(container, "list-row-progress")!.className).toContain("pt-1.5")
-    expect(container.querySelectorAll('[data-slot="progress-segment"]')).toHaveLength(7)
-    expect(container.querySelectorAll('[data-slot="progress-segment"][data-filled]')).toHaveLength(3)
+    expect(screen.getByRole("progressbar", { name: TASK.title })).toHaveAttribute("aria-valuemax", "7")
   })
 
   it("message: unread dot in info/fill, sender, time, subject, preview cut at one line by default", () => {

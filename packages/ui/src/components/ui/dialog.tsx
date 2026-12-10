@@ -198,7 +198,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/** The mono caps line above a dialog's title: the thing it is about (`NEW LOGIN // PERSONAL VAULT`). */
+/** The overline above a dialog's title: the thing it is about (`NEW LOGIN · PERSONAL VAULT`). */
 function DialogOverline({ className, ...props }: React.ComponentProps<"p">) {
   return <p data-slot="dialog-overline" className={cn("type-overline text-text-label", className)} {...props} />
 }

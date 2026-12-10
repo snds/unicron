@@ -197,7 +197,7 @@ describe("LargeTypeView 1.0: the viewer", () => {
   it("counts down in the cross-app words and closes from Done", async () => {
     const onOpenChange = vi.fn()
     await open({ onOpenChange, lifetime: 120 })
-    expect(document.querySelector('[data-slot="large-type-view-timer"]')).toHaveTextContent("Hides in 02:00")
+    expect(document.querySelector('[data-slot="large-type-view-timer"]')).toHaveTextContent("Hides in 2:00")
     expect(document.querySelector('[data-slot="large-type-view-timer"]')).toHaveClass("text-secondary-live")
     fireEvent.click(screen.getByRole("button", { name: "Done" }))
     expect(onOpenChange).toHaveBeenCalledWith(false)

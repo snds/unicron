@@ -517,7 +517,7 @@ export function CodeDisplay({
   // A row or a tile is one target: a click anywhere copies (the copy button's hit area covers it).
   // Not while concealed: then a click shows the code, and the copy button keeps to the digits.
   const stretch = copyable && (layout === "row" || layout === "tile") && !hidden && !error && !loading
-  const codeType = layout === "tile" ? "type-number-metric" : layout === "field" ? "type-code-display" : "type-number-count"
+  const codeType = "type-number-count"
 
   // The digits (or the dots while concealed), drawn the same whether they copy or only show.
   const digitsEl = (
@@ -636,12 +636,10 @@ export function CodeDisplay({
       <span data-slot="code-display-bar" className="min-w-0 flex-1">
         <Progress
           aria-hidden
-          variant="segmented"
-          segments={codeDisplaySegments}
           min={0}
           max={Math.max(1, period)}
           value={Math.min(period, shownRemaining)}
-          tone={expiring ? "critical" : "default"}
+          tone={expiring ? "critical" : "live"}
         />
       </span>
     ) : null

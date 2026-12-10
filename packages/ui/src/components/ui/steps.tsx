@@ -26,7 +26,7 @@ function folio(n: number): string {
 /**
  * Steps: an ordered list of `Step`s, one per row, each under a hairline. Rows follow the inline
  * List Row (Figma 9:3): 20px above and below, a 40px number column, 24px gaps, the title in the
- * subtitle role. The list numbers itself (01, 02, …) unless a step is given its own `index`.
+ * subtitle role. The list numbers itself (1, 2, …) unless a step is given its own `index`.
  */
 function Steps({ className, ...props }: React.ComponentProps<"ol">) {
   return <ol data-slot="steps" className={cn("flex min-w-0 flex-col [counter-reset:step]", className)} {...props} />
@@ -105,7 +105,7 @@ function Step({
           // its own box would push the row 1px off the 4px grid.
           leading && "flex h-5 items-center self-start",
           // The list's own count, unless the step brings a number or a control.
-          !leading && index === undefined && "before:content-[counter(step,decimal-leading-zero)]"
+          !leading && index === undefined && "before:content-[counter(step)]"
         )}
       >
         {leading ?? index}
@@ -204,7 +204,7 @@ export type StepsFolioProps = Omit<React.ComponentProps<"p">, "title"> & {
 
 /**
  * StepsFolio: the one line a phone shows instead of the list, under the top row:
- * `STEP 02 // 07  Deep scan`. Read as "Step 2 of 7: Deep scan".
+ * `Step 2 of 7  Deep scan`. Read as "Step 2 of 7: Deep scan".
  */
 function StepsFolio({ current, total, title, label = "Step", className, ...props }: StepsFolioProps) {
   return (
@@ -213,7 +213,7 @@ function StepsFolio({ current, total, title, label = "Step", className, ...props
           title's on a shared baseline; that pixel comes off its own margin, so the line is 20
           (as LogRow's time). */}
       <span aria-hidden="true" data-slot="steps-folio-count" className="type-folio text-muted-foreground -mb-px shrink-0">
-        {`${label.toUpperCase()} ${folio(current)} OF ${folio(total)}`}
+        {`${label} ${folio(current)} of ${folio(total)}`}
       </span>
       {title ? (
         <span aria-hidden="true" data-slot="steps-folio-title" className="type-ui text-foreground min-w-0 truncate">

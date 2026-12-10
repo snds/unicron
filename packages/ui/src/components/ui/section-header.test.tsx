@@ -56,7 +56,7 @@ describe("SectionHeader (Figma 32:60)", () => {
     expect(header).toHaveAttribute("data-variant", "index")
     expect(header.className.split(/\s+/)).toEqual(expect.arrayContaining(["sticky", "top-0", "bg-background"]))
     // A letter is drawn as Lockdown's Desktop / 01 draws it: the index role, `· 4`, no rule beside it.
-    expect(slot(container, "section-header-title")).toHaveClass("type-number-index")
+    expect(slot(container, "section-header-title")).toHaveClass("type-title")
     expect(header).toHaveTextContent("S · 4")
     expect(container.querySelector('[data-slot="section-header-rule"]')).toBeNull()
     // 48 tall, the letter's line 4 above the bottom (its ink from 17 to 38), not centred.

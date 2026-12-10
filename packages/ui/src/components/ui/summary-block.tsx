@@ -18,15 +18,15 @@ export const summaryBlockCopy = {
 
 export interface SummaryBlockProps extends Omit<React.ComponentProps<"section">, "title"> {
   /**
-   * The mono caps line in the live colour that names the block and counts it
-   * ("Summary // 03 points", "Replies // 03"). Type it in sentence case. It also names the region.
+   * The overline in the live colour that names the block and counts it
+   * ("Summary · 03 points", "Replies · 03"). Type it in sentence case. It also names the region.
    */
   overline: React.ReactNode
   /** The points, one per line, in the body role. Drawn as a list without markers. */
   lines?: readonly React.ReactNode[]
   /** Anything else the block holds, after the lines: suggested replies as button rows, a paragraph. */
   children?: React.ReactNode
-  /** A mono line under the body: where it came from ("Newest 12 of 30 messages // qwen3"). */
+  /** A mono line under the body: where it came from ("Newest 12 of 30 messages · qwen3"). */
   footer?: React.ReactNode
   /** One sentence under that, in caption: "It can be wrong. Check what matters." */
   caption?: React.ReactNode

@@ -21,10 +21,10 @@ describe("Metric (Figma 15:513)", () => {
     expect(classesOf(metric).some((c) => c === "border" || c.startsWith("border-"))).toBe(false)
   })
 
-  it("label and delta are mono caps in label ink; the value is number/metric in body ink", () => {
+  it("label and delta are mono caps in label ink; the value is title in body ink", () => {
     render(<Metric label="Skills" value="145" delta="+3 this week" />)
     expect(classesOf(part("metric-label"))).toEqual(expect.arrayContaining(["type-overline", "text-muted-foreground"]))
-    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-number-metric", "text-foreground"]))
+    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-title", "text-foreground"]))
     expect(classesOf(part("metric-delta"))).toEqual(expect.arrayContaining(["type-overline", "text-muted-foreground"]))
   })
 
@@ -33,10 +33,10 @@ describe("Metric (Figma 15:513)", () => {
     expect(classesOf(part("metric-value"))).not.toContain("type-number-tabular")
     expect(part("metric")).not.toHaveAttribute("data-live")
     rerender(<Metric label="Spend today" value="$3.40" live />)
-    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-number-metric", "type-number-tabular"]))
+    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-title", "type-number-tabular"]))
     expect(part("metric")).toHaveAttribute("data-live")
     rerender(<Metric label="Spend today" value="$3.40" size="hero" live />)
-    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-number-hero", "type-number-tabular"]))
+    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-number-count", "type-number-tabular"]))
     rerender(<Metric label="Spend today" value="$3.40" size="hero" />)
     expect(classesOf(part("metric-value"))).not.toContain("type-number-tabular")
   })
@@ -70,13 +70,13 @@ describe("Metric (Figma 15:513)", () => {
     expect(screen.getByRole("link")).toHaveAttribute("data-router")
   })
 
-  it("hero: number/hero with what it is out of, no rule; primary/display when asked", () => {
+  it("hero: number/count with what it is out of, no rule; primary/display when asked", () => {
     render(<Metric size="hero" valueTone="primary" label="Health // personal + family" value="92" unit="/100" />)
     const metric = part("metric")
     expect(metric).toHaveAttribute("data-size", "hero")
     expect(classesOf(metric).some((c) => c.startsWith("shadow-"))).toBe(false)
-    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-number-hero", "text-primary-display"]))
-    expect(classesOf(part("metric-unit"))).toEqual(expect.arrayContaining(["type-code-display", "text-muted-foreground"]))
+    expect(classesOf(part("metric-value"))).toEqual(expect.arrayContaining(["type-number-count", "text-primary-display"]))
+    expect(classesOf(part("metric-unit"))).toEqual(expect.arrayContaining(["type-ui", "text-muted-foreground"]))
     expect(classesOf(part("metric-figure"))).toContain("items-baseline")
   })
 
@@ -88,7 +88,7 @@ describe("Metric (Figma 15:513)", () => {
     expect(root).toContain("gap-0")
     expect(root).not.toContain("gap-2")
     const figure = classesOf(part("metric-figure"))
-    expect(figure).toContain("gap-x-6")
+    expect(figure).toContain("gap-x-1")
     expect(figure).not.toContain("gap-x-4")
     // 16 under the number, with no gap of the stack's own to add to it.
     expect(classesOf(part("metric-extra"))).toContain("pt-4")

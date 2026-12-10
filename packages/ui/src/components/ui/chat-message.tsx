@@ -28,13 +28,13 @@ export interface ChatMessageProps extends Omit<React.ComponentProps<"article">, 
   /** Figma's `Role`: `user` is right aligned in a bubble; `agent` is plain text across the column. */
   role: ChatMessageRole
   /**
-   * The mono caps line above the message: who and when ("Claude Code // 14:03", "You // 14:02").
+   * The overline above the message: who and when ("Claude Code · 14:03", "You · 14:02").
    * Type it in sentence case. A part of it can be a `ChatMessageMetaButton` (the alias that opens
    * the reply's details). Label ink for the person, the live colour for an agent.
    */
   meta?: React.ReactNode
   /**
-   * What a reply is doing while it streams, joined after the meta with ` // `: "waiting",
+   * What a reply is doing while it streams, joined after the meta with ` · `: "waiting",
    * "thinking", "writing", "stopping". Shown only while `state="streaming"`.
    */
   phase?: React.ReactNode

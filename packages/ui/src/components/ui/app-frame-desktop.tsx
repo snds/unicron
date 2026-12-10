@@ -548,7 +548,7 @@ function SidebarControl({ label, icon, onClick, ref }: { label: string; icon: Ic
 }
 
 export type AppFrameSwitcherProps = Omit<React.ComponentProps<"div">, "title"> & {
-  /** The overline: what it switches, and where you are among them ("Workspace // 01 of 03"). */
+  /** The overline: what it switches, and where you are among them ("Workspace · 1 of 3"). */
   overline: React.ReactNode
   /** The open one's name ("Personal"). */
   title: string
@@ -705,7 +705,7 @@ export type StatusItemProps = Omit<React.ComponentProps<"div">, "children"> & {
   tone?: StatusItemTone
   /** A square mark before the words (the live mark), or a 16px glyph. */
   mark?: "square" | IconName
-  /** The words, in the overline role, `//` between the parts ("Synced // 09:16"). */
+  /** The words, in the overline role ("Synced · 09:16"). */
   text: string
   /** The shorter form the top bar falls back to when it is out of room ("$3.40"). It never hides. */
   short?: string
@@ -799,7 +799,7 @@ function StatusItem({ tone = "neutral", mark, text, short, countdown, progress, 
       )}
       {progress && !pressable ? (
         <span data-slot="status-item-progress" aria-hidden="true" className="w-24 shrink-0">
-          <Progress variant="segmented" value={progress.value} max={progress.max ?? 100} segments={progress.segments ?? 10} tone={STATUS_PROGRESS[tone]} />
+          <Progress value={progress.value} max={progress.max ?? 100} tone={STATUS_PROGRESS[tone]} />
         </span>
       ) : null}
       {action ? (

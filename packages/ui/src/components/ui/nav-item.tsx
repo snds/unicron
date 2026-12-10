@@ -44,7 +44,7 @@ interface NavSectionContextValue {
 const NavSectionContext = React.createContext<NavSectionContextValue | null>(null)
 
 export type NavSectionProps = Omit<React.ComponentProps<"div">, "title"> & {
-  /** The group's name, in sentence case: the overline sets the capitals ("Mail // folders"). */
+  /** The group's name, in sentence case: the overline sets the capitals ("Mail · folders"). */
   title: string
   /** How many, joined to the title as `// 004` (cross-app decisions §13). */
   count?: number
@@ -83,7 +83,7 @@ export type NavSectionProps = Omit<React.ComponentProps<"div">, "title"> & {
 
 /**
  * NavSection: a group of `NavItem`s under an overline heading, as the sidebars draw them
- * ("Apps // 04", "Mail // folders"): the heading, then the items, each 4px apart. The space
+ * ("Apps · 04", "Mail · folders"): the heading, then the items, each 4px apart. The space
  * between two sections is the sidebar's (Vale draws 28). The group is named by its heading.
  */
 function NavSection({ title, count, action, collapsed: collapsedProp, checkable, tree: treeProp = false, open, onOpenChange, className, children, ...props }: NavSectionProps) {

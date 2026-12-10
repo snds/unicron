@@ -9,14 +9,14 @@ const stripOf = (container: HTMLElement) => container.querySelector('[data-slot=
 
 describe("Accessory (Figma 20:1713)", () => {
   it("draws the strip as Figma does: 48 high, 4px / 16px padding, 12px gap, the 2px corner", () => {
-    const { container } = render(<Accessory meta="SEA-48 // Running 04:12" title="Add baseline drift check" />)
+    const { container } = render(<Accessory meta="SEA-48 // Running 4:12" title="Add baseline drift check" />)
     const strip = stripOf(container)
     expect(strip).toHaveAttribute("data-tone", "neutral")
     expect(classesOf(strip)).toEqual(expect.arrayContaining(["h-control", "px-4", "py-1", "gap-3", "rounded-sm", "rule-box", "bg-surface-raised"]))
   })
 
   it("meta is a caption and title the ui role, one line each, cut with an ellipsis; neutral inks as drawn", () => {
-    const { container } = render(<Accessory meta="SEA-48 // Running 04:12" title="Add baseline drift check" />)
+    const { container } = render(<Accessory meta="SEA-48 // Running 4:12" title="Add baseline drift check" />)
     const meta = container.querySelector('[data-slot="accessory-meta"]')!
     const title = container.querySelector('[data-slot="accessory-title"]')!
     expect(classesOf(meta)).toEqual(expect.arrayContaining(["type-caption", "truncate", "text-text-label"]))
@@ -24,7 +24,7 @@ describe("Accessory (Figma 20:1713)", () => {
   })
 
   it("live: the 8px round live dot first, the meta in quiet ink (one status style: a dot and a word)", () => {
-    const { container } = render(<Accessory tone="live" meta="SEA-48 // Running 04:12" title="Add baseline drift check" />)
+    const { container } = render(<Accessory tone="live" meta="SEA-48 // Running 4:12" title="Add baseline drift check" />)
     const mark = container.querySelector('[data-slot="accessory-live-mark"]')!
     expect(mark).toHaveAttribute("aria-hidden", "true")
     expect(classesOf(mark)).toEqual(expect.arrayContaining(["size-2", "rounded-full", "bg-secondary-live"]))
@@ -152,22 +152,23 @@ describe("Accessory (Figma 20:1713)", () => {
     expect(screen.queryByRole("button", { name: "Open" })).toBeNull()
   })
 
-  it("progress is a segmented bar along the bottom, hidden from assistive tech; one polite region says the news", () => {
+  it("progress is a solid bar along the bottom in the live colour, hidden from assistive tech; one polite region says the news", () => {
     const { container } = render(
       <Accessory tone="live" meta="Sending // 08 s" title="Cabin for the 20th" progress={{ value: 8, max: 10 }} announce="Sending. 10 seconds to undo." />
     )
     const bar = container.querySelector('[data-slot="accessory-progress"]')!
     expect(bar).toHaveAttribute("aria-hidden", "true")
     expect(classesOf(bar)).toEqual(expect.arrayContaining(["absolute", "inset-x-4", "bottom-0.5"]))
-    expect(bar.querySelector('[data-slot="progress"]')).toHaveAttribute("data-variant", "segmented")
-    expect(bar.querySelectorAll('[data-slot="progress-segment"]')).toHaveLength(10)
+    expect(bar.querySelector('[data-slot="progress"]')).toHaveAttribute("data-variant", "bar")
+    expect(bar.querySelector('[data-slot="progress"]')).toHaveAttribute("data-fill", "live")
+    expect(bar.querySelectorAll('[data-slot="progress-segment"]')).toHaveLength(0)
     const status = within(stripOf(container) as HTMLElement).getByRole("status")
     expect(status).toHaveTextContent("Sending. 10 seconds to undo.")
     expect(status).not.toHaveTextContent("08")
   })
 
   it("the status region says the title when no announcement is given", () => {
-    render(<Accessory tone="live" meta="SEA-48 // Running 04:12" title="Add baseline drift check" />)
+    render(<Accessory tone="live" meta="SEA-48 // Running 4:12" title="Add baseline drift check" />)
     expect(screen.getByRole("status")).toHaveTextContent("Add baseline drift check")
   })
 
@@ -214,10 +215,10 @@ describe("Accessory (Figma 20:1713)", () => {
   it("a countdown follows the meta as decisions §13 writes it, hidden from assistive tech; the open button's name does not tick (contract 5.1c C7)", () => {
     const { container, rerender } = render(<Accessory tone="live" meta="Sending" countdown={8} title="Board games for the cabin" onOpen={() => {}} announce="Sending. 10 seconds to undo." />)
     const countdown = container.querySelector('[data-slot="accessory-countdown"]')!
-    expect(countdown).toHaveTextContent("· 08 S")
+    expect(countdown).toHaveTextContent("· 8s")
     expect(countdown).toHaveAttribute("aria-hidden", "true")
     const open = screen.getByRole("button", { name: /Board games/ })
-    expect(open.textContent).toContain("08 S")
+    expect(open.textContent).toContain("8s")
     expect(open).not.toHaveAccessibleName(/08/)
     rerender(<Accessory tone="live" meta="Sending" countdown={7} title="Board games for the cabin" onOpen={() => {}} announce="Sending. 10 seconds to undo." />)
     expect(screen.getByRole("status")).toHaveTextContent("Sending. 10 seconds to undo.")

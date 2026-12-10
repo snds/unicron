@@ -76,7 +76,7 @@ export const approvalSheetCopy: Record<ApprovalKind, { title: string; icon: Icon
   bridge: { title: "Approve this bridge?", icon: "extensions", prompt: "Enter the digits shown on the other device", defaultTier: "tolerated" },
 }
 
-/** The overline per kind, before the time left: "Device request // 01:40 left". */
+/** The overline per kind, before the time left: "Device request · 1:40 left". */
 export const approvalSheetOverline: Record<ApprovalKind, string> = {
   device: "Device request",
   agent: "Agent request",
@@ -397,12 +397,10 @@ export function ApprovalSheet({
         <ReviewCountdownRule>
           <Progress
             data-slot="approval-sheet-countdown"
-            variant="segmented"
-            segments={30}
             min={0}
             max={total}
             value={expired ? 0 : displayRemaining}
-            tone={ruleUrgent && !expired ? "critical" : "default"}
+            tone={ruleUrgent && !expired ? "critical" : "live"}
           />
         </ReviewCountdownRule>
       }
@@ -508,7 +506,7 @@ export function ApprovalSheet({
                     onPaste={onCellPaste}
                     onFocus={(e) => e.currentTarget.select()}
                     // The Text Field box (Figma 32:48): raised, a hairline inside, 2px primary while focused (no outer ring).
-                    className="bg-surface-raised text-text-body type-code-display rule-box focus:rule-box-emphasis size-control rounded p-0 text-center outline-none"
+                    className="bg-surface-raised text-text-body type-number-count rule-box focus:rule-box-emphasis size-control rounded p-0 text-center outline-none"
                   />
                 ))}
               </div>

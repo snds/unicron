@@ -456,18 +456,18 @@ describe("StatusItem (contract 5.1b #4)", () => {
   })
 
   it("writes countdowns as decisions §13 does", () => {
-    expect(formatCountdown(8)).toBe("08 S")
+    expect(formatCountdown(8)).toBe("8s")
     // A part of a second still to go counts as a second: 59.2 left reads a full minute.
-    expect(formatCountdown(59.2)).toBe("01:00")
-    expect(formatCountdown(252)).toBe("04:12")
-    expect(formatCountdown(0)).toBe("00 S")
+    expect(formatCountdown(59.2)).toBe("1:00")
+    expect(formatCountdown(252)).toBe("4:12")
+    expect(formatCountdown(0)).toBe("0s")
   })
 
   it("draws the tone's ink, hides its countdown and bar from assistive tech, and says its sentence once", () => {
     render(<StatusItem tone="live" mark="square" text="Sending" countdown={8} progress={{ value: 2, max: 10 }} action={{ label: "Undo", onClick: () => {} }} announce="Sending. 10 seconds to undo." />)
     expect(document.querySelector('[data-slot="status-item-text"]')).toHaveClass("type-overline", "text-secondary-live")
     expect(document.querySelector('[data-slot="status-item-countdown"]')).toHaveAttribute("aria-hidden", "true")
-    expect(document.querySelector('[data-slot="status-item-countdown"]')).toHaveTextContent("· 08 S")
+    expect(document.querySelector('[data-slot="status-item-countdown"]')).toHaveTextContent("· 8s")
     expect(document.querySelector('[data-slot="status-item-progress"]')).toHaveAttribute("aria-hidden", "true")
     expect(screen.getByRole("status")).toHaveTextContent("Sending. 10 seconds to undo.")
     expect(screen.getByRole("button", { name: "Undo" })).toBeInTheDocument()

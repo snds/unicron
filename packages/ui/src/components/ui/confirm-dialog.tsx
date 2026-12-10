@@ -17,7 +17,7 @@ export interface ConfirmDialogProps {
   onOpenChange?: (open: boolean) => void
   /** The control that opens it, if the question owns one. */
   trigger?: React.ReactElement<Record<string, unknown>>
-  /** The thing it is about, as a mono caps line (`STEAM // PERSONAL VAULT`). */
+  /** The thing it is about, as an overline (`Steam · Personal vault`). */
   overline?: React.ReactNode
   /** The question ("Delete Steam for good?"). */
   title: React.ReactNode

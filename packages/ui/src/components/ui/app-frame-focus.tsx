@@ -11,7 +11,7 @@ export type AppFrameFocusProps = React.ComponentProps<"main"> & {
   /** `AppLockup`, at the top of the column. */
   lockup?: React.ReactNode
   /**
-   * Where a flow of several steps is: `Step 01 // 02`, in the folio role at the end of the lockup's
+   * Where a flow of several steps is: `Step 01 · 02`, in the folio role at the end of the lockup's
    * row. Leave it out for a flow of one step (decisions §4).
    */
   folio?: React.ReactNode

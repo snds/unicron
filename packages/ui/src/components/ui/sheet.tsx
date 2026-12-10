@@ -465,7 +465,7 @@ function SheetFooter({
   )
 }
 
-/** The mono caps line above a sheet's title: what it is about (`MAIL // PERSONAL`). */
+/** The overline above a sheet's title: what it is about (`MAIL · PERSONAL`). */
 function SheetOverline({ className, ...props }: React.ComponentProps<"p">) {
   return <p data-slot="sheet-overline" className={cn("type-overline text-text-label", className)} {...props} />
 }

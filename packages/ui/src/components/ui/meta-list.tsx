@@ -19,7 +19,7 @@ function MetaList({ className, ...props }: React.ComponentProps<"dl">) {
 }
 
 export type MetaItemProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** What the value is, in mono caps ("From", "Received"). */
+  /** What the value is, in the overline ("From", "Received"). */
   label: React.ReactNode
   /** The value, in the meta role and body ink ("Mira Chen", "09:14", "01"). A link or a button is fine. */
   children: React.ReactNode

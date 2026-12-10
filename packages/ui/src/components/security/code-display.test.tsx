@@ -481,15 +481,17 @@ describe("CodeDisplay 1.0: layouts and the segmented countdown", () => {
     expect(root()).toHaveAttribute("data-layout", "tile")
   })
 
-  it("30 cells in the live colour with the seconds in words; critical cells and seconds near expiry", () => {
+  it("a solid bar in the live colour with the seconds in words; critical bar and seconds near expiry", () => {
+    const bar = () => document.querySelector('[data-slot="progress"]')!
     const { rerender } = render(<CodeDisplay {...at(18)} />)
-    expect(cells()).toHaveLength(30)
-    expect(cells().filter((c) => c.className.includes("bg-(--c-progress-live)"))).toHaveLength(18)
+    expect(cells()).toHaveLength(0)
+    expect(bar()).toHaveAttribute("data-variant", "bar")
+    expect(bar()).toHaveAttribute("data-fill", "live")
     const seconds = document.querySelector('[data-slot="code-display-timer"]')!
-    expect(seconds).toHaveTextContent("18 S")
+    expect(seconds).toHaveTextContent("18s")
     expect(seconds).toHaveClass("type-overline", "text-secondary-live")
     rerender(<CodeDisplay {...at(4)} />)
-    expect(cells().filter((c) => c.className.includes("bg-(--c-progress-critical)"))).toHaveLength(4)
+    expect(bar()).toHaveAttribute("data-fill", "critical")
     expect(document.querySelector('[data-slot="code-display-timer"]')).toHaveClass("text-critical-text")
     // The countdown is drawn, not spoken: the group's label carries the seconds.
     expect(document.querySelector('[data-slot="progress"]')).toHaveAttribute("aria-hidden", "true")
@@ -498,11 +500,11 @@ describe("CodeDisplay 1.0: layouts and the segmented countdown", () => {
   it("each layout sets the code in its Figma role", () => {
     const code = () => document.querySelector('[data-slot="code-display-code"]')!
     const { rerender } = render(<CodeDisplay {...at(18)} layout="field" />)
-    expect(code()).toHaveClass("type-code-display")
+    expect(code()).toHaveClass("type-number-count")
     rerender(<CodeDisplay {...at(18)} layout="row" />)
     expect(code()).toHaveClass("type-number-count")
     rerender(<CodeDisplay {...at(18)} layout="tile" />)
-    expect(code()).toHaveClass("type-number-metric")
+    expect(code()).toHaveClass("type-number-count")
     expect(root()).toHaveClass("bg-surface-raised", "rule-box")
   })
 

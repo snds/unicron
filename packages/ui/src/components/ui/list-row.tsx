@@ -516,7 +516,7 @@ function ListRow({
           data-slot="list-row-progress"
           className={cn("w-full max-w-(--c-list-row-progress-max-width)", metaStyle === "plain" ? "pt-1.5" : "pt-1")}
         >
-          <Progress variant="segmented" aria-labelledby={ids.title} {...progressProps(progress)} />
+          <Progress tone="live" aria-labelledby={ids.title} {...progressProps(progress)} />
         </div>
       ) : null}
     </div>

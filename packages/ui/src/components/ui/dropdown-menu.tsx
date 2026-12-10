@@ -109,7 +109,7 @@ function DropdownMenuGroup({ className, ...props }: MenuPrimitive.Group.Props) {
   )
 }
 
-/** A section label: an overline, in label ink, flush with the panel's padding (as Figma draws `CREATE // LONG PRESS`). */
+/** A section label: an overline, in label ink, flush with the panel's padding (as Figma draws `Create · Long press`). */
 const LABEL = "type-overline text-text-label select-none px-2.5 py-1 data-inset:pl-10"
 
 /**
