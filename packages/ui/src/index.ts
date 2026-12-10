@@ -103,6 +103,7 @@ export {
 export * from "./components/ui/item"
 export * from "./components/ui/kbd"
 export * from "./components/ui/label"
+export * from "./components/ui/list-group"
 export * from "./components/ui/list-row"
 export * from "./components/ui/log-row"
 export * from "./components/ui/meta-list"

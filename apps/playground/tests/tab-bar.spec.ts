@@ -68,7 +68,7 @@ test.describe("a minimized bar and the keyboard (Unicron 65)", () => {
 
   test("Tab into the scrolled bar: it expands, the arrow keys move; Tab out: it minimizes again", async ({ page }) => {
     await open(page, "tab-bar", "vale")
-    const scrolled = page.locator("section", { hasText: "Scrolled //" })
+    const scrolled = page.locator("section", { hasText: "Scrolled · " })
     const bar = scrolled.locator('[data-slot="tab-bar"]')
     await expect(bar).toHaveAttribute("data-minimized", "")
     await scrolled.getByRole("button", { name: "Search" }).focus()
