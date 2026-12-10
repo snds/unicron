@@ -1,5 +1,28 @@
 # @unicron/ui
 
+## 2.26.0
+
+### Minor Changes
+
+- afed508: Hue-free graphite (Unicron visual QA, Sean 2026-12-10). The graphite neutrals keep their lightness and drop their blue tint: ground #171717, sunken #101010, raised #1D1D1D, popover #242424, ink #EDEDED (and its lines and washes), secondary #D4D4D4, label #BABABA, faint #606060. Changed in the Figma library first (the 50 graphite primitives), read back into the parity read-out.
+- b25821b: A person's chat bubble and the small chips are fill-only (Unicron visual QA, Sean 2026-12-10: "Agreed. Let's unify"). The bubble drops its 1px line and the raised fill for a soft wash, `--c-chat-bubble-fill` (surface-selected), with rounder corners; the composer keeps the chat's only line. `FilterChip` at rest is a 5% wash with no edge; on, and an open trigger, is a 12% wash in body ink.
+- 1116654: Ships `ghost/`, Unicron's shared visual direction for agents in Ghost's package format (a universal package each app's `.ghost/` can pair with through `--universal node_modules/@unicron/ui/ghost`).
+- 0601bc6: New `ListGroup`: a list's rows grouped under one header that folds them away (Unicron visual QA, the Needs-you list; Sean 2026-12-10). The header is a 32 tall band on the 5% wash with a chevron, the group's Status Mark, its label and a neutral count; it is a heading holding one button ("Needs you, 3"). Rows keep their own state mark, also when selected. Order groups by what the person must do first: Needs you, Failed, Working, Queued, Done. The playground's `list-group` view draws the Needs-you list with `ListRow size="compact"`: state mark and kind glyph lead, the project's glyph and name as meta, the age right, one action.
+- f71fa8d: Adds `SegmentedToggle` (a view switch: List / Board, a radio group in a round sunken track, the chosen segment on the popover surface with a hairline, no accent) and `FilterBar` with `FilterButton`, `FilterToken` and `FilterClear` (filters as filters: a Filter button with how many are on, the filters that are on as removable tokens, then Clear). Filter Chip stays for quick picks.
+- cbd363c: Sidebar items get one text column (Unicron visual QA, Sean 2026-12-10: "restructure and evaluate how each sidebar item needs to be visually represented"). A project's mark in a `NavItem` is its bare glyph in its colour, with no square (`iconGlyphInk` exports the ink), so every row's text starts 40 from the edge. `NavSection` headings sit on the icon column in the label role. The trailing slot takes a new mark, `{ state }`: the Status Mark (needs you, working, failed …) or `"unread"`, a blue dot; its words join the item's name.
+- 8182615: Scrubs the Swiss look from the parts' defaults (Sean, 2026-12-10). No part draws a retired type role any more: PageHead `lg` and `md` are `lead` (24/32) with the count in `folio`; Metric is `title`, its hero `number/count` with the unit 4 after it; AppLockup's name is `control/strong` in sentence case; FieldRow `display`, CodeDisplay and DigitGroups `lg` drop `code/display`; SectionHeader's letter is `title`. List rows, status items, accessories, the approval countdown and code countdowns draw a solid bar (live colour) instead of the segmented one; the `segmented` variant stays for now. Countdowns read `8s` and `4:12` (no zero padding, no caps `S`); Steps number `1, 2, 3` and the folio reads `Step 2 of 7`. The retired roles stay in the tokens until the apps stop using them.
+
+### Patch Changes
+
+- 51420c9: Adds the copy lint (`pnpm lint:copy`, part of `pnpm lint`): no ` // ` between the parts of a line and no zero-padded counts in the parts' or the playground's words. The playground's 805 strings that broke it now read ` · ` and plain numbers.
+- 0613f51: The package no longer ships `.map` files. They pointed at `src/`, which the package doesn't
+  include, so every consumer's test run printed a "points to missing source files" warning per
+  module. `dist/` now holds JavaScript and `.d.ts` files only, as `docs/05-consuming.md` says.
+  `docs/05-consuming.md` also covers the `%2F` store-path error that Node-run tests (Vitest) hit
+  when `@unicron/ui` is installed from a release tarball, with the Vitest setting that avoids it.
+- Updated dependencies [b25821b]
+  - @unicron/tokens@2.5.0
+
 ## 2.25.0
 
 ### Minor Changes
