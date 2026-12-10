@@ -1,7 +1,7 @@
 ---
 name: unicron
 version: 1.0.0
-description: Industrial Spec. The shared look of Vale, Warpcore, Lockdown and Synapse. Square, flat and ink-first; a Swiss grid, Geist and Geist Mono, hairline rules; one identity colour per app, one live colour, one yellow for "this needs you".
+description: The shared look of Vale, Warpcore, Lockdown and Synapse. Calm, rounded and ink-first; Geist in sentence case, fill before line, neutral graphite; one identity colour per app, one live colour, one yellow for "this needs you".
 themes:
   apps: [warpcore, vale, lockdown, synapse]  # each declares its theme in its own layer (1.1)
   default: unicron
@@ -10,14 +10,14 @@ colors:
   # Unicron's own default theme (global.json → theme). Each app sets the same 28 slots in its own layer
   # under [data-theme="<app>"]; the playground's copies are in apps/playground/src/app-themes/<app>.json.
   graphite:
-    surface-ground: "#181A1B"
-    surface-raised: "#1F2122"
-    line-rule: "#2F3033"
-    line-grid-dot: "#353739"
-    text-body: "#F2F4F6"
-    text-secondary: "#D8DBDF"
-    text-label: "#BABEC3"
-    text-faint: "#56585B"
+    surface-ground: "#171717"
+    surface-raised: "#1D1D1D"
+    line-rule: "#EDEDED14"
+    line-grid-dot: "#EDEDED24"
+    text-body: "#EDEDED"
+    text-secondary: "#D4D4D4"
+    text-label: "#BABABA"
+    text-faint: "#606060"
     primary-fill: "#4778B5"
     primary-on-fill: "#FFFFFF"
     primary-text: "#A1C7F8"
@@ -25,14 +25,14 @@ colors:
     primary-display: "#7AAEEF"
     secondary-live: "#57D4D4"
   stone:
-    surface-ground: "#F3F4F6"
-    surface-raised: "#FBFCFD"
-    line-rule: "#D5D8DB"
-    line-grid-dot: "#BEC1C5"
-    text-body: "#050607"
-    text-secondary: "#3D4043"
-    text-label: "#606368"
-    text-faint: "#A5A8AC"
+    surface-ground: "#FFFFFF"
+    surface-raised: "#FFFFFF"
+    line-rule: "#1A1B1E14"
+    line-grid-dot: "#1A1B1E24"
+    text-body: "#1A1B1E"
+    text-secondary: "#4F5157"
+    text-label: "#686A70"
+    text-faint: "#9A9CA1"
     primary-fill: "#255B9C"
     primary-on-fill: "#FFFFFF"
     primary-text: "#225899"
@@ -50,8 +50,11 @@ typography:
   mono: '"Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
   roles: 23
 rounded:
-  base: 0.125rem
-  every-step: 0.125rem
+  xs: 0.25rem
+  control: 0.375rem
+  md: 0.5rem
+  lg: 0.75rem
+  xl: 1rem
   round: 999px
 spacing:
   unit: 0.25rem
@@ -84,29 +87,32 @@ This file says what the four apps look like and why. Values live in
 this file and Figma disagree, Figma's `Unicron / Components` page and Sean's decisions win, and
 this file is wrong.
 
-## The look: Industrial Spec
+## The look
 
-A part catalogue, a datasheet, an equipment label, on a Swiss grid.
+Calm, rounded, ink-first. Close to the Claude apps: quiet chrome, the content in front. The
+Swiss "Industrial Spec" look (mono caps labels, `//` separators, zero-padded numbers, numbered
+rows, segmented bars, square corners) was retired in 2.26 (Sean, 2026-11-28 and 2026-12-10).
 
-- **Structure and type carry it.** Large type, small mono labels, hairline rules, space. There is
-  no decoration to fall back on.
-- **Square.** One corner, 2px. Marks are squares.
-- **Flat.** A surface is a fill and a 1px rule. No shadow lifts it.
-- **Ink first.** Text and outlines are ink. Colour is rare, so it means something when it shows.
-- **Mono caps labels, with `//` between facts:** `INBOX // 12 UNREAD`. Type them in sentence
-  case; the type role sets the capitals.
-- **Real data.** Every label, code, number and mark on a screen is real and relevant: task
-  `SEA-48`, item `03`, a real name as it is written (Steam, not STEAM). No lorem, no decorative
-  codes. A label shows real data or it does not appear.
-- **Content is the focal point.** In a product, the open message or the password's details is what
+- **Content is the focal point.** The open message, the task, the password's details: that is what
   the screen is for. Headings and chrome stay quiet.
+- **Sentence case, one sans.** Every label is Geist in sentence case. Mono is for code alone.
+- **Rounded.** Controls, the tab bar, the composer, chips and toggles are fully round; cards and
+  bubbles take the large radius.
+- **Fill before line.** A chip, a bubble, a toggle's track is a soft wash with no outline. The
+  composer and fields keep a line; dividers segment content, never decorate it.
+- **Neutral graphite.** The dark ground's greys carry no hue; colour is rare, so it means
+  something when it shows. Raised is lighter than the ground.
+- **One mark per state.** The Status Mark (needs you, working, failed …) says a state wherever it
+  shows; needs you is always the yellow.
+- **Separators are ` · `.** Plain numbers, never padded (`3 of 6`). The copy lint holds both.
+- **Real data.** Every label, number and mark is real and relevant. No lorem, no decorative codes.
 
 The anatomy of the small parts came from shadcn/ui on Base UI. That is a guide to how a part is
 built, not to how it looks.
 
 ## Colour
 
-**One system, four apps.** Each app declares two colours. Its neutrals are tinted by the first.
+**One system, four apps.** Each app declares two colours. The neutrals are shared; graphite's are hue-free (2.26).
 
 | App | Primary: its identity | Secondary: live work |
 |---|---|---|
@@ -152,21 +158,23 @@ never hidden ([02 · Tokens → Contrast](docs/02-tokens.md#contrast)).
 
 ## Type
 
-Geist for words. Geist Mono for labels, numbers and code. Every text is one of 23 roles
-(`type-<role>`), never a hand-picked size.
+Geist for every word and number; Geist Mono for code alone. Every text is a type role
+(`type-<role>`), never a hand-picked size. Size/line-height in px:
 
-`display` 72/68 · `display-compact` 48/48 · `title` 32/36 · `lead` 24/32 · `subtitle` 18/28 ·
-`body` 16/24 · `body-strong` · `response` 17/28 · `ui` 15/20 · `ui-emphasis` · `label` 14/20 ·
-`caption` 13/20 · `overline` mono 11/16 caps · `folio` mono 12/20 · `meta` mono 12/20 ·
-`code-inline` mono 15/20 · `code-display` mono 36/40 · `number-hero` 168/148 · `number-metric`
-44/44 · `number-index` 28/32 · `number-count` mono 24/28 · `brand-wordmark` 13/16 · `icon-glyph`.
+`lead` 24/32 · `title` 20/28 · `large-title` 28/34 (a phone tab root) · `nav-title` 17/24 ·
+`subtitle` 15/20 · `body` 15/24 · `body-strong` 16/24 · `response` 15/24 · `crumb` 15/20 ·
+`control` 14/20 · `control-strong` · `ui` 13/20 · `ui-emphasis` · `label` 13/20 · `overline`
+13/16 · `caption` 12/16 · `folio` 12/16 · `meta` 12/16 · `tab-label` 10/12 ·
+`tab-label-selected` · `number-count` 24/32 · `code-inline` mono 13/20 · `code-reveal` mono
+15/24 · `mono-row` mono 13/20.
 
-- Every line height is a multiple of 4.
-- `overline` is the only role with a case. The mono roles use tabular figures; the three sans
-  number roles use proportional figures.
-- Sizes that share a line sit on one baseline.
+- Retired, kept only until the apps stop using them: `display`, `display-compact`,
+  `code-display`, `number-hero`, `number-metric`, `number-index`, `brand-wordmark`,
+  `icon-glyph`. The parts no longer use them (2.26).
+- Every line height is a multiple of 4, except `large-title`, which stands alone on its row.
+- No role sets a case; write sentence case.
 - `response` is for what a model wrote, and for a mail's body. `body` is the app's own voice.
-- A button's label is `overline`. A control's value is `ui`. A line that explains is `caption`.
+- A control's label and value are `ui`; a line that explains is `caption`.
 - The four names from before 1.0 are aliases: `type-page-title` → title, `type-section-title` →
   subtitle, `type-group-title` → label, `type-support` → caption. `type-measure` caps prose at 72ch.
 
@@ -248,12 +256,12 @@ opaque. On a phone a dialog, a menu and a popover become a bottom sheet.
 
 Figma draws no states. These are the system's own, and they are still Sean's to confirm.
 
-- **Hover:** a 6% ink wash on a neutral part; a solid fill goes to 90%.
-- **Pressed:** a 10% wash; a solid goes to 80%.
+- **Hover:** a 5% ink wash (`surface-hover`) on a neutral part; a solid fill goes to 90%.
+- **Pressed:** an 8% wash (`surface-selected`); a solid goes to 80%.
 - **Focus:** one 2px ink ring, 2px clear, on every control. A field shows a 2px inside border in
   the identity colour instead. On the yellow the ring takes the yellow's ink.
-- **Selected, current:** `primary-soft` with a 2px identity edge. Text keeps its inks.
-- **On** (a pressed toggle, a chosen segment, an active filter chip): inverted ink.
+- **Selected, current:** the 8% wash (`surface-selected`) with an inset identity bar. Text keeps its inks.
+- **On** (a pressed toggle, an active filter chip): a 12% wash in body ink. A chosen segment is a raised pill on its sunken track.
 - **Disabled:** 50%. When the reason is one the person can fix, the control says it in a line
   underneath and stays reachable.
 - **Loading:** a spinner where the icon was; the label stays. The "agent is working" motion is
@@ -277,7 +285,7 @@ reduced motion.
 1. **One solid primary on a screen:** its one main action. With a layer open, count the layer.
 2. **The identity colour is for three things:** that action, identity text, and selection. Keep
    it under a tenth of the screen.
-3. **Selection is never solid.** It is the soft tint and a 2px edge.
+3. **Selection is never solid.** It is the 8% wash and an inset bar.
 4. **The live colour appears only on live or agent work.**
 5. **The yellow means "this needs you", and nothing else.** At most one block or strip on a
    screen. One solid action inside it; a second action is text only. No other solid primary
@@ -292,7 +300,8 @@ reduced motion.
 - Gradients as decoration. The scroll edge is the one gradient.
 - Shadows on surfaces, and glow.
 - Sparkle icons and glowing orbs.
-- Round controls and pills. `rounded-full` is not a control shape.
+- Swiss leftovers: mono caps labels, `//` separators, zero-padded or numbered rows, segmented
+  progress as decoration, dashed bars.
 - A solid primary for selection, or more than one solid primary on a screen.
 - The yellow for anything but "this needs you".
 - Fake data: lorem, invented codes, decorative barcodes.
@@ -308,7 +317,7 @@ Figma's roles: `surface-ground` `surface-raised` `surface-scrim` `line-rule` `li
 `primary-text` `primary-soft` `primary-display` `secondary-live` `needs-you-fill` `needs-you-on-fill`
 `critical-fill` `critical-on-fill` `critical-text` `critical-soft`.
 
-States and diff: `state-hover` `state-pressed` `diff-added` `diff-removed`.
+States and diff: `surface-hover` `surface-selected` `state-hover` `state-pressed` `diff-added` `diff-removed`.
 
 Swatches: `swatch-01` `swatch-02` `swatch-03` `swatch-04` `swatch-05` `swatch-06` `swatch-07`
 `swatch-08` `swatch-09` `swatch-10` `swatch-11` `swatch-12`.

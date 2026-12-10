@@ -15,9 +15,10 @@ The look is a calm desk, not a terminal: close neutral layers, hairlines drawn
 from the ink, one sans, soft corners that grow with the size of the thing,
 and color only where it means something.
 
-`DESIGN.md` at the repo root still describes 1.0's "Industrial Spec" (square,
-Swiss grid, 2 px corners). 2.0 replaced it. Follow the 2.0 docs and this
-package where they differ.
+`DESIGN.md` at the repo root describes this look since 2.26; the Swiss
+"Industrial Spec" of 1.0 (mono caps, `//`, padded numbers, square corners) is
+retired everywhere, phone views included. Fill before line: chips, bubbles and
+toggle tracks are washes with no outline.
 
 ## Rules
 
