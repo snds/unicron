@@ -16,7 +16,8 @@ describe("AppLockup (Figma 28:2297)", () => {
     expect(classesOf(mark)).toEqual(expect.arrayContaining(["size-(--c-app-lockup-mark)", "bg-primary-fill", "text-primary-on-fill", "type-subtitle", "rounded-sm"]))
     const name = root.querySelector('[data-slot="app-lockup-name"]')!
     expect(name).toHaveTextContent("Vale")
-    expect(classesOf(name)).toEqual(expect.arrayContaining(["type-brand-wordmark", "text-text-body", "uppercase"]))
+    expect(classesOf(name)).not.toContain("uppercase")
+    expect(classesOf(name)).toEqual(expect.arrayContaining(["type-control-strong", "text-text-body"]))
   })
 
   it("takes an initial of its own", () => {

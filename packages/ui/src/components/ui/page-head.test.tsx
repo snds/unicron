@@ -12,7 +12,7 @@ describe("PageHead", () => {
   it("is the page's h1, with the overline above it in label ink, 4px apart", () => {
     const { container } = render(<PageHead overline="Inbox // 012 unread" title="Today" meta="THU 11.12" />)
     const heading = screen.getByRole("heading", { level: 1, name: "Today" })
-    expect(classesOf(heading)).toEqual(expect.arrayContaining(["type-display-compact", "text-text-body"]))
+    expect(classesOf(heading)).toEqual(expect.arrayContaining(["type-lead", "text-text-body"]))
     const overline = container.querySelector('[data-slot="page-head-overline"] > span')!
     expect(overline).toHaveTextContent("Inbox // 012 unread")
     expect(classesOf(overline)).toEqual(expect.arrayContaining(["type-overline", "text-text-label"]))
@@ -36,12 +36,12 @@ describe("PageHead", () => {
     expect(container.querySelector('[data-slot="page-head-count"]')).toHaveTextContent("/012")
   })
 
-  it("sizes: lg is display with the count in code/display, md display/compact, sm title", () => {
+  it("sizes: lg and md are lead with the count in folio (no Swiss display heads), sm title", () => {
     const { container, rerender } = render(<PageHead size="lg" overline="Tasks // 03 running // 01 waiting on you" title="Tasks" count="/012" />)
-    expect(screen.getByRole("heading").className).toContain("type-display")
-    expect(container.querySelector('[data-slot="page-head-count"]')!.className).toContain("type-code-display")
+    expect(classesOf(screen.getByRole("heading"))).toContain("type-lead")
+    expect(container.querySelector('[data-slot="page-head-count"]')!.className).toContain("type-folio")
     rerender(<PageHead size="md" title="Tasks" count="/012" />)
-    expect(screen.getByRole("heading").className).toContain("type-display-compact")
+    expect(classesOf(screen.getByRole("heading"))).toContain("type-lead")
     expect(container.querySelector('[data-slot="page-head-count"]')!.className).toContain("type-folio")
     rerender(<PageHead size="sm" title="Migrate vault login to OPAQUE" />)
     expect(classesOf(screen.getByRole("heading"))).toContain("type-title")

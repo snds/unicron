@@ -18,7 +18,7 @@ export interface ArtifactCardProps extends Omit<useRender.ComponentProps<"button
   icon?: IconName
   /** What it is, in a few words: "OPAQUE migration diff". One line; cut with an ellipsis. */
   title: React.ReactNode
-  /** Mono facts with ` // ` between them: "Diff // 6 files // +212 −48 // v2". */
+  /** Mono facts with ` · ` between them: "Diff · 6 files · +212 −48 · v2". */
   meta?: React.ReactNode
   /** It is the one open beside the chat: the soft fill and the 2px edge, and `aria-current`. */
   selected?: boolean
@@ -26,8 +26,8 @@ export interface ArtifactCardProps extends Omit<useRender.ComponentProps<"button
   href?: string
   /**
    * `writing` while a reply is still writing the block (Warpcore NA3): the meta turns the live
-   * tone after a working `StatusOrb` ("HTML // writing"). The card still opens: the host shows what
-   * has arrived. Back to `ready` when the reply ends ("HTML // 124 lines").
+   * tone after a working `StatusOrb` ("HTML · writing"). The card still opens: the host shows what
+   * has arrived. Back to `ready` when the reply ends ("HTML · 124 lines").
    */
   state?: ArtifactCardState
 }

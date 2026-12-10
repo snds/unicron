@@ -52,13 +52,13 @@ describe("FieldRow (Figma 15:512)", () => {
     expect(classesOf(slot(document.body, "field-row-label"))).not.toContain("w-(--c-field-row-label-width)")
   })
 
-  it("display sets the value in code/display and its action in the live ink, as drawn", () => {
+  it("display sets the value in code/reveal and its action in the live ink, as drawn", () => {
     render(
       <FieldRow size="display" label="Steam Guard" action={<FieldRowAction>Copy</FieldRowAction>}>
         R7K2N
       </FieldRow>
     )
-    expect(classesOf(slot(document.body, "field-row-value-line"))).toContain("type-code-display")
+    expect(classesOf(slot(document.body, "field-row-value-line"))).toContain("type-code-reveal")
     const action = slot(document.body, "field-row-action")
     expect(action).toHaveAttribute("data-tone", "live")
     expect(classesOf(action)).toContain("data-[tone=live]:[&>[data-slot=button]]:text-secondary-live")

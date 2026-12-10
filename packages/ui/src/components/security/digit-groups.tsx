@@ -28,7 +28,7 @@ export interface DigitGroupsProps extends Omit<React.ComponentProps<"span">, "ch
 const SIZE: Record<DigitGroupsSize, string> = {
   sm: "type-code-inline",
   md: "type-number-count",
-  lg: "type-code-display",
+  lg: "type-number-count",
 }
 
 /** The default group size for a code with no breaks of its own. */

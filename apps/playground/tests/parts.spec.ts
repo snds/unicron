@@ -668,7 +668,7 @@ test("a LogRow's time keeps the meta role whole (12/16) and the row stays 40", a
   expect(await row.locator('[data-slot="log-row-time"]').evaluate((el) => `${getComputedStyle(el).fontSize}/${getComputedStyle(el).lineHeight}`)).toBe("12px/16px")
 })
 
-test("CodeDisplay: a tile is 172, a row 100 with the account 4 under the issuer, and a field 80 with no hairline above and its code centred", async ({ page }) => {
+test("CodeDisplay: a tile is 172, a row 100 with the account 4 under the issuer, and a field 72 with no hairline above and its code centred", async ({ page }) => {
   await open(page, "code-display", "lockdown")
   const tile = page.locator('[data-slot="code-display"][data-layout="tile"]').first()
   expect(await heightOf(tile)).toBe(172)
@@ -683,7 +683,8 @@ test("CodeDisplay: a tile is 172, a row 100 with the account 4 under the issuer,
   expect(await heightOf(row)).toBe(100)
   expect(await gapIn(row)).toBe(4)
   const field = page.locator('[data-slot="code-display"][data-layout="field"]').first()
-  expect(await heightOf(field)).toBe(80)
+  // 2.26: the field's code is number/count (24/32), not the retired 36/40 code/display: 8 shorter.
+  expect(await heightOf(field)).toBe(72)
   const drawn = await field.evaluate((node) => {
     const box = node.getBoundingClientRect()
     const label = node.querySelector('[data-slot="code-display-label"]')!.getBoundingClientRect()
@@ -740,7 +741,7 @@ test("an empty Composer dims Send to 50%, keeps it in the tab order, and it send
   await expect(send).toBeFocused()
 })
 
-test("the hero Metric: its label sits on the number's line and the unit is 24 from the number, on its baseline", async ({ page }) => {
+test("the hero Metric: its label sits on the number's line and the unit is 4 from the number, on its baseline", async ({ page }) => {
   await open(page, "metric", "lockdown")
   const hero = page.locator('[data-slot="metric"][data-size="hero"]').first()
   const seen = await hero.evaluate((el) => {
@@ -749,14 +750,14 @@ test("the hero Metric: its label sits on the number's line and the unit is 24 fr
     const unit = el.querySelector('[data-slot="metric-unit"]')!.getBoundingClientRect()
     return { valueTop: value.top - top, gap: unit.left - value.right, numeric: getComputedStyle(el.querySelector('[data-slot="metric-value"]')!).fontVariantNumeric }
   })
-  // 16 of label, then the number's 148 line: nothing between them.
+  // 16 of label, then the number's line: nothing between them.
   expect(seen.valueTop).toBe(16)
-  expect(Math.round(seen.gap)).toBe(24)
-  // Proportional figures, as Figma draws the number roles.
-  expect(seen.numeric).not.toContain("tabular-nums")
+  // 2.26: number/count (24/32) with the unit 4 after it; the role's own figures are tabular.
+  expect(Math.round(seen.gap)).toBe(4)
+  expect(seen.numeric).toContain("tabular-nums")
 })
 
-test("a letter header's letter sits 4 above the bottom of its 48, not centred (Lockdown Desktop / 01)", async ({ page }) => {
+test("a letter header's letter sits 4 above the bottom of its 48, not centred (Lockdown Desktop / 01; title role since 2.26)", async ({ page }) => {
   await open(page, "shell-lockdown", "lockdown")
   const header = page.locator('[data-slot="section-header"][data-variant="index"]').first()
   const seen = await header.evaluate((el) => {
@@ -764,7 +765,7 @@ test("a letter header's letter sits 4 above the bottom of its 48, not centred (L
     const letter = el.querySelector('[data-slot="section-header-title"]')!.getBoundingClientRect()
     return { height: box.height, top: letter.top - box.top, under: box.bottom - letter.bottom }
   })
-  expect(seen).toEqual({ height: 48, top: 12, under: 4 })
+  expect(seen).toEqual({ height: 48, top: 16, under: 4 })
 })
 
 test("a DiffBlock's box that scrolls sideways is a named tab stop", async ({ page }) => {

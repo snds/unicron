@@ -15,9 +15,9 @@ export function formatCount(count: number, { cap = false }: { cap?: boolean } = 
   return n.toLocaleString("en-US")
 }
 
-/** Seconds left: `MM:SS` with a leading zero, and `NN S` under a minute (`08 S`, `04:12`). */
+/** Seconds left: `8s` under a minute, `M:SS` from it (`4:12`). No zero-padded lead (2.26; was `08 S`, `04:12`). */
 export function formatCountdown(seconds: number): string {
   const s = Math.max(0, Math.ceil(seconds))
-  if (s < 60) return `${String(s).padStart(2, "0")} S`
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`
+  if (s < 60) return `${s}s`
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 }

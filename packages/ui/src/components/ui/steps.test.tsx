@@ -69,7 +69,7 @@ describe("Steps (contract 5.1b #32)", () => {
     // On a narrow row the state word (and an action) move under the body together.
     expect(classesOf(document.querySelector('[data-slot="step-trailing"]') as HTMLElement)).toEqual(expect.arrayContaining(["ml-auto", "shrink-0"]))
     const index = document.querySelector('[data-slot="step-index"]') as HTMLElement
-    expect(classesOf(index)).toEqual(expect.arrayContaining(["type-folio", "w-10", "before:content-[counter(step,decimal-leading-zero)]"]))
+    expect(classesOf(index)).toEqual(expect.arrayContaining(["type-folio", "w-10", "before:content-[counter(step)]"]))
     expect(index).toHaveAttribute("aria-hidden", "true")
     expect(classesOf(screen.getByText("Plan the change"))).toEqual(expect.arrayContaining(["type-subtitle", "text-foreground"]))
     expect(classesOf(screen.getByText("Claude Code"))).toEqual(expect.arrayContaining(["type-overline", "text-muted-foreground"]))
@@ -126,7 +126,7 @@ describe("Steps (contract 5.1b #32)", () => {
     expect(screen.getByRole("checkbox", { name: "Sign out other devices" })).toBeInTheDocument()
     const index = document.querySelector('[data-slot="step-index"]') as HTMLElement
     expect(index).not.toHaveAttribute("aria-hidden")
-    expect(classesOf(index)).not.toContain("before:content-[counter(step,decimal-leading-zero)]")
+    expect(classesOf(index)).not.toContain("before:content-[counter(step)]")
     expect(screen.getByText("Next")).toHaveAttribute("data-slot", "badge")
     expect(screen.getByText("Any device you don't know loses access.")).toHaveAttribute("data-slot", "step-content")
     expect(screen.getByRole("button", { name: "Go to devices" }).parentElement).toHaveAttribute("data-slot", "step-action")
@@ -135,17 +135,19 @@ describe("Steps (contract 5.1b #32)", () => {
 })
 
 describe("StepsFolio", () => {
-  it("draws STEP 2 OF 7 and the name; reads Step 2 of 7: the name", () => {
+  it("draws Step 2 of 7 and the name, in sentence case; reads Step 2 of 7: the name", () => {
     render(<StepsFolio current={2} total={7} title="Apps" />)
     const folio = document.querySelector('[data-slot="steps-folio"]') as HTMLElement
-    expect(within(folio).getByText("STEP 2 OF 7")).toHaveAttribute("aria-hidden", "true")
-    expect(classesOf(within(folio).getByText("STEP 2 OF 7"))).toContain("type-folio")
+    expect(within(folio).getByText("Step 2 of 7")).toHaveAttribute("aria-hidden", "true")
+    expect(classesOf(within(folio).getByText("Step 2 of 7"))).toContain("type-folio")
     expect(within(folio).getByText("Step 2 of 7: Apps")).toHaveClass("sr-only")
   })
 
   it("counts in plain numbers and takes another word", () => {
     render(<StepsFolio current={3} total={120} label="Pass" />)
-    expect(screen.getByText("PASS 3 OF 120")).toBeInTheDocument()
-    expect(screen.getByText("Pass 3 of 120")).toBeInTheDocument()
+    // The drawn folio (hidden) and the spoken line say the same words now: no caps.
+    const [drawn, spoken] = screen.getAllByText("Pass 3 of 120")
+    expect(drawn).toHaveAttribute("aria-hidden", "true")
+    expect(spoken).toHaveClass("sr-only")
   })
 })

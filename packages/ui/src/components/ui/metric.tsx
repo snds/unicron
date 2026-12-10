@@ -26,7 +26,7 @@ const DELTA_INK: Record<MetricTone, string> = {
 }
 
 export type MetricProps = Omit<useRender.ComponentProps<"a">, "children"> & {
-  /** What is counted, in mono caps ("Skills"). */
+  /** What is counted, in the overline ("Skills"). */
   label: React.ReactNode
   /** The number, as it should read ("145", "1,204", "$41.80"). */
   value: React.ReactNode
@@ -120,20 +120,18 @@ function Metric({
   const content = hero ? (
     <>
       {labelNode}{" "}
-      {/* Mixed sizes on one line share the baseline (decision record §10, contract §2). The unit is
-          24 from the number, as both drawn heroes space it (Lockdown Desktop / 07 "92 /100",
-          Synapse Desktop / 01 "94 /100"). Figma bottom-aligns the two boxes there, which puts the
-          unit's baseline about 5px under the number's; the baseline rule wins, so the unit sits 8px
-          higher than drawn. Recorded for Sean in docs/04-patterns.md. */}
-      <span data-slot="metric-figure" className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+      {/* Mixed sizes on one line share the baseline (decision record §10, contract §2). Since 2.26
+          the number is number/count (24/32), not the 168px Swiss hero, so the unit reads with it:
+          4 apart ("94 /100"), where the hero's 24 left a hole. */}
+      <span data-slot="metric-figure" className="flex flex-wrap items-baseline gap-x-1 gap-y-2">
         <span
           data-slot="metric-value"
-          className={cn("type-number-hero", live && "type-number-tabular", valueTone === "primary" ? "text-primary-display" : "text-foreground")}
+          className={cn("type-number-count", live && "type-number-tabular", valueTone === "primary" ? "text-primary-display" : "text-foreground")}
         >
           {value}
         </span>{" "}
         {unit ? (
-          <span data-slot="metric-unit" className="type-code-display text-muted-foreground">
+          <span data-slot="metric-unit" className="type-ui text-muted-foreground">
             {unit}
           </span>
         ) : null}{" "}
@@ -150,7 +148,7 @@ function Metric({
   ) : (
     <>
       {labelNode}{" "}
-      <span data-slot="metric-value" className={cn("type-number-metric text-foreground", live && "type-number-tabular")}>
+      <span data-slot="metric-value" className={cn("type-title text-foreground", live && "type-number-tabular")}>
         {value}
       </span>{" "}
       {deltaNode || badgeNode ? (

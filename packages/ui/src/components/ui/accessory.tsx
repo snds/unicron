@@ -121,7 +121,7 @@ function isActionObject(action: AccessoryAction): action is Exclude<AccessoryAct
 
 export type AccessoryProps = Omit<React.ComponentProps<"div">, "title"> & {
   tone?: AccessoryTone
-  /** The mono caps line above the title, with `//` between its parts ("SEA-48 // Running 04:12"). One line, cut with an ellipsis. */
+  /** The overline above the title ("SEA-48 · Running 4:12"). One line, cut with an ellipsis. */
   meta?: React.ReactNode
   /**
    * Seconds left, after the meta as decisions §13 writes them (`// 08 S`, `// 04:12`): the undo
@@ -346,11 +346,9 @@ function Accessory({
       {progress ? (
         <div data-slot="accessory-progress" aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-0.5">
           <Progress
-            variant="segmented"
             value={progress.value}
             max={progress.max ?? 100}
-            segments={progress.segments ?? 10}
-            tone={progress.tone ?? (tone === "critical" ? "critical" : tone === "live" ? "live" : "default")}
+            tone={progress.tone ?? (tone === "critical" ? "critical" : "live")}
           />
         </div>
       ) : null}

@@ -28,7 +28,7 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="empty-header" className={cn("flex max-w-[--spacing(140)] flex-col items-start gap-3", className)} {...props} />
 }
 
-/** The overline above the title: where this is and how much is in it (`INBOX // 000 UNREAD`). */
+/** The overline above the title: where this is and how much is in it (`Inbox · 0 unread`). */
 function EmptyOverline({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
@@ -86,7 +86,7 @@ function EmptyContent({ className, ...props }: React.ComponentProps<"div">) {
 
 export type EmptyStateProps = Omit<React.ComponentProps<"div">, "title"> &
   VariantProps<typeof emptyVariants> & {
-    /** Where this is and its count, as a mono caps line: "Inbox // 000 unread". */
+    /** Where this is and its count, as an overline: "Inbox · 0 unread". */
     overline?: React.ReactNode
     title: React.ReactNode
     body?: React.ReactNode

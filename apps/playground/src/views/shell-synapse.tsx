@@ -116,13 +116,12 @@ function Overview() {
                   <p className="type-body text-text-secondary">6 need attention. 2 changes wait for your review.</p>
                 </div>
               </div>
-              {frame.split ? (
-                <div className="grid grid-cols-4 gap-6">
-                  {COUNTS.map((count) => (
-                    <Metric key={count.label} href={count.href} label={count.label} value={count.value} delta={count.delta} />
-                  ))}
-                </div>
-              ) : null}
+              {/* The counts: four across on a desktop, two by two on a phone. */}
+              <div className={frame.split ? "grid grid-cols-4 gap-6" : "grid grid-cols-2 gap-4"}>
+                {COUNTS.map((count) => (
+                  <Metric key={count.label} href={count.href} label={count.label} value={count.value} delta={count.delta} />
+                ))}
+              </div>
               {frame.split ? (
                 <div className="pt-4">
                   <NeedsYou

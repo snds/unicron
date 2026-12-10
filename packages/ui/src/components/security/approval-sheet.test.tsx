@@ -99,7 +99,7 @@ describe("ApprovalSheet: number matching gates the approve action", () => {
   it("4. Past expiresAt, onDeny('timeout') fires, no approve control remains, and Deny becomes Close", async () => {
     const { onDeny, onApprove } = setup({ expiresAt: Date.now() + 15_000 })
     await arm()
-    expect(screen.getByRole("timer")).toHaveTextContent("15 S left")
+    expect(screen.getByRole("timer")).toHaveTextContent("15s left")
     await advance(5_000)
     expect(screen.getByRole("status")).toHaveTextContent(approvalSheetAnnouncements.urgent)
     await advance(10_000)
@@ -211,9 +211,9 @@ describe("ApprovalSheet: the other states", () => {
     try {
       setup({ expiresAt: Date.now() + 58_000 })
       await arm()
-      expect(screen.getByRole("timer")).toHaveTextContent("01:00 left")
+      expect(screen.getByRole("timer")).toHaveTextContent("1:00 left")
       await advance(4_000)
-      expect(screen.getByRole("timer")).toHaveTextContent("55 S left")
+      expect(screen.getByRole("timer")).toHaveTextContent("55s left")
     } finally {
       window.matchMedia = original
     }
@@ -225,7 +225,7 @@ describe("ApprovalSheet 1.0: the review look and the matching modes", () => {
     setup({ title: "Steam on a Windows PC", overline: "Sign-in request", matching: { mode: "none" }, expiresAt: Date.now() + 100_000 })
     await arm()
     expect(dialog()).toHaveAccessibleName("Steam on a Windows PC")
-    expect(screen.getByRole("timer")).toHaveTextContent("01:40 left")
+    expect(screen.getByRole("timer")).toHaveTextContent("1:40 left")
     expect(dialog().querySelector('[data-slot="review-overline"]')).toHaveTextContent("Sign-in request")
   })
 
@@ -270,10 +270,10 @@ describe("ApprovalSheet 1.0: the review look and the matching modes", () => {
   it("the countdown rule turns critical in the last 20 s; the overline's words turn critical at 10", async () => {
     setup({ expiresAt: Date.now() + 25_000 })
     await arm()
-    const lit = () => Array.from(dialog().querySelectorAll('[data-slot="progress-segment"]')).filter((c) => !c.className.includes("--c-progress-track"))
-    expect(lit()[0]!.className).toContain("--c-progress-live")
+    const rule = () => dialog().querySelector('[data-slot="approval-sheet-countdown"]')!
+    expect(rule()).toHaveAttribute("data-fill", "live")
     await advance(5_000)
-    expect(lit()[0]!.className).toContain("--c-progress-critical")
+    expect(rule()).toHaveAttribute("data-fill", "critical")
     expect(screen.getByRole("timer")).not.toHaveClass("text-critical-text")
     await advance(10_000)
     expect(screen.getByRole("timer")).toHaveClass("text-critical-text")

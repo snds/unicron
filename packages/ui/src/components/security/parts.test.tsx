@@ -3,14 +3,14 @@ import { fireEvent, render, screen } from "@testing-library/react"
 import { ReviewFrame, TextAction, formatCountdown, rowClasses } from "./parts"
 
 describe("formatCountdown: the cross-app words (decisions §13)", () => {
-  it("is NN S under a minute and MM:SS from it, with a leading zero (the one shared helper)", () => {
-    expect(formatCountdown(4)).toBe("04 S")
-    expect(formatCountdown(18.2)).toBe("19 S")
-    expect(formatCountdown(59)).toBe("59 S")
-    expect(formatCountdown(60)).toBe("01:00")
-    expect(formatCountdown(100)).toBe("01:40")
+  it("is seconds under a minute and M:SS from it, with no leading zero (the one shared helper)", () => {
+    expect(formatCountdown(4)).toBe("4s")
+    expect(formatCountdown(18.2)).toBe("19s")
+    expect(formatCountdown(59)).toBe("59s")
+    expect(formatCountdown(60)).toBe("1:00")
+    expect(formatCountdown(100)).toBe("1:40")
     expect(formatCountdown(600)).toBe("10:00")
-    expect(formatCountdown(-3)).toBe("00 S")
+    expect(formatCountdown(-3)).toBe("0s")
   })
 })
 

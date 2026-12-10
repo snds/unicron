@@ -56,7 +56,7 @@ export type SettingsFrameProps = Omit<React.ComponentProps<"div">, "title"> & {
   search?: React.ReactNode
   /** On a phone, the rows the frame draws first (the drawn Settings rows), above the full section list. */
   overview?: React.ReactNode
-  /** The page's head above the section list (Vale T0: `AppFramePageHead` "Settings // Personal + Work", "Settings"). */
+  /** The page's head above the section list (Vale T0: `AppFramePageHead` "Settings · Personal + Work", "Settings"). */
   head?: React.ReactNode
   /** On a phone, under the landing's groups: one quiet action such as Sign out. */
   foot?: React.ReactNode

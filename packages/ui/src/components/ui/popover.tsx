@@ -135,7 +135,7 @@ function PopoverHeader({
   children,
   ...props
 }: Omit<React.ComponentProps<"div">, "title"> & {
-  /** The mono caps line above the title (`WHO ANSWERS // 03`). */
+  /** The overline above the title (`WHO ANSWERS · 03`). */
   overline?: React.ReactNode
   /** The title. It names the popover for assistive tech. */
   title?: React.ReactNode

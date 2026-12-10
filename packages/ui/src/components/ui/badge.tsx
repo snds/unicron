@@ -67,7 +67,7 @@ function badgeVariants(props?: BadgeVariantProps & { className?: string }): stri
 }
 
 /**
- * Badge: one or two status words with a tone, in mono caps ("Running", "Stale", "Clash"). Type the
+ * Badge: one or two status words with a tone, in the overline ("Running", "Stale", "Clash"). Type the
  * word in sentence case; the type role sets the capitals. The tone never carries the meaning by
  * itself: the word does. Only `needs-you` is solid, and a screen has at most one needs-you mark.
  */

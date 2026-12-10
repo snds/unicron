@@ -80,7 +80,7 @@ export type FilterChipProps = Omit<ButtonPrimitive.Props, "value" | "children" |
 }
 
 /**
- * FilterChip (Figma 5): a square chip in mono caps. Off is label ink with no fill; on is inverted
+ * FilterChip (Figma 5): a square chip in the overline. Off is label ink with no fill; on is inverted
  * ink. In a `FilterChipGroup` of `type="single"` it is a radio (`aria-checked`, arrow keys); of
  * `type="multiple"`, or on its own, a toggle button (`aria-pressed`).
  *

@@ -426,7 +426,7 @@ function AppFrameBottomRow({ variant, start, tabs, fill, end, className, ...prop
 export type AppFrameAccessoryProps = AccessoryProps & {
   /**
    * Only once the page has scrolled: the place strip Vale and Synapse draw in the scrolled bottom row
-   * when nothing is live ("INBOX // 012 UNREAD" over the newest subject).
+   * when nothing is live ("Inbox · 012 UNREAD" over the newest subject).
    */
   scrolledOnly?: boolean
   /**

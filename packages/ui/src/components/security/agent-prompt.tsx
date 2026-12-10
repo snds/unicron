@@ -97,7 +97,7 @@ function safeAnswerDoes(answer: string): string {
 export const agentPromptStateCopy = {
   /**
    * The countdown, on screen and as the timer's name: what happens at zero, then the time
-   * ("Denies in 28:14", written `QUESTION // DENIES IN 28:14` in the overline; Unicron 92).
+   * ("Denies in 28:14", written `QUESTION · DENIES IN 28:14` in the overline; Unicron 92).
    */
   safeIn: (answer: string, time: string) => `${safeAnswerDoes(answer)} in ${time}`,
   /**
@@ -113,8 +113,8 @@ export const agentPromptStateCopy = {
 }
 
 /**
- * The time left, as every countdown in the four apps writes it (cross-app decisions §13): `MM:SS`
- * with a leading zero ("28:14", "01:05"), then `NN S` under a minute ("45 S", "05 S").
+ * The time left, as every countdown in the four apps writes it (cross-app decisions §13): `M:SS`
+ * ("28:14", "1:05"), then seconds under a minute ("45s", "5s").
  */
 export function formatPromptCountdown(ms: number): string {
   return formatCountdown(ms / 1000)
@@ -213,7 +213,7 @@ export interface AgentPromptProps extends Omit<React.ComponentProps<"section">, 
   /** Defaults to the kind's own (Deny / Allow once, Stop / Continue). A choice needs its own. */
   options?: readonly AgentPromptOption[]
   /**
-   * The mono caps line that names the prompt ("Question", "Ask first // GitHub"). Type it in
+   * The overline that names the prompt ("Question", "Ask first · GitHub"). Type it in
    * sentence case. Default: the kind's title ("Allow?"). The countdown and `// +1` follow it.
    */
   overline?: React.ReactNode
@@ -428,7 +428,7 @@ export function AgentPrompt({
   )
   const framed = useFrameAnnouncement(warning, false)
   const ink = asking ? "text-needs-you-on-fill" : "text-text-label"
-  // What happens at zero, then the time: `// DENIES IN 28:14` (Unicron 92).
+  // What happens at zero, then the time: `Denies in 28:14` (Unicron 92).
   const timerWords = expired ? agentPromptStateCopy.timedOut : safeLabel ? agentPromptStateCopy.safeIn(safeLabel, formatPromptCountdown(left ?? 0)) : ""
   const timer =
     deadline !== undefined && safeLabel && (waiting || expired) ? (

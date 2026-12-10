@@ -94,7 +94,7 @@ export interface AdaptiveDialogProps {
   size?: DialogSize
   /** The sheet's height on a phone: `content` (the default) or `full` (a list, a long form). */
   height?: SheetHeight
-  /** The mono caps line above the title: the thing it is about. */
+  /** The overline above the title: the thing it is about. */
   overline?: React.ReactNode
   /** The title, in the lead role. It names the layer for assistive tech. */
   title: React.ReactNode
@@ -207,7 +207,7 @@ export interface AdaptivePopoverProps {
   /** The control that opens it. A popover is anchored to it on a desktop. */
   trigger: React.ReactElement<Record<string, unknown>>
   presentation?: AdaptivePresentation
-  /** The mono caps line above the title. */
+  /** The overline above the title. */
   overline?: React.ReactNode
   /** The title: in a PopoverHeader on a desktop, a Sheet Header on a phone. It names the layer. */
   title: React.ReactNode
@@ -297,7 +297,7 @@ export interface AdaptiveMenuProps {
   /** The control that opens it (an overflow button, `CHANGE`, the create button). */
   trigger: React.ReactElement<Record<string, unknown>>
   presentation?: AdaptivePresentation
-  /** The mono caps line above the title on a phone, and the menu's first line on a desktop (`CREATE // LONG PRESS`). */
+  /** The overline above the title on a phone, and the menu's first line on a desktop (`Create · Long press`). */
   overline?: React.ReactNode
   /** What the menu is: the sheet's title on a phone, the menu's accessible name on a desktop. */
   title: string

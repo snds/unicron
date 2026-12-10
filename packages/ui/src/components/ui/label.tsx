@@ -31,7 +31,7 @@ const labelVariants = cva(
 )
 
 /**
- * A label. `field` (the default) names a field above its box, in mono caps; `choice` is the words
+ * A label. `field` (the default) names a field above its box, in the overline; `choice` is the words
  * beside a checkbox, radio or switch, in the control type. Point it at its control with `htmlFor`.
  */
 function Label({ className, variant = "field", ...props }: React.ComponentProps<"label"> & VariantProps<typeof labelVariants>) {

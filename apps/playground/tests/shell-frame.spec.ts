@@ -702,7 +702,7 @@ test.describe("the side panel with no room (Synapse, 1024 to 1070 wide)", () => 
 test.describe("the desktop demos against their Figma frames (1440 wide)", () => {
   test.use({ viewport: { width: 1440, height: 1024 } })
 
-  test("Warpcore: top tabs 28 apart; the chips 16 under the head and the first row at y 248 (Desktop / 01)", async ({ page }) => {
+  test("Warpcore: top tabs 28 apart; the chips 16 under the head and the first row at y 216 (Desktop / 01, 2.26 head)", async ({ page }) => {
     await open(page, "shell-warpcore", "warpcore")
     // All 19 desktop frames: tab boxes at x 276, 374, 472 (70 wide, 28 between). They were 32 apart.
     // The gap and the first tab's x are layout, and are pinned exactly. A later tab's x also carries
@@ -725,8 +725,9 @@ test.describe("the desktop demos against their Figma frames (1440 wide)", () => 
     const head = await box(list.locator('[data-slot="page-head"]'))
     const chips = await box(list.locator('[data-slot="filter-chip-group"]'))
     const first = await box(list.locator('[data-slot="list-row"]').first())
-    // 2.0 chips are 28 tall (they were 24): the list starts 4 lower.
-    expect([head.bottom, chips.y, chips.bottom, first.y]).toEqual([180, 196, 224, 252])
+    // 2.0 chips are 28 tall (they were 24): the list starts 4 lower. 2.26: the head's title is lead
+    // (24/32), not the 48px Swiss display role, so everything under it moves 36 up.
+    expect([head.bottom, chips.y, chips.bottom, first.y]).toEqual([144, 160, 188, 216])
     // rules.md 5.4: the chips sit closer to their title than to the list (16 to 28). It was 32 to 28.
     expect(chips.y - head.bottom).toBeLessThan(first.y - chips.bottom)
     // The detail: the task's line, its title, what it does, the steps, 32 apart; the first step at y 356.
@@ -773,7 +774,7 @@ test.describe("the desktop demos against their Figma frames (1440 wide)", () => 
       .toBe(4)
   })
 
-  test("Lockdown: the request 16 under the head at y 216, the fields 24 under it (Desktop / 01)", async ({ page }) => {
+  test("Lockdown: the request 16 under the head at y 176, the fields 24 under it (Desktop / 01, 2.26 head)", async ({ page }) => {
     await open(page, "shell-lockdown", "lockdown")
     const detail = page.locator('[data-slot="app-frame-detail"]')
     const head = await box(detail.locator('[data-slot="page-head"]'))
@@ -781,11 +782,12 @@ test.describe("the desktop demos against their Figma frames (1440 wide)", () => 
     const field = await box(detail.locator('[data-slot="field-row"]').first())
     // Figma (1.x frame) drew the yellow block from y 216 to 376 and the first field's rule at y 400.
     // 2.0 type moves the head 4 up; the 16 under it, the block and the 24 after it are unchanged.
-    expect([head.bottom, request.y, request.bottom, field.y]).toEqual([196, 212, 364, 388]) // 2.0: the request's buttons are 32, not 40
+    // 2.26: the head's title is lead (24/32), not the 72px display role: 36 up.
+    expect([head.bottom, request.y, request.bottom, field.y]).toEqual([160, 176, 328, 352]) // 2.0: the request's buttons are 32, not 40
     expect(request.y - head.bottom).toBeLessThan(field.y - request.bottom)
   })
 
-  test("Synapse: the Failing checks header stays with its list; the request at y 452 (Desktop / 01)", async ({ page }) => {
+  test("Synapse: the Failing checks header stays with its list; the request at y 364 (Desktop / 01, 2.26 metrics)", async ({ page }) => {
     await open(page, "shell-synapse", "synapse")
     const column = page.locator('[data-slot="app-frame-main"] [data-column="content"]').first()
     const request = await box(column.locator('[data-slot="needs-you"]'))
@@ -793,7 +795,8 @@ test.describe("the desktop demos against their Figma frames (1440 wide)", () => 
     const first = await box(column.locator('[data-slot="list-row"]').first())
     // Figma (1.x): the request 452 to 612, the header's line over the first row's rule at y 672.
     // 2.0 buttons are 32 (they were 40): the request is 8 shorter.
-    expect([request.y, request.bottom, header.bottom, first.y]).toEqual([452, 604, 664, 664])
+    // 2.26: the hero score is number/count (24/32) and the counts title (20/28), not 168 and 44: 88 up.
+    expect([request.y, request.bottom, header.bottom, first.y]).toEqual([364, 516, 576, 576])
     // The header was 32 from its own list, the same as the space between blocks.
     expect(first.y - header.bottom).toBeLessThan(header.y - request.bottom)
   })

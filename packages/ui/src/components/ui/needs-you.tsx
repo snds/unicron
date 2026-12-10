@@ -98,7 +98,7 @@ export type NeedsYouProps = Omit<React.ComponentProps<"section">, "title"> & {
   size?: NeedsYouSize
   /** `block` (default) or `card`. A compact line is always yellow. */
   look?: NeedsYouLook
-  /** What waits, in mono caps, with `//` between its parts ("Awaiting your review // SEA-51"). */
+  /** What waits, in the overline ("Awaiting your review · SEA-51"). */
   title: React.ReactNode
   /**
    * How many more things wait besides this one. The title ends `// +1`; the others are ordinary

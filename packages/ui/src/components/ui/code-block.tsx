@@ -97,7 +97,7 @@ export interface CodeBlockProps extends Omit<React.ComponentProps<"figure">, "ch
   code: string
   /**
    * A mono caps line above the code: what it is and where it came from
-   * ("What the agent wrote // not checked", "SSH key // ED25519", "src/auth.ts:42"). Type it in
+   * ("What the agent wrote · not checked", "SSH key · ED25519", "src/auth.ts:42"). Type it in
    * sentence case; the overline role sets the capitals. Without one, `language` is shown.
    */
   label?: React.ReactNode

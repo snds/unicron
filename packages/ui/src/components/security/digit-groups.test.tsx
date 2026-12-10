@@ -44,7 +44,7 @@ describe("DigitGroups: what it draws", () => {
     }
     expect(root("sm")).toContain("type-code-inline")
     expect(root("md")).toContain("type-number-count")
-    expect(root("lg")).toContain("type-code-display")
+    expect(root("lg")).toContain("type-number-count")
     expect(root("md")).toContain("[font-feature-settings:'zero']")
     expect(root("md")).toContain("gap-x-(--c-digit-groups-gap)")
   })

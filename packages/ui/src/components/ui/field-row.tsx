@@ -74,7 +74,7 @@ const rowVariants = cva(
 /** The type role of the value: mono, as Figma draws it. */
 const VALUE_TYPE: Record<FieldRowSize, string> = {
   default: "type-code-inline",
-  display: "type-code-display",
+  display: "type-code-reveal",
   stacked: "type-code-inline",
 }
 
@@ -238,7 +238,7 @@ function FieldRowOverflow({ label, disabled, children, ...menu }: Omit<OverflowM
 export type FieldRowProps = Omit<React.ComponentProps<"div">, "children" | "role"> & {
   /** Figma's Size. `default` 52, `display` 64 (a value read at a glance), `stacked` 64 (label above value, for phones). */
   size?: FieldRowSize
-  /** The label, in mono caps (type it in sentence case). It may hold a `Kbd`, which keeps its case. */
+  /** The label, in the overline (type it in sentence case). It may hold a `Kbd`, which keeps its case. */
   label: React.ReactNode
   /**
    * The value. A string or a number is set in the mono value role and cut in the middle when it is

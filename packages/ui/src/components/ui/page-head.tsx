@@ -13,11 +13,10 @@ import { formatNavCount } from "./rail"
 
 /**
  * The title's size, from the frames:
- * `lg`: display (72/68), a desktop list or detail head (Warpcore Tasks, Lockdown's Steam). Its
- *   overline and meta line sit directly on the title's line box, with no gap, as drawn.
- * `md`: display/compact (48/48), every phone list and Vale's desktop lists. The default. On a
- *   phone its overline sits 4 above the title; in a desktop frame they touch, as Vale's desktop
- *   lists draw them (Unicron 77).
+ * `lg`: lead (24/32), a desktop list or detail head (Warpcore Tasks, Lockdown's Steam). Was the
+ *   72px Swiss display role until 2.26 (Sean, 2026-12-10: scrub the Swiss look from Unicron).
+ * `md`: lead (24/32), every phone list and Vale's desktop lists. The default. Was display/compact
+ *   (48/48) until 2.26. On a phone its overline sits 4 above the title.
  * `phone`: large-title (28/34), a phone tab screen's title on the frame's top row. Phone frames
  *   map `lg` and `md` to it (Sean, 2026-11-27: phone tab titles about 28 to 32px, in every app).
  * `sm`: title (20/28), a detail head beside a pane.
@@ -43,7 +42,7 @@ export type PageHeadSwitcher = Omit<ButtonPrimitive.Props, "children" | "classNa
 export type PageHeadProps = Omit<React.ComponentProps<"div">, "title"> & {
   /** The page's name. The head is the page's `h1`. */
   title: string
-  /** The mono caps line above, with `//` between its parts ("Inbox // 012 unread"). */
+  /** The overline above ("Inbox · 12 unread"). */
   overline?: React.ReactNode
   size?: PageHeadSize
   /**
@@ -77,8 +76,8 @@ export type PageHeadProps = Omit<React.ComponentProps<"div">, "title"> & {
 }
 
 const TITLE: Record<PageHeadSize, string> = {
-  lg: "type-display",
-  md: "type-display-compact",
+  lg: "type-lead",
+  md: "type-lead",
   phone: "type-large-title",
   sm: "type-title",
   xs: "type-lead",
@@ -286,7 +285,7 @@ function PageHead({
           </h1>
           {switcher && !overline ? chevron : null}
           {countText !== undefined && countText !== "" ? (
-            <span data-slot="page-head-count" className={cn(size === "lg" ? "type-code-display" : "type-folio", sideInk)}>
+            <span data-slot="page-head-count" className={cn("type-folio", sideInk)}>
               {countText}
             </span>
           ) : null}
