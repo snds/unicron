@@ -26,7 +26,7 @@ export default function SwipeRowView() {
 
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Tiles // primary, neutral, needs-you; 80 wide, stretched to the row">
+      <Specimen label="Tiles · primary, neutral, needs-you; 80 wide, stretched to the row">
         <div className="flex h-24 gap-6">
           <SwipeAction tone="primary" icon="archive" label="Archive" />
           <SwipeAction tone="neutral" icon="archive" label="Archive" />
@@ -34,7 +34,7 @@ export default function SwipeRowView() {
         </div>
       </Specimen>
 
-      <Specimen label="Vale inbox // open on each side, and at rest; a full swipe archives">
+      <Specimen label="Vale inbox · open on each side, and at rest; a full swipe archives">
         <p className="type-caption pb-3" aria-live="polite">
           {last}
         </p>
@@ -82,7 +82,7 @@ export default function SwipeRowView() {
         </SwipeRow>
       </Specimen>
 
-      <Specimen label="Lockdown items // more, code, copy password; favorite on the right">
+      <Specimen label="Lockdown items · more, code, copy password; favorite on the right">
         {[
           { title: "Steam", meta: "store.steampowered.com", status: "Passkey + code", open: "trailing" as const },
           { title: "Spotify", meta: "spotify.com", status: "Passkey" },
@@ -104,7 +104,7 @@ export default function SwipeRowView() {
         ))}
       </Specimen>
 
-      <Specimen label="Synapse checks // short words on the tiles, full words in the menu (Synapse 21); three tiles need a longer full swipe (Lockdown 18)">
+      <Specimen label="Synapse checks · short words on the tiles, full words in the menu (Synapse 21); three tiles need a longer full swipe (Lockdown 18)">
         <SwipeRow
           trailing={[
             { label: "Fix", menuLabel: "Fix with Claude Code", icon: "tools", onAction: say("Fix with Claude Code: baseline drift") },
@@ -116,7 +116,7 @@ export default function SwipeRowView() {
         </SwipeRow>
       </Specimen>
 
-      <Specimen label="Warpcore tasks // stop, pause; review on the right never approves">
+      <Specimen label="Warpcore tasks · stop, pause; review on the right never approves">
         <SwipeRow
           leading={{ label: "Review", icon: "review", confirm: true, onReview: say("Review opened: SEA-51") }}
           trailing={[

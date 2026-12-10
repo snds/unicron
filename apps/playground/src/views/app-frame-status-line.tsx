@@ -39,7 +39,7 @@ export default function AppFrameStatusLineView() {
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="Live // the live one first, then the screen's fact; two at most">
+      <Specimen label="Live · the live one first, then the screen's fact; two at most">
         <div className="flex flex-col gap-4">
           <FrameBox width={1180} height={120} layout="expanded" label="Synapse · checking, then Check again">
             <Line crumbs={["Personal", "Overview"]} badge={<Badge tone="neutral">Sample</Badge>}>
@@ -74,7 +74,7 @@ export default function AppFrameStatusLineView() {
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="Medium // a pushed detail's way back takes the leading slot; the crumbs stay links">
+      <Specimen label="Medium · a pushed detail's way back takes the leading slot; the crumbs stay links">
         <FrameBox width={820} height={160} layout="medium" label="Vale · a message pushed at 820">
           <AppFrameStatusLine crumbs={[{ label: "Mail", href: "#mail" }, { label: "Inbox", href: "#inbox" }, { label: "Cabin for the 20th" }]}>
             <StatusItem text="Synced · 09:16" />

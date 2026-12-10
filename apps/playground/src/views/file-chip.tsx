@@ -14,11 +14,11 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function FileChipView() {
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="As drawn // type tag, name, size; a link that opens the file (Vale)">
+      <Specimen label="As drawn · type tag, name, size; a link that opens the file (Vale)">
         <FileChip name="Pine Hollow booking.pdf" type="PDF" size="84 KB" href="#pine-hollow-booking" />
       </Specimen>
 
-      <Specimen label="Press, trailing action // a button; Save and Remove beside it, never inside">
+      <Specimen label="Press, trailing action · a button; Save and Remove beside it, never inside">
         <FileChip
           name="Pine Hollow booking.pdf"
           size="84 KB"
@@ -40,7 +40,7 @@ export default function FileChipView() {
         />
       </Specimen>
 
-      <Specimen label="Busy, critical // on its way; what is wrong in place of the size">
+      <Specimen label="Busy, critical · on its way; what is wrong in place of the size">
         <FileChip name="Pine Hollow booking.pdf" size="84 KB" busy />
         <FileChip
           name="Pine Hollow booking.pdf"

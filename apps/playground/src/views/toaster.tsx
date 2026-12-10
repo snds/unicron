@@ -90,7 +90,7 @@ export default function ToasterView() {
         </FrameBox>
       </Specimen>
 
-      <Specimen label="Try it // 4 s, or 6 s with an action; the action takes focus after a keyboard removal">
+      <Specimen label="Try it · 4 s, or 6 s with an action; the action takes focus after a keyboard removal">
         <div className="flex flex-wrap gap-4">
           <Button variant="secondary" onClick={() => toast("Saved Steam")}>
             Save

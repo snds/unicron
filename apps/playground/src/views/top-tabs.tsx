@@ -28,7 +28,7 @@ export default function TopTabsView() {
         </TopTabs>
       </Specimen>
 
-      <Specimen label="Warpcore top bar // icon, index, label; Tasks current">
+      <Specimen label="Warpcore top bar · icon, index, label; Tasks current">
         <TopTabs label="Sections">
           {SECTIONS.map((s) => (
             <TopTab
@@ -47,7 +47,7 @@ export default function TopTabsView() {
         </TopTabs>
       </Specimen>
 
-      <Specimen label="Mark // the Tasks count in the needs-you tone; an update square">
+      <Specimen label="Mark · the Tasks count in the needs-you tone; an update square">
         <TopTabs label="Sections with marks">
           <TopTab href="#chat" index="1" label="Chat" icon="chat" />
           <TopTab href="#docs" index="2" label="Docs" icon="document" mark={{ square: true, label: "Edited since you looked" }} />
@@ -55,7 +55,7 @@ export default function TopTabsView() {
         </TopTabs>
       </Specimen>
 
-      <Specimen label="Counts in the name // each link reads 'Requests, 2' (Lockdown 30); keep case for a name (Vale 8)">
+      <Specimen label="Counts in the name · each link reads 'Requests, 2' (Lockdown 30); keep case for a name (Vale 8)">
         <TopTabs label="Sharing">
           <TopTab href="#requests" label="Requests" current mark={2} />
           <TopTab href="#household" label="Household" mark={5} />

@@ -28,7 +28,7 @@ export default function ProgressView() {
         </Progress>
       </Specimen>
 
-      <Specimen label="Countdown // 30 cells; critical near expiry">
+      <Specimen label="Countdown · 30 cells; critical near expiry">
         <div className="flex flex-col gap-1">
           <p className="type-overline text-secondary-live">Steam · 18 s</p>
           <Progress variant="segmented" segments={30} value={18} max={30} aria-label="Steam code, seconds left" />
@@ -60,7 +60,7 @@ export default function ProgressView() {
         </Progress>
       </Specimen>
 
-      <Specimen label="Tones // neutral (strength in 3), warning; a tick at 80% (5.1b #29)">
+      <Specimen label="Tones · neutral (strength in 3), warning; a tick at 80% (5.1b #29)">
         <Progress variant="segmented" tone="neutral" segments={3} value={2} max={3}>
           <ProgressLabel>Fair</ProgressLabel>
         </Progress>

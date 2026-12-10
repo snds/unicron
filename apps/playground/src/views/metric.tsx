@@ -50,7 +50,7 @@ export default function MetricView() {
         <Metric size="hero" valueTone="primary" label="Health · personal + family" value="92" unit="/100" />
       </Specimen>
 
-      <Specimen label="Hero // body ink, a caption and a bar (Warpcore spend; the default size on a phone)">
+      <Specimen label="Hero · body ink, a caption and a bar (Warpcore spend; the default size on a phone)">
         <div className="flex max-w-[768px] flex-col gap-6">
           <Metric size={spend} label="Spend · Thursday 11.12" value="$3.40" delta="of $10.00 today">
             <Progress variant="segmented" tone="primary" segments={64} value={3.4} max={10} aria-label="$3.40 of $10.00 today" />
@@ -61,7 +61,7 @@ export default function MetricView() {
         </div>
       </Specimen>
 
-      <Specimen label="Live // tabular figures while the number moves; still numbers stay proportional (Unicron 11)">
+      <Specimen label="Live · tabular figures while the number moves; still numbers stay proportional (Unicron 11)">
         <Row>
           <Metric label="Spend · still" value="$11.10" delta="yesterday" />
           <Metric live label="Spend · live" value="$11.10" delta="running now" tone="live" />

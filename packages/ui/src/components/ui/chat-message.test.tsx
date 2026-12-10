@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { ChatMessage, ChatMessageMetaButton, chatMessageCopy } from "./chat-message"
 
 describe("ChatMessage", () => {
-  it("draws the person's message right aligned, in a raised bubble that hugs its text up to 300px", () => {
+  it("draws the person's message right aligned, in a fill-only bubble that hugs its text up to 300px", () => {
     const { container } = render(
       <ChatMessage role="user" meta="You // 14:02">
         Why did the OPAQUE migration touch the client SDK?
@@ -15,7 +15,7 @@ describe("ChatMessage", () => {
     expect(article.className).toContain("items-end")
     expect(article.className).toContain("gap-1")
     const bubble = container.querySelector('[data-slot="chat-message-bubble"]')!
-    for (const c of ["bg-surface-raised", "rule-box", "px-4", "py-3", "type-body", "text-text-body", "w-fit", "max-w-(--c-chat-bubble-max)", "rounded-lg"]) {
+    for (const c of ["bg-(--c-chat-bubble-fill)", "px-4", "py-2.5", "type-body", "text-text-body", "w-fit", "max-w-(--c-chat-bubble-max)", "rounded-xl"]) {
       expect(bubble.className).toContain(c)
     }
     expect(bubble).toHaveTextContent("Why did the OPAQUE migration touch the client SDK?")

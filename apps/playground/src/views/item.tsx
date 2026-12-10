@@ -52,7 +52,7 @@ export default function ItemView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Row // a main action with buttons of its own; icon media">
+      <Specimen label="Row · a main action with buttons of its own; icon media">
         <Column wide>
           <ItemGroup>
             <Item>
@@ -89,7 +89,7 @@ export default function ItemView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Variant // outline, muted; size sm">
+      <Specimen label="Variant · outline, muted; size sm">
         <Column>
           <Item variant="outline">
             <ItemContent>

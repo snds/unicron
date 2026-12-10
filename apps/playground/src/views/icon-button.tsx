@@ -9,7 +9,7 @@ import { Page, Specimen } from "./_primitives"
 export default function IconButtonView() {
   return (
     <Page>
-      <Specimen label="Label // the name and the tooltip; a key; a longer line when the label undersells it">
+      <Specimen label="Label · the name and the tooltip; a key; a longer line when the label undersells it">
         <IconButton icon="archive" label="Archive" />
         <IconButton icon="archive" label="Archive" shortcut="E" />
         <IconButton icon="time" label="Snooze" tooltip="Snooze until tomorrow, 08:00" />
@@ -21,14 +21,14 @@ export default function IconButtonView() {
         <IconButton icon="search" label="Search" size="icon-lg" />
       </Specimen>
 
-      <Specimen label="Kinds // ghost by default; any Button kind">
+      <Specimen label="Kinds · ghost by default; any Button kind">
         <IconButton icon="edit" label="Edit" />
         <IconButton icon="edit" label="Edit" variant="secondary" />
         <IconButton icon="trash-can" label="Delete" variant="ghost-destructive" />
         <IconButton icon="edit" label="Edit" disabled />
       </Specimen>
 
-      <Specimen label="As a toggle // render swaps the control; pressed is inverted ink">
+      <Specimen label="As a toggle · render swaps the control; pressed is inverted ink">
         <IconButton label="Pin" render={<Toggle size="sm" defaultPressed />}>
           <Icon name="pin--filled" />
         </IconButton>
@@ -47,7 +47,7 @@ export default function IconButtonView() {
         </DropdownMenu>
       </Specimen>
 
-      <Specimen label="With a mark // a square at the corner; its words follow the label in the name">
+      <Specimen label="With a mark · a square at the corner; its words follow the label in the name">
         <IconButton icon="chat" label="Chats" indicator={{ kind: "unread", count: 3 }} />
         <IconButton icon="task" label="Tasks" indicator={{ kind: "attention", count: 1 }} />
       </Specimen>

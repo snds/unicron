@@ -73,7 +73,7 @@ export default function SecretFieldView() {
         </Pressed>
       </Specimen>
 
-      <Specimen label="More // the trailing ⋯ after Show and Copy, always shown (Lockdown LA5): Show large type is its first row; its copy and show rows run the field's own paths">
+      <Specimen label="More · the trailing ⋯ after Show and Copy, always shown (Lockdown LA5): Show large type is its first row; its copy and show rows run the field's own paths">
         <SecretField
           label="Password"
           getSecret={encode("larch-ember-quartz-17")}

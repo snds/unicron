@@ -122,7 +122,7 @@ function Row({ children }: { children: ReactNode }) {
 export default function AppFramePullView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
-      <Specimen label="Pull to refresh // from the top of a phone column; a plain Check again beside it">
+      <Specimen label="Pull to refresh · from the top of a phone column; a plain Check again beside it">
         <Row>
           <Held label="At rest · pull down from the top, or press Check again" travel={0} />
           <Held label="Pulling · short of the line: the down arrow" travel={44} />

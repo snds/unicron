@@ -24,7 +24,7 @@ export default function ConfirmDialogView() {
             />
           )}
         </Stage>
-        <Stage label="Phone // a sheet; Discard changes? (decisions §10)" width={390} height={844} app="lockdown">
+        <Stage label="Phone · a sheet; Discard changes? (decisions §10)" width={390} height={844} app="lockdown">
           {(container) => (
             <ConfirmDialog
               open

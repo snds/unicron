@@ -54,7 +54,7 @@ const create = <FloatButton label="New message" icon="edit" kind="primary" size=
 export default function AppFrameBottomRowView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
-      <Specimen label="Tabs // search, the tab bar filling, create; content fades into the ground under it">
+      <Specimen label="Tabs · search, the tab bar filling, create; content fades into the ground under it">
         <div className="flex flex-wrap gap-6">
           <FrameBox width={390} height={420} layout="phone" label="Vale · no strip">
             <Rows />
@@ -118,7 +118,7 @@ export default function AppFrameBottomRowView() {
           <AppFrameAccessory tone="live" meta="Sending · 8 S" title="Board games for the cabin" action={{ label: "Undo" }} />
         </FrameBox>
       </Specimen>
-      <Specimen label="Short screen // search, the tab bar turned vertical and create stand in the trailing column; the strip is compact at the foot">
+      <Specimen label="Short screen · search, the tab bar turned vertical and create stand in the trailing column; the strip is compact at the foot">
         <FrameBox width={844} height={390} layout="rail" label="Vale · 844 × 390">
           <Rows />
           <AppFrameAccessory tone="live" meta="Syncing" title="Checking 2 accounts" />

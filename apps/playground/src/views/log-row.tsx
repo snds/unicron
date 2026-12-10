@@ -61,7 +61,7 @@ export default function LogRowView() {
         </ul>
       </Specimen>
 
-      <Specimen label="A long line // wraps, never cut; the row grows by 20">
+      <Specimen label="A long line · wraps, never cut; the row grows by 20">
         <div className="w-80">
           <LogRow time="14:24">Running tests · 41 of 57 in harness/visual-qa, baseline/drift.ts first</LogRow>
         </div>

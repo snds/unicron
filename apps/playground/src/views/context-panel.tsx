@@ -134,7 +134,7 @@ function Workspace({ initial, artifact = false, chats = true, ask = false }: { i
 export default function ContextPanelView() {
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
-      <Specimen label="Open // Right Panel (360): pill tabs with tab semantics (arrow keys, Home, End); collapse at the end">
+      <Specimen label="Open · Right Panel (360): pill tabs with tab semantics (arrow keys, Home, End); collapse at the end">
         <FrameBox width={1440} height={720} layout="expanded" label="Chat workspace 1 · Tasks">
           <Workspace initial="open" />
         </FrameBox>
@@ -144,7 +144,7 @@ export default function ContextPanelView() {
           <Workspace initial="open" ask />
         </FrameBox>
       </Specimen>
-      <Specimen label="Rail // icons and counts, the live ink where something runs; a rail item opens its tab">
+      <Specimen label="Rail · icons and counts, the live ink where something runs; a rail item opens its tab">
         <FrameBox width={1440} height={560} layout="expanded" label="Chat workspace 4 · the rail">
           <Workspace initial="rail" />
         </FrameBox>

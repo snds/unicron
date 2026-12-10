@@ -45,7 +45,8 @@ export const recipes = [
 
   // ── ChatMessage (Figma 32:103) ───────────────────────────────────────────────────────────────
   { id: "message-user-meta", source: "chat message user: meta type-overline text-text-label on the ground", kind: "text-label", paint: r("text-label"), over: GROUND },
-  { id: "message-bubble", source: "chat message user: the bubble, type-body text-text-body on bg-surface-raised", kind: "text-body", paint: r("text-body"), over: RAISED },
+  { id: "message-bubble", source: "chat message user: the bubble, type-body text-text-body on bg-(--c-chat-bubble-fill) (surface-selected) over the ground", kind: "text-body", paint: r("text-body"), over: [...GROUND, r("surface-selected")] },
+  { id: "message-bubble-raised", source: "chat message user in a raised pane: the bubble wash over surface-raised", kind: "text-body", paint: r("text-body"), over: [...RAISED, r("surface-selected")] },
   { id: "message-agent-meta", source: "chat message agent: meta type-overline text-secondary-live on the ground", kind: "text-label", paint: r("secondary-live"), over: GROUND },
   { id: "message-agent-body", source: "chat message agent: type-response text-text-body on the ground", kind: "text-body", paint: r("text-body"), over: GROUND },
   { id: "message-caret", source: "chat message streaming: the 8px live square, bg-secondary-live, on the ground", kind: "solid", paint: r("secondary-live"), over: GROUND },

@@ -35,7 +35,8 @@ function walk(dir, out = []) {
 
 /** Text that is a code sample, not copy: it spans lines, or it reads as code. */
 function isCode(text) {
-  return text.includes("\n") || /[;{}]|=>|^\s*(import|const|let|function|export)\b/.test(text)
+  // A `;` only marks code at the end of the text: copy uses it mid-sentence ("waiting; then …").
+  return text.includes("\n") || /[{}]|=>|;\s*["'`]?$|^["'`]?\s*(import|const|let|function|export)\b/.test(text)
 }
 
 const findings = []

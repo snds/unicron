@@ -45,7 +45,7 @@ export default function PageHeadView() {
         </div>
       </Specimen>
 
-      <Specimen label="Status and actions // a Badge after the title; controls at the end">
+      <Specimen label="Status and actions · a Badge after the title; controls at the end">
         <PageHead
           overline="Checks · 218 · 6 failing"
           title="Checks"
@@ -60,7 +60,7 @@ export default function PageHeadView() {
         <PageHead overline="Harness · H-09" title="Visual QA" status={<Badge>Read-only</Badge>} />
       </Specimen>
 
-      <Specimen label="Switcher // the whole head is the button; swipe or arrow keys step the workspace">
+      <Specimen label="Switcher · the whole head is the button; swipe or arrow keys step the workspace">
         <div className="max-w-sm">
           <PageHead
             overline={`Workspace // 0${workspace + 1} of 03`}

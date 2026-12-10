@@ -18,7 +18,7 @@ export default function StepsView() {
   const status = (i: number): StepStatus => (i < 2 ? "done" : i === 2 ? "current" : "upcoming")
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Synapse import // a press goes to the step; later steps wait">
+      <Specimen label="Synapse import · a press goes to the step; later steps wait">
         <Steps aria-label="Import steps">
           {IMPORT.map((title, i) => (
             <Step

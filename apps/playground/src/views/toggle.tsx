@@ -6,7 +6,7 @@ import { Page, Specimen } from "./_primitives"
 export default function ToggleView() {
   return (
     <Page>
-      <Specimen label="Toggle // off, on; sizes 32, 40, 48">
+      <Specimen label="Toggle · off, on; sizes 32, 40, 48">
         <Toggle size="sm" aria-label="Bold">
           <Icon name="text--bold" />
         </Toggle>

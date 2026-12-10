@@ -28,7 +28,7 @@ export default function ArtifactCardView() {
         </div>
       </Specimen>
 
-      <Specimen label="Kinds // the icon names the kind; it fills its column">
+      <Specimen label="Kinds · the icon names the kind; it fills its column">
         {ARTIFACTS.map((a) => (
           <ArtifactCard key={a.id} icon={a.icon} title={a.title} meta={a.meta} />
         ))}

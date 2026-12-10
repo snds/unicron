@@ -27,7 +27,7 @@ export default function CrownJewelView() {
         </p>
       </Specimen>
 
-      <Specimen label="Surface // the inverted ground; use asks Touch ID, show asks the account password">
+      <Specimen label="Surface · the inverted ground; use asks Touch ID, show asks the account password">
         <CrownJewelSurface host="app" title="Ledger recovery phrase" appName="Lockdown" requestProof={() => Promise.resolve(true)}>
           <SecretField label="Recovery phrase" size="default" getSecret={encode("abandon ability able about above")} host={host} />
           <SecretField label="PIN" size="default" getSecret={encode("4417")} host={host} />

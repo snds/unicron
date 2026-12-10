@@ -89,7 +89,7 @@ export default function AccessoryView() {
         />
       </Specimen>
 
-      <Specimen label="Countdown // the seconds follow the meta, hidden from screen readers; one sentence is said">
+      <Specimen label="Countdown · the seconds follow the meta, hidden from screen readers; one sentence is said">
         <Accessory
           tone="live"
           meta="Sending"

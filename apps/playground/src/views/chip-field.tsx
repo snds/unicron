@@ -7,7 +7,7 @@ const ADDRESS = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 export default function ChipFieldView() {
   return (
     <Page>
-      <Specimen label="ChipField // values, a helper; one wrong value">
+      <Specimen label="ChipField · values, a helper; one wrong value">
         <Column>
           <ChipField label="Labels" defaultValue={["trip", "family", "cabin"]} placeholder="Add a label" helper="Enter or a comma after each." />
         </Column>
@@ -20,7 +20,7 @@ export default function ChipFieldView() {
           />
         </Column>
       </Specimen>
-      <Specimen label="ChipField // empty with focus; disabled with a reason">
+      <Specimen label="ChipField · empty with focus; disabled with a reason">
         <Column>
           <ChipField label="From" placeholder="An address, or a domain with @ in front" helper="Mail from these lands in this split." autoFocus />
         </Column>

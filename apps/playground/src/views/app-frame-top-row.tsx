@@ -59,7 +59,7 @@ export default function AppFrameTopRowView() {
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="A pushed screen // TopBar in the row; the head's title arrives once it has scrolled away">
+      <Specimen label="A pushed screen · TopBar in the row; the head's title arrives once it has scrolled away">
         <div className="flex flex-wrap gap-6">
           <FrameBox width={390} height={240} layout="phone" label="Lockdown · Steam, at rest">
             <AppFrameTopRow>
@@ -75,7 +75,7 @@ export default function AppFrameTopRowView() {
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="Short screen // no top row: its buttons lead the trailing column; the head is its small title">
+      <Specimen label="Short screen · no top row: its buttons lead the trailing column; the head is its small title">
         <FrameBox width={844} height={390} layout="rail" label="Vale · 844 × 390">
           <AppFrameTopRow lockup={<AppLockup name="Vale" />} actions={<FloatButton label="Settings" icon="user--avatar" size="l" />} />
           <Head />

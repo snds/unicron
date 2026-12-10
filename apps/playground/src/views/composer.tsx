@@ -111,7 +111,7 @@ export default function ComposerView() {
         )}
       </Specimen>
 
-      <Specimen label="Disabled with a line // Send is off; the line says why and stays in reach">
+      <Specimen label="Disabled with a line · Send is off; the line says why and stays in reach">
         <Composer
           placeholder="Ask anything"
           sendDisabled
@@ -130,7 +130,7 @@ export default function ComposerView() {
         <Composer placeholder="Reply to Mira" disabled />
       </Specimen>
 
-      <Specimen label="Slots // status strip, chips, then the box; attach and expand lead the field">
+      <Specimen label="Slots · status strip, chips, then the box; attach and expand lead the field">
         <Composer
           placeholder="Ask about SEA-51, or @ a file"
           status={<Accessory tone="live" meta="Background · finished 14:26 · $0.61" title="Full test suite passed: 128 of 128" />}

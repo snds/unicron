@@ -450,7 +450,8 @@ can apply the safety rules and build its menu from one list.
   chip; wrap long text in a `<span>` so it truncates. `ChipRemove` takes it away: a 24px button
   whose `label` ("Remove tag trip") is its name and its tooltip.
 - **FilterChip** filters a list. A `FilterChipGroup type="single"` (the default) is a radio group:
-  the arrow keys move and choose. `type="multiple"` is a group of toggles. On is inverted ink.
+  the arrow keys move and choose. `type="multiple"` is a group of toggles. Fill-only: off is a 5%
+  wash with no edge, on a 12% wash in body ink.
   `kind="trigger"` opens a picker (a trailing chevron; inverted ink while its picker is open, as
   drawn, and `aria-expanded`); `kind="button"` is a plain action.
 - **`keepCase`** on FilterChip, `TabsTrigger` and `TopTab` keeps a label in its own case, for a label
@@ -730,7 +731,8 @@ A document or a marketing page should not use `AppFrame`: those need the page to
   while an input method composes. While a reply streams the button is Stop. An empty composer's
   Send is dimmed to 50%, `aria-disabled` and still in the tab order; a press does nothing (1.1). `status`, `chips` and `attach` are
   slots above and inside the box.
-- **ChatMessage.** A person's message is a raised bubble at the right, up to 300 wide. An agent's
+- **ChatMessage.** A person's message is a fill-only bubble at the right (`--c-chat-bubble-fill`, no
+  line), up to 300 wide. An agent's
   has no bubble, runs the full width in `type-response`, and its meta is in the live colour. While
   it streams, one polite line says "Reply finished" at the end, never the text.
 - **Prose** styles plain elements (headings, lists, links, quotes, inline code, tables) from the

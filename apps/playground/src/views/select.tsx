@@ -15,7 +15,7 @@ const HOURS = Array.from({ length: 24 }, (_, hour) => {
 export default function SelectView() {
   return (
     <Page>
-      <Specimen label="NativeSelect // the platform's list, in the box; sm 40">
+      <Specimen label="NativeSelect · the platform's list, in the box; sm 40">
         <Column>
           <Field>
             <FieldLabel htmlFor="view-native-between">Between words</FieldLabel>
@@ -99,7 +99,7 @@ export default function SelectView() {
         </Column>
       </Specimen>
 
-      <Specimen label="Select // the chosen hour over the trigger; a list taller than the screen scrolls with no bar">
+      <Specimen label="Select · the chosen hour over the trigger; a list taller than the screen scrolls with no bar">
         <Column>
           <Field>
             <FieldLabel htmlFor="view-select-aligned">Quiet hours start</FieldLabel>

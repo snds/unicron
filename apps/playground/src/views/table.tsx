@@ -60,7 +60,7 @@ export default function TableView() {
         </Table>
       </Specimen>
 
-      <Specimen label="Selected row, header in view // failing checks in their own 112px scroll; a row is chosen by a press, or ↑ ↓ and Enter">
+      <Specimen label="Selected row, header in view · failing checks in their own 112px scroll; a row is chosen by a press, or ↑ ↓ and Enter">
         <Table selectable stickyHeader label="Failing checks" containerClassName="max-h-28">
           <TableHeader>
             <TableRow>

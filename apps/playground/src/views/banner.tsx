@@ -15,7 +15,7 @@ export default function BannerView() {
   const [web, setWeb] = useState(true)
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="As drawn // 358 wide; critical, info">
+      <Specimen label="As drawn · 358 wide; critical, info">
         <Banner
           tone="critical"
           title="Sync failed"
@@ -47,7 +47,7 @@ export default function BannerView() {
         </div>
       </Specimen>
 
-      <Specimen label="Tones // info, success and warning can be dismissed; critical never can: it stays until fixed (Unicron 62)" width="max-w-[534px]">
+      <Specimen label="Tones · info, success and warning can be dismissed; critical never can: it stays until fixed (Unicron 62)" width="max-w-[534px]">
         {web ? (
           <Banner
             tone="info"
@@ -69,7 +69,7 @@ export default function BannerView() {
         <Banner tone="success" title="Work account syncing again" body="Mail from 09:16 on is here." onDismiss={() => undefined} />
       </Specimen>
 
-      <Specimen label="Compact // inside a form, a pane, a dialog; the text wraps, never cut" width="max-w-[432px]">
+      <Specimen label="Compact · inside a form, a pane, a dialog; the text wraps, never cut" width="max-w-[432px]">
         <Banner size="compact" tone="info" body="Caps Lock is on." />
         <Banner size="compact" tone="info" body="You're offline. Sharing needs the server." />
         <Banner

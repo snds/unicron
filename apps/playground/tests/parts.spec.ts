@@ -905,10 +905,11 @@ test("a trigger FilterChip takes the on look while its picker is open, and says 
   await open(page, "filter-chip")
   const open_ = page.locator('[data-slot="filter-chip"][data-kind="trigger"][aria-expanded="true"]').first()
   const shut = page.locator('[data-slot="filter-chip"][data-kind="trigger"][aria-expanded="false"]').first()
-  // The selected wash (ink at 8%) under body ink, as an on chip.
-  expect(await open_.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)")
+  // Fill-only (2.26): shut rests on the 5% wash; open takes the on chip's deeper 12% wash under body ink.
+  const alpha = (el: Locator) => el.evaluate((n) => Number(/rgba?\([^)]*,\s*([\d.]+)\)/.exec(getComputedStyle(n).backgroundColor)?.[1] ?? 1))
   expect(await colorOf(open_)).toBe(await role(page, "--text-body"))
-  expect(await shut.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)")
+  expect(await alpha(shut)).toBeCloseTo(0.05, 2)
+  expect(await alpha(open_)).toBeGreaterThan(await alpha(shut))
 })
 
 test("a segmented Progress of size 8 is 8 tall, its cells still 2 apart; the default stays 4 (Unicron 49)", async ({ page }) => {
