@@ -1,0 +1,5 @@
+schema: ghost.package/v1
+id: unicron
+version: 2.0.0
+core:
+  - unicron

@@ -503,3 +503,21 @@ html[data-own-title-bar] { --c-dialog-titlebar-inset: 3.25rem; } /* h-13 */
 A dialog taller than the area below the inset still overflows it, as it overflows the viewport
 today; give such a dialog a scrolling body.
 
+## Shared direction for agents (Ghost)
+
+`@unicron/ui` ships `ghost/`: the look every app shares, written for agents in
+[Ghost](https://github.com/block/ghost)'s package format. It says why the tokens and components
+are the way they are, so an agent iterating on a screen stays on the system instead of drifting
+toward a model's habits. An app's own `.ghost/` holds only what it owns (its accent, layout, words
+and situations) and pairs with this one:
+
+```sh
+ghost gather --universal node_modules/@unicron/ui/ghost "<task>"
+ghost pull <ids> --universal node_modules/@unicron/ui/ghost
+```
+
+The app's manifest names the version it was written against (`universal: 2.0.0`) and its node IDs
+use the app's name, since IDs must be unique across the pair. Material paths in this package point
+at Unicron's repo, so from an installed copy they show as not inspected; the prose carries the
+values.
+

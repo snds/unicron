@@ -26,3 +26,7 @@ This product also depends on Base UI, sonner, cmdk, react-resizable-panels, next
 qrcode-generator, clsx, tailwind-merge, tw-animate-css and Tailwind CSS (all MIT), and on
 class-variance-authority (Apache-2.0). They are installed as packages and are not
 redistributed here.
+
+packages/ui/ghost/ is in Ghost's package format (https://github.com/block/ghost, @design-intelligence/ghost
+0.37.0, Copyright Block, Inc., Apache License 2.0). Its standard.model-defaults.md and checks/median-tells.md
+come from Ghost's starter package, with Unicron's declared exceptions added.
