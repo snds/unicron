@@ -96,6 +96,18 @@ export const recipes = [
   { id: "handle-rest", source: "resizable handle at rest: the 1px bg-line-rule between panes", kind: "border-decorative", paint: r("line-rule"), over: GROUND },
   { id: "handle-active", source: "resizable handle under the pointer, dragged or focused: --c-resizable-active (ink)", kind: "solid", paint: r("c-resizable-active"), over: GROUND },
   { id: "handle-grip", source: "resizable handle grip: 4 × 24 of --c-resizable-grip (label ink) on the page", kind: "solid", paint: r("c-resizable-grip"), over: GROUND },
+
+  // ── SegmentedToggle (2.26): a segment in secondary ink on the sunken track; the chosen one in body ink on the popover surface
+  ...SURFACES.flatMap(([on, bg]) => [
+    { id: `segmented-rest-${on}`, source: `segmented-toggle item: type-ui text-text-secondary on the bg-surface-sunken track, on ${bg}`, kind: "text-secondary", paint: r("text-secondary"), over: [r(bg), r("surface-sunken")] },
+    { id: `segmented-chosen-${on}`, source: `segmented-toggle item checked: type-ui-emphasis text-text-body on bg-surface-popover, in the sunken track on ${bg}`, kind: "text-body", paint: r("text-body"), over: [r(bg), r("surface-sunken"), r("surface-popover")] },
+  ]),
+
+  // ── FilterBar (2.26): a token in body ink, its field in label ink, on the 5% wash
+  ...SURFACES.flatMap(([on, bg]) => [
+    { id: `filter-token-${on}`, source: `filter-token: type-ui text-text-body on bg-surface-hover, on ${bg}`, kind: "text-body", paint: r("text-body"), over: [r(bg), r("surface-hover")] },
+    { id: `filter-token-field-${on}`, source: `filter-token field: text-text-label on bg-surface-hover, on ${bg}`, kind: "text-label", paint: r("text-label"), over: [r(bg), r("surface-hover")] },
+  ]),
 ]
 
 export default recipes

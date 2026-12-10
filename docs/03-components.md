@@ -77,6 +77,8 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `toggle-row` | `ToggleRow` (Switch's props, plus `label`, `description`, `badge`, `meta`, `rule`, `inset`, `disabledReason`; the whole row is the target) | Form | Base UI Switch. 1.0 |
 | `select` | `Select`, `SelectTrigger` (`size`: default 48, sm 40), `SelectValue`, `SelectContent` (`width`, `alignItemWithTrigger`), `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton` | Form | Base UI Select |
 | `native-select` | `NativeSelect` (`size`: default, sm), `NativeSelectOption`, `NativeSelectOptGroup` | Form | select |
+| `filter-bar` | `FilterBar` (`label`), `FilterButton` (`count`), `FilterToken` (`field`, `onRemove`), `FilterClear` | Form | Owned. 2.26: filters as filters, not chips: a status menu and a Filter button, the filters that are on as removable 24-tall tokens on the 5% wash, then Clear |
+| `segmented-toggle` | `SegmentedToggle` (`value`, `onValueChange`, `size`: default, sm), `SegmentedToggleItem` (`value`, `icon`) | Form | Base UI RadioGroup. 2.26: picks how a set is shown (List / Board), never what is in it. A round sunken track, 32 tall; the chosen segment the popover surface with a hairline, no accent |
 | `filter-chip` | `FilterChip` (`value`, `count`, `active`; `kind`: toggle, trigger, button), `FilterChipGroup` (`type`: single, multiple; `scroll`, `action`, `label`), `filterChipVariants` | Form | Base UI Button. 1.0 |
 
 ### Rows and data

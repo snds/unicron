@@ -362,6 +362,16 @@ const ROUND_ALLOWED = [
     why: "the bar and each tab: round controls (Sean, 2026-11-28, every app: circular corners on the tab bar, buttons and other controls, away from the Swiss layout)",
   },
   {
+    file: "packages/ui/src/components/ui/segmented-toggle.tsx",
+    count: 2,
+    why: "the track and each segment: round controls (Sean, 2026-11-28, every app: circular corners on the tab bar, buttons and other controls); the toggle Sean asked for in the visual QA (2026-12-10)",
+  },
+  {
+    file: "packages/ui/src/components/ui/filter-bar.tsx",
+    count: 2,
+    why: "a filter token and its remove button: round, as the Filter Chip and every control are (Sean, 2026-11-28; filters as filters, visual QA 2026-12-10)",
+  },
+  {
     file: "packages/ui/src/components/ui/tabs.tsx",
     count: 1,
     why: "each trigger: round controls (Sean, 2026-11-28, every app: circular corners on the tab bar, buttons and other controls, away from the Swiss layout)",
