@@ -120,7 +120,7 @@ export default function DialogView() {
         </Stage>
       </div>
 
-      <Specimen label="Sizes by name // question 480, review 560, form 640, compose 720, viewer 960, full; below a size's width plus 48 the dialog draws full">
+      <Specimen label="Sizes by name · question 480, review 560, form 640, compose 720, viewer 960, full; below a size's width plus 48 the dialog draws full">
         <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-2">
           {[
             ["question", "480", "a confirmation, one field"],

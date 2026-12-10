@@ -36,7 +36,7 @@ export default function SummaryBlockView() {
         />
       </Specimen>
 
-      <Specimen label="Loading // the agent's motion on the orb; bars hold the lines' places">
+      <Specimen label="Loading · the agent's motion on the orb; bars hold the lines' places">
         <SummaryBlock overline="Summary" state="loading" />
       </Specimen>
 
@@ -58,7 +58,7 @@ export default function SummaryBlockView() {
         />
       </Specimen>
 
-      <Specimen label="Children // suggested replies as button rows; picking one fills the composer">
+      <Specimen label="Children · suggested replies as button rows; picking one fills the composer">
         <SummaryBlock overline="Replies · 3" caption="Nothing is sent until you send it.">
           <div className="flex flex-col items-start gap-1">
             <Button variant="link" size="inline">

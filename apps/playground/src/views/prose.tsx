@@ -15,7 +15,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function ProseView() {
   return (
     <div className="flex flex-col gap-12 p-6">
-      <Specimen label='Variant "response" // a reply in Warpcore; h4 and bold keep the reply&apos;s 17/28 in the strong weight (no 24th role)'>
+      <Specimen label='Variant "response" · a reply in Warpcore; h4 and bold keep the reply&apos;s 17/28 in the strong weight (no 24th role)'>
         <Prose variant="response">
           <p>
             Done. The diff is ready, and the tests are running in the cloud sandbox. Here is what changed and how to undo it.

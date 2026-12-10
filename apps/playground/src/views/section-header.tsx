@@ -31,7 +31,7 @@ export default function SectionHeaderView() {
         <SectionHeader title="Changes" count={6} action={<Button variant="ghost" size="sm">Patch</Button>} />
       </Specimen>
 
-      <Specimen label="Collapsible // shut to one summary line; the title is the button">
+      <Specimen label="Collapsible · shut to one summary line; the title is the button">
         <SectionHeader
           collapsible
           title="Runs with"

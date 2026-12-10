@@ -158,7 +158,7 @@ export default function AppFrameToastsView() {
         </div>
       </Specimen>
 
-      <Specimen label="Try it // a toast in this page's own Toaster (4 s; 6 s with an action)">
+      <Specimen label="Try it · a toast in this page's own Toaster (4 s; 6 s with an action)">
         <div className="flex flex-wrap gap-4">
           <Button variant="secondary" onClick={() => toast("Saved Steam")}>
             Save

@@ -54,7 +54,7 @@ export default function ListRowView() {
         />
       </Specimen>
 
-      <Specimen label="Tasks // links with a real progress value; select one (Warpcore)">
+      <Specimen label="Tasks · links with a real progress value; select one (Warpcore)">
         {[
           { index: "1", title: "Migrate vault login to OPAQUE", meta: "SEA-51 · Lockdown · Claude Code · Risk 2", status: "Needs you" },
           { index: "2", title: "Add baseline drift check", meta: "SEA-48 · Workspace · Codex · Risk 1", status: "Running 04:12", live: true, progress: 19 / 32 },
@@ -82,7 +82,7 @@ export default function ListRowView() {
         ))}
       </Specimen>
 
-      <Specimen label="Inbox // message rows as buttons; count, tag, account (Vale)" wide={false}>
+      <Specimen label="Inbox · message rows as buttons; count, tag, account (Vale)" wide={false}>
         <ListRow
           layout="message"
           unread

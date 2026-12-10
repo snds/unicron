@@ -27,7 +27,7 @@ export default function AgentPromptView() {
 
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Live, inline // the countdown says what happens at zero (DENIES IN 28:14, Unicron 92); warned at 5 minutes and 1 (Warpcore's marks, Unicron 33); keys by meaning: Y allows once, N denies, 3 always (a standing grant: only with focus in the prompt), whatever the order; keys are inert for half a second after it arrives; on a phone the options stay in place (Warpcore NA4, U-13)">
+      <Specimen label="Live, inline · the countdown says what happens at zero (DENIES IN 28:14, Unicron 92); warned at 5 minutes and 1 (Warpcore's marks, Unicron 33); keys by meaning: Y allows once, N denies, 3 always (a standing grant: only with focus in the prompt), whatever the order; keys are inert for half a second after it arrives; on a phone the options stay in place (Warpcore NA4, U-13)">
         <AgentPrompt
           key={round}
           kind="permission"
@@ -71,7 +71,7 @@ export default function AgentPromptView() {
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="What the call carries // its arguments between the question and the options, not capped; Synapse's marks 60, 30, 10 (Synapse 18)">
+      <Specimen label="What the call carries · its arguments between the question and the options, not capped; Synapse's marks 60, 30, 10 (Synapse 18)">
         <AgentPrompt
           kind="permission"
           overline="Ask first · GitHub"
@@ -106,7 +106,7 @@ export default function AgentPromptView() {
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="An open question // Reply stays solid; Deny is the text way out">
+      <Specimen label="An open question · Reply stays solid; Deny is the text way out">
         <AgentPrompt
           kind="reply"
           overline="Question"
@@ -120,7 +120,7 @@ export default function AgentPromptView() {
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="Choice // long options become numbered rows; the safe one is solid">
+      <Specimen label="Choice · long options become numbered rows; the safe one is solid">
         <AgentPrompt
           kind="choice"
           overline="Choose · SEA-48"
@@ -137,7 +137,7 @@ export default function AgentPromptView() {
         </AgentPrompt>
       </Specimen>
 
-      <Specimen label="Sending // the chosen answer spins; nothing else can be picked">
+      <Specimen label="Sending · the chosen answer spins; nothing else can be picked">
         <AgentPrompt kind="permission" overline="Question" answer="once" pending options={TASK_OPTIONS} listen={false} autoFocus={false} onAnswer={() => {}}>
           Run pnpm install in the cloud sandbox for SEA-51?
         </AgentPrompt>

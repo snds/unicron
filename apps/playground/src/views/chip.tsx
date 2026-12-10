@@ -11,7 +11,7 @@ export default function ChipView() {
         <Chip variant="secondary">trip</Chip>
         <Chip variant="outline">Mira Chen</Chip>
       </Specimen>
-      <Specimen label="Parts // remove; a main action; both">
+      <Specimen label="Parts · remove; a main action; both">
         <Chip variant="secondary">
           <span>Remind in 3 days</span>
           <ChipRemove label="Remove the reminder" />

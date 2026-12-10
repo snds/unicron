@@ -127,7 +127,7 @@ export default function AppFrameColumnsView() {
           </AppFrameMain>
         </FrameBox>
       </Specimen>
-      <Specimen label="Side panel // 312 beside the content when it keeps its room; a sheet otherwise">
+      <Specimen label="Side panel · 312 beside the content when it keeps its room; a sheet otherwise">
         <FrameBox width={1440} height={360} layout="expanded" label="Synapse · the activity beside the overview">
           <Line crumbs={["Personal", "Overview"]} />
           <AppFrameMain>
@@ -159,7 +159,7 @@ export default function AppFrameColumnsView() {
           </AppFrameMain>
         </FrameBox>
       </Specimen>
-      <Specimen label="Peek // an item of another section over the right 648, no scrim, not modal; Esc closes it">
+      <Specimen label="Peek · an item of another section over the right 648, no scrim, not modal; Esc closes it">
         <FrameBox width={1440} height={420} layout="expanded" label="Synapse · a failing check peeked from the overview">
           <Line crumbs={["Personal", "Overview"]} />
           <AppFrameMain>

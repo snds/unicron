@@ -6,7 +6,7 @@ import { Page, Specimen } from "./_primitives"
 export default function ResizablePanesView() {
   return (
     <Page>
-      <Specimen label="Side by side // with a grip; stacked">
+      <Specimen label="Side by side · with a grip; stacked">
         <div className="h-64 w-full max-w-3xl rule-box">
           <ResizablePanes>
             <ResizablePane defaultSize="45%" minSize="25%">

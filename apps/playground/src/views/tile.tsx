@@ -56,7 +56,7 @@ export default function TileView() {
         </div>
       </Specimen>
 
-      <Specimen label="Note cards // a swatch edge when the note has a colour; press to open">
+      <Specimen label="Note cards · a swatch edge when the note has a colour; press to open">
         <div className="grid w-full max-w-[648px] grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4">
           {NOTES.map((note) => (
             <Tile

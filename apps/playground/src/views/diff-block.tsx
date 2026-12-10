@@ -36,7 +36,7 @@ export default function DiffBlockView() {
   const files = parseUnifiedDiff(VERSION_PACKAGES)
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="One file // as Warpcore draws it: + and − always show; added on the neutral wash">
+      <Specimen label="One file · as Warpcore draws it: + and − always show; added on the neutral wash">
         <DiffBlock path="server/auth/login.ts" state="modified" additions={34} deletions={41} lines={LOGIN} />
       </Specimen>
 
@@ -58,7 +58,7 @@ export default function DiffBlockView() {
         </div>
       </Specimen>
 
-      <Specimen label="Many files // commit 7566c00 with line numbers: the first open, the rest folded; long files wait behind Show more">
+      <Specimen label="Many files · commit 7566c00 with line numbers: the first open, the rest folded; long files wait behind Show more">
         {files.map((file, i) => (
           <DiffBlock
             key={file.path}

@@ -13,7 +13,7 @@ export default function InitialTileView() {
           <InitialTile initials="MC" size="l" />
         </div>
       </Specimen>
-      <Specimen label="Initial Tile // named on its own; in a row of people">
+      <Specimen label="Initial Tile · named on its own; in a row of people">
         <InitialTile initials="TP" name="Theo Park" />
         <div className="flex items-center gap-1">
           <InitialTile initials="MC" size="s" />
@@ -21,7 +21,7 @@ export default function InitialTileView() {
           <InitialTile initials="SB" size="s" />
         </div>
       </Specimen>
-      <Specimen label="Avatar // square on the 2px corner: sm 24, default 32, lg 40; a badge in the ink, or live for presence">
+      <Specimen label="Avatar · square on the 2px corner: sm 24, default 32, lg 40; a badge in the ink, or live for presence">
         <div className="flex items-end gap-4">
           <Avatar size="sm">
             <AvatarFallback>MC</AvatarFallback>

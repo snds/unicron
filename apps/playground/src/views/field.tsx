@@ -6,7 +6,7 @@ import { Column, Page, Specimen } from "./_primitives"
 export default function FieldView() {
   return (
     <Page>
-      <Specimen label="Field // label, control, help; invalid">
+      <Specimen label="Field · label, control, help; invalid">
         <Column>
           <Field>
             <FieldLabel htmlFor="view-field-server">Server</FieldLabel>

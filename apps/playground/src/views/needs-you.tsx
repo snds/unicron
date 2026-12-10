@@ -72,7 +72,7 @@ export default function NeedsYouView() {
         />
       </Specimen>
 
-      <Specimen label="Lockdown // a sign-in request; Synapse // two harness changes">
+      <Specimen label="Lockdown · a sign-in request; Synapse · two harness changes">
         <div className="flex flex-col gap-8">
           <NeedsYou
             announce={false}
@@ -110,7 +110,7 @@ export default function NeedsYouView() {
           </Stage>
         </NeedsYouProvider>
         <NeedsYouProvider>
-          <Stage label="A form is open // the request shows as the line at the dialog's top; the block behind the scrim hides: one yellow shape" width={760} height={560} app="lockdown">
+          <Stage label="A form is open · the request shows as the line at the dialog's top; the block behind the scrim hides: one yellow shape" width={760} height={560} app="lockdown">
             {(container) => (
               <>
                 <PageBlock />

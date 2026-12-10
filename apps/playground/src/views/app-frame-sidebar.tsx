@@ -74,7 +74,7 @@ export default function AppFrameSidebarView() {
   const at = WORKSPACES.findIndex((w) => w.value === workspace)
   return (
     <div className="flex flex-col gap-10 p-4 sm:p-6">
-      <Specimen label="Vale // lockup, Compose, Search with its key, three sections, Settings pinned; the collapse control">
+      <Specimen label="Vale · lockup, Compose, Search with its key, three sections, Settings pinned; the collapse control">
         <FrameBox width={1280} height={1000} layout="expanded" label={collapsed ? "Collapsed by choice · ⌘\\ or the control" : "Expanded · 204 wide"}>
           <AppFrameSidebar lockup={<AppLockup name="Vale" />} action={{ label: "Compose", icon: "edit" }} footer={settings} collapsed={collapsed} onCollapsedChange={setCollapsed}>
             <ValeSections />
@@ -82,7 +82,7 @@ export default function AppFrameSidebarView() {
           <Content />
         </FrameBox>
       </Specimen>
-      <Specimen label="Synapse // the workspace switcher: overline, the open one's name, a chevron that opens a menu of radio items; the arrow keys move, Enter or Space switches (Unicron 73)">
+      <Specimen label="Synapse · the workspace switcher: overline, the open one's name, a chevron that opens a menu of radio items; the arrow keys move, Enter or Space switches (Unicron 73)">
         <FrameBox width={1280} height={720} layout="expanded" label="Expanded, with the switcher">
           <AppFrameSidebar
             lockup={<AppLockup name="Synapse" />}
@@ -113,7 +113,7 @@ export default function AppFrameSidebarView() {
           <Content />
         </FrameBox>
       </Specimen>
-      <Specimen label="Lockdown // Lock in the foot's control slot; the macOS window buttons kept clear (leadingInset)">
+      <Specimen label="Lockdown · Lock in the foot's control slot; the macOS window buttons kept clear (leadingInset)">
         <FrameBox width={1280} height={720} layout="expanded" label="Expanded, with a foot control and room for the window buttons">
           <AppFrameSidebar
             lockup={<AppLockup name="Lockdown" />}
@@ -139,7 +139,7 @@ export default function AppFrameSidebarView() {
           <Content />
         </FrameBox>
       </Specimen>
-      <Specimen label="Medium // always the rail; expanding lays the drawer over the content with the menu scrim">
+      <Specimen label="Medium · always the rail; expanding lays the drawer over the content with the menu scrim">
         <div className="flex flex-wrap gap-6">
           <FrameBox width={820} height={760} layout="medium" label="Medium · the rail">
             <AppFrameSidebar lockup={<AppLockup name="Vale" />} action={{ label: "Compose", icon: "edit" }} footer={settings}>

@@ -26,7 +26,7 @@ export default function CodeBlockView() {
         <CodeBlock language="shell" code="pnpm --filter @unicron/ui test" />
       </Specimen>
 
-      <Specimen label="A long line // scrolls sideways inside; or wraps">
+      <Specimen label="A long line · scrolls sideways inside; or wraps">
         <CodeBlock label="Output · stdout" code={LOG} />
         <CodeBlock label="Output · stdout, wrapped" code={LOG} wrap />
       </Specimen>

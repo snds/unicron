@@ -136,7 +136,9 @@ export function ChatMessage({
       {user ? (
         <div
           data-slot="chat-message-bubble"
-          className="type-body text-text-body bg-surface-raised rule-box w-fit max-w-(--c-chat-bubble-max) min-w-0 rounded-lg px-4 py-3 break-words whitespace-pre-wrap"
+          // Fill-only (2.26): the bubble is a soft wash of the ink, with no line, so the composer keeps
+          // the chat's only line. The wash reads on both grounds (raised alone vanishes on stone).
+          className="type-body text-text-body bg-(--c-chat-bubble-fill) w-fit max-w-(--c-chat-bubble-max) min-w-0 rounded-xl px-4 py-2.5 break-words whitespace-pre-wrap"
         >
           {children}
         </div>

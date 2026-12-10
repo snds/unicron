@@ -100,7 +100,7 @@ export default function FilterChipView() {
         </div>
       </Specimen>
 
-      <Specimen label="Kinds // trigger (chevron, aria-haspopup) and button: a chat's chips above the composer; neither is ever on (Warpcore NA2, U-08)">
+      <Specimen label="Kinds · trigger (chevron, aria-haspopup) and button: a chat's chips above the composer; neither is ever on (Warpcore NA2, U-08)">
         <div className="flex flex-wrap items-center gap-2">
           <Popover>
             <PopoverTrigger render={<FilterChip kind="trigger">Auto · Coding</FilterChip>} />

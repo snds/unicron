@@ -18,7 +18,7 @@ import { Column, Page, Specimen } from "./_primitives"
 export default function EmptyStateView() {
   return (
     <Page>
-      <Specimen label="Empty State // as Figma draws it; tone critical">
+      <Specimen label="Empty State · as Figma draws it; tone critical">
         <Column>
           <EmptyState
             overline="Inbox · 0 unread"

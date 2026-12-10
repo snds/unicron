@@ -40,7 +40,7 @@ export default function RunTraceView() {
 
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Live // open on the current step; the step and its orb in the live colour">
+      <Specimen label="Live · open on the current step; the step and its orb in the live colour">
         <RunTrace live steps={live} reasoning={"The suite is long, so I started it in the sandbox.\nWhile it runs I'll read the auth service's handshake.\nThe server side keeps both flows until Dec 12."} />
       </Specimen>
 
@@ -48,12 +48,12 @@ export default function RunTraceView() {
         <RunTrace live steps={waiting} marks={[{ id: "m", after: "a", label: "Asked to run pnpm install", icon: "user--feedback" }]} />
       </Specimen>
 
-      <Specimen label="Finished with a failure // folded to one line; open it">
+      <Specimen label="Finished with a failure · folded to one line; open it">
         <RunTrace steps={failed} marks={[{ id: "m", after: "b", label: "Allowed once", icon: "checkmark" }]} />
         <RunTrace steps={failed} defaultOpen />
       </Specimen>
 
-      <Specimen label="Stopped // someone ended it; not a failure">
+      <Specimen label="Stopped · someone ended it; not a failure">
         <RunTrace steps={stopped} defaultOpen />
       </Specimen>
     </div>

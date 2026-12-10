@@ -69,7 +69,7 @@ const KINDS = ["Logins", "Passkeys", "One-time codes", "Cards", "Notes", "Identi
 export default function LiveLayersView() {
   return (
     <Page>
-      <Specimen label="Dialog // a real trigger, a modal layer; the footer stays put while the rows scroll">
+      <Specimen label="Dialog · a real trigger, a modal layer; the footer stays put while the rows scroll">
         <Dialog>
           <DialogTrigger render={<Button variant="secondary" />}>Open a long settings dialog</DialogTrigger>
           <DialogContent>
@@ -116,7 +116,7 @@ export default function LiveLayersView() {
         </Dialog>
       </Specimen>
 
-      <Specimen label="Sheet // a panel at the side; its body scrolls, its footer does not">
+      <Specimen label="Sheet · a panel at the side; its body scrolls, its footer does not">
         <Sheet>
           <SheetTrigger render={<Button variant="secondary" />}>Open sheet</SheetTrigger>
           <SheetContent>
@@ -158,7 +158,7 @@ export default function LiveLayersView() {
         </Popover>
       </Specimen>
 
-      <Specimen label="Menu width // trigger: as wide as its field; fit: its items, never under the trigger; auto: its items, whatever opens it">
+      <Specimen label="Menu width · trigger: as wide as its field; fit: its items, never under the trigger; auto: its items, whatever opens it">
         <div className="w-56">
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="secondary" block />}>

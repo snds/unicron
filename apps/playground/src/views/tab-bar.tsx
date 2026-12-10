@@ -45,13 +45,13 @@ export default function TabBarView() {
 
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Tab bar // four sections, icon only, 48 high; Mail active">
+      <Specimen label="Tab bar · four sections, icon only, 48 high; Mail active">
         <div className="flex w-full max-w-sm">
           <ValeTabs value={vale} onValueChange={setVale} onReselect={(v) => setSaid(`Back to the top of ${v}`)} />
         </div>
       </Specimen>
 
-      <Specimen label="Three sections // Warpcore; a needs-you count on Tasks">
+      <Specimen label="Three sections · Warpcore; a needs-you count on Tasks">
         <div className="flex w-full max-w-sm">
           <TabBar label="Sections" value={warpcore} onValueChange={setWarpcore}>
             <TabBarItem value="chat" icon="chat" label="Chat" />
@@ -72,7 +72,7 @@ export default function TabBarView() {
         </p>
       </Specimen>
 
-      <Specimen label="Scrolled // the bar shrinks to the active tab; the strip joins the row; Tab into it and it expands, the arrow keys work (Unicron 65)">
+      <Specimen label="Scrolled · the bar shrinks to the active tab; the strip joins the row; Tab into it and it expands, the arrow keys work (Unicron 65)">
         <div className="flex items-center gap-3">
           <Switch checked={scrolled} onCheckedChange={setScrolled} aria-label="Scrolled" />
           <span className="type-caption text-support-foreground">Scrolled</span>
@@ -105,7 +105,7 @@ export default function TabBarView() {
         </div>
       </Specimen>
 
-      <Specimen label="As links // a nav of addresses; the current one says so">
+      <Specimen label="As links · a nav of addresses; the current one says so">
         <div className="flex w-full max-w-sm">
           <TabBar label="Sections" navigation="links" value="items">
             <TabBarItem value="items" icon="password" label="Items" href="#items" />

@@ -6,6 +6,11 @@
       "$type": "dimension",
       "$value": "18.75rem",
       "$description": "The widest a person's bubble grows (300px). Figma draws the bubble fixed at 300; the contract (§5.1) has it hug its text up to this."
+    },
+    "bubble-fill": {
+      "$type": "color",
+      "$value": "{surface-selected}",
+      "$description": "A person's bubble: fill only, no outline. The same wash as the small chips, so bubble and chips read as one family."
     }
   },
   "composer": {

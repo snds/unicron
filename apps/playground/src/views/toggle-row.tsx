@@ -15,7 +15,7 @@ export default function ToggleRowView() {
   const [lock, setLock] = useState(true)
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="As drawn // 390 wide, 16 in, on; 64 with a description, 48 without">
+      <Specimen label="As drawn · 390 wide, 16 in, on; 64 with a description, 48 without">
         <ToggleRow inset rule="bottom" label="Lock after 5 minutes" description="Also locks when the screen sleeps." checked={lock} onCheckedChange={setLock} />
         <ToggleRow inset rule="bottom" label="Lock after 5 minutes" defaultChecked />
       </Specimen>

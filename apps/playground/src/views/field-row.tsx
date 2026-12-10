@@ -103,7 +103,7 @@ export default function FieldRowView() {
         </FieldRow>
       </Specimen>
 
-      <Specimen label="Where it applies // the meta slot, before the action; under the value when the row is narrow">
+      <Specimen label="Where it applies · the meta slot, before the action; under the value when the row is narrow">
         <FieldRow
           label="Quiet hours"
           meta={<FieldRowAction variant="ghost-muted">Only on this device</FieldRowAction>}
@@ -140,7 +140,7 @@ export default function FieldRowView() {
         </FieldRow>
       </Specimen>
 
-      <Specimen label="Long values // never wrap mid-word; cut in the middle" width="max-w-[420px]">
+      <Specimen label="Long values · never wrap mid-word; cut in the middle" width="max-w-[420px]">
         <FieldRow label="Folder" action={<FieldRowAction>Copy</FieldRowAction>}>
           /Users/you/Documents/Research vault/Inbox/2026-11-12 cabin notes.md
         </FieldRow>

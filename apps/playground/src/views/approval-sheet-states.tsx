@@ -50,7 +50,7 @@ export default function ApprovalSheetStatesView() {
   const [decision, setDecision] = useState("Nothing decided yet.")
   return (
     <Page>
-      <Specimen label="States // press one to open its review; the number to match is 42">
+      <Specimen label="States · press one to open its review; the number to match is 42">
         {SCENARIOS.map((scenario) => (
           <Button
             key={scenario.label}

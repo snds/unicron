@@ -16,7 +16,7 @@ export default function TopBarView() {
   const [said, setSaid] = useState("Back goes to the list")
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="Task detail // back and more; the head below holds the title (Warpcore)">
+      <Specimen label="Task detail · back and more; the head below holds the title (Warpcore)">
         <TopBar onBack={() => setSaid("Back to Tasks")} actions={<FloatButton label="More" icon="overflow-menu--horizontal" size="l" />} />
         <PageHead size="sm" overline="SEA-51 · Lockdown · Risk 2" title="Migrate vault login to OPAQUE" />
       </Specimen>
@@ -48,7 +48,7 @@ export default function TopBarView() {
         <TopBar onBack={() => setSaid("Back to Tasks")} title="Migrate vault login to OPAQUE" actions={<FloatButton label="More" icon="overflow-menu--horizontal" size="l" />} />
       </Specimen>
 
-      <Specimen label="Full-screen form // close instead of back; the title is the screen's heading (Vale)">
+      <Specimen label="Full-screen form · close instead of back; the title is the screen's heading (Vale)">
         <TopBar
           title="New message"
           titleAs="h1"

@@ -22,15 +22,16 @@ export type FilterChipGroupType = "single" | "multiple"
 export type FilterChipKind = "toggle" | "trigger" | "button"
 
 const chip = cva(
-  // Figma Filter Chip 15:503 (2.0): a round pill, 28 tall, 10 in, 6 to an icon. At rest the ui
-  // role in secondary ink inside a 1px line/rule edge; on, the selected wash and ui/emphasis in
+  // Figma Filter Chip 15:503 (2.0): a round pill, 28 tall, 10 in, 6 to an icon. Since 2.26 fill-only:
+  // at rest the ui role in secondary ink on the 5% wash, no edge; on, a 12% wash and ui/emphasis in
   // body ink. Under 44, so a touch reaches it across 44 (hit-area).
   "hit-area inline-flex h-control-s shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 whitespace-nowrap select-none transition-colors duration-(--motion-fast) disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   {
     variants: {
       active: {
-        false: "type-ui text-text-secondary inset-ring inset-ring-line-rule hover:bg-surface-hover active:bg-surface-selected",
-        true: "type-ui-emphasis bg-surface-selected text-text-body hover:bg-[color-mix(in_oklab,var(--text-body)_11%,transparent)] active:bg-[color-mix(in_oklab,var(--text-body)_14%,transparent)]",
+        // Fill-only (2.26): a 5% wash at rest, no line; the composer is the one thing with a line.
+        false: "type-ui text-text-secondary bg-surface-hover hover:bg-surface-selected active:bg-[color-mix(in_oklab,var(--text-body)_11%,transparent)]",
+        true: "type-ui-emphasis bg-[color-mix(in_oklab,var(--text-body)_12%,transparent)] text-text-body hover:bg-[color-mix(in_oklab,var(--text-body)_15%,transparent)] active:bg-[color-mix(in_oklab,var(--text-body)_18%,transparent)]",
       },
     },
     defaultVariants: { active: false },
@@ -39,7 +40,7 @@ const chip = cva(
 
 // A trigger chip while its picker is open: the on look, with a trailing chevron.
 const TRIGGER_OPEN =
-  "gap-1 pr-1.5 aria-expanded:bg-surface-selected aria-expanded:text-text-body aria-expanded:inset-ring-0"
+  "gap-1 pr-1.5 aria-expanded:bg-[color-mix(in_oklab,var(--text-body)_12%,transparent)] aria-expanded:text-text-body"
 
 /** A filter chip's classes, for something drawn as one. */
 function filterChipVariants({ active = false, className }: { active?: boolean; className?: string } = {}): string {

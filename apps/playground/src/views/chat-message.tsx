@@ -50,7 +50,7 @@ export default function ChatMessageView() {
         </ChatMessage>
       </Specimen>
 
-      <Specimen label="Streaming // waiting, thinking, writing, stopping; the orb and the phase join the meta">
+      <Specimen label="Streaming · waiting, thinking, writing, stopping; the orb and the phase join the meta">
         <ChatMessage role="agent" meta="General" phase="waiting" orb="queued" state="streaming" />
         <ChatMessage role="agent" meta="General" phase="thinking" orb="thinking" state="streaming" />
         <ChatMessage role="agent" meta="General" phase="writing" state="streaming">

@@ -40,7 +40,7 @@ export default function StatusOrbView() {
           <Grid />
         </div>
       </Specimen>
-      <Specimen label="Reduced motion // the halo and the pulse hold still; the working ring is dashed">
+      <Specimen label="Reduced motion · the halo and the pulse hold still; the working ring is dashed">
         <div data-motion="reduced">
           <Grid />
         </div>

@@ -30,7 +30,7 @@ export default function ToolbarView() {
         </Toolbar>
       </Specimen>
 
-      <Specimen label="Words // a toolbar of text actions; disabled">
+      <Specimen label="Words · a toolbar of text actions; disabled">
         <Toolbar aria-label="Note actions">
           <ToolbarButton label="Pin" />
           <ToolbarButton label="Remind" />
