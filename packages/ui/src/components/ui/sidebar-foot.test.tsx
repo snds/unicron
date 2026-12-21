@@ -54,10 +54,19 @@ describe("SidebarFoot (Figma 178:4541)", () => {
     wrap(<SidebarFoot collapsed status={{ icon: "renew", text: "Synced" }} account={{ name: "Sean", initials: "S", meta: "$1.20 today" }} settings={{ onClick, current: true }} />)
     expect(screen.queryByText("Synced")).toBeNull()
     const button = screen.getByRole("button", { name: "Settings" })
-    expect(button).toContainElement(screen.getByText("S"))
+    expect(button.querySelector('[data-initials="S"]')).not.toBeNull()
     expect(button).toHaveAttribute("aria-current", "page")
     fireEvent.click(button)
     expect(onClick).toHaveBeenCalledOnce()
+  })
+
+  it("keeps the rail tile's initials out of the control's name (label-content-name-mismatch)", () => {
+    wrap(<SidebarFoot collapsed account={{ name: "Sean Park", initials: "SP" }} settings={{ onClick: () => {}, label: "Settings, 1 setup change to review" }} />)
+    const button = screen.getByRole("button", { name: /^Settings, 1 setup change to review/ })
+    // The letters are drawn, not text, so the button's visible words never disagree with its name.
+    expect(button.querySelector('[data-initials="SP"]')).not.toBeNull()
+    expect(button).toHaveTextContent(/^$/)
+    expect(screen.queryByRole("img", { name: "Sean Park" })).toBeNull()
   })
 
   it("links the rail's tile where the account goes when there is no Settings", () => {

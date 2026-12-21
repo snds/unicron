@@ -53,8 +53,15 @@ function InitialTile({ initials, src, name, size = "m", className, ...props }: I
       {...props}
     >
       {src ? <AvatarPrimitive.Image data-slot="initial-tile-image" src={src} alt="" className="size-full object-cover" /> : null}
-      <AvatarPrimitive.Fallback data-slot="initial-tile-initials" className="flex size-full items-center justify-center">
-        {initials}
+      {/* Unnamed, the tile is decoration, so its letters are drawn (generated content), not text: a
+          control that holds the tile keeps its own name, and voice control or axe's
+          label-content-name-mismatch never reads "SP" as the control's visible label. */}
+      <AvatarPrimitive.Fallback
+        data-slot="initial-tile-initials"
+        data-initials={name ? undefined : initials}
+        className={cn("flex size-full items-center justify-center", !name && "before:content-[attr(data-initials)]")}
+      >
+        {name ? initials : null}
       </AvatarPrimitive.Fallback>
     </AvatarPrimitive.Root>
   )
