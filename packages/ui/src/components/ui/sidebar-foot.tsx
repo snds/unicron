@@ -72,12 +72,9 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
   const accountName = account.label ?? (account.meta ? `${account.name}, ${account.meta}` : account.name)
   const tile = <InitialTile size="s" initials={account.initials} src={account.src} name={account.name} />
   // Inside a control the control's name says it all ("Settings, 1 setup change to review"), so the
-  // tile's initials stay out of it: a screen reader and voice control see one name, not "SP" beside it.
-  const namedTile = (
-    <span aria-hidden="true" className="contents">
-      {tile}
-    </span>
-  )
+  // tile there is unnamed decoration: its initials are drawn, not text (InitialTile), and voice
+  // control and axe see one name, not "SP" beside it.
+  const namedTile = <InitialTile size="s" initials={account.initials} src={account.src} />
 
   if (collapsed) {
     // The rail's foot is the tile alone, and it is the way into Settings (Figma: Collapsed, Current

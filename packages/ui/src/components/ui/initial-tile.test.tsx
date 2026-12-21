@@ -7,7 +7,7 @@ describe("InitialTile (Figma 32:121)", () => {
   it("shows the initials in a raised square with a 1px rule: M 40 in ui/emphasis by default", () => {
     const { container } = render(<InitialTile initials="MC" />)
     const tile = container.querySelector('[data-slot="initial-tile"]')!
-    expect(tile).toHaveTextContent("MC")
+    expect(tile.querySelector("[data-initials=\"MC\"]")).not.toBeNull()
     expect(tile).toHaveAttribute("data-size", "m")
     for (const name of ["size-10", "type-ui-emphasis", "bg-surface-raised", "rounded-lg", "after:rule-box"]) expect(tile.className).toContain(name)
   })
@@ -36,6 +36,16 @@ describe("InitialTile (Figma 32:121)", () => {
   it("with a photo, the initials stand in until it loads", () => {
     const { container } = render(<InitialTile initials="MC" src="/mira.jpg" size="s" />)
     // jsdom never loads the image, so the initials are what shows.
-    expect(container.querySelector('[data-slot="initial-tile-initials"]')).toHaveTextContent("MC")
+    expect(container.querySelector('[data-slot="initial-tile-initials"]')).toHaveAttribute("data-initials", "MC")
+  })
+
+  it("draws a decorative tile's letters instead of writing them, so a control around it keeps its own name", () => {
+    const { container, rerender } = render(<InitialTile initials="MC" />)
+    const letters = container.querySelector('[data-slot="initial-tile-initials"]')!
+    expect(letters).toHaveTextContent("")
+    expect(letters).toHaveAttribute("data-initials", "MC")
+    expect(letters.className).toContain("before:content-[attr(data-initials)]")
+    rerender(<InitialTile initials="MC" name="Mira Chen" />)
+    expect(screen.getByRole("img", { name: "Mira Chen" })).toHaveTextContent("MC")
   })
 })
