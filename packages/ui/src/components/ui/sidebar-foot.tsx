@@ -71,6 +71,13 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
   const current = Boolean(settings?.current)
   const accountName = account.label ?? (account.meta ? `${account.name}, ${account.meta}` : account.name)
   const tile = <InitialTile size="s" initials={account.initials} src={account.src} name={account.name} />
+  // Inside a control the control's name says it all ("Settings, 1 setup change to review"), so the
+  // tile's initials stay out of it: a screen reader and voice control see one name, not "SP" beside it.
+  const namedTile = (
+    <span aria-hidden="true" className="contents">
+      {tile}
+    </span>
+  )
 
   if (collapsed) {
     // The rail's foot is the tile alone, and it is the way into Settings (Figma: Collapsed, Current
@@ -96,15 +103,15 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
             render={<button type="button" className={tileClass} />}
             onClick={settings.onClick}
           >
-            {tile}
+            {namedTile}
           </IconButton>
         ) : account.href ? (
           <a href={account.href} aria-label={account.label} aria-current={account.current ? "page" : undefined} className={tileClass}>
-            {tile}
+            {namedTile}
           </a>
         ) : account.onClick ? (
           <button type="button" aria-label={account.label} onClick={account.onClick} className={tileClass}>
-            {tile}
+            {namedTile}
           </button>
         ) : (
           <span className="flex size-10 items-center justify-center" title={accountName}>

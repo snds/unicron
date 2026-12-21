@@ -60,6 +60,14 @@ describe("SidebarFoot (Figma 178:4541)", () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 
+  it("keeps the rail tile's initials out of the control's name (label-content-name-mismatch)", () => {
+    wrap(<SidebarFoot collapsed account={{ name: "Sean Park", initials: "SP" }} settings={{ onClick: () => {}, label: "Settings, 1 setup change to review" }} />)
+    const button = screen.getByRole("button", { name: /^Settings, 1 setup change to review/ })
+    expect(screen.getByText("SP").closest('[aria-hidden="true"]')).not.toBeNull()
+    expect(button).toContainElement(screen.getByText("SP"))
+    expect(screen.queryByRole("img", { name: "Sean Park" })).toBeNull()
+  })
+
   it("links the rail's tile where the account goes when there is no Settings", () => {
     wrap(<SidebarFoot collapsed account={{ name: "Sean", initials: "S", href: "/spend", label: "Spend" }} />)
     expect(screen.getByRole("link", { name: "Spend" })).toHaveAttribute("href", "/spend")
