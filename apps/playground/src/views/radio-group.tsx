@@ -1,5 +1,5 @@
 // RadioGroup and RadioRow (contract 5.1b #23). View: ?view=radio-group
-import { Field, FieldLabel, RadioGroup, RadioGroupItem, RadioRow } from "@unicron/ui"
+import { Badge, Field, FieldLabel, IconTile, RadioGroup, RadioGroupItem, RadioRow } from "@unicron/ui"
 
 import { Column, Page, Specimen } from "./_primitives"
 
@@ -13,6 +13,14 @@ export default function RadioGroupView() {
             <RadioRow value="contacts" label="From contacts" description="Loaded for people in your contacts; asked for everyone else." />
             <RadioRow value="always" label="Always" description="Every message loads its images. Senders can see when you open their mail." />
             <RadioRow value="relay" label="Through your relay" description="Needs a relay. Set one in Server." disabled />
+          </RadioGroup>
+        </Column>
+      </Specimen>
+      <Specimen label="RadioRow card · one choice per box, with a tile and a badge (Warpcore setup)">
+        <Column wide>
+          <RadioGroup aria-label="Your workspace" defaultValue="found">
+            <RadioRow variant="card" value="found" label="Documents › workspace" description="14 projects · 9 skills" leading={<IconTile icon="folder" size="m" />} trailing={<Badge>Best match</Badge>} />
+            <RadioRow variant="card" value="new" label="Start a new workspace" description="An empty folder, set up for you" leading={<IconTile icon="folder--add" size="m" />} />
           </RadioGroup>
         </Column>
       </Specimen>

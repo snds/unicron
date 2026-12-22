@@ -81,4 +81,19 @@ describe("RadioGroup and RadioRow (contract 5.1b #23)", () => {
     expect(radio).toHaveAttribute("data-slot", "radio-group-item")
     expect(radio.className).toContain("rounded-full")
   })
+
+  it("a card with a tile and a badge: the tile isn't read, the badge is read after the sentence", () => {
+    render(
+      <RadioGroup aria-label="Your workspace" defaultValue="a">
+        <RadioRow value="a" variant="card" label="workspace" description="14 projects" leading={<i>tile</i>} trailing="Best match" />
+      </RadioGroup>
+    )
+    const radio = screen.getByRole("radio", { name: "workspace" })
+    expect(radio).toHaveAccessibleDescription("14 projects Best match")
+    expect(screen.getByText("tile").parentElement).toHaveAttribute("aria-hidden", "true")
+    const card = radio.closest("label")!
+    expect(card).toHaveAttribute("data-slot", "radio-card")
+    for (const name of ["rounded-xl", "rule-box"]) expect(card.className).toContain(name)
+    expect(card.className).not.toContain("rule-t")
+  })
 })

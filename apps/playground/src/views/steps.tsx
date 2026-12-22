@@ -1,6 +1,6 @@
 // Steps: a vertical list of a flow's steps (contract 5.1b #32): Synapse's import, Warpcore's task steps, Lockdown's checklist, and the phone folio. View: ?view=steps
 import { useState, type ReactNode } from "react"
-import { Badge, Button, Checkbox, Step, Steps, StepsFolio, type StepStatus } from "@unicron/ui"
+import { Badge, Button, Checkbox, Progress, Step, StepRail, StepRailItem, Steps, StepsFolio, type StepStatus } from "@unicron/ui"
 
 function Specimen({ label, children, width = "max-w-[534px]" }: { label: string; children: ReactNode; width?: string }) {
   return (
@@ -34,6 +34,15 @@ export default function StepsView() {
           ))}
         </Steps>
         <p className="type-caption text-support-foreground">{`Showing step ${at + 1}.`}</p>
+      </Specimen>
+
+      <Specimen label="StepRail · a setup's named steps, no numbers; a paused download" width="max-w-60">
+        <StepRail aria-label="Setup steps">
+          <StepRailItem title="Welcome" status="done" onClick={() => {}} />
+          <StepRailItem title="Workspace" status="failed" />
+          <StepRailItem title="Models" />
+        </StepRail>
+        <Progress aria-label="Helper model" value={38} tone="paused" />
       </Specimen>
 
       <Specimen label="Warpcore task · states in the task's own words">

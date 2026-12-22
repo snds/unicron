@@ -51,6 +51,15 @@ export type RadioRowProps = Omit<RadioPrimitive.Root.Props, "children" | "classN
   description?: React.ReactNode
   /** Where the row's rule is: on top (the default, as List Row and Field Row), at the bottom, or none. */
   rule?: "top" | "bottom" | "none"
+  /**
+   * `row`: a line in a list, under a rule. `card`: a choice that fills its own box, for a page that asks one
+   * thing (a first run). The cards of one group stand 12 apart, and the chosen one gets an ink edge.
+   */
+  variant?: "row" | "card"
+  /** Between the radio and the label: an `IconTile`, a logo. Decoration, so it isn't read out. */
+  leading?: React.ReactNode
+  /** At the end of the row: a Badge ("Best match"). Read out after the description. */
+  trailing?: React.ReactNode
   className?: string
 }
 
@@ -58,26 +67,38 @@ export type RadioRowProps = Omit<RadioPrimitive.Root.Props, "children" | "classN
  * RadioRow (contract 5.1b #23): a choice that needs a sentence, as a row. The radio leads, at the
  * label's first line; the label in `ui`, the sentence in `caption`, secondary ink; 12 / 16 in, as
  * a Toggle Row. The whole row takes the press. The radio's name is the label and the sentence is
- * its description, so a screen reader says both.
+ * its description, so a screen reader says both. `leading` and `trailing` hold a tile and a badge;
+ * `variant="card"` gives the choice its own box.
  */
-function RadioRow({ label, description, rule = "top", className, disabled, ...props }: RadioRowProps) {
+function RadioRow({ label, description, rule = "top", variant = "row", leading, trailing, className, disabled, ...props }: RadioRowProps) {
   const id = React.useId()
   const labelId = `${id}-label`
   const descriptionId = `${id}-description`
+  const trailingId = `${id}-trailing`
+  const card = variant === "card"
+  const describedBy = [description ? descriptionId : null, trailing ? trailingId : null].filter(Boolean).join(" ") || undefined
   return (
     <label
-      data-slot="radio-row"
+      data-slot={card ? "radio-card" : "radio-row"}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "flex w-full cursor-pointer items-start gap-3 px-4 py-3 transition-colors hover:bg-state-hover has-[:active]:bg-state-pressed data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
-        rule === "top" && "rule-t",
-        rule === "bottom" && "rule-b",
+        "flex w-full cursor-pointer gap-3 px-4 py-3 transition-colors hover:bg-state-hover has-[:active]:bg-state-pressed data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
+        // With a tile the row centres on it; without one the radio stays on the label's first line.
+        leading || card ? "items-center" : "items-start",
+        card
+          ? "rounded-xl bg-surface-raised rule-box has-data-checked:inset-ring-2 has-data-checked:inset-ring-(--c-radio-mark)"
+          : [rule === "top" && "rule-t", rule === "bottom" && "rule-b"],
         className
       )}
     >
       <span className="flex h-5 shrink-0 items-center">
-        <RadioGroupItem aria-labelledby={labelId} aria-describedby={description ? descriptionId : undefined} disabled={disabled} {...props} />
+        <RadioGroupItem aria-labelledby={labelId} aria-describedby={describedBy} disabled={disabled} {...props} />
       </span>
+      {leading ? (
+        <span data-slot="radio-row-leading" aria-hidden="true" className="flex shrink-0 items-center in-data-disabled:opacity-50">
+          {leading}
+        </span>
+      ) : null}
       <span className="flex min-w-0 flex-1 flex-col group-data-disabled:opacity-50 in-data-disabled:opacity-50">
         <span id={labelId} data-slot="radio-row-label" className="type-ui text-foreground">
           {label}
@@ -88,6 +109,11 @@ function RadioRow({ label, description, rule = "top", className, disabled, ...pr
           </span>
         ) : null}
       </span>
+      {trailing ? (
+        <span id={trailingId} data-slot="radio-row-trailing" className="flex shrink-0 items-center self-center">
+          {trailing}
+        </span>
+      ) : null}
     </label>
   )
 }
