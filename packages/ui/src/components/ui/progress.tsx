@@ -16,7 +16,7 @@ export const progressDefaultSegments = 32
 export type ProgressVariant = "bar" | "segmented"
 /** A segmented bar's height in px: 4 (the default, a row's bar) or 8 (Warpcore's Spend). */
 export type ProgressSize = 4 | 8
-export type ProgressTone = "default" | "neutral" | "primary" | "live" | "warning" | "critical" | "budget"
+export type ProgressTone = "default" | "neutral" | "primary" | "live" | "warning" | "critical" | "budget" | "paused"
 
 type ProgressProps = ProgressPrimitive.Root.Props & {
   /**
@@ -35,6 +35,8 @@ type ProgressProps = ProgressPrimitive.Root.Props & {
    * `budget`: a spend against a cap: `primary`, then `warning` past 70% and `destructive` past 90%.
    * `warning`: the warning colour, for a quantity close to its limit.
    * `critical`: the critical fill, for a countdown that is about to run out.
+   * `paused`: the label ink, for work that stopped part way and will go on (a download with no
+   * connection). Say so in words beside it.
    */
   tone?: ProgressTone
   /**
@@ -61,7 +63,7 @@ function budgetLevel(value: number | null, min: number, max: number) {
   return share > progressBudgetThresholds.over ? "over" : share > progressBudgetThresholds.warning ? "warning" : "ok"
 }
 
-type Fill = "primary" | "complete" | "neutral" | "live" | "warning" | "budget" | "critical"
+type Fill = "primary" | "complete" | "neutral" | "live" | "warning" | "budget" | "critical" | "paused"
 
 /** The fill a tone asks for on a variant. Only a default bar turns `success` once complete. */
 function fillOf(variant: ProgressVariant, tone: ProgressTone): Fill {
@@ -72,7 +74,7 @@ function fillOf(variant: ProgressVariant, tone: ProgressTone): Fill {
 // The fill's colour, by the root's `data-fill` (and `data-level` for a budget). Each is a knob, so
 // an app re-maps a colour once for every bar. With no `data-fill` it is the primary knob.
 const fill =
-  "bg-(--c-progress-primary) group-data-[fill=complete]/progress:bg-(--c-progress-fill) group-data-[fill=complete]/progress:group-data-complete/progress:bg-(--c-progress-complete) group-data-[fill=neutral]/progress:bg-(--c-progress-neutral) group-data-[fill=live]/progress:bg-(--c-progress-live) group-data-[fill=warning]/progress:bg-(--c-progress-warning) group-data-[fill=critical]/progress:bg-(--c-progress-critical) group-data-[level=warning]/progress:bg-(--c-progress-warning) group-data-[level=over]/progress:bg-(--c-progress-over)"
+  "bg-(--c-progress-primary) group-data-[fill=complete]/progress:bg-(--c-progress-fill) group-data-[fill=complete]/progress:group-data-complete/progress:bg-(--c-progress-complete) group-data-[fill=neutral]/progress:bg-(--c-progress-neutral) group-data-[fill=live]/progress:bg-(--c-progress-live) group-data-[fill=warning]/progress:bg-(--c-progress-warning) group-data-[fill=critical]/progress:bg-(--c-progress-critical) group-data-[fill=paused]/progress:bg-muted-foreground group-data-[level=warning]/progress:bg-(--c-progress-warning) group-data-[level=over]/progress:bg-(--c-progress-over)"
 
 /**
  * Progress: how far along a task is, or how much of something is left. Base UI's Progress gives
