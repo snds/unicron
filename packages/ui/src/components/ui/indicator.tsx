@@ -15,7 +15,15 @@ export interface Indicator {
   count?: number
   /** What a screen reader hears when the kind's own words don't fit ("update ready"). */
   said?: string
+  /**
+   * How serious the new thing is, for a mark that stands for a mixed list (a notifications bell).
+   * It colours an `unread` mark: `default` the count blue, `concerning` the amber, `urgent` the red
+   * (Count Badge's names). Colour is never the only sign: put what it means in the words.
+   */
+  severity?: IndicatorSeverity
 }
+
+export type IndicatorSeverity = "default" | "concerning" | "urgent"
 
 /** One indicator, or both kinds. Attention wins what's drawn; both are said. */
 export type IndicatorProp = Indicator | readonly Indicator[]
@@ -87,6 +95,7 @@ export function IndicatorMark({
       data-slot="indicator"
       data-kind={top.kind}
       data-shape={badge ? "badge" : "dot"}
+      data-severity={top.kind === "unread" && top.severity && top.severity !== "default" ? top.severity : undefined}
       aria-hidden
       className={cn(
         // The outline in the yellow's ink: a ring outside a dot (it keeps its 6px), an inset ring

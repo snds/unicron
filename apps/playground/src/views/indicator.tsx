@@ -41,6 +41,13 @@ export default function IndicatorView() {
           <Marks />
         </div>
       </Specimen>
+      <Specimen label="By severity · a bell over a mixed list takes the worst new item’s colour">
+        <IconButton icon="notification" label="Notifications" indicator={{ kind: "unread", said: "2 new" }} />
+        <IconButton icon="notification" label="Notifications" indicator={{ kind: "unread", said: "2 new", severity: "concerning" }} />
+        <IconButton icon="notification" label="Notifications" indicator={{ kind: "unread", said: "1 new, something stopped", severity: "urgent" }} />
+        <IndicatorMark indicator={{ kind: "unread", count: 4, severity: "concerning" }} shape="badge" />
+        <IndicatorMark indicator={{ kind: "unread", count: 2, severity: "urgent" }} shape="badge" />
+      </Specimen>
       <Specimen label="On a control · the mark in the corner, the words in the name">
         <Button variant="secondary" indicator={{ kind: "attention", count: 2 }}>
           Tasks
