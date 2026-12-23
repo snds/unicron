@@ -75,9 +75,9 @@ export function indicatorOnControl(indicator: IndicatorProp | undefined, ariaLab
 
 /**
  * The mark itself, drawn from @unicron/ui's styles by `data-kind` and `data-shape`. `dot` is a
- * square at the top right of what it marks: unread is a 6px ink square (Figma's Unread mark),
- * attention the yellow square with a 1px outline in the yellow's ink, so it reads on stone where
- * the yellow has no lightness contrast. `badge` is the count on the same two fills, square, in
+ * round dot at the top right of what it marks: unread is 6px in the count blue, attention the
+ * yellow with a 1px outline in the yellow's ink, so it reads on stone where
+ * the yellow has no lightness contrast. `badge` is the count on the same two fills, in
  * mono (a dot when there's no count). Its words are said by the host (`indicatorLabel`), so the
  * mark is hidden from screen readers.
  */

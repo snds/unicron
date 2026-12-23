@@ -41,6 +41,14 @@ describe("the nav mark (contract 5.1b #7)", () => {
     expect(mark.className).not.toContain("text-text-label")
   })
 
+  it("colours a square by severity, in place of its tone", () => {
+    const { container } = render(<NavMark mark={resolveNavMark({ square: true, severity: "urgent", label: "1 new" })} placement="corner" />)
+    const mark = container.querySelector('[data-slot="nav-mark"]')!
+    expect(mark).toHaveAttribute("data-severity", "urgent")
+    expect(mark.className.split(/\s+/)).toContain("bg-(--severity-urgent-fill)")
+    expect(mark.className).not.toContain("bg-foreground")
+  })
+
   it("the mark is a dot: a fixed knob size, round, ringed in the ground at a corner; the needs-you dot keeps an ink edge for stone", () => {
     const { container } = render(<NavMark mark={resolveNavMark({ square: true, tone: "needs-you", label: "Waiting" })} placement="corner" />)
     const mark = container.querySelector('[data-slot="nav-mark"]')!

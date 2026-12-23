@@ -1310,6 +1310,8 @@ html:has([data-slot="app-frame"]) body {
   [data-slot="indicator"][data-shape="dot"] {
     width: var(--c-indicator-dot-size);
     height: var(--c-indicator-dot-size);
+    /* Round, as the nav items' mark is (Sean, 2026-11-30: everything is rounded now). */
+    border-radius: var(--radius-round);
     background: var(--c-indicator-unread);
   }
   [data-slot="indicator"][data-shape="dot"][data-kind="attention"] {

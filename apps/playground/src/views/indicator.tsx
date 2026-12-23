@@ -1,4 +1,4 @@
-// Indicator: where the person is wanted. Square marks: unread in ink, attention in the yellow with
+// Indicator: where the person is wanted. Round marks: unread in the count blue, attention in the yellow with
 // an ink outline; counts in two digits, capped at 99+ (decisions §13). View: ?view=indicator
 import type { ReactNode } from "react"
 import { Button, IconButton, IndicatorMark } from "@unicron/ui"

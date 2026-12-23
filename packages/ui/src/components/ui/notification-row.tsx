@@ -52,7 +52,7 @@ export type NotificationRowProps = Omit<useRender.ComponentProps<"li">, "title" 
  * the result replaces the message, so the row never jumps to another page to say it worked.
  *
  * Unread is said three ways: the mark, the title's weight, and the word. The mark is a button in a
- * 24 target; on a read row it shows as a hollow square under the pointer or the focus, and always on touch.
+ * 24 target; on a read row it shows as a hollow dot under the pointer or the focus, and always on touch.
  */
 function NotificationRow({
   icon,
@@ -78,7 +78,7 @@ function NotificationRow({
     <span
       data-slot="notification-row-read-mark"
       aria-hidden="true"
-      className="size-(--c-indicator-dot-size) inset-ring inset-ring-text-label opacity-0 group-hover/notification:opacity-100 group-focus-visible/button:opacity-100 pointer-coarse:opacity-100"
+      className="size-(--c-indicator-dot-size) rounded-full inset-ring inset-ring-text-label opacity-0 group-hover/notification:opacity-100 group-focus-visible/button:opacity-100 pointer-coarse:opacity-100"
     />
   ) : null
   const content = (

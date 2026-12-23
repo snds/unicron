@@ -71,7 +71,7 @@ interface Exception {
 
 /** Component boxes that are not a multiple of 4px tall. */
 const OFF_GRID: Record<string, Exception> = {
-  indicator: { why: "a 6px square mark, as Figma draws the Unread mark: a mark, not a box in the layout's rhythm", view: "indicator", size: "1440" },
+  indicator: { why: "a 6px mark, as Figma draws the Unread mark: a mark, not a box in the layout's rhythm", view: "indicator", size: "1440" },
   "nav-mark": { why: "the same 6px mark, at a navigation glyph's corner", view: "nav-item", size: "1440" },
 }
 
