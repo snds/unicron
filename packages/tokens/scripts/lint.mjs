@@ -297,6 +297,11 @@ const ROUND_ALLOWED = [
     why: "the nav mark: the update dot, the unread dot (2.26) and the corner and needs-you counts are round, like every other status dot and count (Sean, 2026-11-30: everything is rounded now)",
   },
   {
+    file: "packages/ui/src/components/ui/notification-row.tsx",
+    count: 1,
+    why: "a read notification's mark: the unread dot's hollow twin, round as it is",
+  },
+  {
     file: "packages/ui/src/components/ui/accessory.tsx",
     count: 1,
     why: "the running strip's live mark: a round 8px status dot, like the needs-you and unread dots (Warpcore visual QA, 2026-11-29)",

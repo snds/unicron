@@ -35,6 +35,11 @@ describe("TitleRow (Figma 192:589)", () => {
     expect(container.querySelector('[data-slot="title-row-window-buttons"]')).not.toBeNull()
   })
 
+  it("keeps the sidebar foot's own buttons beside its toggle", () => {
+    const { container } = wrap(<TitleRow current="Home" sidebarToggle={{ label: "Show sidebar", onClick: () => {} }} sidebarActions={<button>Bell</button>} />)
+    expect(container.querySelector('[data-slot="title-row-sidebar-toggle"]')!.nextElementSibling).toContainElement(screen.getByRole("button", { name: "Bell" }))
+  })
+
   it("toggles the sidebar and the panel, says pressed, and carries ⌘. and the needs-you dot", async () => {
     const onSidebar = vi.fn()
     const onPanel = vi.fn()

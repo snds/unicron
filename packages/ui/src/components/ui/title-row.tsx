@@ -48,6 +48,11 @@ export type TitleRowProps = Omit<React.ComponentProps<"header">, "children"> & {
   windowButtons?: boolean
   /** The sidebar toggle, before the breadcrumb. */
   sidebarToggle?: TitleRowToggle
+  /**
+   * Icon Buttons right after the sidebar toggle: what lives in the sidebar's foot and must not go
+   * away with it (a notifications bell while the sidebar is hidden).
+   */
+  sidebarActions?: React.ReactNode
   /** A Status Mark and its word, after the breadcrumb. */
   status?: React.ReactNode
   /** Icon Buttons at the end, before the panel toggle (filter, search). */
@@ -79,6 +84,7 @@ function TitleRow({
   currentMenu,
   windowButtons = false,
   sidebarToggle,
+  sidebarActions,
   status,
   actions,
   panelToggle,
@@ -106,6 +112,11 @@ function TitleRow({
           aria-pressed={sidebarToggle.pressed}
           onClick={sidebarToggle.onClick}
         />
+      ) : null}
+      {sidebarActions ? (
+        <span data-slot="title-row-sidebar-actions" className="flex shrink-0 items-center gap-1">
+          {sidebarActions}
+        </span>
       ) : null}
       <nav data-slot="title-row-crumbs" aria-label="Breadcrumb" className="flex min-w-0 items-center">
         <ol className={cn("flex min-w-0 items-center", settings ? "gap-3" : "gap-1")}>

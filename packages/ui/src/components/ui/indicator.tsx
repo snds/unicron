@@ -15,7 +15,15 @@ export interface Indicator {
   count?: number
   /** What a screen reader hears when the kind's own words don't fit ("update ready"). */
   said?: string
+  /**
+   * How serious the new thing is, for a mark that stands for a mixed list (a notifications bell).
+   * It colours an `unread` mark: `default` the count blue, `concerning` the amber, `urgent` the red
+   * (Count Badge's names). Colour is never the only sign: put what it means in the words.
+   */
+  severity?: IndicatorSeverity
 }
+
+export type IndicatorSeverity = "default" | "concerning" | "urgent"
 
 /** One indicator, or both kinds. Attention wins what's drawn; both are said. */
 export type IndicatorProp = Indicator | readonly Indicator[]
@@ -67,9 +75,9 @@ export function indicatorOnControl(indicator: IndicatorProp | undefined, ariaLab
 
 /**
  * The mark itself, drawn from @unicron/ui's styles by `data-kind` and `data-shape`. `dot` is a
- * square at the top right of what it marks: unread is a 6px ink square (Figma's Unread mark),
- * attention the yellow square with a 1px outline in the yellow's ink, so it reads on stone where
- * the yellow has no lightness contrast. `badge` is the count on the same two fills, square, in
+ * round dot at the top right of what it marks: unread is 6px in the count blue, attention the
+ * yellow with a 1px outline in the yellow's ink, so it reads on stone where
+ * the yellow has no lightness contrast. `badge` is the count on the same two fills, in
  * mono (a dot when there's no count). Its words are said by the host (`indicatorLabel`), so the
  * mark is hidden from screen readers.
  */
@@ -87,6 +95,7 @@ export function IndicatorMark({
       data-slot="indicator"
       data-kind={top.kind}
       data-shape={badge ? "badge" : "dot"}
+      data-severity={top.kind === "unread" && top.severity && top.severity !== "default" ? top.severity : undefined}
       aria-hidden
       className={cn(
         // The outline in the yellow's ink: a ring outside a dot (it keeps its 6px), an inset ring

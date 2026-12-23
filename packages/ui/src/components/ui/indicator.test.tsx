@@ -170,6 +170,16 @@ describe("indicator on a control", () => {
   })
 })
 
+describe("severity", () => {
+  it("marks unread by how serious it is, and leaves attention and the default alone", () => {
+    const mark = (indicator: Parameters<typeof IndicatorMark>[0]["indicator"]) =>
+      render(<IndicatorMark indicator={indicator} />).container.querySelector('[data-slot="indicator"]')!
+    expect(mark({ kind: "unread", severity: "urgent" })).toHaveAttribute("data-severity", "urgent")
+    expect(mark({ kind: "unread", severity: "default" })).not.toHaveAttribute("data-severity")
+    expect(mark({ kind: "attention", severity: "urgent" })).not.toHaveAttribute("data-severity")
+  })
+})
+
 describe("IndicatorMark in the 2026-11 look", () => {
   const knobs = JSON.parse(readFileSync(resolve(__dirname, "../../../../tokens/tokens/component/chat.json"), "utf8")).indicator
 

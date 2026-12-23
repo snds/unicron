@@ -19,6 +19,9 @@ import { Tooltip, TooltipContent } from "./tooltip"
 /** `neutral`: a plain fact. `needs-you`: something there waits on the person (the yellow). */
 export type NavMarkTone = "neutral" | "needs-you"
 
+/** How serious the newest things behind a square mark are, on Count Badge's fills: blue, amber, red. */
+export type NavMarkSeverity = "default" | "concerning" | "urgent"
+
 /**
  * What a navigation item says about its place, beside its name. One shape for `TabBarItem`,
  * `TopTab`, `RailItem`, `NavItem` and `FloatButton`:
@@ -26,6 +29,7 @@ export type NavMarkTone = "neutral" | "needs-you"
  * - a number, or `{ count }`: how many (unread, items, waiting). Drawn as cross-app decisions §13
  *   writes counts: `7`, `12`, `248`, `1,204`; at an icon's corner `7`, stopping at `99+`.
  * - `{ square: true, label }`: something with no number (an update is ready). `label` says what.
+ *   `severity` colours it by the worst thing behind it (a notifications bell), in place of `tone`.
  * - `{ keys }`: the key that reaches the place ("/" on Search, contract 5.1c C2), drawn as a `Kbd`
  *   after a label, or in the host's tooltip where the mark would sit on an icon. It is said through
  *   `aria-keyshortcuts` (`shortcut`, when the drawn keys are not the ARIA form: "⌘K" is "Meta+K"),
@@ -42,7 +46,7 @@ export type NavMarkTone = "neutral" | "needs-you"
 export type NavMarkProp =
   | number
   | { count: number; tone?: NavMarkTone; label?: string }
-  | { square: true; tone?: NavMarkTone; label: string }
+  | { square: true; tone?: NavMarkTone; severity?: NavMarkSeverity; label: string }
   | { keys: string; shortcut?: string; label?: string }
   | { state: NavMarkState; label?: string }
 
@@ -55,6 +59,8 @@ export interface NavMarkResolved {
   /** The state, for a state mark. */
   state?: NavMarkState
   tone: NavMarkTone
+  /** The severity, for a square that has one. */
+  severity?: NavMarkSeverity
   /** The number, for a count. */
   count?: number
   /** The keys, for a key hint, as drawn. */
@@ -86,7 +92,7 @@ export function resolveNavMark(mark: NavMarkProp | undefined | null): NavMarkRes
     return { kind: "state", tone: mark.state === "needs-you" ? "needs-you" : "neutral", state: mark.state, words }
   }
   if ("square" in mark) {
-    return { kind: "square", tone: mark.tone ?? "neutral", words: mark.label }
+    return { kind: "square", tone: mark.tone ?? "neutral", severity: mark.severity, words: mark.label }
   }
   const n = Math.max(0, Math.floor(mark.count))
   if (n === 0) return null
@@ -127,6 +133,12 @@ const SQUARE = {
   // The yellow, inside a hairline of the ink that sits on it: on stone the yellow alone has no
   // lightness against the surface (tokens hand-off §8.4), so the edge is what shows there.
   "needs-you": "on-needs-you bg-needs-you-fill inset-ring inset-ring-needs-you-on-fill",
+} as const
+
+const SEVERITY = {
+  default: "bg-info-fill",
+  concerning: "bg-(--severity-concerning-fill)",
+  urgent: "bg-(--severity-urgent-fill)",
 } as const
 
 /**
@@ -181,12 +193,13 @@ export function NavMark({
         data-slot="nav-mark"
         data-kind="square"
         data-tone={mark.tone}
+        data-severity={mark.severity}
         aria-hidden="true"
         className={cn(
           // A dot (Sean, 2026-11-30: everything is rounded now). At a corner it wears a ring of the ground, so it
           // stands out on a photo or a filled button as well as on the plain ground.
           "inline-block size-(--c-nav-mark-square) shrink-0 rounded-full",
-          SQUARE[mark.tone],
+          mark.severity ? SEVERITY[mark.severity] : SQUARE[mark.tone],
           placement === "corner" && "absolute top-0 right-0 ring-(length:--stroke-emphasis) ring-surface-ground",
           className
         )}
