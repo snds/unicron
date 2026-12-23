@@ -28,7 +28,7 @@ function ScrollArea({
           data-slot="scroll-area-viewport"
           // no-scrollbar does the job of the tag Base UI no longer adds. A viewport that scrolls
           // by keyboard takes the one focus ring, drawn inside it.
-          className="size-full rounded-[inherit] no-scrollbar focus-visible:-outline-offset-2"
+          className="size-full rounded-[inherit] no-scrollbar fade-y focus-visible:-outline-offset-2"
         >
           {children}
         </ScrollAreaPrimitive.Viewport>

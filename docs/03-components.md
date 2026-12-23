@@ -338,7 +338,7 @@ else is the app's, with `registerIcons`.
   again**"). It has no height or padding of its own and sits on the sentence's baseline. Pair it
   with `variant="link"`. It is underlined at rest, because its colour alone is under 3:1 against
   the sentence around it (WCAG 1.4.1).
-- **FloatButton** is the square button of the floating chrome, and the close button of a layer.
+- **FloatButton** is the button of the floating chrome.
   `label` is its name and its tooltip. `current` draws inverted ink. `extended` shows the label as
   a word beside the glyph. `onLongPress` has a keyboard path: Shift+F10, the context-menu key or
   a right click (`floatButtonLongPressKeys`); ListRow, SwipeRow and the sidebar's primary open
@@ -470,8 +470,10 @@ blur, no shadow. (This reverses the frosted menus of 2026-10-15; see the
 [promotion log](04-patterns.md#promotion-log).) The dim behind a layer is `scrim-dialog`,
 `scrim-sheet` or `scrim-menu`, never an opaque fill.
 
-- **A layer's close is a `FloatButton`**: M (44) in a dialog and a popover, L (48) in a sheet. It
-  is last in the tab order and never takes focus first; focus starts on the first control inside.
+- **A dialog centres on the app's content**, not on the window: `AppFrame` says how far the two
+  middles are apart (`--overlay-shift`), and a window too narrow for the shift keeps the dialog inside it.
+- **What is missing is said on the field** (`error`), never in words under the actions.
+- **A layer's close is a ghost icon button**, its glyph centred on the title. It is last in the tab order and never takes focus first; focus starts on the first control inside.
   It has no tooltip, so one Escape closes the layer.
 - **Phone layers come from `Adaptive*`**, not from media queries in an app. `AdaptiveDialog`,
   `AdaptiveMenu` and `AdaptivePopover` draw a dialog, a menu or a popover on a desktop and a

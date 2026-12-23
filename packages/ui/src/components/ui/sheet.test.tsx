@@ -116,20 +116,20 @@ describe("SheetContent size and anatomy", () => {
     expect(popup().className).not.toContain("data-[side=right]:sm:max-w-sm")
   })
 
-  it("keeps the header clear of the close button (16 + 48 + 12), and only when there is one", () => {
+  it("keeps the header clear of the close button (its glyph 16 from the edge), and only when there is one", () => {
     const { rerender } = render(
       <Sheet open>
         <SheetContent>{header}</SheetContent>
       </Sheet>
     )
     const headerEl = () => document.querySelector('[data-slot="sheet-header"]') as HTMLElement
-    expect(headerEl().className.split(" ")).toContain("pr-19")
+    expect(headerEl().className.split(" ")).toContain("pr-14")
     rerender(
       <Sheet open>
         <SheetContent showCloseButton={false}>{header}</SheetContent>
       </Sheet>
     )
-    expect(headerEl().className.split(" ")).not.toContain("pr-19")
+    expect(headerEl().className.split(" ")).not.toContain("pr-14")
   })
 
   it("wraps long titles; footer actions sit at the right of a side sheet and share the width of a bottom one", () => {
@@ -166,13 +166,13 @@ describe("SheetHeaderActions", () => {
     const actions = screen.getByTestId("actions")
     expect(actions.getAttribute("data-slot")).toBe("sheet-header-actions")
     const cls = actions.className.split(" ")
-    // 16 + the 48 close + 8 from the right; the close's own top (16, or 20 under the adaptive sheet's grabber).
-    expect(cls).toEqual(expect.arrayContaining(["top-4", "right-18", "in-data-[side=adaptive]:max-sm:top-5"]))
+    // Just before the close from the right; the close's own top (16, or 20 under the adaptive sheet's grabber).
+    expect(cls).toEqual(expect.arrayContaining(["top-4", "right-12", "in-data-[side=adaptive]:max-sm:top-5"]))
     expect(cls).not.toContain("in-data-[side=bottom]:top-5")
     const anchor = (document.querySelector('[data-slot="sheet-close"]') as HTMLElement).parentElement as HTMLElement
-    expect(anchor.className.split(" ")).toEqual(expect.arrayContaining(["top-4", "right-4", "in-data-[side=adaptive]:max-sm:top-5"]))
+    expect(anchor.className.split(" ")).toEqual(expect.arrayContaining(["top-4", "right-2.5", "in-data-[side=adaptive]:max-sm:top-5"]))
     expect((document.querySelector('[data-slot="sheet-header"]') as HTMLElement).className).toContain(
-      "in-[[data-slot=sheet-content]:has([data-slot=sheet-header-actions])]:pr-33"
+      "in-[[data-slot=sheet-content]:has([data-slot=sheet-header-actions])]:pr-28"
     )
   })
 })
@@ -288,7 +288,7 @@ describe("Sheet in the 2026-11 look (Figma 32:122 Sheet Header; Vale 05, Lockdow
     expect(popup().querySelector('[data-slot="sheet-grabber"]')).toBeNull()
   })
 
-  it("the header is the overline over a lead title, 48 tall, beside a neutral FloatButton L that closes it", () => {
+  it("the header is the overline over a lead title, 48 tall, beside a ghost icon button that closes it", () => {
     const onOpenChange = vi.fn()
     render(<Review onOpenChange={onOpenChange} />)
     expect(screen.getByRole("dialog", { name: "Review sign-in" })).toBeInTheDocument()
@@ -297,8 +297,7 @@ describe("Sheet in the 2026-11 look (Figma 32:122 Sheet Header; Vale 05, Lockdow
     expect(screen.getByText("Lockdown // sign-in request").className.split(" ")).toEqual(expect.arrayContaining(["type-overline", "text-text-label"]))
     expect(screen.getByRole("heading", { name: "Review sign-in" }).className.split(" ")).toContain("type-lead")
     const close = screen.getByRole("button", { name: "Close" })
-    expect(close).toHaveAttribute("data-size", "l")
-    expect(close).toHaveAttribute("data-kind", "neutral")
+    expect(close).toHaveAttribute("data-variant", "ghost")
     fireEvent.click(close)
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything())
   })
@@ -445,15 +444,15 @@ describe("AdaptiveSheetContent (2026-11)", () => {
     expect(popup().className.split(" ")).toContain("max-sm:top-(--c-dialog-titlebar-inset)")
   })
 
-  it("closes from the FloatButton L at the top right in both forms", () => {
+  it("closes from the ghost icon button at the top right in both forms", () => {
     render(
       <Sheet open>
         <AdaptiveSheetContent>{header}</AdaptiveSheetContent>
       </Sheet>
     )
     const close = screen.getByRole("button", { name: "Close" })
-    expect(close).toHaveAttribute("data-size", "l")
-    expect(close.parentElement!.className.split(" ")).toEqual(expect.arrayContaining(["top-4", "right-4", "in-data-[side=adaptive]:max-sm:top-5"]))
+    expect(close).toHaveAttribute("data-variant", "ghost")
+    expect(close.parentElement!.className.split(" ")).toEqual(expect.arrayContaining(["top-4", "right-2.5", "in-data-[side=adaptive]:max-sm:top-5"]))
   })
 })
 

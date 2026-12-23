@@ -12,7 +12,8 @@ import { releaseShare, releaseVelocity, shouldDismiss, type DragSample } from ".
 import { rubberBand } from "../../lib/motion/rubber-band"
 import { useFocusFirstControl } from "../../lib/focus"
 
-import { FloatButton } from "./float-button"
+import { Button } from "./button"
+import { Icon } from "../icon"
 
 function Sheet({
   closeOnOutsideClick = true,
@@ -95,12 +96,14 @@ function topRightClasses(notice: boolean | undefined) {
   return notice ? "top-[calc(var(--size-control)+var(--spacing)*4)]" : "top-4 in-data-[side=adaptive]:max-sm:top-5"
 }
 
-/** The close button: a neutral FloatButton L at the header's top right (Figma 25. Sheet Header). */
+/** The close button: a ghost icon button at the header's top right, centred on its 48, as a dialog's is. */
 function SheetCloseButton({ label, notice }: { label: string; notice?: boolean }) {
   return (
-    // Last in the tab order, so focus starts in the content. 16 from the right.
-    <span data-slot="sheet-close-anchor" className={cn("absolute right-4 z-10 flex", topRightClasses(notice))}>
-      <SheetPrimitive.Close data-slot="sheet-close" render={<FloatButton label={label} icon="close" size="l" tooltip={false} />} />
+    // Last in the tab order, so focus starts in the content. Its glyph is 16 from the right.
+    <span data-slot="sheet-close-anchor" className={cn("absolute right-2.5 z-10 flex h-control items-center", topRightClasses(notice))}>
+      <SheetPrimitive.Close data-slot="sheet-close" render={<Button variant="ghost" size="icon" aria-label={label} />}>
+        <Icon name="close" />
+      </SheetPrimitive.Close>
     </span>
   )
 }
@@ -150,7 +153,7 @@ function SheetContent({
   size?: SheetSize
   /** A bottom sheet's height: `content` (the default) or `full`. */
   height?: SheetHeight
-  /** The close button at the top right: a neutral FloatButton L with the `close` glyph. On by default. */
+  /** The close button at the top right: a ghost icon button with the `close` glyph. On by default. */
   showCloseButton?: boolean
   /** The close button's accessible name and tooltip. */
   closeLabel?: string
@@ -364,7 +367,7 @@ function AdaptiveSheetContent({
             ref={scroll}
             data-slot="sheet-scroll"
             className={cn(
-              "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain",
+              "flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain fade-y has-[>[data-sticky]]:[--fade-y-end:0px]",
               // Clear of the home indicator.
               "max-sm:pb-[env(safe-area-inset-bottom)]",
               className
@@ -396,10 +399,10 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-close={showCloseButton ? "" : undefined}
       className={cn(
         "flex min-h-control min-w-0 shrink-0 flex-col justify-center px-4",
-        // 16 from the edge, the 48 close, and 12 between: 76.
-        showCloseButton && "pr-19",
+        // 10 from the edge, the 32 close, and 14 between: 56.
+        showCloseButton && "pr-14",
         // A row of SheetHeaderActions as well: one more 48 button and 8 between.
-        showCloseButton && "in-[[data-slot=sheet-content]:has([data-slot=sheet-header-actions])]:pr-33",
+        showCloseButton && "in-[[data-slot=sheet-content]:has([data-slot=sheet-header-actions])]:pr-28",
         className
       )}
       {...props}
@@ -409,8 +412,8 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
 
 /**
  * The sheet's own actions (copy a link, pin, open elsewhere), in one row with its close button:
- * pinned beside it at the same top, for `FloatButton size="l"`, the close button's size, so the
- * row's buttons line up. Put it anywhere inside `SheetContent`. Without a close button
+ * pinned beside it at the same top, for `FloatButton size="l"`, centred on the same line as the close
+ * button. Put it anywhere inside `SheetContent`. Without a close button
  * (`showCloseButton={false}`), pass `className="right-4"` to take its place.
  */
 function SheetHeaderActions({ className, ...props }: React.ComponentProps<"div">) {
@@ -418,7 +421,7 @@ function SheetHeaderActions({ className, ...props }: React.ComponentProps<"div">
   return (
     <div
       data-slot="sheet-header-actions"
-      className={cn("absolute right-18 z-10 flex items-center gap-2", topRightClasses(notice), className)}
+      className={cn("absolute right-12 z-10 flex items-center gap-2", topRightClasses(notice), className)}
       {...props}
     />
   )
@@ -429,7 +432,7 @@ function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-body"
-      className={cn("flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pb-4", className)}
+      className={cn("flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain fade-y has-[>[data-sticky]]:[--fade-y-end:0px] px-4 pb-4", className)}
       {...props}
     />
   )

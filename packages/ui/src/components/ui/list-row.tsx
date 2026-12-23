@@ -71,8 +71,9 @@ const ROW = cva(
   {
     variants: {
       layout: {
-        // Figma Inline: 10 at the sides, 12 between columns, children on the text baseline.
-        inline: "gap-3 px-2.5",
+        // 12 at the sides, so the selected bar (2 wide, 2 in) keeps 8 clear of the words; 12 between columns,
+        // children on the text baseline.
+        inline: "gap-3 px-3",
         // Figma Message: 12 at the sides, 10 at the top and bottom, 10 between columns.
         message: "gap-2.5 px-3",
       },
@@ -382,7 +383,7 @@ function ListRow({
             : message
               ? "pointer-fine:absolute pointer-fine:top-2.5"
               : "pointer-fine:absolute pointer-fine:top-2"),
-        overlayMenu && (message ? "pointer-fine:right-3" : "pointer-fine:right-2.5")
+        overlayMenu && "pointer-fine:right-3"
       )}
     >
       <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
@@ -582,7 +583,7 @@ function ListRow({
         children: (
           <>
             {selected ? (
-              <span data-slot="list-row-bar" aria-hidden="true" className="pointer-events-none absolute inset-y-2 start-1.5 w-0.5 rounded-xs bg-primary-text" />
+              <span data-slot="list-row-bar" aria-hidden="true" className="pointer-events-none absolute inset-y-2 start-(--c-selected-bar-start) w-0.5 rounded-xs bg-primary-text" />
             ) : null}
             {!message && !has(leading) && has(index) ? (
               <span data-slot="list-row-index" className="w-(--c-list-row-leading-width) shrink-0 type-folio text-text-label">

@@ -81,7 +81,7 @@ function TaskRow({
         children: (
           <>
             {selected ? (
-              <span data-slot="task-row-bar" aria-hidden="true" className="pointer-events-none absolute inset-y-2 start-1.5 w-0.5 rounded-xs bg-primary-text" />
+              <span data-slot="task-row-bar" aria-hidden="true" className="pointer-events-none absolute inset-y-2 start-(--c-selected-bar-start) w-0.5 rounded-xs bg-primary-text" />
             ) : null}
             {/* The mark centers on the title's 20px line. */}
             <span data-slot="task-row-mark" className="flex h-5 w-3 shrink-0 items-center justify-center">

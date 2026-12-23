@@ -95,11 +95,11 @@ describe("ReviewFrame: a sheet on a phone, a dialog wider", () => {
   // Every adaptive layer is a sheet in the compact width class (under 600) and its desktop form
   // from there. The frame used a CSS breakpoint at 640, so at 600 to 639 it alone was a sheet.
   it("switches form where the adaptive layers do: a sheet under 600, a dialog from 600", () => {
-    for (const [width, form, scrim, close] of [
-      [390, "sheet", "scrim-sheet", "size-control"],
-      [599, "sheet", "scrim-sheet", "size-control"],
-      [600, "dialog", "scrim-dialog", "size-touch-min"],
-      [639, "dialog", "scrim-dialog", "size-touch-min"],
+    for (const [width, form, scrim] of [
+      [390, "sheet", "scrim-sheet"],
+      [599, "sheet", "scrim-sheet"],
+      [600, "dialog", "scrim-dialog"],
+      [639, "dialog", "scrim-dialog"],
     ] as const) {
       restore?.()
       restore = screenWidth(width)
@@ -110,8 +110,8 @@ describe("ReviewFrame: a sheet on a phone, a dialog wider", () => {
       )
       expect(screen.getByRole("dialog"), `${width}`).toHaveAttribute("data-form", form)
       expect(document.querySelector('[data-slot="review-scrim"]')!.className.split(/\s+/), `${width}`).toContain(scrim)
-      // The close float button: L (48) on the sheet, M (44) on the dialog.
-      expect(screen.getByRole("button", { name: "Close" }).className, `${width}`).toContain(close)
+      // The close is the one ghost icon button in both.
+      expect(screen.getByRole("button", { name: "Close" }), `${width}`).toHaveAttribute("data-variant", "ghost")
       unmount()
     }
   })

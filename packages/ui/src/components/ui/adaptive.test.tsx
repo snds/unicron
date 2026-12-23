@@ -297,13 +297,13 @@ describe("AdaptivePopover", () => {
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull()
   })
 
-  it("showCloseButton adds the popover's FloatButton M on a desktop", () => {
+  it("showCloseButton adds the popover's ghost close on a desktop", () => {
     render(
       <AdaptivePopover presentation="desktop" defaultOpen showCloseButton title="Legend" trigger={<Button>Legend</Button>}>
         <p>Skills, checks, harnesses and notes.</p>
       </AdaptivePopover>
     )
-    expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute("data-size", "m")
+    expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute("data-variant", "ghost")
   })
 
   it("is a bottom sheet with the Sheet Header on a phone", () => {
@@ -312,7 +312,7 @@ describe("AdaptivePopover", () => {
     const sheet = screen.getByRole("dialog", { name: "Legend" })
     expect(sheet).toHaveAttribute("data-slot", "sheet-content")
     expect(screen.getByText("Graph // 04 kinds")).toHaveAttribute("data-slot", "sheet-overline")
-    expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute("data-size", "l")
+    expect(screen.getByRole("button", { name: "Close" })).toHaveAttribute("data-variant", "ghost")
   })
 })
 

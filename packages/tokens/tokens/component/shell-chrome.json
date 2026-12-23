@@ -42,6 +42,14 @@
       "$description": "A count drawn at an icon's corner (a tab, a float button): one overline line high, so the digits sit in it without a box of their own."
     }
   },
+  "selected-bar": {
+    "$description": "The 2px inset bar of a selected row (NavItem, ListRow, TaskRow).",
+    "start": {
+      "$type": "dimension",
+      "$value": "0.125rem",
+      "$description": "How far in from the row's start edge: 2px. With the row's 12 of padding the bar keeps 8 clear of the row's words or icon (Sean, 2026-12-22: 2 to 5 read as touching)."
+    }
+  },
   "nav-item": {
     "$description": "NavItem (Figma 15:487 \"Sidebar Row\", 195:13818 \"Sidebar Group\").",
     "indent": {
