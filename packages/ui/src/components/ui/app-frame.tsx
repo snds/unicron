@@ -26,8 +26,8 @@ import {
   type AppFrameStripState,
   type AppFrameWindowControls,
 } from "./app-frame-context"
+import { IconButton } from "../icon-button"
 import { AppFramePullMark, usePullToRefresh } from "./app-frame-pull"
-import { FloatButton } from "./float-button"
 import { PageHead, type PageHeadProps } from "./page-head"
 import { ResizableHandle, ResizablePane, ResizablePanes, useResizablePanesLayout } from "./resizable-panes"
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from "./sheet"
@@ -357,6 +357,25 @@ function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained 
     return () => observer.disconnect()
   }, [box, phone, bottomBar, mainArea, clearance, minimized, layout, strip])
 
+  // Where a dialog centres: on the content, not on the window (Sean, 2026-12-22: centred on the window, a
+  // dialog sat left of everything behind it, by half the sidebar). A dialog renders on <body>, so how far
+  // the content's middle is from the window's goes on the root, where the Dialog reads it.
+  React.useLayoutEffect(() => {
+    if (contained || phone || !mainArea) return
+    const root = document.documentElement
+    const measure = () => {
+      const area = mainArea.getBoundingClientRect()
+      root.style.setProperty("--overlay-shift", `${Math.round((area.left + area.right - root.clientWidth) / 2)}px`)
+    }
+    measure()
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null
+    observer?.observe(mainArea)
+    return () => {
+      observer?.disconnect()
+      root.style.removeProperty("--overlay-shift")
+    }
+  }, [contained, phone, mainArea])
+
   return (
     <div
       ref={setBox}
@@ -469,8 +488,9 @@ const SHRINK_FALLBACK = { sidebarWidth: 204, railWidth: 48, flushWidth: 240, flu
  * them `AppFrameSidePanel`, `ContextPanel`, `AppFrameCompanion`; `AppFramePeek` lays over them.
  *
  * On a phone it fills the screen under the floating chrome (each column scrolls under it, padded
- * clear of it). On a desktop it sits under the status line, 24 below its rule and 24 above the
- * screen's foot, and its columns stand side by side with a rule between them, as the frames draw.
+ * clear of it). On a desktop its columns stand side by side and run its full height, from the header's
+ * rule to the window's foot, so the rule between two columns and each column's scroll bar meet both
+ * edges. Each column keeps its content 32 below the header and 24 above the foot with its own padding.
  */
 function AppFrameMain({ className, children, ...props }: React.ComponentProps<"main">) {
   const frame = useAppFrame()
@@ -494,7 +514,7 @@ function AppFrameMain({ className, children, ...props }: React.ComponentProps<"m
         // the last on the other, with the hinge between.
         data-slot={frame.foldBook && !frame.phone ? "fold-panes" : "app-frame-columns"}
         data-split={frame.foldBook && !frame.phone ? "columns" : undefined}
-        className={cn("relative flex h-full min-h-0 min-w-0 flex-1", !frame.phone && "py-6")}
+        className="relative flex h-full min-h-0 min-w-0 flex-1"
       >
         {children}
       </div>
@@ -545,7 +565,7 @@ export function useAppFrameColumnShown(): boolean {
  * and 24 on a content column, as the frames draw (Vale: list to x 708, rule at 720, detail at 744).
  * The last content column keeps room past the content line (`LAST_COLUMN_ROOM`).
  */
-function useColumn(kind: ColumnKind, shown: boolean, onRefresh?: () => unknown) {
+function useColumn(kind: ColumnKind, shown: boolean, onRefresh?: () => unknown, bleed = false) {
   const frame = useAppFrame()
   const [el, setEl] = React.useState<HTMLElement | null>(null)
   const { setScroller } = frame
@@ -574,8 +594,13 @@ function useColumn(kind: ColumnKind, shown: boolean, onRefresh?: () => unknown) 
           pull.active && "data-pull-release:transition-transform data-pull-release:duration-(--motion-state) data-pull-release:ease-(--motion-ease-move)"
         )
       : cn(
-          "h-full pt-2",
-          !shown && "absolute inset-y-6 start-0 w-full",
+          // The full height of the content area; the content starts 32 below the header and ends 24 above the
+          // foot. The column scrolls under its own fades, and a focused control scrolls clear of them.
+          "h-full",
+          !bleed && "pt-8 pb-6 fade-y scroll-py-9",
+          !shown && "absolute inset-y-0 start-0 w-full",
+          // The fade is a mask, and the rule is painted by the same box: its strip stays out of the mask.
+          "[[data-column][data-shown]+&]:[--fade-y-keep:var(--stroke-rule)]",
           shown && START_COLUMN_ROOM,
           kind === "side"
             ? // The 12 to the rule is kept only while a shown column follows. Alone (a list at medium
@@ -587,7 +612,9 @@ function useColumn(kind: ColumnKind, shown: boolean, onRefresh?: () => unknown) 
           // end there too: a row action that reaches past the row's end (a Field Row's Copy, the
           // trailing ⋯) and any focus ring at that edge would be cut. So its box keeps 16 of the
           // page gutter (the action's 12 and the ring's 4); the content is exactly as wide as before.
-          kind === "content" && shown && LAST_COLUMN_ROOM
+          kind === "content" && shown && LAST_COLUMN_ROOM,
+          // Content that scrolls inside itself reaches the column's end, so its scroll bar stands at the edge or the rule.
+          bleed && "has-[+[data-column][data-shown]]:pe-0 [[data-flush]_&]:[--column-start-room:0px] [[data-flush]_&]:last:pe-0"
         ),
     !shown && "pointer-events-none invisible"
   )
@@ -634,6 +661,8 @@ export type AppFrameListProps = React.ComponentProps<"section"> &
    * (Warpcore's Tasks and Docs).
    */
   size?: AppFrameListSize
+  /** As `AppFrameColumn bleed`: no room of its own above and below, and no fade, for content that scrolls inside itself. */
+  bleed?: boolean
 }
 
 /**
@@ -641,11 +670,11 @@ export type AppFrameListProps = React.ComponentProps<"section"> &
  * until a detail is pushed over it (`AppFrameDetail open`), and it comes back with its scroll place.
  * Name it (`aria-label`) when the page has more than one list.
  */
-function AppFrameList({ size = "default", onRefresh, className, children, ...props }: AppFrameListProps) {
+function AppFrameList({ size = "default", bleed = false, onRefresh, className, children, ...props }: AppFrameListProps) {
   const frame = useAppFrame()
   useSplitPart("list")
   const shown = frame.split ? !frame.focus : !frame.detailOpen
-  const { attach, className: columnClass, attrs, context, pullMark } = useColumn("side", shown, onRefresh)
+  const { attach, className: columnClass, attrs, context, pullMark } = useColumn("side", shown, onRefresh, bleed)
   const wide = frame.width === "wide" || frame.width === "ultrawide"
   return (
     <ColumnContext.Provider value={context}>
@@ -693,14 +722,16 @@ export type AppFrameDetailProps = React.ComponentProps<"section"> &
   backLabel?: string
   /** `fill` (default): the detail takes the room. `narrow`: 534 beside a list that fills (Warpcore). */
   size?: "fill" | "narrow"
+  /** As `AppFrameColumn bleed`: no room of its own above and below, and no fade, for content that scrolls inside itself. */
+  bleed?: boolean
 }
 
 /** The detail column: what is open, beside the list or pushed over it. */
-function AppFrameDetail({ open = false, onBack, backLabel = "Back", size = "fill", onRefresh, className, children, ...props }: AppFrameDetailProps) {
+function AppFrameDetail({ open = false, onBack, backLabel = "Back", size = "fill", bleed = false, onRefresh, className, children, ...props }: AppFrameDetailProps) {
   const frame = useAppFrame()
   useSplitPart("detail")
   const shown = frame.split || open
-  const { attach, className: columnClass, attrs, context, pullMark } = useColumn("content", shown, onRefresh)
+  const { attach, className: columnClass, attrs, context, pullMark } = useColumn("content", shown, onRefresh, bleed)
   const { setDetailOpen, setBack } = frame
   const pushed = !frame.split && open
 
@@ -757,9 +788,9 @@ export type AppFrameColumnProps = React.ComponentProps<"section"> &
    */
   list?: boolean
   /**
-   * Run the frame's full height on a desktop: no 24 above and below, and no 8 on top, so a panel inside
-   * (a context panel) and the column's rule reach the top bar and the window's foot. The content keeps
-   * its own room: pad it with `pt-8 pb-6` where it should sit as before.
+   * No room of the column's own above and below its content on a desktop, and no fade: for a column that
+   * holds a full-height panel, or scrolls inside itself. The content keeps its own room: pad it with
+   * `pt-8 pb-6` where it should sit as in any other column.
    */
   bleed?: boolean
 }
@@ -770,7 +801,7 @@ export type AppFrameColumnProps = React.ComponentProps<"section"> &
  */
 function AppFrameColumn({ reading = false, list = false, bleed = false, onRefresh, className, children, ...props }: AppFrameColumnProps) {
   const frame = useAppFrame()
-  const { attach, className: columnClass, attrs, context, pullMark } = useColumn("content", true, onRefresh)
+  const { attach, className: columnClass, attrs, context, pullMark } = useColumn("content", true, onRefresh, bleed)
   return (
     <ColumnContext.Provider value={context}>
       <section
@@ -778,7 +809,7 @@ function AppFrameColumn({ reading = false, list = false, bleed = false, onRefres
         data-slot="app-frame-column"
         {...attrs}
         data-bleed={bleed && !frame.phone ? "" : undefined}
-        className={cn(columnClass, !frame.phone && "flex-1", bleed && !frame.phone && "-my-6 h-auto pt-0", className)}
+        className={cn(columnClass, !frame.phone && "flex-1", className)}
         {...props}
       >
         {pullMark}
@@ -1061,7 +1092,7 @@ function AppFrameSidePanel({ open, onOpenChange, title, minContent = "room", cla
         data-shown=""
         aria-label={title}
         className={cn(
-          "h-full w-[calc(var(--c-app-frame-side-panel)+--spacing(3))] min-h-0 shrink-0 overflow-y-auto pt-2 [[data-column][data-shown]+&]:ps-3 [[data-column][data-shown]+&]:rule-l",
+          "h-full w-[calc(var(--c-app-frame-side-panel)+--spacing(3))] min-h-0 shrink-0 overflow-y-auto pt-8 pb-6 fade-y [[data-column][data-shown]+&]:[--fade-y-keep:var(--stroke-rule)] [[data-column][data-shown]+&]:ps-3 [[data-column][data-shown]+&]:rule-l",
           className
         )}
         {...props}
@@ -1140,7 +1171,7 @@ function AppFramePeek({ open, onOpenChange, title, overline, actions, closeLabel
       className={cn(
         "z-10 flex min-h-0 flex-col bg-surface-ground",
         over
-          ? "absolute inset-y-6 end-0 w-[calc(var(--c-app-frame-detail)+--spacing(6))] ps-6 pt-2 rule-l"
+          ? "absolute inset-y-0 end-0 w-[calc(var(--c-app-frame-detail)+--spacing(6))] ps-6 pt-8 pb-6 rule-l"
           : frame.phone
             ? cn("absolute inset-0 pt-(--app-frame-top-clear) pb-(--app-frame-bottom-clear)", frame.layout === "rail" && "pe-20")
             : "absolute inset-0 py-6",
@@ -1157,9 +1188,9 @@ function AppFramePeek({ open, onOpenChange, title, overline, actions, closeLabel
           </h2>
         </div>
         {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
-        <FloatButton label={closeLabel} icon="close" onClick={() => onOpenChange(false)} />
+        <IconButton label={closeLabel} icon="close" onClick={() => onOpenChange(false)} />
       </div>
-      <div data-slot="app-frame-peek-body" className={cn("min-h-0 flex-1 overflow-y-auto", frame.phone && "px-4")}>
+      <div data-slot="app-frame-peek-body" className={cn("min-h-0 flex-1 overflow-y-auto fade-y", frame.phone && "px-4")}>
         {children}
       </div>
     </aside>
@@ -1227,13 +1258,15 @@ function AppFrameCompanion({ open, onOpenChange, title, detail, id = "app-frame-
   const panelIds = React.useMemo(() => (open ? ["main", "detail"] : ["main"]), [open])
   const { defaultLayout, onLayoutChanged } = useResizablePanesLayout({ id, panelIds })
 
+  // Straight inside the content area nothing else keeps the 24 above and below (a column would).
+  const ownRoom = "[[data-slot=app-frame-main]_&:not([data-column]_*)]:py-6"
   const main = (
-    <div data-slot="app-frame-companion-main" className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
+    <div data-slot="app-frame-companion-main" className={cn("flex h-full min-h-0 min-w-0 flex-1 flex-col", ownRoom)}>
       {children}
     </div>
   )
   const body = (
-    <div data-slot="app-frame-companion-body" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+    <div data-slot="app-frame-companion-body" className="flex min-h-0 flex-1 flex-col overflow-y-auto fade-y">
       {detail}
     </div>
   )
@@ -1256,10 +1289,10 @@ function AppFrameCompanion({ open, onOpenChange, title, detail, id = "app-frame-
   }
 
   const panel = (closable: boolean) => (
-    <aside aria-label={title} data-slot="app-frame-companion" className="flex h-full min-h-0 min-w-0 flex-1 flex-col bg-surface-ground ps-6 rule-l">
+    <aside aria-label={title} data-slot="app-frame-companion" className={cn("flex h-full min-h-0 min-w-0 flex-1 flex-col bg-surface-ground ps-6 rule-l", ownRoom)}>
       <div data-slot="app-frame-companion-head" className="flex shrink-0 items-center justify-between gap-2 pb-4">
         <h2 className="type-subtitle min-w-0 truncate text-text-body">{title}</h2>
-        {closable && <FloatButton label={`Close ${title}`} icon="close" onClick={() => onOpenChange(false)} />}
+        {closable && <IconButton label={`Close ${title}`} icon="close" onClick={() => onOpenChange(false)} />}
       </div>
       {body}
     </aside>

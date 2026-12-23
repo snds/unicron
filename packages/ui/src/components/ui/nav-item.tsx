@@ -522,9 +522,10 @@ function NavItem({
     props: mergeProps<"a">(
       {
         className: cn(
-          // Padding 6 / 10, gap 10: 32 tall, as Figma draws it. The start padding grows by one
+          // Padding 6 / 12, gap 10: 32 tall. The row reaches 2 past its column each side (below), so the
+          // words stand 10 in, on the headings' line, and the selected bar keeps 8 clear of them. The start padding grows by one
           // indent per level. On a coarse pointer it takes a touch across 44 (contract 6.6).
-          "hit-area flex min-h-8 min-w-0 flex-1 items-center gap-2.5 rounded py-1.5 ps-[calc(--spacing(2.5)+var(--nav-item-level,0)*var(--c-nav-item-indent))] pe-2.5 text-start select-none",
+          "hit-area flex min-h-8 min-w-0 flex-1 items-center gap-2.5 rounded py-1.5 ps-[calc(--spacing(3)+var(--nav-item-level,0)*var(--c-nav-item-indent))] pe-3 text-start select-none",
           // The glyphs take this ink; the index, label and count set their own.
           ink.icon,
           disabled && "pointer-events-none"
@@ -605,7 +606,7 @@ function NavItem({
       data-tone={tone}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "group/nav-item relative flex min-w-0 items-center rounded transition-[background-color] duration-(--motion-fast) ease-(--motion-ease)",
+        "group/nav-item relative -mx-0.5 flex min-w-0 items-center rounded transition-[background-color] duration-(--motion-fast) ease-(--motion-ease)",
         // Hover is the 5% wash, pressed and current the 8% fill (surface/selected), never the accent.
         "hover:bg-surface-hover has-[>[data-slot=nav-item-main]:active]:bg-surface-selected",
         "data-current:bg-surface-selected data-current:hover:bg-surface-selected",
@@ -615,8 +616,8 @@ function NavItem({
       style={style}
     >
       {current ? (
-        // The inset bar: 2 × 16, 3px in from the start edge, in the accent's text colour.
-        <span data-slot="nav-item-bar" aria-hidden="true" className="pointer-events-none absolute start-0.75 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-xs bg-primary-text" />
+        // The inset bar: 2 × 16, 2px in from the start edge and 8 clear of the words, in the accent's text colour.
+        <span data-slot="nav-item-bar" aria-hidden="true" className="pointer-events-none absolute start-(--c-selected-bar-start) top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-xs bg-primary-text" />
       ) : null}
       {hoverCard ? (
         <HoverCard>

@@ -402,8 +402,43 @@ describe("columns that are always the screen", () => {
     )
     const column = screen.getByRole("region", { name: "Chat" })
     expect(column).toHaveAttribute("data-bleed")
-    expect(column).toHaveClass("-my-6", "h-auto", "pt-0")
-    expect(column).not.toHaveClass("h-full", "pt-2")
+    expect(column).toHaveClass("h-full")
+    expect(column).not.toHaveClass("pt-8")
+    expect(column).not.toHaveClass("fade-y")
+  })
+
+  it("runs every column the content area's full height, with its room and its fade inside the scroller", () => {
+    setViewport(1440, 900)
+    render(
+      <AppFrame>
+        <AppFrameMain>
+          <AppFrameList aria-label="Mail">The list</AppFrameList>
+          <AppFrameDetail open aria-label="Message">
+            The message
+          </AppFrameDetail>
+        </AppFrameMain>
+      </AppFrame>
+    )
+    for (const name of ["Mail", "Message"]) expect(screen.getByRole("region", { name })).toHaveClass("h-full", "pt-8", "pb-6", "fade-y")
+    expect(document.querySelector('[data-slot="app-frame-columns"]')).not.toHaveClass("py-6")
+  })
+
+  it("says on the root how far the content's middle is from the window's, for dialogs to centre on, and takes it back", () => {
+    setViewport(1440, 900)
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 240, right: 1440, top: 0, bottom: 900, width: 1200, height: 900, x: 240, y: 0, toJSON: () => ({}) })
+    const width = vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1440)
+    const { unmount } = render(
+      <AppFrame>
+        <AppFrameMain>
+          <AppFrameColumn>Page</AppFrameColumn>
+        </AppFrameMain>
+      </AppFrame>
+    )
+    expect(document.documentElement.style.getPropertyValue("--overlay-shift")).toBe("120px")
+    unmount()
+    expect(document.documentElement.style.getPropertyValue("--overlay-shift")).toBe("")
+    rect.mockRestore()
+    width.mockRestore()
   })
 
   it("keeps the phone's 16 from the edges for content that is not a full-bleed row", () => {

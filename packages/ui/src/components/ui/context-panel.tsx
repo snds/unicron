@@ -142,7 +142,7 @@ function ContextPanel({
         data-column="content"
         data-shown=""
         aria-label={label}
-        className={cn("flex h-full min-h-0 w-[calc(var(--c-app-frame-beside)+--spacing(6))] shrink-0 flex-col pt-2 [[data-column][data-shown]+&]:ps-6 [[data-column][data-shown]+&]:rule-l", className)}
+        className={cn("flex h-full min-h-0 w-[calc(var(--c-app-frame-beside)+--spacing(6))] shrink-0 flex-col pt-2 [[data-slot=app-frame-main]>*>&]:pt-8 [[data-slot=app-frame-main]>*>&]:pb-6 [[data-column][data-shown]+&]:ps-6 [[data-column][data-shown]+&]:rule-l", className)}
       >
         {artifact}
       </section>
@@ -162,7 +162,7 @@ function ContextPanel({
         data-shown=""
         aria-label={label}
         // No space of its own above the expand item: it starts on the columns' line, 24 under the top bar's rule.
-        className={cn("flex h-full min-h-0 shrink-0 flex-col items-center [[data-column][data-shown]+&]:ps-3 [[data-column][data-shown]+&]:rule-l", className)}
+        className={cn("flex h-full min-h-0 shrink-0 flex-col items-center [[data-slot=app-frame-main]>*>&]:py-6 [[data-column][data-shown]+&]:ps-3 [[data-column][data-shown]+&]:rule-l", className)}
         {...props}
       >
         <Rail edge="right" aria-label={label}>
@@ -203,7 +203,7 @@ function ContextPanel({
       className={cn(
         // 2.0 Right Panel (Figma 127:460): one panel for every app, 360 wide on the ground, a rule
         // at its start. The head, body and dock keep their own padding.
-        "bg-surface-ground flex h-full min-h-0 w-(--c-app-frame-context-panel) shrink-0 flex-col [[data-column][data-shown]+&]:rule-l",
+        "bg-surface-ground flex h-full min-h-0 w-(--c-app-frame-context-panel) shrink-0 flex-col [[data-slot=app-frame-main]>*>&]:py-6 [[data-column][data-shown]+&]:rule-l",
         className
       )}
       {...props}
@@ -272,7 +272,7 @@ function ContextPanel({
         data-slot="context-panel-body"
         aria-labelledby={tabId(value)}
         tabIndex={0}
-        className="min-h-0 flex-1 overflow-y-auto px-4 pt-2"
+        className="min-h-0 flex-1 overflow-y-auto fade-y px-4 pt-2"
       >
         {children}
       </div>

@@ -12,7 +12,6 @@ import { useFocusFirstControl } from "../../lib/focus"
 
 import { Button } from "./button"
 import { DIALOG_SIZES, dialogSizeName, useFittedSize, type DialogSize } from "./dialog-size"
-import { FloatButton } from "./float-button"
 import { Icon, type IconName } from "../icon"
 
 function Dialog({
@@ -83,7 +82,7 @@ function DialogContent({
   ref,
   ...props
 }: DialogPrimitive.Popup.Props & {
-  /** The close button at the top right: a neutral FloatButton with the `close` glyph. On by default. */
+  /** The close button at the top right: a ghost icon button with the `close` glyph. On by default. */
   showCloseButton?: boolean
   /** The close button's accessible name and tooltip. */
   closeLabel?: string
@@ -133,8 +132,9 @@ function DialogContent({
         className={cn(
           // 2.0 Dialog (Figma 76:139): the popover surface under the dialog's edge shadow, 12px
           // corners, no blur. Centred in the area below --c-dialog-titlebar-inset (0px by default),
-          // so an app's title bar strip never overlaps it.
-          "surface-dialog text-text-body type-body fixed top-[calc(50%+var(--c-dialog-titlebar-inset)/2)] left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg outline-none",
+          // so an app's title bar strip never overlaps it, and on the frame's content rather than the
+          // window (overlay-center-x: the AppFrame says how far its content sits off centre).
+          "surface-dialog text-text-body type-body fixed top-[calc(50%+var(--c-dialog-titlebar-inset)/2)] left-1/2 z-50 flex overlay-center-x -translate-y-1/2 flex-col overflow-hidden rounded-lg outline-none",
           // A percentage of a fixed box is of the screen it is fixed to (or a host's frame), and unlike
           // 100dvh it never runs past a home-screen app's real height.
           "max-h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]",
@@ -159,7 +159,7 @@ function DialogContent({
             data-slot="dialog-scroll"
             // 24 at the sides, 20 above, below and between the parts. The header and footer reach
             // out to the edges to draw their rules (Figma: header, body and footer bands).
-            className="flex min-h-0 flex-1 flex-col gap-(--c-dialog-padding-top) overflow-y-auto overscroll-contain px-(--c-dialog-padding) py-(--c-dialog-padding-top)"
+            className="flex min-h-0 flex-1 flex-col gap-(--c-dialog-padding-top) overflow-y-auto overscroll-contain fade-y has-[>[data-sticky]]:[--fade-y-end:0px] px-(--c-dialog-padding) py-(--c-dialog-padding-top)"
           >
             {children}
           </div>
@@ -167,13 +167,20 @@ function DialogContent({
         {/* The 1px rule, drawn over the content so a sticky footer or a full-bleed child never covers it. */}
         <span aria-hidden data-slot="dialog-rule" className="rule-box pointer-events-none absolute inset-0 rounded-lg" />
         {showCloseButton && (
-          // Last in the tab order, so focus starts in the content; drawn at the header's top right,
-          // centred on the overline and title (16 + 4).
+          // Last in the tab order, so focus starts in the content. Its box is the header's first lines (the
+          // overline when there is one, and the title's first line), so it is centred on them, and in the
+          // header's band when that is all it holds. The glyph, not the button's box, meets the padding.
           <span
             data-slot="dialog-close-anchor"
-            className={cn("absolute right-4 flex", notice ? "top-[calc(var(--size-control)+var(--spacing)*5)]" : "top-5")}
+            className={cn(
+              "absolute right-4.5 flex h-(--type-title-leading) items-center",
+              "in-[[data-slot=dialog-content]:has([data-slot=dialog-overline])]:h-[calc(var(--type-overline-leading)+var(--type-title-leading)+--spacing(1))]",
+              notice ? "top-[calc(var(--size-control)+var(--spacing)*5)]" : "top-5"
+            )}
           >
-            <DialogPrimitive.Close data-slot="dialog-close" render={<FloatButton label={closeLabel} icon="close" tooltip={false} />} />
+            <DialogPrimitive.Close data-slot="dialog-close" render={<Button variant="ghost" size="icon" aria-label={closeLabel} />}>
+              <Icon name="close" />
+            </DialogPrimitive.Close>
           </span>
         )}
       </DialogPrimitive.Popup>
@@ -191,8 +198,8 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="dialog-header"
       data-close={showCloseButton ? "" : undefined}
-      // A band of its own: 16 under the title, then a rule edge to edge.
-      className={cn("rule-b -mx-(--c-dialog-padding) flex min-w-0 flex-col gap-1 px-(--c-dialog-padding) pb-4", showCloseButton && "pr-[calc(var(--c-dialog-padding)+--spacing(12))]", className)}
+      // A band of its own: 20 over the title and 20 under it, then a rule edge to edge.
+      className={cn("rule-b -mx-(--c-dialog-padding) flex min-w-0 flex-col gap-1 px-(--c-dialog-padding) pb-5", showCloseButton && "pr-[calc(var(--c-dialog-padding)+--spacing(12))]", className)}
       {...props}
     />
   )

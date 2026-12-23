@@ -17,7 +17,7 @@ import { formatCountdown } from "../../lib/format"
 import { Icon, type IconName } from "../icon"
 import { useViewport } from "../use-viewport"
 import { useFittedSize } from "../ui/dialog-size"
-import { FloatButton } from "../ui/float-button"
+import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
 
 // ── Words for time ────────────────────────────────────────────────────────────────────────────
@@ -245,7 +245,7 @@ export function ReviewFrame({
               : "data-[form=sheet]:rule-t data-[form=sheet]:inset-x-0 data-[form=sheet]:bottom-0 data-[form=sheet]:max-h-[calc(100dvh-var(--c-review-sheet-top-gap))] data-[form=sheet]:data-ending-style:translate-y-full data-[form=sheet]:data-starting-style:translate-y-full",
             // Wider: a dialog in the middle (of the area under an app's own title bar, as the shared
             // Dialog), the one 2px corner, a hairline all round, the margin clear on every side.
-            "data-[form=dialog]:rule-box data-[form=dialog]:top-[calc(50%+var(--c-dialog-titlebar-inset)/2)] data-[form=dialog]:left-1/2 data-[form=dialog]:max-h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))] data-[form=dialog]:-translate-x-1/2 data-[form=dialog]:-translate-y-1/2 data-[form=dialog]:rounded",
+            "data-[form=dialog]:rule-box data-[form=dialog]:top-[calc(50%+var(--c-dialog-titlebar-inset)/2)] data-[form=dialog]:left-1/2 data-[form=dialog]:max-h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))] data-[form=dialog]:overlay-center-x data-[form=dialog]:-translate-y-1/2 data-[form=dialog]:rounded",
             WIDTH[size],
             // `full`: the whole screen less the margin, in height too.
             full && "data-[form=dialog]:h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]"
@@ -272,8 +272,10 @@ export function ReviewFrame({
               {showClose && (
                 <DialogPrimitive.Close
                   data-slot="review-close"
-                  render={<FloatButton ref={closeRef} label={closeLabel} icon="close" size={sheet ? "l" : "m"} tooltip={false} />}
-                />
+                  render={<Button ref={closeRef} variant="ghost" size="icon" aria-label={closeLabel} className="-me-1.5" />}
+                >
+                  <Icon name="close" />
+                </DialogPrimitive.Close>
               )}
             </div>
           </div>
@@ -281,7 +283,7 @@ export function ReviewFrame({
           <div
             data-slot="review-body"
             className={cn(
-              "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 pt-4 group-data-[form=dialog]/review:px-6",
+              "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain fade-y px-4 pt-4 group-data-[form=dialog]/review:px-6",
               !footer && "pb-[calc(--spacing(10)+env(safe-area-inset-bottom))] group-data-[form=dialog]/review:pb-6",
               bodyClassName
             )}

@@ -145,10 +145,10 @@ describe("Popover in the 2026-11 look", () => {
     expect(screen.queryByRole("button", { name: "Close" })).toBeNull()
   })
 
-  it("showCloseButton adds a FloatButton M that closes it", async () => {
+  it("showCloseButton adds a ghost icon button that closes it", async () => {
     render(<Picker showCloseButton />)
     const close = screen.getByRole("button", { name: "Close" })
-    expect(close).toHaveAttribute("data-size", "m")
+    expect(close).toHaveAttribute("data-variant", "ghost")
     await userEvent.click(close)
     expect(screen.queryByRole("dialog")).toBeNull()
   })

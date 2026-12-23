@@ -28,11 +28,11 @@ describe("NavItem (Figma 15:487)", () => {
     expect(within(link).getByText("12")).toHaveAttribute("aria-hidden", "true")
   })
 
-  it("is the 2.0 Sidebar Row: 32 tall, 6 / 10 padding, 10 apart, ui label, caption index and count, 18px trailing slot", () => {
+  it("is the 2.0 Sidebar Row: 32 tall, 6 / 12 padding, 10 apart, ui label, caption index and count, 18px trailing slot", () => {
     render(<NavItem href="/mail" label="Mail" index="01" icon="email" count={12} />)
     const link = screen.getByRole("link")
-    expect(classesOf(link)).toEqual(expect.arrayContaining(["min-h-8", "gap-2.5", "py-1.5", "pe-2.5", "rounded"]))
-    expect(link.className).toContain("ps-[calc(--spacing(2.5)")
+    expect(classesOf(link)).toEqual(expect.arrayContaining(["min-h-8", "gap-2.5", "py-1.5", "pe-3", "rounded"]))
+    expect(link.className).toContain("ps-[calc(--spacing(3)")
     expect(classesOf(link.querySelector('[data-slot="nav-item-label"]')!)).toEqual(expect.arrayContaining(["type-ui", "text-text-secondary", "fade-truncate"]))
     expect(classesOf(link.querySelector('[data-slot="nav-item-index"]')!)).toEqual(expect.arrayContaining(["type-caption", "text-text-label"]))
     expect(classesOf(link.querySelector('[data-slot="nav-mark"]')!)).toEqual(expect.arrayContaining(["type-caption", "text-text-label"]))
@@ -64,7 +64,7 @@ describe("NavItem (Figma 15:487)", () => {
     expect(classesOf(row)).toEqual(expect.arrayContaining(["data-current:bg-surface-selected", "hover:bg-surface-hover"]))
     expect(row.className).not.toMatch(/primary-soft/)
     const bar = row.querySelector('[data-slot="nav-item-bar"]')!
-    expect(classesOf(bar)).toEqual(expect.arrayContaining(["w-0.5", "h-4", "start-0.75", "bg-primary-text"]))
+    expect(classesOf(bar)).toEqual(expect.arrayContaining(["w-0.5", "h-4", "start-(--c-selected-bar-start)", "bg-primary-text"]))
     expect(classesOf(link.querySelector('[data-slot="nav-item-label"]')!)).toEqual(expect.arrayContaining(["type-ui-emphasis", "text-text-body"]))
     expect(link.querySelector('[data-slot="nav-mark"]')!.className).toContain("text-text-label")
     expect(classesOf(link)).toContain("text-text-body")

@@ -9,7 +9,8 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { cn } from "../../lib/utils"
 import { TABBABLE } from "../../lib/focus"
 
-import { FloatButton } from "./float-button"
+import { Button } from "./button"
+import { Icon } from "../icon"
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
@@ -123,7 +124,7 @@ function PopoverContent({
  * compose it from `PopoverTitle` and `PopoverDescription` as children.
  *
  * A popover closes on a press outside it and on Escape, so the close button is off by default.
- * `showCloseButton` adds it, a neutral FloatButton M (44), for a popover that stays open on an
+ * `showCloseButton` adds it, a ghost icon button, for a popover that stays open on an
  * outside press.
  */
 function PopoverHeader({
@@ -152,7 +153,9 @@ function PopoverHeader({
         {children}
       </div>
       {showCloseButton ? (
-        <PopoverPrimitive.Close data-slot="popover-close" render={<FloatButton label={closeLabel} icon="close" tooltip={false} />} />
+        <PopoverPrimitive.Close data-slot="popover-close" render={<Button variant="ghost" size="icon" aria-label={closeLabel} className="-my-1.5 -me-1.5" />}>
+          <Icon name="close" />
+        </PopoverPrimitive.Close>
       ) : null}
     </div>
   )

@@ -454,17 +454,16 @@ describe("Dialog anatomy (2026-11: Lockdown D05, D09; Vale D02)", () => {
     expect(overlay().className.split(" ")).toContain("scrim-dialog")
   })
 
-  it("closes from a neutral FloatButton M named Close, drawn at the header's top right, and the header keeps clear of it", () => {
+  it("closes from a ghost icon button named Close, centred on the title at the header's right, and the header keeps clear of it", () => {
     const onOpenChange = vi.fn()
     render(<NewLogin onOpenChange={onOpenChange} />)
     const close = screen.getByRole("button", { name: "Close" })
     expect(close).toHaveAttribute("data-slot", "dialog-close")
-    expect(close).toHaveAttribute("data-kind", "neutral")
-    expect(close).toHaveAttribute("data-size", "m")
+    expect(close).toHaveAttribute("data-variant", "ghost")
     expect(close.querySelector('[data-icon-name="close"]')).not.toBeNull()
-    expect(close.parentElement!.className.split(" ")).toEqual(expect.arrayContaining(["absolute", "top-5", "right-4"]))
+    expect(close.parentElement!.className.split(" ")).toEqual(expect.arrayContaining(["absolute", "right-4.5", "items-center"]))
     const header = document.querySelector('[data-slot="dialog-header"]') as HTMLElement
-    expect(header.className.split(" ")).toEqual(expect.arrayContaining(["rule-b", "pb-4", "pr-[calc(var(--c-dialog-padding)+--spacing(12))]"]))
+    expect(header.className.split(" ")).toEqual(expect.arrayContaining(["rule-b", "pb-5", "pr-[calc(var(--c-dialog-padding)+--spacing(12))]"]))
     fireEvent.click(close)
     expect(onOpenChange).toHaveBeenCalledWith(false, expect.anything())
   })

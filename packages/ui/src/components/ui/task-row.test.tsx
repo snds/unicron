@@ -34,7 +34,7 @@ describe("TaskRow (Figma 143:633)", () => {
     const row = screen.getByRole("button")
     expect(row).toHaveAttribute("aria-current", "true")
     expect(row.className).toContain("aria-[current=true]:bg-surface-selected")
-    expect(classesOf(row.querySelector('[data-slot="task-row-bar"]')!)).toEqual(expect.arrayContaining(["start-1.5", "inset-y-2", "w-0.5", "bg-primary-text"]))
+    expect(classesOf(row.querySelector('[data-slot="task-row-bar"]')!)).toEqual(expect.arrayContaining(["start-(--c-selected-bar-start)", "inset-y-2", "w-0.5", "bg-primary-text"]))
     expect(row.querySelector('[data-slot="task-row-title"]')!.className).toContain("type-ui-emphasis")
     rerender(<TaskRow state="working" title="Back up" />)
     expect(row.querySelector('[data-slot="task-row-bar"]')).toBeNull()

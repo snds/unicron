@@ -28,10 +28,10 @@ describe("ListRow (Figma 9:181)", () => {
     expect(status.className).toContain("whitespace-nowrap")
   })
 
-  it("keeps Figma's 2.0 paddings and gaps: 8 / 10, gap 12, body gap 4 (label), gap 6 and 2 under the body (plain), no divider", () => {
+  it("keeps Figma's 2.0 paddings and gaps: 8 / 12, gap 12, body gap 4 (label), gap 6 and 2 under the body (plain), no divider", () => {
     const { container, rerender } = render(<ListRow {...TASK} />)
     const row = () => slot(container, "list-row")!.className.split(/\s+/)
-    expect(row()).toEqual(expect.arrayContaining(["px-2.5", "gap-3", "py-2", "items-baseline", "rounded-md"]))
+    expect(row()).toEqual(expect.arrayContaining(["px-3", "gap-3", "py-2", "items-baseline", "rounded-md"]))
     expect(row()).not.toContain("rule-t")
     expect(slot(container, "list-row-body")!.className).toContain("gap-1")
     rerender(<ListRow {...TASK} metaStyle="plain" />)
@@ -52,7 +52,7 @@ describe("ListRow (Figma 9:181)", () => {
     expect(row.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-surface-selected", "rounded-md"]))
     const bar = slot(container, "list-row-bar")!
     expect(bar).toHaveAttribute("aria-hidden", "true")
-    expect(bar.className.split(/\s+/)).toEqual(expect.arrayContaining(["inset-y-2", "start-1.5", "w-0.5", "bg-primary-text"]))
+    expect(bar.className.split(/\s+/)).toEqual(expect.arrayContaining(["inset-y-2", "start-(--c-selected-bar-start)", "w-0.5", "bg-primary-text"]))
     expect(row).toHaveAttribute("data-selected")
     expect(row.className).not.toMatch(/(^|\s)bg-primary(\s|$)/)
     expect(screen.getByRole("button", { name: TASK.title })).toHaveAttribute("aria-current", "true")
