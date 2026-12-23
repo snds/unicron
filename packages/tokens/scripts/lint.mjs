@@ -292,6 +292,16 @@ const CLASS_RULES = [
 // `rounded-full` by name: file, how many times, and why it is round.
 const ROUND_ALLOWED = [
   {
+    file: "packages/ui/src/components/ui/avatar.tsx",
+    count: 3,
+    why: "a person: the photo or initials, the count that ends a row of them, and the badge on one (Sean, 2026-12-22: circular everywhere)",
+  },
+  {
+    file: "packages/ui/src/components/ui/initial-tile.tsx",
+    count: 1,
+    why: "a person, as Avatar is (Sean, 2026-12-22: circular everywhere)",
+  },
+  {
     file: "packages/ui/src/components/ui/rail.tsx",
     count: 4,
     why: "the nav mark: the update dot, the unread dot (2.26) and the corner and needs-you counts are round, like every other status dot and count (Sean, 2026-11-30: everything is rounded now)",

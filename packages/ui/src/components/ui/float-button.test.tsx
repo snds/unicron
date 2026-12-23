@@ -416,4 +416,13 @@ describe("FloatButton long press", () => {
     hold(1000)
     expect(onLongPress).not.toHaveBeenCalled()
   })
+
+  it("a person's photo or initials fill the button, and a mark sits at its corner", () => {
+    const { container } = render(<FloatButton label="Settings" size="l" avatar={{ initials: "SP" }} mark={{ square: true, label: "update ready" }} />)
+    const tile = container.querySelector('[data-slot="initial-tile"]')!
+    expect(tile.className).toContain("size-full")
+    expect(tile.className).toContain("rounded-full")
+    expect(tile.parentElement!.className).toContain("size-full")
+    expect(tile).toHaveAttribute("aria-hidden", "true")
+  })
 })
