@@ -901,6 +901,19 @@ test("the radio is the one round control: a circle with a round dot, beside the 
   expect(Number.parseFloat(seen.dot)).toBeGreaterThanOrEqual(4)
 })
 
+test("a FilterChip's icon and words are centred in the chip (Sean, 2026-12-22)", async ({ page }) => {
+  await open(page, "filter-chip")
+  const chips = page.locator('[data-slot="filter-chip"]:has(> [data-slot="icon"])')
+  const off = await chips.evaluateAll((all) =>
+    all.flatMap((chip) => {
+      const middle = (el: Element) => el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2
+      return [":scope > svg", '[data-slot="filter-chip-label"]'].map((part) => Math.abs(middle(chip.querySelector(part)!) - middle(chip)))
+    })
+  )
+  expect(off.length).toBeGreaterThan(0)
+  expect(Math.max(...off)).toBeLessThanOrEqual(0.5)
+})
+
 test("a trigger FilterChip takes the on look while its picker is open, and says aria-expanded (2.0)", async ({ page }) => {
   await open(page, "filter-chip")
   const open_ = page.locator('[data-slot="filter-chip"][data-kind="trigger"][aria-expanded="true"]').first()

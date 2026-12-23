@@ -33,6 +33,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `app-frame` | `AppFrame` (`layout`, `minimized`, `contained`, `focus`), `AppFrameMain`, `AppFrameList` (`size`: default, narrow, fill), `AppFrameDetail` (`open`, `onBack`, `size`), `AppFrameColumn` (`reading`), `AppFrameReading`, `AppFrameInset` (`fill`), `AppFramePageHead` (PageHead's props, plus `gap` and `below`), `AppFrameSidePanel`, `AppFramePeek`, `AppFrameCompanion`, `FoldPanes`. `onRefresh` on a list, a detail or a column is pull to refresh. Hooks: `useAppFrame`, `useScrollMinimize`, `usePullToRefresh`, `useAppFrameColumnShown`. Helpers: `isPhoneLayout`, `isExpandedWidth`, `toastPlacementFor`, `MINIMIZE_RESTORE_AT` | Shell · Layout | div / main / section. Restructured in 1.0 |
 | `app-frame` (phone) | `AppFrameTopRow` (`lockup`, `actions`, `title`, `switcher`), `AppFrameBottomRow` (`variant`: tabs, detail; `start`, `tabs`, `fill`, `end`), `AppFrameAccessory` (Accessory's props, plus `scrolledOnly`), `AppFrameScrollEdge` (`edge`) | Shell · Phone chrome | div; portals into the frame's slots. 1.0 |
 | `app-frame` (desktop) | `AppFrameSidebar` (`lockup`, `switcher`, `action`, `footer`, `footerControl`, `collapsed`, `drawerOpen`, `leadingInset`), `AppFrameSwitcher`, `AppFrameStatusLine` (`crumbs`, `badge`, `back`), `StatusItem` (`tone`: neutral, live, warning, critical; `mark`, `text`, `short`, `countdown`, `progress`, `action`, `announce`), `AppFrameTopBar` (`lockup`, `tabs`, `status`, `action`, `actions`, `back`), `formatCountdown` | Shell · Desktop | nav, header, Base UI Button, DropdownMenu. 1.0 |
+| `window-controls` | `WindowControls` (`maximized`, `onMinimize`, `onToggleMaximize`, `onClose`): Windows' three buttons, for a desktop app that draws its own title bar. `AppFrame windowControls` (mac, windows) makes the shell keep clear of the window's buttons on either system | Shell · Desktop | div + Base UI Button. 2.28 |
 | `app-frame` (focus) | `AppFrameFocus` (`lockup`, `folio`): one centred column for sign-in, unlock and first run | Shell | main. 1.0 |
 | `app-frame` (deprecated) | `AppFrameNav`, `AppFrameNavItem`, `AppFrameNavEnd`: the 0.x capsule's names, drawn as a plain row of float buttons so old code compiles. They will be removed | Shell | nav |
 | `settings-frame` | `SettingsFrame` (`sections`, `value`, `onValueChange`, `search`, `overview`, `head`), `SettingsSection` | Shell · Pattern | AppFrameList + AppFrameDetail, NavItem, NavSection. 1.0 |
@@ -79,7 +80,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `native-select` | `NativeSelect` (`size`: default, sm), `NativeSelectOption`, `NativeSelectOptGroup` | Form | select |
 | `filter-bar` | `FilterBar` (`label`), `FilterButton` (`count`), `FilterToken` (`field`, `onRemove`), `FilterClear` | Form | Owned. 2.26: filters as filters, not chips: a status menu and a Filter button, the filters that are on as removable 24-tall tokens on the 5% wash, then Clear |
 | `segmented-toggle` | `SegmentedToggle` (`value`, `onValueChange`, `size`: default, sm), `SegmentedToggleItem` (`value`, `icon`) | Form | Base UI RadioGroup. 2.26: picks how a set is shown (List / Board), never what is in it. A round sunken track, 32 tall; the chosen segment the popover surface with a hairline, no accent |
-| `filter-chip` | `FilterChip` (`value`, `count`, `active`; `kind`: toggle, trigger, button), `FilterChipGroup` (`type`: single, multiple; `scroll`, `action`, `label`), `filterChipVariants` | Form | Base UI Button. 1.0 |
+| `filter-chip` | `FilterChip` (`icon`, `value`, `count`, `active`; `kind`: toggle, trigger, button), `FilterChipGroup` (`type`: single, multiple; `scroll`, `action`, `label`), `filterChipVariants` | Form | Base UI Button. 1.0 |
 
 ### Rows and data
 
@@ -455,7 +456,8 @@ can apply the safety rules and build its menu from one list.
   the arrow keys move and choose. `type="multiple"` is a group of toggles. Fill-only: off is a 5%
   wash with no edge, on a 12% wash in body ink.
   `kind="trigger"` opens a picker (a trailing chevron; inverted ink while its picker is open, as
-  drawn, and `aria-expanded`); `kind="button"` is a plain action.
+  drawn, and `aria-expanded`); `kind="button"` is a plain action. An icon goes in `icon`, never in
+  `children`: inside the words it sits on their baseline and lifts the label off the chip's centre.
 - **`keepCase`** on FilterChip, `TabsTrigger` and `TopTab` keeps a label in its own case, for a label
   that is data such as a person's name. Chip always keeps case (its value is in `caption`).
 - **Tab counts.** Pass a tab's count as `mark` (`TabsTrigger`, `TopTab`); it is said in the tab's

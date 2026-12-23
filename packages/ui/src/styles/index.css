@@ -184,6 +184,19 @@ html:has([data-slot="app-frame"]) body {
   /* What sits below the content, for a tabletop fold to measure up from. */
   --app-frame-below: env(safe-area-inset-bottom, 0px);
 }
+/*
+ * A desktop app that draws its own title bar (AppFrame windowControls). A phone-width window has no title row
+ * to hold the window's buttons, so a 32 strip stands over the shell; layers start under the same 32.
+ */
+:root[data-window-controls] {
+  --c-dialog-titlebar-inset: calc(var(--spacing) * 8);
+}
+[data-slot="app-frame"][data-window-controls]:is([data-layout="phone"], [data-layout="rail"]) {
+  padding-top: calc(var(--spacing) * 8);
+}
+:root:has([data-slot="app-frame"]:is([data-layout="phone"], [data-layout="rail"])) {
+  --window-controls-height: calc(var(--spacing) * 8);
+}
 /* With a floating nav, the content runs to the screen's edge, and its own background shows there. */
 [data-slot="app-frame"]:has(> [data-slot="app-frame-nav"]) {
   padding-bottom: 0;

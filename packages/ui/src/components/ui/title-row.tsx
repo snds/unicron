@@ -66,6 +66,9 @@ export type TitleRowProps = Omit<React.ComponentProps<"header">, "children"> & {
  * 15/600 body ink), an optional status, then the actions and the panel toggle at the end. 20 in at
  * the start, 12 at the end, 12 between the parts.
  *
+ * In an `AppFrame` with `windowControls` it also clears the window's buttons: at its start on a Mac once
+ * the sidebar is its rail (the row then runs the window's full width, the rail under it), at its end on Windows (three of 46, and its own 12).
+ *
  * `kind="settings"` draws the Settings location label: "Settings", a 1 × 16 line/strong rule with
  * 12 each side, the page. The parent there is a marker, not a link, with no hover.
  */
@@ -82,7 +85,7 @@ function TitleRow({
   className,
   ...props
 }: TitleRowProps) {
-  const { setBarSlot } = useAppFrame()
+  const { setBarSlot, windowControls, titleOverRail: overRail } = useAppFrame()
   const settings = kind === "settings"
   const parentLink = !settings && parent && (parent.href || parent.onClick)
   const parentClass = "type-crumb min-w-0 truncate text-text-secondary"
@@ -90,7 +93,7 @@ function TitleRow({
     <header
       data-slot="title-row"
       data-kind={kind}
-      className={cn("flex h-12 min-w-0 shrink-0 items-center gap-3 bg-surface-ground ps-5 pe-3 rule-b [grid-area:header]", className)}
+      className={cn("flex h-12 min-w-0 shrink-0 items-center gap-3 bg-surface-ground ps-5 pe-3 rule-b [grid-area:header]", overRail && "ps-22", windowControls === "windows" && "pe-37.5", className)}
       {...props}
     >
       {windowButtons ? <span data-slot="title-row-window-buttons" aria-hidden="true" className="w-13 shrink-0" /> : null}

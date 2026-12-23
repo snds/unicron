@@ -273,6 +273,7 @@
     "face--add",
     "markdown",
     "microphone",
-    "return"
+    "return",
+    "checkbox"
   ]
 }

@@ -28,6 +28,20 @@ export default function FilterChipView() {
         </div>
       </Specimen>
 
+      <Specimen label="With an icon · icon and words centred in the 28">
+        <div className="flex items-center gap-2">
+          <FilterChip kind="button" icon="task">
+            Plan a task
+          </FilterChip>
+          <FilterChip kind="button" icon="folder" keepCase>
+            No project
+          </FilterChip>
+          <FilterChip icon="portfolio" active>
+            Work
+          </FilterChip>
+        </div>
+      </Specimen>
+
       <Specimen label="Single · a radio group: arrow keys move and choose (Warpcore tasks)">
         <FilterChipGroup label="Show tasks" value={tasks} onValueChange={setTasks}>
           <FilterChip value="all" count={12}>
