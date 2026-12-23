@@ -60,6 +60,7 @@ function PopoverContent({
   sideOffset = 4,
   scrim = false,
   width = "default",
+  bleed = false,
   container,
   initialFocus,
   children,
@@ -73,6 +74,8 @@ function PopoverContent({
     scrim?: boolean
     /** `default` (320) or `wide` (420). Most popovers need less than Figma's one drawn 420. */
     width?: PopoverWidth
+    /** The content reaches the popover's edges and pads itself: a list whose rows and rules run its full width. */
+    bleed?: boolean
     /** Where the portal goes: `<body>` by default. */
     container?: PopoverPrimitive.Portal.Props["container"]
   }) {
@@ -99,7 +102,8 @@ function PopoverContent({
           data-width={width}
           initialFocus={initialFocus ?? (() => firstControl(inner.current))}
           className={cn(
-            "bg-surface-raised text-text-body type-body rule-box flex flex-col gap-4 rounded p-4 outline-hidden",
+            "bg-surface-raised text-text-body type-body rule-box flex flex-col rounded outline-hidden",
+            bleed ? "overflow-x-hidden" : "gap-4 p-4",
             POPOVER_WIDTHS[width],
             "max-w-(--available-width) max-h-(--available-height) overflow-y-auto origin-(--transform-origin) z-50",
             // Fades and moves 8px off its anchor: no zoom. 200ms in, 120ms out (motion-anchor).
