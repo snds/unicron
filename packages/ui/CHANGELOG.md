@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.31.0
+
+### Minor Changes
+
+- 3a675bc: People are round everywhere: `Avatar`, `AvatarBadge`, `AvatarGroupCount` and `InitialTile` are circles at every size. `FloatButton` takes `avatar` (`initials`, `src`), which fills the whole button, and `InitialTile` takes `size="fill"`.
+
 ## 2.30.0
 
 ### Minor Changes
