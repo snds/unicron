@@ -256,12 +256,19 @@ export interface AppFrameBack {
   label: string
 }
 
+/** Whose window buttons sit in the app's own title bar: a Mac's at the start, Windows' at the end. */
+export type AppFrameWindowControls = "mac" | "windows"
+
 export interface AppFrameContextValue {
   /** True inside an AppFrame; false for the fallback a part gets outside one. */
   framed: boolean
   layout: AppFrameLayout
   /** `phone` or `rail`. */
   phone: boolean
+  /** The app draws the window's title bar (`AppFrame windowControls`): whose buttons the shell clears. */
+  windowControls?: AppFrameWindowControls
+  /** A Mac's three buttons are wider than the flush rail, so the title row runs over it and holds them. */
+  titleOverRail?: boolean
   /** The width class the layout came from (wide and ultrawide widen gutters and lists). */
   width: ViewportWidth
   /**

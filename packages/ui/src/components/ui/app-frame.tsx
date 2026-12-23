@@ -24,6 +24,7 @@ import {
   type AppFrameHead,
   type AppFrameLayout,
   type AppFrameStripState,
+  type AppFrameWindowControls,
 } from "./app-frame-context"
 import { AppFramePullMark, usePullToRefresh } from "./app-frame-pull"
 import { FloatButton } from "./float-button"
@@ -72,6 +73,13 @@ export type AppFrameProps = React.ComponentProps<"div"> & {
    * so the detail takes the room. The app keeps it, and a toggle with `aria-pressed` drives it.
    */
   focus?: boolean
+  /**
+   * A desktop app whose window has no title bar of its own: the shell keeps clear of the window's buttons.
+   * `mac`: the flush sidebar's and the rail's top row, where the window draws its three. `windows`: the
+   * `TitleRow`'s end, where `WindowControls` stands. A phone-width window keeps a 32 strip over everything.
+   * Dialogs and sheets start under that strip too.
+   */
+  windowControls?: AppFrameWindowControls
 }
 
 /**
@@ -91,7 +99,7 @@ export type AppFrameProps = React.ComponentProps<"div"> & {
  *   one content column; a detail is a pushed screen.
  * - Expanded (1024 up): the sidebar or the top bar, the status line, list + detail side by side.
  */
-function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained = false, focus = false, className, style, children, ...props }: AppFrameProps) {
+function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained = false, focus = false, windowControls, className, style, children, ...props }: AppFrameProps) {
   const screen = useViewport()
   const [box, setBox] = React.useState<HTMLDivElement | null>(null)
   const measured = useBoxViewport(box, contained)
@@ -144,6 +152,7 @@ function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained 
           ...(flushSidebar && { sidebarWidth: knobs.flushWidth, railWidth: knobs.flushRail }),
         })
       : "none"
+  const titleOverRail = windowControls === "mac" && flushSidebar && (layout === "medium" || shrink !== "none" || railBand || Boolean(sidebar?.collapsed))
   const split = (layout === "expanded" && shrink !== "push") || (foldBook && !phone)
 
   const [scroller, setScroller] = React.useState<HTMLElement | null>(null)
@@ -201,6 +210,14 @@ function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained 
     if (box) warnOfNoTheme(box)
   }, [box])
 
+  // Layers are drawn outside the frame, so what they clear is set on the page's root (index.css).
+  React.useLayoutEffect(() => {
+    if (contained || !windowControls) return
+    const root = document.documentElement
+    root.setAttribute("data-window-controls", windowControls)
+    return () => root.removeAttribute("data-window-controls")
+  }, [contained, windowControls])
+
   const keyboardOpen = !contained && viewport.keyboardOpen
   const tight = !contained && viewport.room !== "full"
 
@@ -216,6 +233,8 @@ function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained 
       framed: true,
       layout,
       phone,
+      windowControls,
+      titleOverRail,
       width: viewport.widthClass,
       split,
       foldBook,
@@ -252,6 +271,8 @@ function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained 
     [
       layout,
       phone,
+      windowControls,
+      titleOverRail,
       viewport.widthClass,
       split,
       foldBook,
@@ -347,6 +368,7 @@ function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained 
       data-keyboard={keyboardOpen ? "open" : undefined}
       data-room={contained ? "full" : viewport.room}
       data-nav={viewport.navPlacement}
+      data-window-controls={windowControls}
       data-shrink={shrink === "none" ? undefined : shrink}
       data-strip={phone && strip !== "none" ? strip : undefined}
       className={cn(
@@ -388,7 +410,8 @@ function AppFrame({ layout: pinnedLayout, minimized: pinnedMinimized, contained 
               ? "overflow-hidden"
               : // Sidebar on the left the whole height; the status line or top bar over the content.
                 cn(
-                  "grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] [grid-template-areas:'sidebar_header'_'sidebar_main']",
+                  "grid grid-cols-[auto_minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]",
+                  titleOverRail ? "[grid-template-areas:'header_header'_'sidebar_main']" : "[grid-template-areas:'sidebar_header'_'sidebar_main']",
                   // The page gutters: 48 at 1440 as every desktop frame draws them, 24 below 1280.
                   // None beside the 2.0 sidebar, which runs edge to edge (AppFrameSidebar flush).
                   flushSidebar ? "px-0" : wide ? "px-12" : "px-6"
@@ -1299,6 +1322,7 @@ export {
   type AppFrameContextValue,
   type AppFrameHead,
   type AppFrameLayout,
+  type AppFrameWindowControls,
   type AppFrameShrink,
   type AppFrameStripState,
   type AppFrameToastPlacement,

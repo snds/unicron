@@ -31,6 +31,7 @@
   "categories": "category",
   "chart--relationship": "hub",
   "chat": "chat_bubble",
+  "checkbox": "crop_square",
   "checkmark": "check",
   "checkmark--double": "done_all",
   "checkmark--filled": "check_circle-fill",
