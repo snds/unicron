@@ -7,7 +7,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
-import { Icon } from "../icon"
+import { Icon, type IconName } from "../icon"
 import { formatListCount } from "./list-row"
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "./dropdown-menu"
 
@@ -62,6 +62,11 @@ export type FilterChipProps = Omit<ButtonPrimitive.Props, "value" | "children" |
   className?: string
   /** `toggle` (default), `trigger` (opens a picker or a menu in place) or `button` (a plain action). */
   kind?: FilterChipKind
+  /**
+   * An icon before the words. Pass it here, not inside `children`: the words are one inline run, so an icon in
+   * them sits on the text's baseline and lifts the whole label off the chip's centre.
+   */
+  icon?: IconName
   /** The words, in sentence case ("All"). The chip sets the capitals, unless `keepCase`. */
   children: React.ReactNode
   /**
@@ -94,6 +99,7 @@ export type FilterChipProps = Omit<ButtonPrimitive.Props, "value" | "children" |
  */
 function FilterChip({
   kind = "toggle",
+  icon,
   children,
   keepCase = false,
   value,
@@ -161,6 +167,7 @@ function FilterChip({
       onKeyDown={onKeyDown}
       {...props}
     >
+      {icon ? <Icon name={icon} size="sm" /> : null}
       {/* One inline run, so the space before the count survives the chip's flex box ("All 12"). */}
       <span data-slot="filter-chip-label" className={keepCase ? "normal-case" : undefined}>
         {children}

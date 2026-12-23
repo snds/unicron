@@ -97,6 +97,7 @@ export type AppFrameSidebarProps = Omit<React.ComponentProps<"nav">, "children">
    * Flush only. The Mac top row: room for the window buttons the window draws, and the collapse
    * control, over a 36 row with the lockup and the primary. Without it (Windows, the web) the top
    * row is the lockup and the primary, and the collapse control lives in the `TitleRow`.
+   * Left out, `AppFrame windowControls="mac"` turns it on.
    */
   windowButtons?: boolean
   /** The NavSections: the middle, which scrolls between the head and the pinned foot. */
@@ -128,13 +129,14 @@ function AppFrameSidebar({
   onDrawerOpenChange,
   leadingInset,
   flush = false,
-  windowButtons = false,
+  windowButtons: windowButtonsProp,
   className,
   style,
   children,
   ...props
 }: AppFrameSidebarProps) {
   const frame = useAppFrame()
+  const windowButtons = windowButtonsProp ?? frame.windowControls === "mac"
   const [drawerOwn, setDrawerOwn] = React.useState(false)
   const drawerOpen = drawerOpenProp ?? drawerOwn
   // The app's handler is read when it is called, so an inline `onDrawerOpenChange` (a new function
@@ -422,7 +424,7 @@ function AppFrameSidebar({
           "flex min-h-0 flex-col items-center [grid-area:sidebar]",
           flush
             ? // The 2.0 rail: 56 on the sunken ground, the window buttons' row kept at the top on a Mac.
-              cn("w-(--c-app-frame-sidebar-flush-rail) bg-surface-sunken pb-0", windowButtons ? "pt-12" : "pt-2")
+              cn("w-(--c-app-frame-sidebar-flush-rail) bg-surface-sunken pb-0", windowButtons && !frame.titleOverRail ? "pt-12" : "pt-2")
             : "me-6 w-(--c-app-frame-sidebar-rail) pt-4 pb-9",
           className
         )}

@@ -34,6 +34,19 @@ describe("FilterChip (Figma 15:503)", () => {
   })
 })
 
+describe("FilterChip icon", () => {
+  it("is the chip's own flex item, never in the words, so both centre in the chip", () => {
+    render(
+      <FilterChip kind="button" icon="folder">
+        No project
+      </FilterChip>
+    )
+    const chip = screen.getByRole("button", { name: "No project" })
+    expect(chip.firstElementChild).toHaveAttribute("data-icon-name", "folder")
+    expect(chip.querySelector('[data-slot="filter-chip-label"] svg')).toBeNull()
+  })
+})
+
 describe("FilterChipGroup", () => {
   function Tasks(props: { onValueChange?: (v: string) => void }) {
     return (
