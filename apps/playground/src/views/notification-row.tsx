@@ -6,7 +6,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
       <h3 className="type-overline">{label}</h3>
-      <ul className="flex w-full max-w-105 flex-col divide-y divide-line-rule rounded-xl bg-surface-raised rule-box">{children}</ul>
+      <ul className="flex w-full max-w-105 flex-col rounded-xl bg-surface-raised rule-box">{children}</ul>
     </section>
   )
 }

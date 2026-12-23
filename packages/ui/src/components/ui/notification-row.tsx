@@ -50,6 +50,7 @@ export type NotificationRowProps = Omit<useRender.ComponentProps<"li">, "title" 
  * NotificationRow: one line of a notifications list. A mark, an icon, a title with its body and time,
  * and what to do about it, all in place: while the action runs its words replace the buttons, and
  * the result replaces the message, so the row never jumps to another page to say it worked.
+ * A 1 px rule parts it from the row above, so a list needs none of its own.
  *
  * Unread is said three ways: the mark, the title's weight, and the word. The mark is a button in a
  * 24 target; on a read row it shows as a hollow dot under the pointer or the focus, and always on touch.
@@ -93,8 +94,8 @@ function NotificationRow({
         )}
       </span>
       <Icon name={icon} size="sm" aria-hidden="true" className="mt-1 shrink-0 text-text-label" />
-      <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">
-        <div className="flex min-w-0 items-baseline gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 py-0.5">
+        <div className="flex min-w-0 items-start gap-3">
           <div className="min-w-0 flex-1">
             <div
               role="heading"
@@ -119,11 +120,11 @@ function NotificationRow({
           </div>
           {time ? (
             dateTime ? (
-              <time data-slot="notification-row-time" dateTime={dateTime} className="shrink-0 type-meta">
+              <time data-slot="notification-row-time" dateTime={dateTime} className="shrink-0 pt-0.5 type-meta">
                 {time}
               </time>
             ) : (
-              <span data-slot="notification-row-time" className="shrink-0 type-meta">
+              <span data-slot="notification-row-time" className="shrink-0 pt-0.5 type-meta">
                 {time}
               </span>
             )
@@ -152,7 +153,7 @@ function NotificationRow({
     props: mergeProps<"li">(
       {
         "aria-busy": busy ? true : undefined,
-        className: cn("group/notification flex min-w-0 list-none items-start gap-2 py-3 ps-2 pe-4", className),
+        className: cn("group/notification flex min-w-0 list-none items-start gap-2 py-3 ps-2 pe-4 not-first:rule-t", className),
         children: content,
       },
       props
