@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { Avatar, AvatarBadge, AvatarFallback } from "./avatar"
 
 describe("Avatar", () => {
-  it("is square on the 2px corner with a 1px rule drawn over it (Figma 32:121)", () => {
+  it("is round, with a 1px rule drawn over it", () => {
     const { container } = render(
       <Avatar>
         <AvatarFallback>MC</AvatarFallback>
@@ -12,11 +12,10 @@ describe("Avatar", () => {
       </Avatar>
     )
     const avatar = container.querySelector('[data-slot="avatar"]')!
-    expect(avatar.className).toContain("rounded-lg")
+    expect(avatar.className).toContain("rounded-full")
     expect(avatar.className).toContain("after:rule-box")
-    expect(avatar.className).not.toContain("rounded-full")
     expect(screen.getByText("MC").className).toContain("type-ui-emphasis")
-    expect(container.querySelector('[data-slot="avatar-badge"]')!.className).not.toContain("rounded-full")
+    expect(container.querySelector('[data-slot="avatar-badge"]')!.className).toContain("rounded-full")
   })
 
   it("the badge is the body ink, as the unread mark, and never the solid primary fill (rules 2.5.1)", () => {

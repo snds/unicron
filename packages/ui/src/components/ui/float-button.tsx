@@ -10,6 +10,7 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "../../lib/utils"
 import { Icon, type IconName } from "../icon"
+import { InitialTile } from "./initial-tile"
 import { NavMark, NavMarkTooltipKeys, markKeyShortcuts, nameWithMark, resolveNavMark, type NavMarkProp } from "./rail"
 import { Tooltip, TooltipContent } from "./tooltip"
 
@@ -223,13 +224,15 @@ export type FloatButtonProps = Omit<TooltipPrimitive.Trigger.Props, "children" |
   label: string
   /** The glyph, drawn at 20px. Omit it and pass children to draw something else. */
   icon?: IconName
+  /** A person's photo or initials, filling the whole button: the way into their account. In place of `icon`. */
+  avatar?: { initials: string; src?: string }
   /** `neutral`: raised surface, hairline, ink glyph. `primary`: the identity fill, for the one create action. */
   kind?: FloatButtonKind
   /** `m` is 44 (the touch floor); `l` is 48, the size of every floating control. */
   size?: FloatButtonSize
   /**
    * The place or panel this button stands for is the one showing. It draws inverted (ink fill,
-   * ground glyph) and says `aria-current`: `"page"` for a place in the app, `true` otherwise.
+   * ground glyph) (a photo takes a ring) and says `aria-current`: `"page"` for a place in the app, `true` otherwise.
    * For an on/off tool pass `aria-pressed` instead; it draws the same.
    */
   current?: boolean | "page"
@@ -271,6 +274,7 @@ export type FloatButtonProps = Omit<TooltipPrimitive.Trigger.Props, "children" |
 function FloatButton({
   label,
   icon,
+  avatar,
   kind = "neutral",
   size = "m",
   current = false,
@@ -305,7 +309,7 @@ function FloatButton({
     press
   )
   const resolved = resolveNavMark(mark)
-  const glyph = children ?? (icon ? <Icon name={icon} /> : null)
+  const glyph = children ?? (avatar ? <InitialTile size="fill" {...avatar} /> : icon ? <Icon name={icon} /> : null)
   const own = {
     disabled,
     "data-slot": "float-button",
@@ -317,12 +321,12 @@ function FloatButton({
     "aria-current": current === true ? ("true" as const) : current || undefined,
     "aria-keyshortcuts": markKeyShortcuts(resolved, onLongPress && floatButtonLongPressKeys),
     "aria-describedby": hint ? hintId : undefined,
-    className: floatButtonVariants({ kind, size, current: on, extended, className }),
+    className: floatButtonVariants({ kind, size, current: on, extended, className: cn(avatar && on && "ring-2 ring-foreground", className) }),
   }
   const content = (
     <>
       {resolved && resolved.kind !== "keys" ? (
-        <span data-slot="float-button-glyph" className="relative inline-flex">
+        <span data-slot="float-button-glyph" className={cn("relative inline-flex", avatar && "size-full")}>
           {glyph}
           {/* On the inverted (current) button an ink mark would vanish into the ink: it takes the ground instead. */}
           <NavMark mark={resolved} placement="corner" className={on && resolved.tone === "neutral" ? "bg-background text-foreground" : undefined} />

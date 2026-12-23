@@ -20,6 +20,10 @@ Controls come in three heights.
   `--size-control-l` 44. Touch targets are at least 44 on phones.
 - Spacing is a multiple of the 4 px unit, through the spacing scale.
 
+- A person's photo or initials are round everywhere, and fill the control they
+  sit in. The one exception is a photo that runs to the edges of a list row.
+  Rounded squares are for things: icons, files, projects.
+
 ## Never
 
 - Never use one radius for everything → the step that fits the size.

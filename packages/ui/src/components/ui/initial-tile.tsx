@@ -1,4 +1,4 @@
-// Owned component (not generated): a person's initials, or their photo, in a square tile.
+// Owned component (not generated): a person's initials, or their photo, in a round tile.
 // Promoted from: Seeded in snds/unicron (2026-11 design direction, Figma 32:121 "Initial Tile"; S and the photo from contract 5.1a for Vale; no app PR, no DSA record)
 "use client"
 
@@ -6,17 +6,19 @@ import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
 
-// Figma 32:121: the raised surface, a 1px rule inside, the 2px corner, the initials in the ink.
+// The raised surface, a 1px rule inside, the initials in the ink. A person is round at every size
+// (Sean, 2026-12-22); squares are for things (IconTile).
 // M 40 in `ui/emphasis`, L 64 in `lead` (as drawn); S 24 (Vale's rows and chips) in the overline,
-// the one type that fits two letters in 24px.
+// the one type that fits two letters in 24px. `fill` takes its control's whole size (FloatButton).
 const initialTileVariants = cva(
-  "group/initial-tile relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-raised text-foreground select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:rule-box",
+  "group/initial-tile relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-raised text-foreground select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:rule-box",
   {
     variants: {
       size: {
         s: "size-6 type-overline text-foreground",
         m: "size-10 type-ui-emphasis",
         l: "size-16 type-lead",
+        fill: "size-full type-ui-emphasis",
       },
     },
     defaultVariants: { size: "m" },
@@ -38,8 +40,8 @@ export type InitialTileProps = Omit<AvatarPrimitive.Root.Props, "children" | "cl
   }
 
 /**
- * Initial Tile (Figma 32:121): a square with a person's initials, or their photo when `src` is
- * given. `size`: `s` 24, `m` 40 (default), `l` 64.
+ * Initial Tile (Figma 32:121): a circle with a person's initials, or their photo when `src` is
+ * given. `size`: `s` 24, `m` 40 (default), `l` 64, `fill` its container.
  */
 function InitialTile({ initials, src, name, size = "m", className, ...props }: InitialTileProps) {
   return (

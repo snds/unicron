@@ -4,12 +4,12 @@ import { describe, expect, it } from "vitest"
 import { InitialTile } from "./initial-tile"
 
 describe("InitialTile (Figma 32:121)", () => {
-  it("shows the initials in a raised square with a 1px rule: M 40 in ui/emphasis by default", () => {
+  it("shows the initials in a raised circle with a 1px rule: M 40 in ui/emphasis by default", () => {
     const { container } = render(<InitialTile initials="MC" />)
     const tile = container.querySelector('[data-slot="initial-tile"]')!
     expect(tile.querySelector("[data-initials=\"MC\"]")).not.toBeNull()
     expect(tile).toHaveAttribute("data-size", "m")
-    for (const name of ["size-10", "type-ui-emphasis", "bg-surface-raised", "rounded-lg", "after:rule-box"]) expect(tile.className).toContain(name)
+    for (const name of ["size-10", "type-ui-emphasis", "bg-surface-raised", "rounded-full", "after:rule-box"]) expect(tile.className).toContain(name)
   })
 
   it("S is 24 in the overline, L is 64 in lead", () => {

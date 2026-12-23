@@ -53,7 +53,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | Module | Exports | Family | Base |
 |---|---|---|---|
 | `button` | `Button` (`variant`: default (Primary), secondary = outline (the ink outline), ghost, destructive (the critical fill), link, ghost-muted, ghost-destructive, needs-you, needs-you-outline, needs-you-text; `size`: default 40, sm 32, lg 48, icon, icon-sm, icon-lg, inline; `block`; `wrap`; `loading`; `disabledReason`; `indicator`), `buttonVariants`, `ButtonProps` | Action | Base UI Button |
-| `float-button` | `FloatButton` (`label`, `icon`, `kind`: neutral, primary; `size`: m 44, l 48; `current`; `extended`; `mark`; `onLongPress`, `longPressLabel`; `tooltip`), `floatButtonVariants`, `floatButtonLongPressKeys` | Action | Tooltip + Base UI Button. 1.0 |
+| `float-button` | `FloatButton` (`label`, `icon`, `avatar`: a person's photo, filling it; `kind`: neutral, primary; `size`: m 44, l 48; `current`; `extended`; `mark`; `onLongPress`, `longPressLabel`; `tooltip`), `floatButtonVariants`, `floatButtonLongPressKeys` | Action | Tooltip + Base UI Button. 1.0 |
 | `icon-button` | `IconButton` (`label`, `icon`, `tooltip`, `shortcut`, `render`, `indicator`; Button's `variant` and `size`) | Action | Tooltip + Button, or any `render` |
 | `split-button` | `SplitButton` (`menuLabel`, `menu`, `menuProps`, `menuDisabled`; Button's props) | Action | Button + DropdownMenu. 1.0 |
 | `toggle` | `Toggle` (`size`: default 40, sm 32, lg 48; pressed is inverted ink), `toggleVariants` | Action | Base UI Toggle |
@@ -104,8 +104,8 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `file-chip` | `FileChip` (`name`, `type`, `size`, `thumbnail`, `busy`, `critical`, `href` or `onClick`, `action`) | Data Display | div + a link or a button. 1.0 |
 | `highlight` | `Highlight` (`text` and `query`, or children), `highlightParts` | Data Display | mark. 1.0 |
 | `truncated-text` | `TruncatedText` (`lines`, `cut`: end, middle; `side`, `render`), `middleCut`, `TRUNCATION_MARK` | Data Display | Base UI Tooltip. 1.0 |
-| `initial-tile` | `InitialTile` (`initials`, `src`, `name`, `size`: s 24, m 40, l 64), `initialTileVariants` | Data Display | Base UI Avatar. 1.0 |
-| `avatar` | `Avatar` (`size`: default, sm, lg), `AvatarImage`, `AvatarFallback`, `AvatarBadge` (`tone`: neutral, live), `AvatarGroup`, `AvatarGroupCount` | Data Display | Base UI Avatar |
+| `initial-tile` | `InitialTile` (`initials`, `src`, `name`, `size`: s 24, m 40, l 64, fill), `initialTileVariants` | Data Display | Base UI Avatar. 1.0. Round at every size |
+| `avatar` | `Avatar` (`size`: default, sm, lg), `AvatarImage`, `AvatarFallback`, `AvatarBadge` (`tone`: neutral, live), `AvatarGroup`, `AvatarGroupCount` | Data Display | Base UI Avatar. Round at every size |
 | `badge` | `Badge` (`tone`: neutral, live, needs-you, critical, warning, success; `variant` is deprecated), `badgeVariants`, `BadgeTone`, `BadgeVariant` | Data Display | span (useRender) |
 | `chip` | `Chip` (`variant`: muted, secondary, outline; `tone`: neutral, critical), `ChipAction`, `ChipRemove` | Data Display | span (useRender) + Base UI Button |
 | `kbd` | `Kbd`, `KbdGroup` | Data Display | kbd |
