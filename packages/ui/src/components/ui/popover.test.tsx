@@ -33,6 +33,14 @@ function Subject() {
 }
 
 describe("Popover", () => {
+  it("pads its content, unless the content reaches the edges and pads itself", () => {
+    const { rerender } = render(<Popover open><PopoverContent>List</PopoverContent></Popover>)
+    expect(screen.getByRole("dialog")).toHaveClass("p-4", "gap-4")
+    rerender(<Popover open><PopoverContent bleed>List</PopoverContent></Popover>)
+    expect(screen.getByRole("dialog")).not.toHaveClass("p-4")
+    expect(screen.getByRole("dialog")).not.toHaveClass("gap-4")
+  })
+
   it("is closed until its trigger is pressed", async () => {
     render(<Subject />)
     expect(screen.queryByRole("dialog")).toBeNull()

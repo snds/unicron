@@ -136,7 +136,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `confirm-dialog` | `ConfirmDialog` (`title`, `description`, `confirmLabel`, `cancelLabel`, `tone`: default, destructive; `onConfirm`, `confirmDisabled`, `disabledReason`, `error`, `notice`, children), `ConfirmDialogConsequences`, `ConfirmDialogConsequence` (`icon`) | Overlay | AdaptiveDialog. 1.0 |
 | `sheet` | `Sheet` (`closeOnOutsideClick`), `SheetTrigger`, `SheetContent` (`side`, `size`, `height`: content, full; `showCloseButton`, `backdrop`, `notice`, `container`, `beforeContent`), `AdaptiveSheetContent` (`wide`, `height`), `SheetHeader`, `SheetHeaderActions`, `SheetOverline`, `SheetTitle`, `SheetDescription` (`size`), `SheetBody`, `SheetFooter` (`sticky`), `SheetClose` | Overlay | Base UI Dialog |
 | `adaptive` | `AdaptiveDialog`, `AdaptiveMenu`, `AdaptiveMenuItem` (`icon`, `shortcut`, `count`, `current`, `variant`), `AdaptiveMenuGroup`, `AdaptiveMenuSeparator`, `AdaptiveMenuRadioGroup`, `AdaptiveMenuRadioItem`, `AdaptiveMenuCheckboxItem`, `AdaptivePopover`, `OverflowMenu` (`label`, rows, `trigger`), `overflowMenuLabel`, `useAdaptiveSheet`, `useLayerOpen`; `presentation`: auto, desktop, sheet | Overlay | Dialog, DropdownMenu, Popover, Sheet + `useViewport`. 1.0 |
-| `popover` | `Popover`, `PopoverTrigger`, `PopoverContent` (`scrim`, `container`), `PopoverHeader` (`overline`, `title`, `showCloseButton`), `PopoverTitle`, `PopoverDescription`, `PopoverClose` | Overlay | Base UI Popover |
+| `popover` | `Popover`, `PopoverTrigger`, `PopoverContent` (`scrim`, `bleed`, `container`), `PopoverHeader` (`overline`, `title`, `showCloseButton`), `PopoverTitle`, `PopoverDescription`, `PopoverClose` | Overlay | Base UI Popover |
 | `tooltip` | `Tooltip`, `TooltipTrigger`, `TooltipContent` (`container`), `TooltipProvider` | Overlay | Base UI Tooltip |
 | `dropdown-menu` | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent` (`width`, `scrim`, `container`), `DropdownMenuItem` (`variant`: default, destructive; `current`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuGroup`, `DropdownMenuPortal`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `DropdownMenuWidth` | Navigation | Base UI Menu |
 | `command` | `Command` (`match`), `CommandDialog` (`size`, `container`, `beforeContent`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandItemAction`, `CommandShortcut`, `CommandSeparator`, `commandItemActionShortcut` | Overlay | cmdk + Dialog |
@@ -574,6 +574,8 @@ put; from the element on keyboard focus; on a tap on a touch screen.
   Every list is at least `--c-menu-min-width` (8rem) wide. Past `--c-menu-max-width` (20rem) an
   item's label wraps onto a second line. The knobs are the place to change the limits, not a
   `className` on one list.
+- **`bleed`** on `PopoverContent` (after 2.29) drops its padding, for a list whose rows and rules run
+  edge to edge. The content pads itself.
 - **`scrim`** on `DropdownMenuContent` and `PopoverContent` dims the screen behind it
   (`scrim-menu`): quick create on a phone.
 - **Command** is cmdk under unicron's styles. Three things it adds:
