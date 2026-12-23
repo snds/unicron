@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.30.0
+
+### Minor Changes
+
+- 81c7fb3: `PopoverContent` takes `bleed`: its content reaches the edges and pads itself, for a list whose rows and rules run the full width (Warpcore's notifications tray). Nothing changes without it.
+
 ## 2.29.0
 
 ### Minor Changes
