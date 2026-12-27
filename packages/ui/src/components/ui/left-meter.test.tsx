@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { LeftBar, LeftBars, LeftRing, leftLevel } from "./left-meter"
+import { LeftBar, LeftBars, LeftMeter, LeftRing, leftLevel } from "./left-meter"
 
 describe("LeftRing, LeftBar, LeftBars", () => {
   it("turns low at 20% and out at 5%", () => {
@@ -29,5 +29,14 @@ describe("LeftRing, LeftBar, LeftBars", () => {
     expect(screen.getByRole("img", { name: "Claude plan, 61% left; ChatGPT plan, 4% left" })).toBeInTheDocument()
     rerender(<LeftBars items={[]} />)
     expect(container).toBeEmptyDOMElement()
+  })
+
+  it("says it in words beside the bar, and draws no bar without a number", () => {
+    const { container, rerender } = render(<LeftMeter value="61% left, stops at 10%" percent={61} stopAt={10} caption="Resets Monday" />)
+    expect(container).toHaveTextContent("61% left, stops at 10%Resets Monday")
+    expect(screen.queryByRole("img")).toBeNull()
+    expect(container.querySelector("[data-slot=left-bar]")).not.toBeNull()
+    rerender(<LeftMeter value="Unavailable" />)
+    expect(container.querySelector("[data-slot=left-bar]")).toBeNull()
   })
 })

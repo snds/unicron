@@ -1,14 +1,19 @@
 // Branch Mark, Status Stack, the Left meters and a two-line tooltip. View: ?view=branch-and-status
+import { useState } from "react"
+
 import {
   BranchMark,
   branchMarkCopy,
   FilterChip,
   LeftBar,
   LeftBars,
+  LeftMeter,
   LeftRing,
+  ListRow,
   NavItem,
   NavSection,
   SidebarFoot,
+  SortableList,
   StatusDot,
   statusDotCopy,
   statusDotOrder,
@@ -102,6 +107,26 @@ export default function BranchAndStatusView() {
           <StatusStackLines items={statusDotOrder.map((kind) => ({ kind }))} pulls={[{ state: "checks" }, { state: "conflict" }, { state: "merged" }]} />
         </span>
       </Specimen>
+      <Specimen label="Sortable List, with a Left Meter in each row">
+        <Agents />
+      </Specimen>
     </Page>
+  )
+}
+
+const agents = [
+  { id: "claude", name: "Claude", percent: 61, value: "61% left, stops at 10%", stopAt: 10, caption: "Resets Monday, 9:00 AM" },
+  { id: "chatgpt", name: "ChatGPT", percent: 14, value: "14% left", caption: "Resets Thursday, 6:00 AM" },
+  { id: "claude-api", name: "Claude API", percent: 76, value: "$3.80/$5", caption: "Resets Monday" },
+]
+
+function Agents() {
+  const [order, setOrder] = useState(agents.map((it) => it.id))
+  return (
+    <SortableList aria-label="Agents" className="w-full max-w-2xl" items={order.map((id) => agents.find((it) => it.id === id)!)} onReorder={setOrder}>
+      {({ name, value, percent, stopAt, caption }, { handle }) => (
+        <ListRow leading={handle} title={name} status={<LeftMeter className="w-52" value={value} percent={percent} stopAt={stopAt} caption={caption} />} />
+      )}
+    </SortableList>
   )
 }

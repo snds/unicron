@@ -60,6 +60,7 @@
     "data--base"
   ],
   "ui": [
+    "draggable",
     "caret--down",
     "caret--up",
     "checkmark--filled",
