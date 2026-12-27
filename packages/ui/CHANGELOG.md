@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.34.2
+
+### Patch Changes
+
+- 6194fb4: Sortable List: every row stays on the 4px grid, with the same line between rows.
+
 ## 2.34.1
 
 ### Patch Changes
