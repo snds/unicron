@@ -10,8 +10,16 @@ import { IconButton } from "../icon-button"
 import { AppFrameRailContext } from "./app-frame-context"
 import type { IndicatorProp } from "./indicator"
 import { InitialTile } from "./initial-tile"
+import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
 
 export interface SidebarFootAccount {
+  /**
+   * In place of `meta`: something drawn, such as `LeftBars` (what each agent has left). It has a
+   * tooltip of its own, `meterTip`.
+   */
+  meter?: React.ReactNode
+  /** What the meter's tooltip says: a line for each bar. */
+  meterTip?: React.ReactNode
   /** The person's name, the row's first line. */
   name: string
   /** One or two letters for the tile. */
@@ -49,7 +57,7 @@ const nameOf = (settings: SidebarFootSettings) => settings.label ?? "Settings"
 
 export type SidebarFootProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The status line over the rule: an icon and a few words ("Synced just now"). */
-  status?: { icon: IconName; text: string }
+  status?: { icon?: IconName; /** Drawn in the icon's place: a `LeftRing`. */ mark?: React.ReactNode; text: string; /** It opens something (Spending): the line is a button. */ onClick?: () => void }
   account: SidebarFootAccount
   /** A second control before Settings (Lockdown's Lock): an `IconButton` at size `icon-sm`. */
   secondAction?: React.ReactNode
@@ -130,7 +138,16 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
       <span data-slot="sidebar-foot-name" className="type-ui-emphasis truncate text-text-body">
         {account.name}
       </span>
-      {account.meta ? (
+      {account.meter ? (
+        <Tooltip>
+          <TooltipTrigger render={<span data-slot="sidebar-foot-meter" className="flex w-fit" />}>{account.meter}</TooltipTrigger>
+          {account.meterTip ? (
+            <TooltipContent side="top" align="start">
+              {account.meterTip}
+            </TooltipContent>
+          ) : null}
+        </Tooltip>
+      ) : account.meta ? (
         <span data-slot="sidebar-foot-meta" className="type-caption truncate text-text-secondary">
           {account.meta}
         </span>
@@ -146,10 +163,7 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
       {...props}
     >
       {status ? (
-        <p data-slot="sidebar-foot-status" className="type-caption flex h-7 items-center gap-1.5 px-5 text-text-label">
-          <Icon name={status.icon} size="sm" className="shrink-0" />
-          <span className="min-w-0 truncate">{status.text}</span>
-        </p>
+        <StatusLine {...status} />
       ) : null}
       <div data-slot="sidebar-foot-account" className={cn("flex items-center gap-1 py-2 ps-2.5 pe-3 rule-t", current && "bg-surface-selected")}>
         {account.href ? (
@@ -189,6 +203,27 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
         ) : null}
       </div>
     </div>
+  )
+}
+
+function StatusLine({ icon, mark, text, onClick }: NonNullable<SidebarFootProps["status"]>) {
+  const words = (
+    <>
+      {mark ?? (icon ? <Icon name={icon} size="sm" className="shrink-0" /> : null)}
+      <span className="min-w-0 truncate">{text}</span>
+    </>
+  )
+  const line = "type-caption flex h-7 items-center gap-1.5 px-5 text-start"
+  if (!onClick)
+    return (
+      <p data-slot="sidebar-foot-status" className={cn(line, "text-text-label")}>
+        {words}
+      </p>
+    )
+  return (
+    <button type="button" data-slot="sidebar-foot-status" onClick={onClick} className={cn(line, "hit-area text-text-body hover:bg-surface-hover")}>
+      {words}
+    </button>
   )
 }
 

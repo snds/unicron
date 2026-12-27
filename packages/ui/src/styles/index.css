@@ -1192,6 +1192,47 @@ html:has([data-slot="app-frame"]) body {
 }
 
 /*
+ * A name that scrolls inside its row (NavItem): fade-truncate at the end, and once it has moved, the
+ * same fade at the start. At the end of its travel the end fade is gone.
+ */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes unicron-fade-x {
+  0% {
+    --fade-start: 0px;
+    --fade-end: calc(var(--spacing) * 7);
+  }
+  12%,
+  88% {
+    --fade-start: calc(var(--spacing) * 7);
+    --fade-end: calc(var(--spacing) * 7);
+  }
+  100% {
+    --fade-start: calc(var(--spacing) * 7);
+    --fade-end: 0px;
+  }
+}
+@utility fade-scroll {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  @supports (animation-timeline: scroll()) {
+    text-overflow: clip;
+    -webkit-mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+    mask-image: linear-gradient(to right, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+    animation: unicron-fade-x linear both;
+    animation-timeline: scroll(self inline);
+    &:dir(rtl) {
+      -webkit-mask-image: linear-gradient(to left, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+      mask-image: linear-gradient(to left, transparent, black var(--fade-start), black calc(100% - var(--fade-end)), transparent);
+    }
+  }
+}
+
+/*
  * SecretField edit mode over several lines (docs/specs/security/secret-field.md): a textarea has
  * no type="password", so the field marks it data-masked until Show. -webkit-text-security draws
  * it as dots in Chromium and WebKit, the desktop webviews included (WebView2, WKWebView,
@@ -1406,6 +1447,58 @@ html:has([data-slot="app-frame"]) body {
     scale: 1.67;
     opacity: 0;
   }
+}
+
+/*
+ * StatusStack (components/ui/status-stack.tsx): a dot is a fill and an edge. The pale kinds mix their
+ * colour into the row's ground. Overlapping dots stay apart by a ring of --stack-ground, which a host
+ * sets to its own fill (a NavItem does, at rest, pointed at and current).
+ */
+@layer components {
+  [data-slot="status-dot"] {
+    color: var(--c-status-stack-new);
+    overflow: visible;
+  }
+  [data-slot="status-dot"] > [data-part="core"] { fill: color-mix(in oklab, currentColor 18%, var(--stack-ground, var(--surface-ground))); }
+  [data-slot="status-dot"] > [data-part="edge"] { stroke: currentColor; }
+  [data-slot="status-dot"][data-kind="needs-you"] { color: var(--c-status-stack-needs-you-edge); }
+  [data-slot="status-dot"][data-kind="needs-you"] > [data-part="core"] { fill: var(--c-status-stack-needs-you); }
+  [data-slot="status-dot"][data-kind="failed"] { color: var(--c-status-stack-failed); }
+  [data-slot="status-dot"][data-kind="failed"] > [data-part="core"] { fill: currentColor; }
+  [data-slot="status-dot"][data-kind="working"] { color: var(--c-status-stack-working); }
+  [data-slot="status-dot"][data-kind="scheduled"] { color: var(--c-status-stack-scheduled); }
+  [data-slot="status-dot"][data-kind="paused"] { color: var(--c-status-stack-paused); }
+  /* A gap in the edge, which turns while it works. */
+  [data-slot="status-dot"][data-kind="working"] > [data-part="edge"] {
+    stroke-dasharray: 20 12.04;
+    stroke-linecap: round;
+    transform-origin: 50% 50%;
+    animation: spin var(--motion-spin) linear infinite;
+  }
+  [data-slot="status-dot"]:is([data-kind="scheduled"], [data-kind="paused"]) > [data-part="edge"] { stroke-dasharray: 2.94 2.4; }
+  [data-slot="status-stack-dots"] > [data-slot="status-dot"] {
+    position: relative;
+    border-radius: 50%;
+    background: var(--stack-ground, var(--surface-ground));
+    box-shadow: 0 0 0 var(--c-status-stack-gap) var(--stack-ground, var(--surface-ground));
+  }
+  [data-slot="status-stack-dots"] > [data-slot="status-dot"] + [data-slot="status-dot"] { margin-inline-start: calc(var(--c-status-stack-overlap) * -1); }
+  /* The most urgent, first, lies on top. */
+  [data-slot="status-stack-dots"] > [data-slot="status-dot"]:nth-child(1) { z-index: 3; }
+  [data-slot="status-stack-dots"] > [data-slot="status-dot"]:nth-child(2) { z-index: 2; }
+  [data-slot="status-stack-dots"] > [data-slot="status-dot"]:nth-child(3) { z-index: 1; }
+
+  [data-slot="branch-mark-ring"] {
+    transform-box: view-box;
+    transform-origin: 23px 25.3px;
+    animation: spin var(--motion-spin) linear infinite;
+  }
+
+  /* LeftRing and LeftBar: near a limit the empty part takes the state's colour too. */
+  [data-slot="left-ring"] > [data-part="track"] { stroke: var(--c-left-meter-track); }
+  [data-slot="left-ring"]:not([data-level="ok"]) > [data-part="track"] { stroke: color-mix(in oklab, currentColor 40%, transparent); }
+  [data-slot="left-bar"] > [data-part="track"] { background: var(--c-left-meter-track); }
+  [data-slot="left-bar"]:not([data-level="ok"]) > [data-part="track"] { background: color-mix(in oklab, currentColor 40%, transparent); }
 }
 
 /*

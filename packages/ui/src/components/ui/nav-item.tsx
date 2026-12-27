@@ -23,9 +23,11 @@ import {
   type NavMarkProp,
 } from "./rail"
 import { iconGlyphInk, iconTileSwatch, type IconTileSwatch } from "./icon-tile"
+import { StatusStack, statusDotOrder, statusStackWords, type StatusStackItem, type StatusStackPull } from "./status-stack"
 import { swatchFillClasses, type SwatchId } from "./tile"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card"
-import { Tooltip, TooltipContent } from "./tooltip"
+import { useReducedMotion } from "../../lib/motion/use-reduced-motion"
+import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
 
 /* ── Section ─────────────────────────────────────────────────────────────────────────────────── */
 
@@ -305,6 +307,13 @@ export type NavItemProps = Omit<useRender.ComponentProps<"a">, "children" | "ari
   mark?: NavMarkProp
   /** Shorthand for `mark={count}`. */
   count?: number
+  /**
+   * What the place is doing, as up to three overlapping dots (`StatusStack`): needs you, failed,
+   * working, has an automation, a new reply. Its words join the item's name. It stands beside a count.
+   */
+  status?: readonly StatusStackItem[]
+  /** The place's pull requests: the most urgent one's mark, before the dots. */
+  pulls?: readonly StatusStackPull[]
   /** The place showing now: the neutral 8% fill, the inset bar, body ink, and `aria-current="page"`. */
   current?: boolean
   /**
@@ -367,6 +376,8 @@ function NavItem({
   index,
   mark,
   count,
+  status,
+  pulls,
   current = false,
   checked,
   onCheckedChange,
@@ -396,7 +407,12 @@ function NavItem({
   const inTree = Boolean(section?.tree) && !collapsed
   const resolved = resolveNavMark(mark ?? count)
   const critical = tone === "critical"
-  const name = nameWithMark(label, resolved, critical && toneLabel)
+  const hasStack = Boolean(status?.length || pulls?.length)
+  const name = nameWithMark(label, resolved, ...statusStackWords({ items: status, pulls }), critical && toneLabel)
+  const scroll = useNameScroll()
+  // The dots have a tooltip of their own: while the pointer is on them the row's card stays shut.
+  const onStack = React.useRef(false)
+  const [cardOpen, setCardOpen] = React.useState(false)
 
   const checkable = checked !== undefined
   const isLink = Boolean(props.href) || Boolean(render)
@@ -484,9 +500,7 @@ function NavItem({
       ) : null}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="flex min-w-0 items-center gap-0.5">
-          <span data-slot="nav-item-label" className={cn("fade-truncate", current ? "type-ui-emphasis" : "type-ui", ink.label)}>
-            {label}
-          </span>
+          <NavItemLabel scroll={scroll} label={label} tip={!hoverCard} className={cn(current ? "type-ui-emphasis" : "type-ui", ink.label)} />
           {selfDisclosure ? (
             // The item is its own disclosure: the chevron sits after the label (Sidebar Group),
             // pointing right when closed and down when open.
@@ -513,6 +527,22 @@ function NavItem({
       >
         <NavMark mark={resolved} placement="inline" type="caption" className={ink.count} />
       </span>
+      {hasStack ? (
+        // The dots stay when the pointer brings the action: the row makes room for it beside them.
+        <span
+          data-slot="nav-item-status"
+          className={cn("inline-flex shrink-0 items-center", action && "pointer-fine:group-hover/nav-item:me-6 pointer-fine:group-focus-within/nav-item:me-6")}
+          onPointerEnter={() => {
+            onStack.current = true
+            setCardOpen(false)
+          }}
+          onPointerLeave={() => {
+            onStack.current = false
+          }}
+        >
+          <StatusStack items={status} pulls={pulls} title={scroll.reduced && scroll.isCut() && !hoverCard ? label : undefined} />
+        </span>
+      ) : null}
     </>
   )
 
@@ -558,7 +588,8 @@ function NavItem({
             ) : icon ? (
               <Icon name={icon} />
             ) : null}
-            <NavMark mark={resolved} placement="below" className="text-text-label" />
+            {/* The rail has room for one mark: the most urgent dot. */}
+            {hasStack && !resolved ? <StatusStack items={status?.length ? [mostUrgent(status)] : []} pulls={status?.length ? [] : pulls} tooltip={false} /> : <NavMark mark={resolved} placement="below" className="text-text-label" />}
           </TooltipPrimitive.Trigger>
           <TooltipContent side="right">
             {label}
@@ -606,6 +637,8 @@ function NavItem({
       data-tone={tone}
       data-disabled={disabled ? "" : undefined}
       className={cn(
+        // What shows between overlapping dots: the row's own fill.
+        "[--stack-ground:var(--surface-ground)] hover:[--stack-ground:color-mix(in_oklab,var(--text-body)_5%,var(--surface-ground))] data-current:[--stack-ground:color-mix(in_oklab,var(--text-body)_8%,var(--surface-ground))]",
         "group/nav-item relative -mx-0.5 flex min-w-0 items-center rounded transition-[background-color] duration-(--motion-fast) ease-(--motion-ease)",
         // Hover is the 5% wash, pressed and current the 8% fill (surface/selected), never the accent.
         "hover:bg-surface-hover has-[>[data-slot=nav-item-main]:active]:bg-surface-selected",
@@ -614,13 +647,17 @@ function NavItem({
         className
       )}
       style={style}
+      onPointerEnter={(event: React.PointerEvent) => event.pointerType !== "touch" && scroll.start()}
+      onPointerLeave={scroll.stop}
+      onFocus={(event: React.FocusEvent) => event.target.matches(":focus-visible") && scroll.start()}
+      onBlur={scroll.stop}
     >
       {current ? (
         // The inset bar: 2 × 16, 2px in from the start edge and 8 clear of the words, in the accent's text colour.
         <span data-slot="nav-item-bar" aria-hidden="true" className="pointer-events-none absolute start-(--c-selected-bar-start) top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-xs bg-primary-text" />
       ) : null}
       {hoverCard ? (
-        <HoverCard>
+        <HoverCard open={cardOpen} onOpenChange={(open) => setCardOpen(open && !onStack.current)}>
           <HoverCardTrigger render={main} />
           <HoverCardContent>{hoverCard}</HoverCardContent>
         </HoverCard>
@@ -637,6 +674,83 @@ function NavItem({
         </div>
       ) : null}
     </Wrapper>
+  )
+}
+
+const mostUrgent = (status: readonly StatusStackItem[]) => [...status].sort((a, b) => statusDotOrder.indexOf(a.kind) - statusDotOrder.indexOf(b.kind))[0]!
+
+/* ── A name too long for its row ─────────────────────────────────────────────────────────────── */
+
+/** A knob read at run time; without the stylesheet (a test), the fallback. */
+function knob(el: Element, name: string, fallback: number): number {
+  const read = Number.parseFloat(getComputedStyle(el).getPropertyValue(name))
+  return Number.isFinite(read) ? read : fallback
+}
+
+type NameScroll = { ref: React.RefObject<HTMLSpanElement | null>; reduced: boolean; isCut: () => boolean; start: () => void; stop: () => void }
+
+/**
+ * Scrolls a cut-off name to its end while the row is pointed at or focused, at a reading speed, and
+ * back when it isn't. The dots and the icon never move, and a name that fits stays still. With motion
+ * off it never moves: the name is in a tooltip instead.
+ */
+function useNameScroll(): NameScroll {
+  const ref = React.useRef<HTMLSpanElement>(null)
+  const reduced = useReducedMotion()
+  const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+  const frame = React.useRef<number | null>(null)
+  const isCut = React.useCallback(() => Boolean(ref.current && ref.current.scrollWidth > ref.current.clientWidth + 1), [])
+  const halt = React.useCallback(() => {
+    if (timer.current !== null) clearTimeout(timer.current)
+    if (frame.current !== null) cancelAnimationFrame(frame.current)
+    timer.current = null
+    frame.current = null
+  }, [])
+  const start = React.useCallback(() => {
+    const el = ref.current
+    if (!el || reduced || timer.current !== null || frame.current !== null) return
+    timer.current = setTimeout(() => {
+      timer.current = null
+      if (!isCut()) return
+      const speed = knob(el, "--c-nav-item-scroll-speed", 60)
+      // Right to left, a scroller counts down from 0.
+      const way = getComputedStyle(el).direction === "rtl" ? -1 : 1
+      const from = Math.abs(el.scrollLeft)
+      let began: number | null = null
+      const step = (now: number) => {
+        began ??= now
+        const end = el.scrollWidth - el.clientWidth
+        const at = Math.min(end, from + ((now - began) / 1000) * speed)
+        el.scrollLeft = at * way
+        frame.current = at < end ? requestAnimationFrame(step) : null
+      }
+      frame.current = requestAnimationFrame(step)
+    }, knob(el, "--c-nav-item-scroll-delay", 400))
+  }, [isCut, reduced])
+  const stop = React.useCallback(() => {
+    halt()
+    const el = ref.current
+    if (el && el.scrollLeft !== 0) el.scrollTo?.({ left: 0, behavior: reduced ? "auto" : "smooth" })
+  }, [halt, reduced])
+  React.useEffect(() => halt, [halt])
+  return { ref, reduced, isCut, start, stop }
+}
+
+function NavItemLabel({ scroll, label, tip, className }: { scroll: NameScroll; label: string; tip: boolean; className: string }) {
+  const [open, setOpen] = React.useState(false)
+  const words = (
+    <span ref={scroll.ref} data-slot="nav-item-label" className={cn("fade-scroll", className)}>
+      {label}
+    </span>
+  )
+  if (!scroll.reduced || !tip) return words
+  return (
+    <Tooltip open={open} onOpenChange={(next) => setOpen(next && scroll.isCut())}>
+      <TooltipTrigger render={words} />
+      <TooltipContent side="bottom" align="start">
+        {label}
+      </TooltipContent>
+    </Tooltip>
   )
 }
 

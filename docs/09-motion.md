@@ -54,6 +54,8 @@ Each row is a contract in `motionContracts` (`@unicron/ui/motion`). The playgrou
 | Progress | the fill scales from its start edge | `--motion-base`, move curve | at the new value at once |
 | StatusOrb | halo breathes, ring turns, needs-you ring grows and fades | loops | still; working ring dashed |
 | Toast | arrives, restacks, leaves | `--motion-base` in, `--motion-fast` out | fades; a swipe still works |
+| NavItem's name, when it is cut off | scrolls to its end after 400ms of pointing; back when the pointer leaves | a steady 60px a second (`--c-nav-item-scroll-speed`), so past the 400ms ceiling: it is reading, not a transition | still; the full name is in a tooltip |
+| StatusDot working, BranchMark checks | the ring turns | loops | still |
 | RollingNumber | changed characters roll, up or down | `--motion-state`, move curve | at once |
 | SecretField, CodeDisplay | the copy words fade; a shown value fades in; strength cells fill in turn; the next code fades in | `--motion-fast`; cells 50ms apart | the same, without the stagger |
 
