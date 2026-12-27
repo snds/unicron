@@ -123,6 +123,9 @@ function SortableList<T extends SortableItem>({ items, onReorder, children, disa
               data-held={held ? "" : undefined}
               className={cn(
                 "relative",
+                // The Row Group's hairline goes on this wrapper, where a border would make the row a pixel too tall. So it's
+                // drawn over the row above instead, in the same place.
+                "not-first:mt-0 not-first:border-t-0 not-first:after:pointer-events-none not-first:after:absolute not-first:after:inset-x-0 not-first:after:-top-(--stroke-rule) not-first:after:h-(--stroke-rule) not-first:after:bg-line-rule",
                 drag && !held && "transition-transform duration-(--motion-fast) ease-(--motion-ease-move) motion-reduce:transition-none",
                 "data-held:z-10 data-held:rounded-xl data-held:surface-dialog",
               )}
