@@ -458,7 +458,12 @@ export function Composer({
         />
         <div data-slot="composer-tools" className="flex min-w-0 items-center gap-0.5">
           {attach || leadingAction ? (
-            <div data-slot="composer-leading" className="flex shrink-0 items-center gap-0.5">
+            // It gives way first and slides under the thumb, so a long chip never runs under the model menu or Send.
+            // Its padding, taken back by the margin, keeps focus rings and touch areas from being cut at the edge.
+            <div
+              data-slot="composer-leading"
+              className="no-scrollbar fade-truncate -mx-1 -my-1 flex min-w-0 shrink-999 touch-pan-x items-center gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 py-1 pointer-coarse:-my-2 pointer-coarse:py-2"
+            >
               {attach}
               {leadingAction}
             </div>

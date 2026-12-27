@@ -391,6 +391,8 @@ describe("Composer", () => {
     expect([...box.children].map((el) => el.getAttribute("data-slot"))).toEqual(["composer-field", "composer-tools"])
     const tools = container.querySelector('[data-slot="composer-tools"]')!
     expect(tools.firstElementChild).toHaveAttribute("data-slot", "composer-leading")
+    // A narrow box scrolls these, so they never reach Send.
+    expect(tools.firstElementChild).toHaveClass("min-w-0", "overflow-x-auto")
     expect(tools.lastElementChild).toHaveAttribute("data-slot", "composer-send")
     expect(screen.getByRole("button", { name: "Attach a file" })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Expand" })).toBeInTheDocument()
