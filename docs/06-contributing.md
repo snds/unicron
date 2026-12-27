@@ -71,6 +71,12 @@ An app-extension layer is the set of tokens and components that belong to one ap
 | a security component | its spec in `docs/specs/security/` |
 | the look | `DESIGN.md` |
 
+Guides say what is true now, for someone building with the component today. Put what changed in the
+changeset or a migration guide, and decisions in the promotion log. Each component says when to use
+it, when not to, and how it works with a keyboard and a screen reader. The `product-docs` check shows
+new text that misses this. It never blocks. Older text to look at is in
+[guide-backlog.md](guide-backlog.md).
+
 ## Provenance
 
 Every promoted component records where it came from: a `Promoted from:` line in its header comment (app, PR, DSA record id). The catalog in `docs/04-patterns.md` links back to it.

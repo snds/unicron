@@ -1,0 +1,13 @@
+{
+  "product_docs": {
+    "paths": ["docs/*.md"],
+    "exclude": ["docs/*-migrating-*.md", "docs/specs/**", "docs/guide-backlog.md"],
+    "team": {
+      "people": ["Sean"],
+      "decisions": ["Unicron", "Warpcore", "Vale", "Lockdown", "Synapse"]
+    },
+    "parts": [
+      { "file": "docs/03-components.md", "under": ["Notes by component", "Security components"], "level": 3 }
+    ]
+  }
+}
