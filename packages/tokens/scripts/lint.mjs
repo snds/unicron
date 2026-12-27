@@ -333,8 +333,13 @@ const ROUND_ALLOWED = [
   },
   {
     file: "packages/ui/src/components/ui/chat-message.tsx",
+    count: 2,
+    why: "a message's actions, a reply's and a person's, each float as one round frosted group, like the round controls (Sean, 2026-11-28: circular corners on controls; page review: hover group at the reply's top right)",
+  },
+  {
+    file: "packages/ui/src/components/ui/diff-section.tsx",
     count: 1,
-    why: "a reply's top-right actions float as one round frosted group, like the round controls (Sean, 2026-11-28: circular corners on controls; page review: hover group at the reply's top right)",
+    why: "the controls on a line of code are the same round frosted group a message has (Sean, 2026-12-26: one set of hover controls)",
   },
   {
     file: "packages/ui/src/components/ui/task-row.tsx",

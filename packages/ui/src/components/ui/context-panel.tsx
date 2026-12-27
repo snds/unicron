@@ -47,6 +47,14 @@ export type ContextPanelProps = Omit<React.ComponentProps<"aside">, "children"> 
    * 12 in from the sides and the bottom (Figma Right Panel 127:460).
    */
   composer?: React.ReactNode
+  /** Icon Buttons at the end of the open head, before the collapse button: full screen, hide. */
+  actions?: React.ReactNode
+  /** Under the head, over the body, and still while it scrolls: how the tab's things are shown. */
+  toolbar?: React.ReactNode
+  /** What the tab ends in, under a rule: its decision ("Open pull request", "Discard"). */
+  foot?: React.ReactNode
+  /** The body has no padding of its own: its rows run edge to edge and keep their own (DiffSection). */
+  flush?: boolean
   /**
    * On a phone and at medium width the same content is a sheet the app owns and passes here (a
    * `Sheet` with its `SheetContent`); the panel draws nothing else there (DR §7).
@@ -91,6 +99,10 @@ function ContextPanel({
   onValueChange,
   children,
   composer,
+  actions,
+  toolbar,
+  foot,
+  flush = false,
   sheet,
   artifact,
   collapsible = true,
@@ -256,6 +268,7 @@ function ContextPanel({
             )
           })}
         </div>
+        {actions}
         {pinned || !collapsible ? null : (
           <IconButton
             ref={collapseRef}
@@ -266,16 +279,27 @@ function ContextPanel({
             label={collapseLabel} icon="open-panel--filled--right" aria-expanded={true} onClick={() => ask("rail")} />
         )}
       </div>
+      {toolbar ? (
+        <div data-slot="context-panel-toolbar" className="flex shrink-0 flex-wrap items-center gap-2 px-3 py-2 rule-b">
+          {toolbar}
+        </div>
+      ) : null}
       <div
         id={panelId}
         role="tabpanel"
         data-slot="context-panel-body"
         aria-labelledby={tabId(value)}
         tabIndex={0}
-        className="min-h-0 flex-1 overflow-y-auto fade-y px-4 pt-2"
+        // Edge to edge, what sticks to the top of the body must not fade there.
+        className={cn("min-h-0 flex-1 overflow-y-auto", !flush && "fade-y px-4 pt-2")}
       >
         {children}
       </div>
+      {foot ? (
+        <div data-slot="context-panel-foot" className="flex shrink-0 flex-wrap items-center gap-2 px-3 py-3 rule-t">
+          {foot}
+        </div>
+      ) : null}
       {composer ? (
         <div data-slot="context-panel-dock" className="shrink-0 px-3 pt-2 pb-3">
           {composer}

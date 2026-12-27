@@ -233,4 +233,20 @@ describe("ContextPanel", () => {
     expect(screen.getByRole("tablist", { name: "Context" })).toBeInTheDocument()
     expect(screen.queryByRole("button", { name: "Collapse panel" })).toBeNull()
   })
+
+  it("keeps a toolbar and a foot still around a body that runs edge to edge", () => {
+    setViewport(1440, 900)
+    render(
+      <AppFrame>
+        <AppFrameMain>
+          <ContextPanel state="open" collapsible={false} tabs={TABS} value="tasks" onValueChange={() => {}} actions={<button>Full screen</button>} toolbar={<button>All files</button>} foot={<button>Discard</button>} flush>
+            Lines
+          </ContextPanel>
+        </AppFrameMain>
+      </AppFrame>
+    )
+    const body = screen.getByRole("tabpanel")
+    expect(body).not.toHaveClass("px-4")
+    for (const name of ["Full screen", "All files", "Discard"]) expect(body).not.toContainElement(screen.getByRole("button", { name }))
+  })
 })
