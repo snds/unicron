@@ -42,7 +42,10 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `app-lockup` | `AppLockup` (`name`, `initial`, `showName`, `mark`, `render`) | Shell | div (useRender). 1.0 |
 | `tab-bar` | `TabBar` (`label`, `value`, `onValueChange`, `onReselect`, `navigation`: tabs, links; `orientation`: horizontal, vertical; `minimized`), `TabBarItem` (`value`, `icon`, `label`, `mark`, `href`, `render`) | Shell · Navigation | tablist or nav; buttons or links (useRender). 1.0 |
 | `accessory` | `Accessory` (`tone`: neutral, live, needs-you, critical; `meta`, `title`, `action`, `compact`, `onOpen`, `openLabel`, `onSwipeUp`, `onDismiss`, `progress`, `countdown`, `announce`) | Shell · Feedback | div + Base UI Button, Button, Progress. 1.0 |
-| `nav-item` | `NavItem` (`label`, `icon`, `index`, `mark` or `count`, `current`, `checked`, `level`, `expanded`, `action`, `description`, `tone`, `swatch`, `disabled`, `href` or `render`), `NavSection` (`title`, `count`, `action`, `collapsed`, `checkable`: multiple, single; `tree`) | Shell · Navigation | a link or a button (useRender) in a list; a radio group or a tree when asked. 1.0 |
+| `nav-item` | `NavItem` (`label`, `icon`, `index`, `mark` or `count`, `status`, `pulls`, `current`, `checked`, `level`, `expanded`, `action`, `description`, `tone`, `swatch`, `disabled`, `href` or `render`), `NavSection` (`title`, `count`, `action`, `collapsed`, `checkable`: multiple, single; `tree`) | Shell · Navigation | a link or a button (useRender) in a list; a radio group or a tree when asked. 1.0 |
+| `branch-mark` | `BranchMark` (`state`: main, main-direct, branch, changed, unpushed, behind, conflict, failed, ready, checks, open, draft, merged, closed; `size`, `tone`, `label`), `mostUrgentPullRequest` | Data · Mark | Where a branch or its pull request stands. Use it everywhere one is named. 2.32 |
+| `status-stack` | `StatusStack` (`items`, `pulls`, `title`, `tooltip`), `StatusStackLines`, `StatusDot`, `statusStackWords` | Data · Mark | Up to three overlapping dots at a sidebar row's end, with one pull request mark before them; the tooltip lists everything. `NavItem` takes the same through `status` and `pulls`. 2.32 |
+| `left-meter` | `LeftRing`, `LeftBar` (`stopAt`), `LeftBars` | Data · Meter | How much of a limit is left, never how much is used. Low at 20%, out at 5%, or the owner's own `level`. 2.32 |
 | `top-tabs` | `TopTabs` (`label`), `TopTab` (`label`, `index`, `icon`, `current`, `mark`, `href` or `render`) | Shell · Navigation | nav of links (useRender). 1.0 |
 | `rail` | `Rail` (`edge`), `RailItem` (`label`, `icon`, `state`: default, active, live; `mark` or `count`, `liveLabel`), `railItemVariants`. The shared mark: `NavMark`, `NavMarkTooltipKeys`, `formatNavCount`, types `NavMarkProp`, `NavMarkTone`, `NavMarkResolved`, `NavMarkPlacement` | Shell · Navigation | toolbar of Tooltip + Base UI Button. 1.0 |
 | `page-head` | `PageHead` (`title`, `overline`, `size`: lg, md, sm, xs; `count`, `meta`, `metaPosition`, `onMetaClick`, `metaLabel`, `status`, `actions`, `switcher`, `collapsed`) | Shell | h1 + Base UI Button. 1.0 |
@@ -359,6 +362,10 @@ else is the app's, with `registerIcons`.
 | `{ count: 1, tone: "needs-you" }` | the count on the yellow | "1 waiting on you" |
 | `{ square: true, label: "Update ready" }` | a 6px square | its `label` (required) |
 | `{ keys: "/" }` | a `Kbd` after a label; in the tooltip on an icon | nothing; it sets `aria-keyshortcuts` |
+
+`NavItem` also takes `status` (dots) and `pulls` (a pull request's mark), drawn as a `StatusStack`
+beside the mark. A name too long for its row scrolls to its end while the row is pointed at or
+focused; with motion off, it is in a tooltip.
 
 The mark is `aria-hidden`; its words are in the host's name. The older `indicator` prop
 (`Button`, `IconButton`, `ToggleGroupItem`, `Item`) does the same job with two kinds, `unread` and

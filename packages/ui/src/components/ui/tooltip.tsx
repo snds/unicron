@@ -3,6 +3,7 @@
 // Promoted from: Seeded in snds/unicron (2026-11 design direction: ink-inverted, caption role, square, no arrow; no Figma component; no app PR, no DSA record)
 "use client"
 
+import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "../../lib/utils"
 
@@ -75,4 +76,18 @@ function TooltipContent({
   )
 }
 
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+/**
+ * A tip of two or three lines, for a control whose words are cut short: the full name, then a little
+ * more (a branch, its state). More than that is a Hover Card.
+ */
+function TooltipDetail({ title, detail, children }: { title: React.ReactNode; /** The second line, with a mark before it if it has one. */ detail?: React.ReactNode; /** The last line, quieter. */ children?: React.ReactNode }) {
+  return (
+    <span data-slot="tooltip-detail" className="flex min-w-0 flex-col gap-0.5 py-0.5">
+      <span className="type-label wrap-anywhere">{title}</span>
+      {detail ? <span className="flex items-start gap-1.5 wrap-anywhere">{detail}</span> : null}
+      {children ? <span className="opacity-80">{children}</span> : null}
+    </span>
+  )
+}
+
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipDetail, TooltipProvider }

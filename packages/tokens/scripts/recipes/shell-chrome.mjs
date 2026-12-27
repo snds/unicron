@@ -44,6 +44,19 @@ export const recipes = [
   { id: "nav-check-on", source: "nav-item checked: the check in text-surface-ground on bg-text-body", kind: "on-fill", paint: r("surface-ground"), over: [r("surface-ground"), r("text-body")] },
   { id: "nav-check-fill", source: "nav-item checked: the bg-text-body box on the page", kind: "solid", paint: r("text-body"), over: GROUND },
   { id: "nav-check-edge", source: "nav-item unchecked: inset-ring-text-label, the edge that alone shows the box", kind: "control-edge", paint: r("text-label"), over: RAISED },
+
+  // ── BranchMark, StatusStack and the Left meters: marks with no words beside them ─────────────
+  ...[["quiet", "main, branch, changed, unpushed, behind, draft, closed"], ["open", "open, ready"], ["checks", "checks"], ["failed", "failed"], ["caution", "conflict, main-direct"], ["merged", "merged"]].map(([knob, states]) => (
+    { id: `branch-mark-${knob}`, source: `branch-mark ${states}: --c-branch-mark-${knob} on the page`, kind: "solid", paint: r(`c-branch-mark-${knob}`), over: GROUND }
+  )),
+  { id: "stack-needs-you", source: "status-dot needs-you on graphite: the yellow fill", kind: "solid", paint: r("c-status-stack-needs-you"), over: GROUND, modes: "graphite" },
+  { id: "stack-needs-you-edge", source: "status-dot needs-you on stone: the edge in the yellow's ink", kind: "solid", paint: r("c-status-stack-needs-you-edge"), over: GROUND, modes: "stone" },
+  ...["failed", "working", "scheduled", "paused", "new"].map((kind) => (
+    { id: `stack-${kind}`, source: `status-dot ${kind}: its edge, --c-status-stack-${kind}, on the page`, kind: "solid", paint: r(`c-status-stack-${kind}`), over: GROUND }
+  )),
+  ...["ok", "low", "out"].map((level) => (
+    { id: `left-meter-${level}`, source: `left-ring and left-bar ${level}: --c-left-meter-${level} on the page`, kind: "solid", paint: r(`c-left-meter-${level}`), over: GROUND }
+  )),
 ]
 
 export default recipes

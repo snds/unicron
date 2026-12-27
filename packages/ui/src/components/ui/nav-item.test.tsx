@@ -33,7 +33,7 @@ describe("NavItem (Figma 15:487)", () => {
     const link = screen.getByRole("link")
     expect(classesOf(link)).toEqual(expect.arrayContaining(["min-h-8", "gap-2.5", "py-1.5", "pe-3", "rounded"]))
     expect(link.className).toContain("ps-[calc(--spacing(3)")
-    expect(classesOf(link.querySelector('[data-slot="nav-item-label"]')!)).toEqual(expect.arrayContaining(["type-ui", "text-text-secondary", "fade-truncate"]))
+    expect(classesOf(link.querySelector('[data-slot="nav-item-label"]')!)).toEqual(expect.arrayContaining(["type-ui", "text-text-secondary", "fade-scroll"]))
     expect(classesOf(link.querySelector('[data-slot="nav-item-index"]')!)).toEqual(expect.arrayContaining(["type-caption", "text-text-label"]))
     expect(classesOf(link.querySelector('[data-slot="nav-mark"]')!)).toEqual(expect.arrayContaining(["type-caption", "text-text-label"]))
     expect(classesOf(link.querySelector('[data-slot="nav-item-count"]')!)).toEqual(expect.arrayContaining(["h-(--c-nav-item-trailing)", "min-w-(--c-nav-item-trailing)", "justify-center"]))
@@ -545,5 +545,47 @@ describe("NavItem 2.26: one text column and a state in the trailing slot", () =>
     rerender(<NavItem href="#c" label="Fix Safari export" icon="chat" mark={{ state: "unread" }} />)
     expect(screen.getByRole("link", { name: "Fix Safari export, unread" })).toBeInTheDocument()
     expect(container.querySelector('[data-slot="nav-mark"][data-state="unread"]')).toHaveClass("bg-info-fill", "rounded-full")
+  })
+})
+
+describe("NavItem status", () => {
+  it("joins what the dots and the pull request say to its name", () => {
+    const { container } = render(<NavItem href="/p/1" label="Unicron" status={[{ kind: "new" }, { kind: "needs-you", label: "1 question for you" }]} pulls={[{ state: "failed", label: "Pull request 204: 2 checks failed" }]} />)
+    expect(screen.getByRole("link", { name: "Unicron, Pull request 204: 2 checks failed, 1 question for you, New reply" })).toBeInTheDocument()
+    expect(container.querySelectorAll('[data-slot="status-dot"]')).toHaveLength(2)
+  })
+
+  it("scrolls a cut-off name while the row is pointed at, and back when it isn't", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "requestAnimationFrame", "cancelAnimationFrame", "performance"] })
+    try {
+      const { container } = render(<NavItem href="/c/1" label="Where the plan lives and who owns each step" />)
+      const label = container.querySelector<HTMLElement>('[data-slot="nav-item-label"]')!
+      Object.defineProperty(label, "scrollWidth", { value: 300 })
+      Object.defineProperty(label, "clientWidth", { value: 200 })
+      const scrollTo = vi.fn()
+      label.scrollTo = scrollTo as never
+      fireEvent.pointerEnter(rowOf(label), { pointerType: "mouse" })
+      vi.advanceTimersByTime(300)
+      expect(label.scrollLeft).toBe(0)
+      vi.advanceTimersByTime(4000)
+      expect(label.scrollLeft).toBe(100)
+      fireEvent.pointerLeave(rowOf(label))
+      expect(scrollTo).toHaveBeenCalledWith({ left: 0, behavior: "smooth" })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("leaves a name that fits still", () => {
+    vi.useFakeTimers()
+    try {
+      const { container } = render(<NavItem href="/c/1" label="Chip icons" />)
+      const label = container.querySelector<HTMLElement>('[data-slot="nav-item-label"]')!
+      fireEvent.pointerEnter(rowOf(label), { pointerType: "mouse" })
+      vi.advanceTimersByTime(2000)
+      expect(label.scrollLeft).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

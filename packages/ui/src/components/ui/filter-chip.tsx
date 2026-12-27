@@ -67,6 +67,8 @@ export type FilterChipProps = Omit<ButtonPrimitive.Props, "value" | "children" |
    * them sits on the text's baseline and lifts the whole label off the chip's centre.
    */
   icon?: IconName
+  /** Something drawn in the icon's place: a `BranchMark`, a `LeftRing`. */
+  mark?: React.ReactNode
   /** The words, in sentence case ("All"). The chip sets the capitals, unless `keepCase`. */
   children: React.ReactNode
   /**
@@ -100,6 +102,7 @@ export type FilterChipProps = Omit<ButtonPrimitive.Props, "value" | "children" |
 function FilterChip({
   kind = "toggle",
   icon,
+  mark,
   children,
   keepCase = false,
   value,
@@ -167,7 +170,7 @@ function FilterChip({
       onKeyDown={onKeyDown}
       {...props}
     >
-      {icon ? <Icon name={icon} size="sm" /> : null}
+      {mark ?? (icon ? <Icon name={icon} size="sm" /> : null)}
       {/* One inline run, so the space before the count survives the chip's flex box ("All 12"). */}
       <span data-slot="filter-chip-label" className={keepCase ? "normal-case" : undefined}>
         {children}

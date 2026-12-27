@@ -50,12 +50,51 @@
       "$description": "How far in from the row's start edge: 2px. With the row's 12 of padding the bar keeps 8 clear of the row's words or icon (Sean, 2026-12-22: 2 to 5 read as touching)."
     }
   },
+  "branch-mark": {
+    "$description": "BranchMark: where a branch or its pull request stands, drawn as one trunk with the state on its right. The drawing says the state; the colour only repeats it.",
+    "quiet": { "$type": "color", "$value": "{text-label}", "$description": "On main, on its own branch, unsaved, not on GitHub yet, behind, a draft, closed: facts, nothing to do." },
+    "open": { "$type": "color", "$value": "{status-done}", "$description": "A pull request that is open, or ready to merge." },
+    "checks": { "$type": "color", "$value": "{status-working}", "$description": "Checks running." },
+    "failed": { "$type": "color", "$value": "{critical-text}", "$description": "A check failed." },
+    "caution": { "$type": "color", "$value": "{label-amber}", "$description": "It clashes with main, or work goes straight to main." },
+    "merged": { "$type": "color", "$value": "{swatch-10}", "$description": "Merged: the violet people know from GitHub. The one mark that takes a swatch, because no status role means part of main, and label-purple is too dark on graphite." }
+  },
+  "status-stack": {
+    "$description": "StatusStack: up to three overlapping dots at the end of a sidebar row, with a pull request's BranchMark before them. Each dot has a fill and an edge; the edge's pattern says the kind without colour.",
+    "size": { "$type": "dimension", "$value": "0.75rem", "$description": "A dot, 12px: the size of an xs Status Mark." },
+    "overlap": { "$type": "dimension", "$value": "0.125rem", "$description": "How far each dot tucks under the one before it: 2px, and the ring around the one on top hides 2 more." },
+    "gap": { "$type": "dimension", "$value": "0.125rem", "$description": "The ring of the row's own ground around each dot, so overlapping dots stay apart." },
+    "needs-you": { "$type": "color", "$value": "{needs-you-fill}" },
+    "needs-you-edge": { "$type": "color", "$value": "{needs-you-on-fill}", "$description": "The yellow's ink: on stone it draws the shape." },
+    "failed": { "$type": "color", "$value": "{critical-text}" },
+    "working": { "$type": "color", "$value": "{status-working}" },
+    "scheduled": { "$type": "color", "$value": "{primary-mark}" },
+    "paused": { "$type": "color", "$value": "{status-idle}" },
+    "new": { "$type": "color", "$value": "{label-blue}", "$description": "The unread blue every list uses." }
+  },
+  "left-meter": {
+    "$description": "LeftRing and LeftBars: how much of a limit is left, never how much is used. Under a fifth left it turns to low, under a twentieth to out; the empty part is tinted with the same colour, so a sliver still shows its state.",
+    "ok": { "$type": "color", "$value": "{primary-mark}" },
+    "low": { "$type": "color", "$value": "{label-amber}" },
+    "out": { "$type": "color", "$value": "{critical-text}" },
+    "track": { "$type": "color", "$value": "{line-strong}", "$description": "The empty part while there is plenty left." }
+  },
   "nav-item": {
     "$description": "NavItem (Figma 15:487 \"Sidebar Row\", 195:13818 \"Sidebar Group\").",
     "indent": {
       "$type": "dimension",
       "$value": "1.125rem",
       "$description": "How far each `level` steps in: 18px, the Sidebar Group's child indent."
+    },
+    "scroll-speed": {
+      "$type": "number",
+      "$value": 60,
+      "$description": "How fast a name too long for its row scrolls while the row is pointed at or focused, in px a second: a steady reading speed, not a motion role."
+    },
+    "scroll-delay": {
+      "$type": "duration",
+      "$value": "400ms",
+      "$description": "How long the row is pointed at before its name moves, so running down a list moves nothing. A wait, not motion."
     },
     "trailing": {
       "$type": "dimension",
