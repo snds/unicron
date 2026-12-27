@@ -516,6 +516,9 @@ function NavItem({
         ) : null}
       </span>
       {critical ? <Icon name="warning--alt" size="sm" /> : null}
+      {/* Never drawn: it keeps the label and its number two words, so what's read matches what's seen
+          ("Automations 2", not "Automations2"; label-content-name-mismatch). */}
+      {resolved ? " " : null}
       <span
         data-slot="nav-item-count"
         className={cn(
@@ -638,7 +641,7 @@ function NavItem({
       data-disabled={disabled ? "" : undefined}
       className={cn(
         // What shows between overlapping dots: the row's own fill.
-        "[--stack-ground:var(--surface-ground)] hover:[--stack-ground:color-mix(in_oklab,var(--text-body)_5%,var(--surface-ground))] data-current:[--stack-ground:color-mix(in_oklab,var(--text-body)_8%,var(--surface-ground))]",
+        "[--stack-ground:var(--nav-ground,var(--surface-ground))] hover:[--stack-ground:color-mix(in_oklab,var(--text-body)_5%,var(--nav-ground,var(--surface-ground)))] data-current:[--stack-ground:color-mix(in_oklab,var(--text-body)_8%,var(--nav-ground,var(--surface-ground)))]",
         "group/nav-item relative -mx-0.5 flex min-w-0 items-center rounded transition-[background-color] duration-(--motion-fast) ease-(--motion-ease)",
         // Hover is the 5% wash, pressed and current the 8% fill (surface/selected), never the accent.
         "hover:bg-surface-hover has-[>[data-slot=nav-item-main]:active]:bg-surface-selected",
