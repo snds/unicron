@@ -55,9 +55,9 @@ export interface ChatMessageProps extends Omit<React.ComponentProps<"article">, 
    */
   actions?: React.ReactNode
   /**
-   * Where the actions sit. `foot` (default): under the message. `top`: an agent reply's actions float
-   * as one frosted group at the reply's top right, over its first line, shown on hover and focus with a
-   * fine pointer; on touch they stay under the message, since nothing hovers there (Warpcore page review).
+   * Where the actions sit. `foot` (default): under the message. `top`: the actions float as one
+   * frosted group, at a reply's top right over its first line, or over the top edge of a person's bubble.
+   * Shown on hover and focus with a fine pointer; on touch they stay under the message, since nothing hovers there (Warpcore page review).
    */
   actionsAt?: "foot" | "top"
   /** The body. A string for the person's words; for an agent, whatever the host renders (Prose, CodeBlock, an ArtifactCard, a RunTrace). */
@@ -116,7 +116,7 @@ export function ChatMessage({
       data-slot="chat-message"
       data-role={role}
       data-state={state}
-      className={cn("group/message flex w-full min-w-0 flex-col gap-1", user ? "items-end" : "items-start", actionsAt === "top" && !user && "relative", className)}
+      className={cn("group/message flex w-full min-w-0 flex-col gap-1", user ? "items-end" : "items-start", actionsAt === "top" && "relative", className)}
       {...props}
     >
       {meta || (streaming && phase) ? (
@@ -175,7 +175,8 @@ export function ChatMessage({
             "flex items-center gap-1 transition-opacity duration-(--motion-fast) ease-(--motion-ease)",
             // A fine pointer sees them on hover and on focus; touch always sees them.
             "pointer-fine:opacity-0 group-hover/message:opacity-100 group-focus-within/message:opacity-100",
-            user ? "-mr-2 justify-end" : actionsAt === "top" ? "-ml-2 pointer-fine:surface-frost pointer-fine:absolute pointer-fine:top-0 pointer-fine:right-0 pointer-fine:z-10 pointer-fine:ml-0 pointer-fine:rounded-full pointer-fine:p-0.5" : "-ml-2"
+            // Over a person's message the group sits half above the bubble, so it covers its padding, never its words.
+            actionsAt === "top" && user ? "-mr-2 justify-end pointer-fine:surface-frost pointer-fine:absolute pointer-fine:-top-5 pointer-fine:right-2 pointer-fine:z-10 pointer-fine:mr-0 pointer-fine:rounded-full pointer-fine:p-0.5" : user ? "-mr-2 justify-end" : actionsAt === "top" ? "-ml-2 pointer-fine:surface-frost pointer-fine:absolute pointer-fine:top-0 pointer-fine:right-0 pointer-fine:z-10 pointer-fine:ml-0 pointer-fine:rounded-full pointer-fine:p-0.5" : "-ml-2"
           )}
         >
           {actions}
