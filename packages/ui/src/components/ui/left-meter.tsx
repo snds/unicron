@@ -115,4 +115,36 @@ function LeftBars({ items, className, ...props }: LeftBarsProps) {
   )
 }
 
-export { LeftRing, LeftBar, LeftBars }
+export interface LeftMeterProps extends Omit<React.ComponentProps<"span">, "children"> {
+  /** What is left, in its own unit: "61% left, stops at 10%", "$3.80/$5". */
+  value: React.ReactNode
+  /** Without one there is no bar: no number, no bar. */
+  percent?: number
+  level?: LeftLevel
+  stopAt?: number
+  /** When it starts again, or when it was read: "Resets Monday, 9:00 AM". */
+  caption?: React.ReactNode
+}
+
+/** LeftMeter: the words, the bar, and a caption, for a row's end or the top of a panel. As wide as its place. */
+function LeftMeter({ value, percent, level, stopAt, caption, className, ...props }: LeftMeterProps) {
+  return (
+    <span data-slot="left-meter" className={cn("flex w-full min-w-0 flex-col gap-1.5 text-start whitespace-normal", className)} {...props}>
+      <span data-slot="left-meter-value" className="type-ui text-text-body">
+        {value}
+      </span>
+      {percent === undefined ? null : (
+        <span className="flex">
+          <LeftBar percent={percent} level={level} stopAt={stopAt} label={null} />
+        </span>
+      )}
+      {caption ? (
+        <span data-slot="left-meter-caption" className="type-caption text-text-secondary">
+          {caption}
+        </span>
+      ) : null}
+    </span>
+  )
+}
+
+export { LeftRing, LeftBar, LeftBars, LeftMeter }

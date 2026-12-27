@@ -71,6 +71,7 @@
   "document--pdf": "picture_as_pdf",
   "document--video": "video_file",
   "download": "download",
+  "draggable": "drag_indicator",
   "earth": "public",
   "edit": "edit",
   "email": "mail",

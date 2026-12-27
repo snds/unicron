@@ -152,6 +152,7 @@ export {
   type ToastAction,
   type ToastOptions,
 } from "./components/ui/sonner"
+export * from "./components/ui/sortable-list"
 export * from "./components/ui/spinner"
 export * from "./components/ui/split-button"
 export * from "./components/ui/status-label"
