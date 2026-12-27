@@ -151,7 +151,7 @@ const Line = React.memo(function Line({ line, wrap, digits, marked, active, acti
         marked && "before:absolute before:inset-y-0 before:left-0 before:w-0.75 before:bg-primary"
       )}
     >
-      <span data-slot="diff-section-number" aria-hidden="true" className="shrink-0 py-1 pl-3 text-right type-meta text-muted-foreground tabular-nums select-none" style={{ minWidth: `calc(${digits}ch + var(--spacing) * 3)` }}>
+      <span data-slot="diff-section-number" aria-hidden="true" className={cn("shrink-0 py-1 pl-3 text-right type-meta tabular-nums select-none", kind === "removed" ? "text-critical-text" : "text-muted-foreground")} style={{ minWidth: `calc(${digits}ch + var(--spacing) * 3)` }}>
         {number ?? ""}
       </span>
       <span aria-hidden="true" className={cn("w-[1ch] shrink-0 py-1 mx-2 select-none", kind === "removed" ? "text-critical-text" : "text-foreground")}>
@@ -260,14 +260,19 @@ function DiffSection({
       </>
     )
     const look = "flex w-full items-center gap-2 px-3 py-1 text-left type-meta text-muted-foreground"
-    return onShowSame ? (
-      <ButtonPrimitive key={`gap-${gap.after}`} data-slot="diff-section-same" onClick={() => onShowSame(gap)} className={cn(look, "hit-area hover:bg-state-hover active:bg-state-pressed")}>
-        {words}
-      </ButtonPrimitive>
-    ) : (
-      <p key={`gap-${gap.after}`} data-slot="diff-section-same" className={look}>
-        {words}
-      </p>
+    // Among the lines it is one more item of their list; a button or a note can't sit in a list by itself.
+    return (
+      <div key={`gap-${gap.after}`} role={controls ? "listitem" : undefined}>
+        {onShowSame ? (
+          <ButtonPrimitive data-slot="diff-section-same" onClick={() => onShowSame(gap)} className={cn(look, "hit-area hover:bg-state-hover active:bg-state-pressed")}>
+            {words}
+          </ButtonPrimitive>
+        ) : (
+          <p data-slot="diff-section-same" className={look}>
+            {words}
+          </p>
+        )}
+      </div>
     )
   }
   const lineOf = (row: Row & { type: "line" }, half?: "left" | "right") => (
@@ -279,7 +284,7 @@ function DiffSection({
     const note = row && lineNote?.(row.line)
     // Stays in view while the lines scroll sideways, and no wider than what's in view.
     return note ? (
-      <div data-slot="diff-section-note" className="sticky left-0 w-[100cqi] max-w-full py-2 pr-3 pl-10">
+      <div data-slot="diff-section-note" role={controls ? "listitem" : undefined} className="sticky left-0 w-[100cqi] max-w-full py-2 pr-3 pl-10">
         {note}
       </div>
     ) : null

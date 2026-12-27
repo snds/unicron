@@ -344,3 +344,16 @@ describe("CommandDialog focus", () => {
     await vi.waitFor(() => expect(screen.getByPlaceholderText("Dialog field")).toHaveFocus())
   })
 })
+
+describe("CommandList", () => {
+  it("leaves the scrolling to what holds it with scrolls={false}", () => {
+    render(
+      <Command label="Files">
+        <CommandList scrolls={false} />
+      </Command>
+    )
+    const list = document.querySelector('[data-slot="command-list"]')
+    expect(list).not.toHaveClass("overflow-y-auto")
+    expect(list).not.toHaveClass("max-h-72")
+  })
+})

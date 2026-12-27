@@ -89,6 +89,13 @@ describe("DiffSection", () => {
     expect(document.querySelectorAll("[data-marked]")).toHaveLength(1)
   })
 
+  it("keeps a count of the same lines, and a note, as items of the lines' own list", () => {
+    render(<DiffSection {...props} onShowSame={() => {}} lineActions={() => <button>Reply</button>} lineNote={(line) => (diffLineKey(line) === "new:24" ? <p>Stronger</p> : null)} />)
+    const list = screen.getByRole("list")
+    expect(within(list).getAllByRole("listitem")).toHaveLength(lines().length + document.querySelectorAll('[data-slot="diff-section-same"], [data-slot="diff-section-note"]').length)
+    expect(screen.getByText("Stronger").closest('[role="listitem"]')).toHaveAttribute("data-slot", "diff-section-note")
+  })
+
   it("asks what to do with a line held by a finger", () => {
     vi.useFakeTimers()
     const onLineHold = vi.fn()

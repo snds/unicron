@@ -172,13 +172,19 @@ function CommandInput({
 
 function CommandList({
   className,
+  scrolls = true,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.List>) {
+}: React.ComponentProps<typeof CommandPrimitive.List> & {
+  /** Scrolls by itself, up to 288. Pass false where it fills a page or a panel that scrolls. */
+  scrolls?: boolean
+}) {
   return (
     <CommandPrimitive.List
       data-slot="command-list"
+      data-scrolls={scrolls}
       className={cn(
-        "no-scrollbar fade-y max-h-72 scroll-py-2 outline-none overflow-x-hidden overflow-y-auto",
+        "scroll-py-2 outline-none",
+        scrolls && "no-scrollbar fade-y max-h-72 overflow-x-hidden overflow-y-auto",
         className
       )}
       {...props}
@@ -211,6 +217,7 @@ function scrollWithinList(el: HTMLElement | null) {
   el.scrollIntoView = () => {
     const list = el.closest<HTMLElement>("[cmdk-list]")
     if (!list) return
+    if (list.dataset.scrolls === "false") return Element.prototype.scrollIntoView?.call(el, { block: "nearest" })
     const item = el.getBoundingClientRect()
     const box = list.getBoundingClientRect()
     if (item.top < box.top) list.scrollTop -= box.top - item.top
