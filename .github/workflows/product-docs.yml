@@ -1,0 +1,21 @@
+# Shows guide text that is there for the makers, not the reader: version history, team notes, and
+# components that never say when to use them. Warnings only; the table is on the run's summary page.
+# The rules live in snds/workspace (02-shared-references/product-text) and run at the pinned commit.
+name: product-docs
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  product-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: snds/workspace/.github/actions/product-docs@b0b54b4b9e7f89b55bc0a413b0e60e1d80f81752
