@@ -1,5 +1,13 @@
 # @unicron/ui
 
+## 2.33.1
+
+### Patch Changes
+
+- ddeb4e3: NavItem: its label and its count are two words to a screen reader check, so a row with both passes label-content-name-mismatch.
+  
+  Its status dots are cut out of the ground they sit on in the sunken sidebar too: before, their gap was a lighter ring.
+
 ## 2.33.0
 
 ### Minor Changes
