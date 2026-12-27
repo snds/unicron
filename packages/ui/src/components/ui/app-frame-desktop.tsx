@@ -388,7 +388,7 @@ function AppFrameSidebar({
         data-state="expanded"
         data-flush=""
         aria-label={label}
-        className={cn("flex min-h-0 w-(--c-app-frame-sidebar-flush-width) flex-col bg-surface-sunken px-2.5 [grid-area:sidebar]", className)}
+        className={cn("flex min-h-0 w-(--c-app-frame-sidebar-flush-width) flex-col bg-surface-sunken [--nav-ground:var(--surface-sunken)] px-2.5 [grid-area:sidebar]", className)}
         style={style}
         {...props}
       >
@@ -424,7 +424,7 @@ function AppFrameSidebar({
           "flex min-h-0 flex-col items-center [grid-area:sidebar]",
           flush
             ? // The 2.0 rail: 56 on the sunken ground, the window buttons' row kept at the top on a Mac.
-              cn("w-(--c-app-frame-sidebar-flush-rail) bg-surface-sunken pb-0", windowButtons && !frame.titleOverRail ? "pt-12" : "pt-2")
+              cn("w-(--c-app-frame-sidebar-flush-rail) bg-surface-sunken [--nav-ground:var(--surface-sunken)] pb-0", windowButtons && !frame.titleOverRail ? "pt-12" : "pt-2")
             : "me-6 w-(--c-app-frame-sidebar-rail) pt-4 pb-9",
           className
         )}
@@ -490,7 +490,7 @@ function AppFrameSidebar({
             aria-label={label}
             className={cn(
               "motion-slide motion-slide-from-left absolute inset-y-0 start-0 z-40 flex rule-r",
-              flush ? "bg-surface-sunken px-2.5" : "bg-surface-ground ps-6 pe-6"
+              flush ? "bg-surface-sunken [--nav-ground:var(--surface-sunken)] px-2.5" : "bg-surface-ground ps-6 pe-6"
             )}
             // The scrim stops a pointer, not the Tab key: focus that walks on out of the drawer into
             // the page behind it closes the drawer, as a press outside does. Focus that goes to a

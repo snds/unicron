@@ -10,6 +10,11 @@ const classesOf = (el: Element) => el.className.split(/\s+/)
 const rowOf = (el: Element) => el.closest('[data-slot="nav-item"]')!
 
 describe("NavItem (Figma 15:487)", () => {
+  it("reads its label and its count as two words, as they're drawn", () => {
+    render(<NavItem label="Automations" icon="timer" href="#" count={2} />)
+    expect(screen.getByRole("link", { name: "Automations, 2" }).textContent).toBe("Automations 2")
+  })
+
   it("a tile takes the icon's place: the project's glyph on its tinted square", () => {
     const { container } = render(<NavItem label="Warpcore" href="/p/1" icon="folder" tile={{ icon: "cube", swatch: 10 }} />)
     const tile = container.querySelector('[data-slot="nav-item-tile"]')
