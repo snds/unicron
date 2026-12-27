@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.34.1
+
+### Patch Changes
+
+- eb07bb8: Composer: the tools before Send slide sideways when a narrow box can't fit them. They used to run under the model menu and Send.
+
 ## 2.34.0
 
 ### Minor Changes
