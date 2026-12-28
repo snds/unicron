@@ -285,7 +285,7 @@ describe("NavSection", () => {
     expect(screen.getByRole("button", { name: "New vault" }).closest('[data-slot="nav-section-action"]')).not.toBeNull()
   })
 
-  it("collapsed: items draw as rail items (icon over count) named by label and count, the heading kept for assistive tech", () => {
+  it("collapsed: items draw as rail items (count on the icon) named by label and count, the heading kept for assistive tech", () => {
     render(
       <NavSection title="Mail // folders" collapsed>
         <NavItem href="/inbox" label="Inbox" icon="email" count={12} current />

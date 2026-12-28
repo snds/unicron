@@ -592,7 +592,7 @@ function NavItem({
               <Icon name={icon} />
             ) : null}
             {/* The rail has room for one mark: the most urgent dot. */}
-            {hasStack && !resolved ? <StatusStack items={status?.length ? [mostUrgent(status)] : []} pulls={status?.length ? [] : pulls} tooltip={false} /> : <NavMark mark={resolved} placement="below" className="text-text-label" />}
+            {hasStack && !resolved ? <StatusStack items={status?.length ? [mostUrgent(status)] : []} pulls={status?.length ? [] : pulls} tooltip={false} /> : <NavMark mark={resolved} placement="below" />}
           </TooltipPrimitive.Trigger>
           <TooltipContent side="right">
             {label}
