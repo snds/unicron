@@ -23,7 +23,7 @@ are a signal in themselves.
 
 ## Starting catalogue
 
-The seven goal-driven patterns every product needs (framework 09 §7). Name the job first, then
+The seven goal-driven patterns every product needs. Name the job first, then
 assemble from primitives; climb an escalation ladder only on evidence.
 
 | Pattern | Job | Composition from `@unicron/ui` |
@@ -53,11 +53,9 @@ person is needed) → ConfirmDialog (a decision blocks the task).
 ## Promotion log
 
 Most rows below came through the loop: an app built something, `dsa` or a person raised it, and
-core decided. **The 1.0 rows dated 2026-11-13 did not.** They were seeded here from Sean's
-2026-11 design direction and the Figma file, with no app PR and no DSA record, because the
-direction changed the look of everything at once and the four apps were rebuilt on it together.
-Each of those files says so in its header (`Promoted from: Seeded in snds/unicron (2026-11
-design direction…; no app PR, no DSA record)`). After 1.0 the loop is the way in again.
+core decided. Rows marked as seeded came from a design direction and the Figma file instead, with no
+app PR and no DSA record. Each of those files says so in its header (`Promoted from: Seeded in
+snds/unicron …`).
 
 | Date | Candidate (dsa record) | Evidence | Decision |
 |---|---|---|---|

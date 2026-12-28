@@ -2,8 +2,8 @@
 
 ## One system, four products
 
-unicron is the shared design system for four apps: **Vale** (mail, calendar, contacts, notes;
-it was called Mailbird), **Warpcore** (agent work), **Lockdown** (password manager, passkey
+unicron is the shared design system for four apps: **Vale** (mail, calendar, contacts, notes),
+**Warpcore** (agent work), **Lockdown** (password manager, passkey
 provider, authenticator) and **Synapse**. They look like siblings because they draw from the
 same tokens and primitives, and they behave like natives because behaviour follows the platform
 each one ships on.
@@ -47,15 +47,13 @@ component never sets either ([02 · Tokens](02-tokens.md#two-axes)).
 5. **Security-grade components are system components.** Lockdown needs UI that is safe by
    construction; those pieces live here so every product gets the same guarantees.
 
-Rule 1 holds as written, for the core too (Sean, 2026-11-16: the system follows its own rules
-and definitions). Since 1.1 the core names no product's theme: it ships one generic default
+Rule 1 holds for the core too. The core names no product's theme: it ships one generic default
 theme, and each app declares its own hues and modes in its own layer and measures them with the
 contrast tool the core ships (`unicron-contrast`). A product's theme, like any role only one
 product understands, is an app extension.
 
-Rule 3 was also set aside once, for the same release. The components 1.0 added were seeded from
-the 2026-11 design direction, not promoted from a `dsa` record; the
-[promotion log](04-patterns.md#promotion-log) says which. After 1.0 the loop is the way in again.
+Some components were seeded from a design direction instead of promoted from a `dsa` record. The
+[promotion log](04-patterns.md#promotion-log) says which.
 
 ## Security components (from Lockdown's brief §5.7)
 
