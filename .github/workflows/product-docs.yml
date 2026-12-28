@@ -1,6 +1,6 @@
 # Shows guide text that is there for the makers, not the reader: version history, team notes, and
 # components that never say when to use them. Warnings only; the table is on the run's summary page.
-# The rules live in snds/workspace (02-shared-references/product-text) and run at the pinned commit.
+# The rules and the check run from snds/app-updates (checks/) at the pinned commit.
 name: product-docs
 
 on:
@@ -18,4 +18,4 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: snds/workspace/.github/actions/product-docs@8fc8de0387618fb046dc08e52d81fbc92f1edc80
+      - uses: snds/app-updates/.github/actions/product-docs@675af6bc5fec96afc994f040a9bffac12138a4be
