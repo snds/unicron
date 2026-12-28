@@ -69,16 +69,28 @@ describe("Checkbox", () => {
     expect(check.getAttribute("class")).toContain("group-data-indeterminate/checkbox:hidden")
   })
 
-  it("unchecked is a 16px square on the control radius: raised surface, an edge in the label ink, no fill of its own", () => {
+  it("unchecked is a 16px square with a 4px corner: raised surface, an edge in the label ink, no fill of its own", () => {
     render(<Checkbox aria-label="Sleeping bags" />)
     const box = classesOf(screen.getByRole("checkbox"))
-    expect(box).toEqual(expect.arrayContaining(["size-4", "rounded-lg", "data-unchecked:bg-surface-raised", "data-unchecked:rule-box"]))
+    expect(box).toEqual(expect.arrayContaining(["size-4", "rounded-xs", "data-unchecked:bg-surface-raised", "data-unchecked:rule-box"]))
     // The edge is the only thing that shows an empty box, so the rule takes the checkbox's edge
     // knob (the label ink, 3:1 or more), not the hairline.
     expect(box).toContain("data-unchecked:[--line-rule:var(--c-checkbox-edge)]")
     // The hairline belongs to the unchecked state only: on the ink fill it would draw a second edge.
     expect(box).not.toContain("rule-box")
     expect(box.some((c) => c.includes("bg-primary"))).toBe(false)
+  })
+
+  it("round draws a circle and stays a checkbox", async () => {
+    const user = userEvent.setup()
+    render(<Checkbox aria-label="Sleeping bags" shape="round" />)
+    const box = screen.getByRole("checkbox", { name: "Sleeping bags" })
+    expect(box).toHaveAttribute("data-shape", "round")
+    expect(classesOf(box)).toContain("rounded-full")
+    expect(classesOf(box)).not.toContain("rounded-xs")
+    await user.click(box)
+    expect(box).toHaveAttribute("aria-checked", "true")
+    expect(box.querySelector('path[data-mark="check"]')).toBeInTheDocument()
   })
 
   it("leaves the stylesheet's focus ring alone, and widens its touch target on a coarse pointer", () => {
