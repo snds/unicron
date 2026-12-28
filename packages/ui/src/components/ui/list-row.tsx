@@ -151,6 +151,8 @@ export type ListRowProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "on
   menu?: React.ReactNode
   /** The words of the overflow button; the row's title is added to its name. Default "More actions". */
   menuLabel?: string
+  /** With a mouse, the menu button waits in its own place instead of taking the status's: for a status that has to stay readable while the row is hovered (what's left of a limit). */
+  keepStatus?: boolean
   /** The row opens this address: the main control is a link. */
   href?: string
   target?: string
@@ -234,6 +236,7 @@ function ListRow({
   action,
   menu,
   menuLabel = "More actions",
+    keepStatus = false,
   href,
   target,
   rel,
@@ -369,7 +372,8 @@ function ListRow({
   // With a mouse, the menu button shows on hover and focus; without a trailing action it takes the
   // status's place then (the status hides), so at rest the status hugs the row's edge as drawn. On
   // touch it always shows, in its own place.
-  const overlayMenu = hasMenu && !has(action)
+  // `keepStatus` gives it a place of its own there too, for a status worth reading while hovering.
+  const overlayMenu = hasMenu && !has(action) && !keepStatus
   const menuButton = hasMenu ? (
     <span
       data-slot="list-row-menu"
