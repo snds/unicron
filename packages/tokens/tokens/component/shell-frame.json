@@ -9,7 +9,7 @@
     "sidebar-rail": {
       "$type": "dimension",
       "$value": "{size-control}",
-      "$description": "The sidebar collapsed to its rail (by choice, or at medium width): one column of rail items, 48 wide (Rail Item, Figma 44:106). Synapse's brief counts 56; the drawn rail item is 48."
+      "$description": "The sidebar collapsed to its rail (by choice, or at medium width): one column of rail items, 48 wide (Rail Item, Figma 259:32500). Synapse's brief counts 56; the drawn rail item is 48."
     },
     "sidebar-flush-width": {
       "$type": "dimension",

@@ -339,7 +339,7 @@ function railItems(root: HTMLElement | null): HTMLElement[] {
 
 /**
  * A rail item's classes, for something drawn as one (NavItem in a collapsed NavSection). Figma
- * 44:106: 48 × 56, the icon in the middle with its count on its top right, on the 2px corner.
+ * 259:32500: 48 × 56, the icon in the middle with its count on its top right, on the 2px corner.
  * `active` is the soft primary tile with the icon in primary text; `live` puts the icon in the live ink.
  * Hover and pressed are the contract's washes (§6).
  */

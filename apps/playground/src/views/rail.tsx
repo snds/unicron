@@ -1,4 +1,4 @@
-// Rail Item, as Figma draws it (44:106), and the collapsed Warpcore context panel. View: ?view=rail
+// Rail Item, as Figma draws it (259:32500), and the collapsed Warpcore context panel. View: ?view=rail
 import { useState, type ReactNode } from "react"
 import { FloatButton, Rail, RailItem } from "@unicron/ui"
 

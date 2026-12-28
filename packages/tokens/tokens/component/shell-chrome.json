@@ -116,7 +116,7 @@
     }
   },
   "rail-item": {
-    "$description": "RailItem (Figma 44:106 \"Rail Item\"), and NavItem in a collapsed NavSection, which draws as one.",
+    "$description": "RailItem (Figma 259:32500 \"Rail Item\"), and NavItem in a collapsed NavSection, which draws as one.",
     "width": {
       "$type": "dimension",
       "$value": "3rem",

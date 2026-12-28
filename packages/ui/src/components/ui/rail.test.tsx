@@ -89,7 +89,7 @@ describe("the nav mark (contract 5.1b #7)", () => {
   })
 })
 
-describe("RailItem (Figma 44:106)", () => {
+describe("RailItem (Figma 259:32500)", () => {
   it("is a button named by its label and its count, with the count on the icon", () => {
     render(<RailItem label="Tasks" icon="task" count={3} />)
     const item = screen.getByRole("button", { name: "Tasks, 3" })

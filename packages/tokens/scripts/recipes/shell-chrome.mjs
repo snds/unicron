@@ -116,7 +116,7 @@ export const sameAsCore = [
   { id: "top-tab-hover", core: "body-ground-hover", source: "top-tab: hover:bg-state-hover, the label to text-text-body (stone)" },
   { id: "top-tab-press", core: "body-ground-pressed", source: "top-tab: active:bg-state-pressed (stone)" },
   { id: "top-tab-indicator", core: "primary-mark-ground", source: "top-tab current: the 2px indicator, a mark with no words, in primary-mark (Unicron 19: bg-primary-mark, the identity text colour on graphite)" },
-  // Rail and RailItem (Figma 44:106); NavItem in a collapsed NavSection draws the same
+  // Rail and RailItem (Figma 259:32500); NavItem in a collapsed NavSection draws the same
   { id: "rail-icon", core: "body-ground", source: "rail-item default: the icon in text-foreground" },
   { id: "rail-count", core: "label-ground", source: "rail-item default: the count in text-muted-foreground" },
   { id: "rail-icon-hover", core: "body-ground-hover", source: "rail-item: hover:bg-state-hover under the icon (stone)" },
