@@ -90,7 +90,7 @@ describe("the nav mark (contract 5.1b #7)", () => {
 })
 
 describe("RailItem (Figma 44:106)", () => {
-  it("is a button named by its label and its count, with the icon over the count", () => {
+  it("is a button named by its label and its count, with the count on the icon", () => {
     render(<RailItem label="Tasks" icon="task" count={3} />)
     const item = screen.getByRole("button", { name: "Tasks, 3" })
     expect(item).toHaveAttribute("data-slot", "rail-item")
@@ -99,7 +99,7 @@ describe("RailItem (Figma 44:106)", () => {
     expect(item.querySelector('[data-slot="nav-mark"]')).toHaveTextContent("3")
   })
 
-  it("is 48 × 56 from its knobs, icon over count 4px apart, on the 2px corner", () => {
+  it("is 48 × 56 from its knobs, a state 4px under the icon, on the 2px corner", () => {
     const classes = railItemVariants().split(/\s+/)
     expect(classes).toEqual(expect.arrayContaining(["w-(--c-rail-item-width)", "h-(--c-rail-item-height)", "flex-col", "gap-1", "rounded-sm"]))
   })
@@ -109,15 +109,23 @@ describe("RailItem (Figma 44:106)", () => {
     const item = screen.getByRole("button", { name: "Tasks, 3" })
     expect(item).toHaveAttribute("aria-current", "true")
     expect(item.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-primary-soft", "text-primary-text"]))
-    // The count stays in label ink.
-    expect(item.querySelector('[data-slot="nav-mark"]')!.className).toContain("text-muted-foreground")
   })
 
-  it("live puts the icon and the count in the live ink, and says so", () => {
+  it("live puts the icon in the live ink, and says so", () => {
     render(<RailItem label="Tasks" icon="task" count={2} state="live" />)
     const item = screen.getByRole("button", { name: "Tasks, 2, live" })
     expect(item.className).toContain("text-secondary-live")
-    expect(item.querySelector('[data-slot="nav-mark"]')!.className).toContain("text-secondary-live")
+  })
+
+  it("the count is a circle on the icon, wider only past two digits, and its name keeps the whole number", () => {
+    render(<><RailItem label="Tasks" icon="task" count={12} /><RailItem label="Checks" icon="document" mark={{ count: 240, tone: "needs-you" }} /></>)
+    const mark = (name: string) => screen.getByRole("button", { name }).querySelector('[data-slot="nav-mark"]')!
+    const two = mark("Tasks, 12").className.split(/\s+/)
+    expect(two).toEqual(expect.arrayContaining(["absolute", "h-4.5", "min-w-4.5", "rounded-full", "bg-foreground", "text-background"]))
+    expect(two).not.toContain("px-1")
+    const many = mark("Checks, 240 waiting on you")
+    expect(many).toHaveTextContent("99+")
+    expect(many.className.split(/\s+/)).toEqual(expect.arrayContaining(["px-1", "bg-needs-you-fill", "text-needs-you-on-fill"]))
   })
 
   it("the count is optional", () => {

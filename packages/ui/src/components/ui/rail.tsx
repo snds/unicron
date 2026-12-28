@@ -148,7 +148,8 @@ const SEVERITY = {
  *
  * - `inline`: after a label, in the folio role (`NavItem`, `TopTab`).
  * - `corner`: at an icon's top right, an overline-high count (`TabBarItem`, `FloatButton`).
- * - `below`: under an icon, in the overline role (`RailItem`).
+ * - `below`: a rail item's (`RailItem`, a collapsed `NavItem`). A count is a circle on the icon's
+ *   top right, wider only for `99+`; a state or a dot sits under the icon.
  */
 // Written out whole, so Tailwind sees each class.
 const COUNT_TYPE = { folio: "type-folio", overline: "type-overline", caption: "type-caption" } as const
@@ -161,7 +162,7 @@ export function NavMark({
 }: {
   mark: NavMarkResolved | null
   placement: NavMarkPlacement
-  /** The type role of a count: folio inline, overline below and at a corner. A Pill Tab's count is caption (2.0). */
+  /** The type role of a count: folio inline, overline on an icon. A Pill Tab's count is caption (2.0). */
   type?: "folio" | "overline" | "caption"
   className?: string
 }) {
@@ -207,8 +208,8 @@ export function NavMark({
     )
   }
   const needsYou = mark.tone === "needs-you"
-  const text = formatNavCount(mark.count ?? 0, { cap: placement === "corner" })
-  if (placement === "corner") {
+  const text = formatNavCount(mark.count ?? 0, { cap: placement !== "inline" })
+  if (placement !== "inline") {
     return (
       <span
         data-slot="nav-mark"
@@ -216,11 +217,17 @@ export function NavMark({
         data-tone={mark.tone}
         aria-hidden="true"
         className={cn(
-          // One overline line high, the digits set tight: a count, not a badge with its own box rules.
-          "type-overline absolute -top-2 left-3 inline-flex h-(--c-nav-mark-badge-height) min-w-(--c-nav-mark-badge-height) items-center justify-center rounded-full px-1 ring-(length:--stroke-emphasis) ring-surface-ground",
+          "type-overline absolute inline-flex items-center justify-center rounded-full ring-(length:--stroke-emphasis)",
+          placement === "corner"
+            ? // One overline line high, the digits set tight: a count, not a badge with its own box rules.
+              "-top-2 left-3 h-(--c-nav-mark-badge-height) min-w-(--c-nav-mark-badge-height) px-1 ring-surface-ground"
+            : // Placed from the item's centre, where the icon is; 18 across, so two digits still sit in a
+              // circle. Its ring is the ground the sidebar says it has, or the page's.
+              cn("start-[calc(50%+--spacing(0.5))] top-[calc(50%-(--spacing(4.75)))] h-4.5 min-w-4.5 ring-[var(--nav-ground,var(--surface-ground))]", text.length > 2 && "px-1"),
           // Inverted ink, as a current float button is; the yellow when it waits on the person.
           needsYou ? "on-needs-you bg-needs-you-fill text-needs-you-on-fill" : "bg-foreground text-background",
-          className
+          // A rail item's own ink is for a mark with no fill, so only a corner takes the host's.
+          placement === "corner" && className
         )}
       >
         {text}
@@ -234,7 +241,7 @@ export function NavMark({
       data-tone={mark.tone}
       aria-hidden="true"
       className={cn(
-        COUNT_TYPE[type ?? (placement === "inline" ? "folio" : "overline")],
+        COUNT_TYPE[type ?? "folio"],
         "shrink-0",
         // Waiting on the person: the yellow behind the number, its own ink on it (any ink the host passed gives way).
         needsYou ? "on-needs-you rounded-full bg-needs-you-fill px-1.5 text-needs-you-on-fill" : className
@@ -332,8 +339,8 @@ function railItems(root: HTMLElement | null): HTMLElement[] {
 
 /**
  * A rail item's classes, for something drawn as one (NavItem in a collapsed NavSection). Figma
- * 44:106: 48 × 56, the icon over the count, 4px apart, on the 2px corner. `active` is the soft
- * primary tile with the icon in primary text; `live` puts the icon and the count in the live ink.
+ * 44:106: 48 × 56, the icon in the middle with its count on its top right, on the 2px corner.
+ * `active` is the soft primary tile with the icon in primary text; `live` puts the icon in the live ink.
  * Hover and pressed are the contract's washes (§6).
  */
 const railItemCva = cva(
@@ -355,13 +362,6 @@ function railItemVariants({ state = "default", className }: { state?: RailItemSt
   return cn(railItemCva({ state }), className)
 }
 
-/** The ink of the count under the icon, per state: label ink, except a live item's. */
-const RAIL_COUNT_INK: Record<RailItemState, string> = {
-  default: "text-muted-foreground",
-  active: "text-muted-foreground",
-  live: "text-secondary-live",
-}
-
 export type RailItemProps = Omit<TooltipPrimitive.Trigger.Props, "children" | "render" | "className"> & {
   /** The place or panel it stands for. Its accessible name and its tooltip. */
   label: string
@@ -371,7 +371,7 @@ export type RailItemProps = Omit<TooltipPrimitive.Trigger.Props, "children" | "r
    * `aria-current="page"`); `live`: something there is running now (Figma calls it Alert).
    */
   state?: RailItemState
-  /** The count under the icon, or a square, in the mark API every navigation item shares. */
+  /** The count on the icon, or a square under it, in the mark API every navigation item shares. */
   mark?: NavMarkProp
   /** Shorthand for `mark={count}`. */
   count?: number
@@ -381,7 +381,7 @@ export type RailItemProps = Omit<TooltipPrimitive.Trigger.Props, "children" | "r
 }
 
 /**
- * RailItem: an icon over a count, 48 × 56. A button with a name; the label shows as a tooltip,
+ * RailItem: an icon with its count on it, 48 × 56. A button with a name; the label shows as a tooltip,
  * away from the screen's edge. Inside a `Rail` the arrow keys move between items.
  */
 function RailItem({
@@ -411,7 +411,7 @@ function RailItem({
         {...props}
       >
         <Icon name={icon} />
-        <NavMark mark={resolved} placement="below" className={RAIL_COUNT_INK[state]} />
+        <NavMark mark={resolved} placement="below" />
       </TooltipPrimitive.Trigger>
       <TooltipContent side={tooltipSide}>
         {label}
