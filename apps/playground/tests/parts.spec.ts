@@ -886,7 +886,14 @@ test.describe("a crumb on a touch tablet", () => {
 
 // Unicron 1.1, controls and rows (decided 2026-11).
 
-test("the radio is the one round control: a circle with a round dot, beside the square checkbox (Unicron 41)", async ({ page }) => {
+test("the checkbox is a square with a 4px corner, and a circle when asked", async ({ page }) => {
+  await open(page, "checkbox")
+  const radius = (shape: string) => page.locator(`[data-slot="checkbox"][data-shape="${shape}"]`).first().evaluate((el) => Number.parseFloat(getComputedStyle(el).borderTopLeftRadius))
+  expect(await radius("default")).toBe(4)
+  expect(await radius("round")).toBeGreaterThanOrEqual(8)
+})
+
+test("the radio is a circle with a round dot (Unicron 41)", async ({ page }) => {
   await open(page, "radio-group")
   const radio = page.locator('[data-slot="radio-group-item"][data-checked]').first()
   const seen = await radio.evaluate((el) => {

@@ -78,7 +78,7 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `input-group` | `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupText`, `InputGroupInput`, `InputGroupTextarea` | Form | div |
 | `label` | `Label` (`variant`: field, the overline; choice, running text beside a checkbox, radio or switch), `labelVariants` | Form | label |
 | `field` | `Field`, `FieldSet`, `FieldLegend`, `FieldGroup`, `FieldLabel`, `FieldContent`, `FieldTitle`, `FieldDescription`, `FieldSeparator`, `FieldError`, `FieldDisabledReason`, `useDisabledReason` | Form | div / fieldset |
-| `checkbox` | `Checkbox` (16px; checked is filled with a check; `indeterminate`) | Form | Base UI Checkbox |
+| `checkbox` | `Checkbox` (`shape`: default, a square; round; `indeterminate`), `CheckboxShape` | Form | Base UI Checkbox |
 | `radio-group` | `RadioGroup`, `RadioGroupItem` (a 16px circle; chosen has a dot in it), `RadioRow` (a choice with a sentence; `rule`, `leading`, `trailing`, `variant`: row, card) | Form | Base UI RadioGroup, Radio. 1.0 |
 | `switch` | `Switch` (Figma's Toggle: a 44 × 24 round track and a round knob; one size) | Form | Base UI Switch |
 | `toggle-row` | `ToggleRow` (Switch's props, plus `label`, `description`, `badge`, `meta`, `rule`, `inset`, `disabledReason`; the whole row is the target) | Form | Base UI Switch. 1.0 |
@@ -427,7 +427,9 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
   `SelectContent alignItemWithTrigger` lays the chosen option over the trigger (a pointer only);
   a list taller than the screen then scrolls behind an arrow, with no bar.
 - **A chosen radio shows a dot; a chosen checkbox shows a check.** Both are 16px. Use a radio for
-  one choice of many and a checkbox for each thing that can be on or off. `RadioRow` is a choice
+  one choice of many and a checkbox for each thing that can be on or off. A checkbox is a square with
+  a 4px corner. Use `shape="round"` only to tick cards or photos picked from a set, never in a form or
+  beside radios, where an empty one would look like a radio. `RadioRow` is a choice
   with a sentence.
 
 ### Rows

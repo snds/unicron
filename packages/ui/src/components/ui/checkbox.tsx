@@ -6,8 +6,17 @@
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { cn } from "../../lib/utils"
 
+export type CheckboxShape = "default" | "round"
+
+export type CheckboxProps = CheckboxPrimitive.Root.Props & {
+  /** `default`: a square, for forms and lists. `round`: a circle, for picking cards or photos. */
+  shape?: CheckboxShape
+}
+
 /**
- * Checkbox: a 16px square on the 2px control radius. Unchecked is the raised surface with a 1px
+ * Checkbox: 16px, a square with a 4px corner by default. `shape="round"` draws it as a circle, for a
+ * tick on something picked from a set, such as a photo or a card; its check tells it from a radio's
+ * dot. Unchecked is the raised surface with a 1px
  * edge in the label ink (`--c-checkbox-edge`): that edge is the only thing that shows an empty
  * box, so it is held to 3:1, where the line-rule hairline measures 1.3:1. It is still the rule-box
  * layer, pointed at the knob, so an invalid box's 2px edge (the invalid line, `--line-invalid`) draws over it. Checked is an
@@ -20,12 +29,14 @@ import { cn } from "../../lib/utils"
  * `peer`, so a label beside it can follow its state (`peer-data-checked:line-through` on a done
  * item).
  */
-function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
+function Checkbox({ shape = "default", className, ...props }: CheckboxProps) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
+      data-shape={shape}
       className={cn(
-        "peer group/checkbox hit-area inline-flex size-4 shrink-0 items-center justify-center rounded-lg text-background transition-[background-color,box-shadow] data-unchecked:rule-box data-unchecked:[--line-rule:var(--c-checkbox-edge)] data-unchecked:bg-surface-raised data-unchecked:hover:bg-accent data-checked:bg-foreground data-indeterminate:bg-foreground aria-invalid:inset-ring-2 aria-invalid:inset-ring-(--line-invalid) data-disabled:pointer-events-none data-disabled:opacity-50 group-has-disabled/field:opacity-50",
+        "peer group/checkbox hit-area inline-flex size-4 shrink-0 items-center justify-center text-background transition-[background-color,box-shadow] data-unchecked:rule-box data-unchecked:[--line-rule:var(--c-checkbox-edge)] data-unchecked:bg-surface-raised data-unchecked:hover:bg-accent data-checked:bg-foreground data-indeterminate:bg-foreground aria-invalid:inset-ring-2 aria-invalid:inset-ring-(--line-invalid) data-disabled:pointer-events-none data-disabled:opacity-50 group-has-disabled/field:opacity-50",
+        shape === "round" ? "rounded-full" : "rounded-xs",
         className
       )}
       {...props}

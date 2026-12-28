@@ -324,7 +324,12 @@ const ROUND_ALLOWED = [
   {
     file: "packages/ui/src/components/ui/radio-group.tsx",
     count: 2,
-    why: "the radio and its dot: the one round control (Unicron 41), so one choice of many never looks like a checkbox",
+    why: "the radio and its dot (Unicron 41), so one choice of many never looks like a checkbox",
+  },
+  {
+    file: "packages/ui/src/components/ui/checkbox.tsx",
+    count: 1,
+    why: "the opt-in round shape, for picking cards or photos (Sean, 2026-12-27); the default is a square",
   },
   {
     file: "packages/ui/src/components/ui/filter-chip.tsx",
