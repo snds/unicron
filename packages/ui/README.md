@@ -2,7 +2,7 @@
 
 The React components of [unicron](https://github.com/snds/unicron), Sean Sands' shared design
 system: the app frame and its chrome, rows, forms, overlays, chat and security parts. Base UI for
-behaviour, IBM Carbon icons as inline SVG, Tailwind v4 classes bound to `@unicron/tokens`. The
+behaviour, Material Symbols icons as inline SVG, Tailwind v4 classes bound to `@unicron/tokens`. The
 small primitives began as shadcn/ui (`base-nova`); all of it is owned source.
 
 ```bash
@@ -51,7 +51,7 @@ Docs: [components](https://github.com/snds/unicron/blob/main/docs/03-components.
 Apache-2.0 ([LICENSE](./LICENSE)). Third-party material is listed in [NOTICE](./NOTICE):
 
 - Portions derived from shadcn/ui (MIT).
-- The icon drawings are IBM Carbon's (Apache-2.0), 32 px art, unchanged.
+- The icon drawings are Google's Material Symbols Rounded (Apache-2.0), scaled onto a 32 px grid.
 - `vendor/sonner.js` is a copy of sonner (MIT) without the `<style>` tag it adds at load.
 - The fonts, Geist and Geist Mono (SIL Open Font License 1.1), are not in this package. They come
   from its dependencies `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`.

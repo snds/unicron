@@ -24,7 +24,7 @@ digit-groups              span, data-size; type role of the size; mono, tabular,
 |---|---|---|
 | `value` | string | Spaces, dashes and dots in it are where it breaks ("7KQ2M-9XH4P"); a value with none is cut by `groupSize` |
 | `groupSize` | number | Default `digitGroupSize(length)`: 3 up to twelve characters, then 5 or 4 where they divide it (a 60-digit fingerprint reads in fives), else 3 |
-| `size` | `sm` · `md` (default) · `lg` | `sm` reads in a Field Row (`type-code-inline`); `md` on its own line (`type-number-count`); `lg` to compare across a room (`type-code-display`) |
+| `size` | `sm` · `md` (default) · `lg` | `sm` reads in a Field Row (`type-code-inline`); `md` on its own line (`type-number-count`); `lg` to compare across a room (`type-number-count` too, so it draws as `md` does) |
 | `label` | string | Said before the characters: "Pairing code" |
 
 Exports: `DigitGroups`, `digitGroupSize`, `splitDigitGroups`, `spellDigitGroups`, `DigitGroupsProps`, `DigitGroupsSize`.

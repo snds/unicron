@@ -29,20 +29,22 @@ A screen has a **theme** and a **ground**. They are set apart, on the page's roo
 The core ships one generic default theme, solved so that every pair the contrast gate measures
 clears its floor. Each app declares its own 10 accent slots in its own layer, under its own
 `[data-theme]`, and measures them with the contrast tool this package ships
-([05 · Consuming → Declare your app's theme](05-consuming.md#declare-your-apps-theme)). An app
+([05 · Consuming → Declare your app's theme](05-consuming.md#3a-declare-your-apps-theme)). An app
 sets `data-theme` once, in its HTML, and toggles `dark` as it always did (`next-themes` with
 `attribute="class"` does this). A component never sets either.
 
-A theme declares two colours: a **primary** (its identity) and a **secondary** (live activity
-and agents), with neutrals to match.
+A theme declares one thing: its **primary**, the app's identity, as five accent roles on each
+ground. Every other colour (surfaces, lines, text, live work, status, "needs you") is shared, so
+two apps differ by their accent alone.
 
-| Theme | Primary | Live | Where it lives |
+| Theme | Primary | `primary-fill` on graphite, stone | Where it lives |
 |---|---|---|---|
-| Unicron default | slate (hue 255, quiet) | teal (195) | `packages/tokens/tokens/global.json` |
-| Warpcore | blue-violet (hue 277) | plasma cyan (215) | Warpcore's layer; the playground's copy is `apps/playground/src/app-themes/warpcore.*` |
-| Vale | Japanese indigo (228) | fog teal (165) | Vale's layer; `app-themes/vale.*` |
-| Lockdown | signal green (152) | steel blue (245). A proposal in the decision record, not confirmed | Lockdown's layer; `app-themes/lockdown.*` |
-| Synapse | magenta (352) | synaptic teal (195) | Synapse's layer; `app-themes/synapse.*` |
+| Unicron default | quiet slate blue | `#4778B5`, `#255B9C` | `packages/tokens/tokens/global.json` |
+| Warpcore | indigo | `#5B54E8`, `#4F46E5` | Warpcore's layer; the playground's copy is `apps/playground/src/app-themes/warpcore.*` |
+| Vale | Japanese indigo | `#27728F`, `#186683` | Vale's layer; `app-themes/vale.*` |
+| Lockdown | bronze | `#8A6A5E`, `#7D5E54` | Lockdown's layer; `app-themes/lockdown.*` |
+| Synapse | magenta | `#B42A72`, `#A8226A` | Synapse's layer; `app-themes/synapse.*` |
+| Fontface | teal | `#0F766E`, `#0F766E` | Fontface's layer; `app-themes/fontface.*` |
 
 Each app's theme is two modes of Figma's `Unicron / Theme`, one per ground. Figma has no `Default`
 mode, so the default theme's accent is not compared with it ([Figma parity](#figma-parity)).
@@ -63,109 +65,118 @@ box.
 
 | Tier | File | CSS prefix | Holds | Example |
 |---|---|---|---|---|
-| 1 Global | `global.json` | `--g-` | Raw values: the 10 accent slots (the Unicron default), the shared 2.0 neutrals (`base`), labels and charts, the shared needs-you, critical and scrim colours, the twelve swatches, sizes, strokes, radius base, durations, easing, font stacks, and the deprecated ramps | `--g-theme-stone-ground: #F3F4F6` |
-| 1, an app's theme | the app's own layer | `--g-theme-` | The same 10 accent slots, with the app's values (not in this package) | `[data-theme="vale"] { --g-theme-stone-ground: #ECF1F4 }` |
-| 2 Semantic | `semantic.json` | `--` | Roles. Figma's theme roles, plus the shadcn/ui and sidebar contracts as aliases of them. Light = `$value`; dark = `$extensions["unicron.modes"].dark` | `--surface-ground: var(--g-theme-stone-ground)` / `.dark { --surface-ground: var(--g-theme-graphite-ground) }` |
-| Type roles | `type.json` | `--type-` | 24 text styles (Figma's 23 and `mono-row`), five variables each | `--type-body-size: 1rem` |
+| 1 Global | `global.json` | `--g-` | Raw values: the 10 accent slots (the Unicron default), the shared neutrals, status and count colours (`base`), labels and charts, the shared needs-you, critical and scrim colours, the twelve swatches, sizes, strokes, the radius scale, shadows and blur, durations, easing, and font stacks | `--g-base-surface-ground-stone: #FFFFFF` |
+| 1, an app's theme | the app's own layer | `--g-theme-` | The same 10 accent slots, with the app's values (not in this package) | `[data-theme="vale"] { --g-theme-stone-primary-fill: #186683 }` |
+| 2 Semantic | `semantic.json` | `--` | Roles. Figma's theme roles, plus the shadcn/ui and sidebar contracts as aliases of them. Light = `$value`; dark = `$extensions["unicron.modes"].dark` | `--surface-ground: var(--g-base-surface-ground-stone)` / `.dark { --surface-ground: var(--g-base-surface-ground-graphite) }` |
+| Type roles | `type.json` | `--type-` | 32 text styles, five variables each | `--type-body-size: 0.9375rem` |
 | 3 Component | `component.json` and `component/<area>.json` | `--c-` | Knobs the core primitives read; they alias tier 2 or hold per-component sizes | `--c-scrim-sheet: 0.5` (graphite) |
 
 The theme axis lives in tier 1 and the ground axis in tier 2. Tier 3 follows tier 2 through `var()`.
 
 ## Naming
 
-- The CSS name is the tier prefix plus the JSON path joined with `-`: `theme.stone.ground` in
-  `global.json` → `--g-theme-stone-ground`; `scrim.sheet` in `component.json` → `--c-scrim-sheet`.
+- The CSS name is the tier prefix plus the JSON path joined with `-`: `theme.stone.primary-fill` in
+  `global.json` → `--g-theme-stone-primary-fill`; `scrim.sheet` in `component.json` → `--c-scrim-sheet`.
 - A canonical role is named as in Figma, with the slash as a dash: `surface/ground` →
   `--surface-ground`, `primary/on-fill` → `--primary-on-fill`.
 - The shadcn names stay (`background`, `muted-foreground`, `ring`, …), so a shadcn component and
   every existing class keep working.
-- References use DTCG syntax: `{theme.stone.ground}`, `{text-body}`, `{scrim.sheet}`. The builder
+- References use DTCG syntax: `{theme.stone.primary-fill}`, `{text-body}`, `{scrim.sheet}`. The builder
   resolves them to `var(--…)` so the cascade stays live.
 
 ## Theme slots (tier 1)
 
-A slot is one Figma primitive: one colour, for one theme, on one ground. There are 14 per ground,
-so 28 per theme. `global.json` holds the Unicron default, so every slot exists with no
-`data-theme`; each slot says in its `$description` the OKLCH it was solved as, and that it is not
-in Figma yet. An app's layer re-declares all 28, as raw values, under its own `[data-theme]`.
-`dist/tokens.json` lists the 28 names (`themeSlots`).
+A slot is one accent colour, for one theme, on one ground. There are 5 per ground, so 10 per
+theme. `global.json` holds the Unicron default, so every slot exists with no `data-theme`; each
+says in its `$description` the OKLCH it was solved as, and that it is not in Figma yet. An app's
+layer declares all 10 again, as raw values, under its own `[data-theme]`. `dist/tokens.json` lists
+the 10 names (`themeSlots`).
 
-| Slot | Figma primitive | Read by the role |
-|---|---|---|
-| `ground` | `bg` | `surface-ground` |
-| `raised` | `surf` | `surface-raised` |
-| `rule` | `rule` | `line-rule` |
-| `grid-dot` | `dot` | `line-grid-dot` |
-| `faint` | `faint` | `text-faint` |
-| `label` | `mute` | `text-label` |
-| `secondary` | `sub` | `text-secondary` |
-| `body` | `ink` | `text-body` |
-| `primary-fill` | `org` | `primary-fill` |
-| `primary-on-fill` | `onO` | `primary-on-fill` |
-| `primary-text` | `ptext` | `primary-text` |
-| `primary-soft` | `psoft` | `primary-soft` |
-| `primary-display` | `pdisp` | `primary-display` |
-| `live` | `sec` | `secondary-live` |
+| Slot | Read by the role | Unicron default, graphite | Unicron default, stone |
+|---|---|---|---|
+| `primary-fill` | `primary-fill` | `#4778B5` | `#255B9C` |
+| `primary-on-fill` | `primary-on-fill` | `#FFFFFF` | `#FFFFFF` |
+| `primary-text` | `primary-text` | `#A1C7F8` | `#225899` |
+| `primary-soft` | `primary-soft` | the fill at 18% | the fill at 10% |
+| `primary-display` | `primary-display` | `#7AAEEF` | `#255B9C` |
 
 The CSS names are `--g-theme-graphite-<slot>` and `--g-theme-stone-<slot>`. Only tier 2 reads a
-slot.
-
-Shared by every app, so not slots (also in `global.json`):
-
-| Token | Value |
-|---|---|
-| `needs-you.fill`, `needs-you.on-fill` | `#EDE54A`, `#1C1C1C`, on both grounds |
-| `critical.{fill, on-fill, text, soft}.{graphite, stone}` | one red set per ground |
-| `scrim.graphite`, `scrim.stone` | `#000000`; `#141618` at 64% alpha, stored in the colour as Figma stores it |
+slot. `primary-soft` is a wash: it carries its alpha, so it tints whatever is under it.
 
 In `dist/tokens.css` the order is: `:root { …tier 1, with the default slots… }`, then the type
 roles, then tiers 2 and 3. There is no `[data-theme="<app>"]` block.
-
-**The default theme.** Neutral surfaces and inks with a quiet slate identity (hue 255) and a teal
-live colour (hue 195). Solved with room, so it clears every floor on every surface the gate
-measures; the misses left in the core's list are the colours every theme shares
-([Contrast](#contrast)).
-
-| Slot | Graphite | Stone |
-|---|---|---|
-| `ground` / `raised` | `#181A1B` / `#1F2122` | `#F3F4F6` / `#FBFCFD` |
-| `rule` / `grid-dot` / `faint` | `#2F3033` / `#353739` / `#56585B` | `#D5D8DB` / `#BEC1C5` / `#A5A8AC` |
-| `label` / `secondary` / `body` | `#BABEC3` / `#D8DBDF` / `#F2F4F6` | `#606368` / `#3D4043` / `#050607` |
-| `primary-fill` / `primary-on-fill` | `#4778B5` / `#FFFFFF` | `#255B9C` / `#FFFFFF` |
-| `primary-text` / `primary-soft` / `primary-display` | `#A1C7F8` / `#1E2C3F` / `#7AAEEF` | `#225899` / `#E4F0FF` / `#255B9C` |
-| `live` | `#57D4D4` | `#007176` |
 
 ## Roles (tier 2)
 
 ### Figma's roles
 
-Each reads its stone slot in light and its graphite slot in dark. Every one is a Tailwind colour
-under its own name, so the class is the utility prefix plus the role: `bg-surface-ground`,
-`text-text-label`, `border-line-rule`.
+Each has one value for stone (light) and one for graphite (dark). Only the five `primary-*` roles
+read a theme slot; the rest are the same in every app. Every one is a Tailwind colour under its own
+name, so the class is the utility prefix plus the role: `bg-surface-ground`, `text-text-label`,
+`border-line-rule`.
 
-| Figma role | CSS variable | Tailwind (examples) | Use |
+**Surfaces.** On graphite a higher surface is lighter. On stone the ground, raised and popover
+surfaces are all white, so a hairline or a shadow sets them apart. The greys carry no hue.
+
+| Role | Graphite | Stone | Use |
 |---|---|---|---|
-| `surface/ground` | `--surface-ground` | `bg-surface-ground` | The page. Also the label on an active Filter Chip |
-| `surface/raised` | `--surface-raised` | `bg-surface-raised` | Raised controls and cards: fields, menus, dialogs, the tab bar, a chat bubble |
-| `surface/scrim` | `--surface-scrim` | `bg-surface-scrim` | The dim behind sheets, dialogs and menus ([Scrim](#scrim)) |
-| `line/rule` | `--line-rule` | `border-line-rule`, `bg-line-rule` | Hairline rules and 1px borders; the empty part of a progress bar |
-| `line/grid-dot` | `--line-grid-dot` | `bg-line-grid-dot` | The dot grid; a sheet's grabber |
-| `text/body` | `--text-body` | `text-text-body` | Main text, icons by default, the unread mark. APCA Lc 90 on the ground |
-| `text/secondary` | `--text-secondary` | `text-text-secondary` | Supporting text: helper lines, descriptions. Lc 75 |
-| `text/label` | `--text-label` | `text-text-label` | Labels, meta, overlines, counts, placeholders. Lc 60 |
-| `text/faint` | `--text-faint` | `text-text-faint` | Only a disabled control's words and decoration, which WCAG exempts. Never something a person reads to act: an index number, a count, a hint or a placeholder takes `text-label` |
-| `primary/fill` | `--primary-fill` | `bg-primary-fill` | The identity as a fill that holds a label: the one primary action, a switch that is on, the app mark. A mark with no words takes `primary-mark`; a focus border, `line-focus` |
-| `primary/on-fill` | `--primary-on-fill` | `text-primary-on-fill` | Text on `primary-fill`. Lc 75 |
-| `primary/text` | `--primary-text` | `text-primary-text` | The identity as small text, or an icon on `primary-soft`. Lc 60 |
-| `primary/soft` | `--primary-soft` | `bg-primary-soft` | The quiet identity tint: a selected row, the current nav item |
-| `primary/display` | `--primary-display` | `text-primary-display` | The identity as large type, 36px and up only. Lc 45 |
-| `secondary/live` | `--secondary-live` | `text-secondary-live`, `bg-secondary-live` | Live activity and agents only: live status, the filled part of a progress bar |
-| `needs-you/fill` | `--needs-you-fill` | `bg-needs-you-fill` | The yellow block that waits on the person. At most one per screen |
-| `needs-you/on-fill` | `--needs-you-on-fill` | `text-needs-you-on-fill` | Text on the yellow; the fill of the solid needs-you button |
-| `critical/fill` | `--critical-fill` | `bg-critical-fill` | Error as a fill that holds a label: the destructive button. An error border or edge takes `line-invalid` |
-| `critical/on-fill` | `--critical-on-fill` | `text-critical-on-fill` | Text on `critical-fill` |
-| `critical/text` | `--critical-text` | `text-critical-text` | Error text |
-| `critical/soft` | `--critical-soft` | `bg-critical-soft` | A critical banner's background |
+| `surface-sunken` | `#101010` | `#F6F6F7` | A step below the page: the sidebar, the track of a segmented toggle, a group of rows |
+| `surface-ground` | `#171717` | `#FFFFFF` | The page: the chat, the main content |
+| `surface-raised` | `#1D1D1D` | `#FFFFFF` | Fields, cards, the composer, the tab bar |
+| `surface-popover` | `#242424` | `#FFFFFF` | Solid layers: dialogs, a select's list |
+| `surface-popover-frost` | popover at 72% | popover at 72% | Menus, over a blur ([Elevation and frost](#elevation-and-frost)) |
+| `surface-hover` | the body ink at 5% | the same | A row or a quiet control under the pointer; a chip at rest |
+| `surface-selected` | the body ink at 8% | the same | A selected or pressed row, tab or segment; a person's chat bubble |
+| `surface-scrim` | black | `#141618` at 64% | The dim behind sheets, dialogs and menus ([Scrim](#scrim)) |
+
+**Lines and text**
+
+| Role | Graphite | Stone | Use |
+|---|---|---|---|
+| `line-rule` | the body ink at 8% | the same | Hairlines and 1px borders; the empty part of a progress bar |
+| `line-strong` | the body ink at 14% | the same | A stronger hairline: a ghost count, a meter's track, the rule in the Settings location |
+| `line-grid-dot` | the body ink at 14% | the same | The dot grid; a sheet's grabber |
+| `text-body` | `#EDEDED` | `#1A1B1E` | Main text, and icons by default. APCA Lc 90 on the ground |
+| `text-secondary` | `#D4D4D4` | `#4F5157` | Supporting text: helper lines, descriptions. Lc 75 |
+| `text-label` | `#BABABA` | `#686A70` | Labels, meta, overlines, counts, placeholders. Lc 60 |
+| `text-faint` | `#606060` | `#9A9CA1` | Only a disabled control's words and decoration, which WCAG exempts. Never something a person reads to act: a count, a hint or a placeholder takes `text-label` |
+
+**Identity**
+
+| Role | Use |
+|---|---|
+| `primary-fill` | The identity as a fill that holds a label: the one primary action, a switch that is on, the app mark. A mark with no words takes `primary-mark`; a focus border, `line-focus` |
+| `primary-on-fill` | Text and icons on `primary-fill`. Lc 75 |
+| `primary-text` | The identity as small text, an icon on `primary-soft`, or the bar on a selected row. Lc 60 |
+| `primary-soft` | The quiet identity tint: the current tab in a phone's tab bar, the current rail item, a chosen option card |
+| `primary-display` | The identity as large type, 36px and up only. Lc 45 |
+
+**Live, status and counts**
+
+| Role | Graphite | Stone | Use |
+|---|---|---|---|
+| `secondary-live` | `#6CA8F5` | `#1F64C8` | Live activity and agents only: live status, the filled part of a live progress bar. The same blue in every app |
+| `secondary-soft` | `#19353D` | `#C9DCE5` | The live hue as a soft wash |
+| `status-done`, `status-working`, `status-failed`, `status-idle` | `#4CC38A`, `#6CA8F5`, `#BE2323`, `#8A8C92` | `#1C7C4D`, `#1F64C8`, `#B7191C`, `#6A6C72` | A status mark and its word. The word never shows without its mark |
+| `status-needs-you` | an alias of `needs-you-fill` | the same | The fifth status, so all five share a family of names |
+| `needs-you-fill`, `needs-you-on-fill` | `#F0B429`, `#1A1B1E` | the same | The amber that means "this waits on you", and the ink on it. At most one block per screen |
+| `info-fill`, `info-on-fill` | `#2870BD`, white | `#0D74CE`, white | Counts and unread dots |
+| `severity-concerning-fill`, `-on-fill` | `#FFC53D`, `#4F3422` | the same | A count that says something is going wrong |
+| `severity-urgent-fill`, `-on-fill` | `#DC3E42`, white | `#CE2C31`, white | A count that says something is broken now |
+| `critical-fill`, `critical-on-fill` | `#BE2323`, white | `#B7191C`, white | Error as a fill that holds a label: the destructive button. An error border takes `line-invalid` |
+| `critical-text` | `#FF978A` | `#B6322D` | Error text |
+| `critical-soft` | `#3E1F1B` | `#FFD9D3` | A critical banner's background |
+
+**Labels, charts and codes**
+
+| Role | Use |
+|---|---|
+| `label-red` … `label-gray` | Twelve named colours for a tag, a calendar or a folder: red, orange, amber, green, teal, sky, blue, indigo, purple, pink, brown and gray. Never a status |
+| `viz-series-1` … `viz-series-8`, `viz-other` | The series of a chart, in this order, and everything left over. The same in every app: the accent never colours data |
+| `viz-seq-1` … `viz-seq-7` | A ramp for one measure, low to high |
+| `viz-div-neg-3` … `viz-div-mid` … `viz-div-pos-3` | A ramp with a middle: below it blue, above it orange |
+| `viz-grid`, `viz-axis`, `viz-ink`, `viz-focus` | A chart's grid lines, axes, labels, and the item in focus |
+| `qr-plate`, `qr-module` | A QR code's light square and dark modules, the same on both grounds so a camera can read them |
 
 ### Roles for edges, marks and small text
 
@@ -174,9 +185,9 @@ under its own name, so the class is the utility prefix plus the role: `bg-surfac
 | `line-field` | the body ink at 14%, as Figma draws it | `border-line-field`; `input` is its alias | A field's resting border, 1px |
 | `line-focus` | `primary-fill` on stone, `primary-text` on graphite | `border-line-focus`, `inset-ring-line-focus` | A field's 2px focus border, and the focus edge of a button, switch or checkbox that draws one: 3:1 or more |
 | `line-invalid` | `critical-fill` on stone, `critical-text` on graphite | `inset-ring-line-invalid` | An error border or edge: an invalid field, button, switch or checkbox; a critical Banner's, Badge's or Accessory's edge. 3:1 or more |
-| `primary-mark` | `primary-fill` on stone, `primary-text` on graphite | `bg-primary-mark` | The identity as a mark with no words: the selected-row edge, the tab indicator, a progress cell, a dot. Lc 30 or more |
+| `primary-mark` | `primary-fill` on stone, `primary-text` on graphite | `bg-primary-mark` | The identity as a mark with no words: the tab indicator, the edge of a selected Item or table row, a dot. Lc 30 or more |
 | `small-label` | `text-label` moved towards `text-secondary` (93% on graphite, 99% on stone) | `text-small-label` | Label text under 16px where an app holds small text to Lc 75 and 4.5:1. Never stronger than secondary |
-| `small-primary`, `small-critical`, `small-live` | `primary-text`, `critical-text`, `secondary-live`, each moved about half way towards `text-body` | `text-small-primary` … | The identity, error and live colours as text under 16px, at Lc 75 and 4.5:1 on the ground, `surface-raised`, `primary-soft` and `critical-soft`. Text only: fills, marks and edges keep the Figma role |
+| `small-primary`, `small-critical`, `small-live` | `primary-text`, `critical-text`, `secondary-live`, each moved about half way towards `text-body` | `text-small-primary` … | The identity, error and live colours as text under 16px, solved to Lc 75 and 4.5:1 on the ground, `surface-raised`, `primary-soft` and `critical-soft`. On graphite `small-live` falls under that, and `small-critical` does on the two washes ([exceptions](#exceptions-misses-named-and-reported)). Text only: fills, marks and edges keep the Figma role |
 
 Each is held by `scripts/check.mjs` and measured by the contrast gate. On graphite the identity
 and critical fills are mid-tones, dark enough to hold a white label but under Lc 30 and 3:1
@@ -197,12 +208,17 @@ name. The diff washes exist only in code.
 |---|---|---|---|
 | `state-hover` | `surface-hover`: the body ink at 5%, over whatever is underneath | `bg-state-hover` | Hover on a neutral or transparent control or row |
 | `state-pressed` | `surface-selected`: the body ink at 8% | `bg-state-pressed` | Pressed |
-| `diff-added` | a neutral wash of `text-body` in `surface-ground`: 8% on graphite, 3% on stone | `bg-diff-added`, `bg-(--c-diff-added)` | The wash behind an added line, the same rule in every theme (Synapse's `primary-soft` and `critical-soft` read as one colour). On stone 3% keeps body text on it at Lc 90. The `+` mark always shows |
+| `diff-added` | a neutral wash of `text-body` in `surface-ground`: 8% on graphite, 3% on stone | `bg-diff-added`, `bg-(--c-diff-added)` | The wash behind an added line, the same rule in every theme. On stone 3% keeps body text on it at Lc 90. The `+` mark always shows |
 | `diff-removed` | `critical-soft` | `bg-diff-removed` | The wash behind a removed line. The `−` mark always shows |
 
 A solid fill (`primary-fill`, `critical-fill`, the needs-you button) shows hover as itself at 90%
 and pressed at 85%, the most that keeps the label on the lightest fills at Lc 75. Focus is one 2px `--ring` outline, 2px clear; disabled is 50%; loading keeps the label
-and shows a spinner. Selected is `primary-soft` with a 2px `primary-mark` edge, never a solid.
+and shows a spinner.
+
+Selected is never a solid. A List Row, a Task Row and a Nav Item take `surface-selected` with a 2px
+bar in `primary-text`, set in from the row's start edge. The tab bar and the rail tint the current item
+with `primary-soft`. An `Item` and a table row take `primary-soft` with a 2px `primary-mark` edge.
+
 Every floor holds in every state: a state that takes text under its floor is a miss, listed and
 flagged, never a lower floor.
 
@@ -252,9 +268,8 @@ use `text-foreground` or `bg-foreground`.
 - `attention` is not `warning`. `warning` says something is wrong; `attention` says the person is
   needed. Failed is `destructive`.
 - Colour is never the only cue. A status also differs by shape or motion (`StatusOrb`).
-- The yellow on stone is as light as the ground. A needs-you block reads there by its hue and
-  its dark text, but a small yellow mark does not: give it a shape, or use
-  `text-attention-foreground`.
+- The amber is a light colour, so on stone a small amber mark is easy to miss. Give it a shape, or
+  use `text-attention-foreground`, which is darker there.
 
 ### Swatches
 
@@ -277,22 +292,21 @@ graph (build contract 5.1b #55). Not in Figma; the same in every app.
 | `swatch-12` | `bg-swatch-12` | rose, 355° | `#B8537F` | `#FF9AC2` |
 
 - **How they were made.** The hues are 30° apart in OKLCH, starting at the system's red angle
-  (`hue.red`, 25°). For each hue and ground, the lightness is the one that holds APCA Lc 62 (the
-  floor for coloured text, 60, plus 2) against the lowest-contrast of the eight surfaces of that
-  ground: `surface-ground` and `surface-raised` in all four apps. The chroma is 0.14 on stone and
-  0.13 on graphite, or the most sRGB allows at that lightness where it is less (ochre, olive,
-  jade, teal and azure on stone; red, blue and violet on graphite). So the twelve read as one family of equal
-  weight, and each carries its hue as far as the gamut lets it.
+  (`hue.red`, 25°). For each hue and ground, the lightness is set so the colour holds at least APCA
+  Lc 62 on `surface-ground` and `surface-raised` (the floor for coloured text is 60). The chroma is
+  0.14 on stone and 0.13 on graphite, or the most sRGB allows at that lightness where it is less. So
+  the twelve read as one family of equal weight.
 - **Where they come from.** Tier 1 holds one hex per ground, named by hue:
   `swatch.<hue>.{stone,graphite}` → `--g-swatch-red-stone`. Tier 2 numbers them: `swatch-01`
   reads the stone value in light and the graphite value in dark.
 - **How they are held.** `scripts/recipes/foundation.mjs` gates each swatch as text (Lc 60) on the
   ground and on a raised surface, and as a mark (Lc 30) on `primary-soft` (a current nav item, a
   selected row) and under the hover and pressed washes, in every theme the gate runs on: no exception.
-  `scripts/check.mjs` holds the hues 30° apart, neighbours apart (ΔEOK 0.05 or more, so no two
-  read as one at a glance) and every swatch clear of the needs-you yellow (ΔEOK 0.1 or more).
+  `scripts/check.mjs` holds the hues 30° apart and neighbours apart (ΔEOK 0.05 or more, so no two
+  read as one at a glance). It also notes any swatch close to the needs-you amber: on graphite that
+  is orange, ochre and olive.
 - **Use.** A 2px bar (a calendar event), a 2px edge (`edge-t` with `--edge-color`), an 8px square
-  beside a name. A swatch holds as words too, where an app needs that. It is never a fill behind
+  beside a name, the tint of an `IconTile`. A swatch holds as words too, where an app needs that. It is never a fill behind
   text and never a status: the meaning of a swatch is the person's, so the name always shows
   beside it. A thing with no colour takes the neutral bar (`line-rule`) and no square.
 - **Mapping is the app's.** A calendar's server colour maps to the nearest swatch by OKLCH hue;
@@ -362,7 +376,7 @@ compares every colour with the page's own `tokens.css`.
 
 ## Type roles
 
-24 roles, one set for every theme and both grounds, in `tokens/type.json` as DTCG typography
+32 roles, one set for every theme and both grounds, in `tokens/type.json` as DTCG typography
 composites. The build emits five variables per role:
 
 ```css
@@ -378,50 +392,49 @@ never a raw `text-sm` or `font-medium`.
 
 | Role | Family | Weight | Size / line height (px) | Tracking | For |
 |---|---|---|---|---|---|
-| `display` | Geist | 700 | 72 / 68 | -0.04em | Empty-state hero, big moments |
-| `display-compact` | Geist | 700 | 48 / 48 | -0.03em | The compact display size |
-| `title` | Geist | 700 | 32 / 36 | -0.015em | Section and view titles |
-| `lead` | Geist | 500 | 24 / 32 | -0.01em | An opening paragraph; sheet and dialog titles |
-| `subtitle` | Geist | 500 | 18 / 28 | -0.005em | Titles in panels and cards; phone top-bar titles |
-| `body` | Geist | 400 | 16 / 24 | 0 | Default reading text |
-| `body-strong` | Geist | 500 | 16 / 24 | 0 | Emphasis within body |
-| `response` | Geist | 400 | 17 / 28 | 0 | Model output |
-| `ui` | Geist | 500 | 15 / 20 | 0 | Controls, buttons, menus |
-| `ui-emphasis` | Geist | 600 | 15 / 20 | 0 | Emphasized control text |
-| `label` | Geist | 500 | 14 / 20 | 0 | Form labels, tabs |
-| `caption` | Geist | 400 | 13 / 20 | 0 | Supporting text under media or tables |
-| `overline` | Geist Mono | 500 | 11 / 16 | 0.04em | The small label above a title. Upper case: the only role with a case |
-| `folio` | Geist Mono | 500 | 12 / 20 | 0 | Running headers, step markers |
-| `meta` | Geist Mono | 400 | 12 / 20 | 0 | Timestamps, model name, counts |
-| `mono-row` | Geist Mono | 400 | 13 / 20 | 0 | A row's mono line that holds a person's own words (a username, a site), as typed, at 13px. Not in Figma yet |
-| `code-inline` | Geist Mono | 400 | 15 / 20 | 0 | Inline code |
-| `code-display` | Geist Mono | 500 | 36 / 40 | 0.12em | Large codes, such as a one-time code |
-| `number-hero` | Geist | 700 | 168 / 148 | -0.05em | Hero numbers |
-| `number-metric` | Geist | 700 | 44 / 44 | -0.02em | Metric values |
-| `number-index` | Geist | 700 | 28 / 32 | -0.02em | Index numerals (item 03) |
-| `number-count` | Geist Mono | 400 | 24 / 28 | 0 | Counts |
-| `brand-wordmark` | Geist | 700 | 13 / 16 | 0.12em | The app wordmark in the App Lockup |
-| `icon-glyph` | Geist | 400 | 32 / 32 | 0 | The letter in a placeholder mark |
+| `large-title` | Geist | 700 | 28 / 34 | -0.014em | The title of a phone's main screen |
+| `lead` | Geist | 500 | 24 / 32 | -0.01em | A large opening line; a page's name; a sheet's title |
+| `title` | Geist | 600 | 20 / 28 | 0 | Page titles in an app; a dialog's title |
+| `nav-title` | Geist | 600 | 17 / 24 | 0 | The small centred title in a phone's top row |
+| `subtitle` | Geist | 600 | 15 / 20 | 0 | Panel and section headings |
+| `crumb` | Geist | 500 | 15 / 20 | 0 | The title row's breadcrumb |
+| `body` | Geist | 400 | 15 / 24 | 0 | Default reading text |
+| `body-strong` | Geist | 500 | 16 / 24 | 0 | Emphasized long text |
+| `response` | Geist | 400 | 15 / 24 | 0 | What a model wrote, and a mail's body |
+| `control` | Geist | 400 | 14 / 20 | 0 | Text inside a larger control |
+| `control-strong` | Geist | 600 | 14 / 20 | 0 | The label of a large button |
+| `ui` | Geist | 400 | 13 / 20 | 0 | Interface text: rows, menus, a field's value |
+| `ui-emphasis` | Geist | 500 | 13 / 20 | 0 | Button labels, the selected row |
+| `label` | Geist | 500 | 13 / 20 | 0 | Labels and section names in a sidebar |
+| `overline` | Geist | 600 | 13 / 16 | 0 | The small label over a section or a value |
+| `caption` | Geist | 400 | 12 / 16 | 0 | Small supporting text |
+| `folio` | Geist | 500 | 12 / 16 | 0 | A small emphasized number or count |
+| `meta` | Geist | 400 | 12 / 16 | 0 | Time, model and place lines |
+| `tab-label` | Geist | 500 | 10 / 12 | 0 | A phone tab's label |
+| `tab-label-selected` | Geist | 600 | 10 / 12 | 0 | The selected phone tab's label |
+| `number-count` | Geist | 600 | 24 / 32 | -0.005em | A large count in a tile |
+| `code-inline` | Geist Mono | 400 | 13 / 20 | 0 | Code, paths and ids |
+| `code-reveal` | Geist Mono | 400 | 15 / 24 | 0.02em | A shown secret or one-time code, spaced for reading aloud |
+| `mono-row` | Geist Mono | 400 | 13 / 20 | 0 | A row's mono line that holds a person's own words (a username, a site), as typed |
 
-- A line box shorter than its type is intended on `display` (72 / 68) and `number-hero`
-  (168 / 148).
-- Case and figure style are not variables. The stylesheet sets them: `type-overline` is upper
-  case; the mono roles (overline, folio, meta, mono-row, code-inline, code-display, number-count)
-  use tabular figures.
-- **Still numbers are proportional; live numbers are tabular.** The three sans
-  number roles (number-hero, number-metric, number-index) keep Geist's proportional figures, as
-  Figma draws them ("145" is 71px wide; 77 with tabular figures). A number that changes in place
-  while a person watches (a countdown, a live metric, a running total) adds the modifier
-  `type-number-tabular`, so its digits keep their places as they change:
-  `<span class="type-number-metric type-number-tabular">`. `Metric` does it for you with `live`.
-  The countdowns of `StatusItem` and `Accessory` already use tabular figures.
+Eight more roles still build so older screens keep working, but no part uses them: `display`,
+`display-compact`, `code-display`, `number-hero`, `number-metric`, `number-index`,
+`brand-wordmark` and `icon-glyph`. Don't use them in new work.
+
+- **Mono is for code alone.** Labels, counts and times are in Geist.
+- **Text shows as typed.** No role changes the case, so write sentence case, with ` · ` between the
+  parts of a line.
+- Every line height is a multiple of 4, except `large-title`, which stands alone on its row.
+- Figure style is not a variable. The stylesheet sets tabular figures on `overline`, `folio`,
+  `meta`, `number-count` and the mono roles. For a number in any other role that changes in place
+  while a person watches (a countdown, a running total), add `type-number-tabular`, so its digits
+  keep their places. `Metric` does it for you with `live`.
 - One exception to "every text is a role": on a touch screen a field's value is 16px, on the ui
   role's weight and 20px line (the code-inline role's, in a mono field). iOS zooms the page into
   any field set under 16px when it takes focus. Every field does it (`fieldTextOnTouch`: Input,
   Textarea, TextField, ChipField, Select, the command menu's search, the Composer, SecretField's
   edit input), and nothing else may. The browser gate (`apps/playground/tests/rules.spec.ts`)
-  names it, with bold text in response prose (17/28 strong, contract 5.1c C20) and the fitted
-  characters of the large type view.
+  names it, with bold text in prose and the fitted characters of the large type view.
 - No role holds a colour. Three utilities add a default ink: `type-overline` and `type-meta`
   take the label ink, and the old `type-support` takes the secondary ink. A colour class on the
   same element wins; a colour set on a parent does not reach them.
@@ -436,24 +449,61 @@ monospace`. The tokens only name the families. `@unicron/ui` loads the font file
 
 ## Sizes, radius, strokes, spacing
 
-| Figma | Tier 1 | Role | Tailwind |
-|---|---|---|---|
-| `size/control` 48 | `size.control` 3rem | `--size-control` | `h-control`, `size-control`, `min-h-control` |
-| `size/touch-min` 44 | `size.touch-min` 2.75rem | `--size-touch-min` | `min-h-touch-min`, `size-touch-min` |
-| `radius/control` 2 | `radius.base` 0.125rem | `--radius` | the bare `rounded` and every step from `rounded-xs` to `rounded-4xl` is this one 2px corner |
-| `radius/none`, `radius/round` | — | — | Tailwind's own `rounded-none`, `rounded-full` |
-| a 1px stroke | `stroke.rule` 1px | `--stroke-rule` | — |
-| a 2px stroke | `stroke.emphasis` 2px | `--stroke-emphasis` | — |
+**Radius.** Corners are rounded, and larger things have larger corners.
 
-- `size-control` is the height of every floating control, the tab bar, the status strip and a
-  text field. `size-touch-min` is the floor for a touch target. Every other fixed size is a tier 3
-  knob of the component that draws it.
-- `rounded-full` is no longer a control shape. Marks (unread, live, an indicator) are squares.
+| Role | Size | Tailwind | For |
+|---|---|---|---|
+| `--radius-xs` | 4 | `rounded-xs` | a keycap, a small mark |
+| `--radius-control`, also `--radius` | 6 | `rounded`, `rounded-sm` | fields, menu rows, sidebar rows, the pill-shaped tabs of a panel |
+| `--radius-md` | 8 | `rounded-md` | menus, list rows, small cards |
+| `--radius-lg` | 12 | `rounded-lg` | dialogs, cards, banners |
+| `--radius-xl` | 16 | `rounded-xl`, and every larger step | a chat bubble, a group of rows |
+| `--radius-round` | fully round | `rounded-full` | buttons, chips, tabs, toggles, the tab bar, dots, avatars |
+
+The composer's corner is one and a half times `--radius-xl` (24). `pnpm lint:tokens` keeps a list of
+the parts that may use `rounded-full`, each with its reason.
+
+**Sizes**
+
+| Role | Size | Tailwind | For |
+|---|---|---|---|
+| `--size-control-s` | 28 | `h-control-s` | small buttons, tabs, filter chips |
+| `--size-control-m` | 32 | `h-control-m` | buttons, fields, menu and sidebar rows |
+| `--size-control-l` | 44 | `h-control-l` | large buttons, such as a sheet's |
+| `--size-control` | 48 | `h-control`, `size-control`, `min-h-control` | the phone's floating controls, tab bar and status strip |
+| `--size-touch-min` | 44 | `min-h-touch-min`, `size-touch-min` | the floor for a touch target |
+| `--size-icon` | 20 | `size-icon` | an icon |
+| `--size-check`, `--size-index`, `--size-track` | 20, 24, 4 | — | Figma's checkbox, index cell and progress track |
+| `--size-field-text-touch` | 16 | — | a field's text on a touch screen ([Type roles](#type-roles)) |
+
+**Strokes.** `--stroke-rule` is 1px, for hairlines and borders. `--stroke-emphasis` is 2px, for
+focus and error borders and the bar on a selected row.
+
+- Every other fixed size is a tier 3 knob of the component that draws it.
+- On a touch screen a field grows to 44, and a smaller control keeps its drawn size but takes
+  presses across 44 (`hit-area`).
 - A stroke never adds height. On a part that hugs its content, a rule is an inset shadow, not a
   border. `@unicron/ui`'s stylesheet has the utilities.
 - **Spacing has no tokens.** Tailwind's 4px unit is Figma's `space/004`, so `gap-3` is
   `space/012`. Layout spacing is a multiple of 4. The half steps 2, 6, 10 and 14 (`0.5`, `1.5`,
   `2.5`, `3.5`) are for inside a component only.
+
+## Elevation and frost
+
+Only things that float over the page cast a shadow. Cards and panels keep a hairline.
+
+| Role | Tailwind | For |
+|---|---|---|
+| `--shadow-popover` | `shadow-popover` | menus |
+| `--shadow-dialog` | `shadow-dialog` | dialogs |
+| `--blur-frost` (24px) | — | the blur behind a frosted surface |
+
+Two utilities put these together, so a component never writes a shadow or a blur itself:
+
+- **`surface-frost`**, for a menu: `surface-popover-frost` over the blur, the popover shadow, and a 1px
+  hairline inside. For a person who asks their system for less transparency it is the solid
+  `surface-popover`.
+- **`surface-dialog`**, for a dialog: the solid `surface-popover` under the dialog shadow.
 
 ## Scrim
 
@@ -562,11 +612,11 @@ busy. A component with its own loop stills it in the same layer, by `data-slot`.
 - every semantic colour as `--color-<name>: var(--<name>)`, so `bg-surface-ground`,
   `text-text-label`, `bg-background`, `text-muted-foreground`, `bg-swatch-01`;
 - the fonts as `--font-sans`, `--font-mono`, `--font-heading`;
-- the radius scale, `--radius-xs` to `--radius-4xl`, each `var(--radius)`. Tailwind's bare
-  `rounded` reads a key named `--radius`, the same name as the role, so the build declares it in a
-  small plain `@theme` block after the inline one (an inline key would read itself). The class
-  then reads the role, `var(--radius)`, like every step;
-- the two sizes as `--spacing-control` and `--spacing-touch-min`, which Tailwind's sizing and
+- the radius scale, `--radius-xs` to `--radius-4xl`, and the two shadows. Their names are also role
+  names, so the build writes them in a small plain `@theme` block after the inline one (an inline
+  key would read itself);
+- the control sizes, the icon size and the touch floor as `--spacing-control`, `-control-s`,
+  `-control-m`, `-control-l`, `--spacing-icon` and `--spacing-touch-min`, which Tailwind's sizing and
   spacing utilities read;
 - the default transition and the `ease-*` utilities ([Motion](#motion)).
 
@@ -581,9 +631,9 @@ Contrast is judged by APCA first; WCAG 2.x is kept for borders and rings. The me
 - **A recipe is a pair as a component paints it,** through the component's own opacity modifiers
   and mixes (a hover wash, a solid at 90%), over the stack it sits on.
 - **Every recipe is measured on both grounds.** In `pnpm test`: the Unicron default theme, which
-  is the core's gate; the example app layer's theme; and the four apps' themes the playground
+  is the core's gate; the example app layer's theme; and the five apps' themes the playground
   carries, each with its own list of misses. An app runs the same tool on its own theme
-  (`unicron-contrast`, [05 · Consuming](05-consuming.md#declare-your-apps-theme)).
+  (`unicron-contrast`, [05 · Consuming](05-consuming.md#3a-declare-your-apps-theme)).
 - **Its element kind sets its floor.** The text floors are the direction's targets, the ones
   Figma's values were solved to:
 
@@ -593,7 +643,7 @@ Contrast is judged by APCA first; WCAG 2.x is kept for borders and rings. The me
   | `text-secondary` | Lc 75 | descriptions, helper lines |
   | `text-label` | Lc 60 | labels, meta, and any coloured text (`primary-text`, `secondary-live`, `critical-text`, a status word) |
   | `text-display` | Lc 45 | `primary-display`, at 36px and up |
-  | `on-fill` | Lc 75 | text on `primary-fill`, `critical-fill`, the yellow, `warning`, `info` |
+  | `on-fill` | Lc 75 | text on `primary-fill`, `critical-fill`, the amber, `warning`, `info` |
   | `solid` | Lc 30 against what it sits on | a mark with no words: a progress cell, a dot, an edge, a tab indicator |
   | `text-small` | Lc 75 and 4.5:1 | the small-text inks (`small-label`, `small-primary`, `small-critical`, `small-live`) |
   | `text-aa` | 4.5:1 (WCAG 1.4.3) | the warning ink as small text on stone |
@@ -614,7 +664,7 @@ Contrast is judged by APCA first; WCAG 2.x is kept for borders and rings. The me
   graphite.
 - **An edge that is all a control shows is gated.** An unchecked checkbox has no glyph, no knob
   and no text inside it, and its raised fill barely moves off the ground, so its edge is held to
-  3:1 (`control-edge`). It is drawn in the label ink (`--c-checkbox-edge`, 4.8:1 or more), not the
+  3:1 (`control-edge`). It is drawn in the label ink (`--c-checkbox-edge`), not the
   hairline.
 - **The three neutral text levels read apart.** Body, secondary and label are each gated at
   least Lc 10 from the next, on every surface they share (the ground, a raised surface, a
@@ -633,15 +683,11 @@ A miss is never hidden and no value is changed to hide one. `scripts/contrast.mj
 name, with what it measures in each mode, under "Exceptions": reported, not gated. Every list
 has to match its run's misses exactly, so an exception that starts passing fails the run.
 
-- **The core's list** holds only misses the default theme has because of colours every theme
-  shares: Figma's critical colours (`critical-text` was solved to Lc 60 on the graphite ground
-  with no room; black ink tops out at Lc 88.6 on the stone `critical-soft`) and the needs-you
-  yellow (as light as the stone surfaces), plus a contract state laid over one of them, and the
-  pressed wash on a stone selection tint, where no ink is dark enough.
-- **An app's list** is its own file, passed to the tool. The four apps' lists are in
-  `apps/playground/src/app-themes/<app>.exceptions.json`: their Figma values were solved to the
-  ground with no room, so a label on a raised surface, any text under the hover and pressed washes,
-  and body and secondary on stone (under Lc 10 apart) land just under.
+- **The core's list** holds the misses every theme shares. Figma's critical and needs-you colours
+  account for some. Most are the shared status, count and live colours, which were solved to WCAG's
+  4.5:1 and fall under some APCA floors.
+- **An app's list** is its own file, passed to the tool, and holds only misses of that app's accent.
+  The five apps' lists are in `apps/playground/src/app-themes/<app>.exceptions.json`.
 
 The core's list, in short:
 
@@ -665,9 +711,10 @@ value in Figma, accept the miss, or change the floor.
 An identity must not pass for a status. In every mode a run measures, the gate reports how far
 the identity sits from `success` and from `critical` (fill, text and wash), as the OKLab distance
 (ΔEOK), the lightness gap and the hue gap: reported, not gated. As a reading aid, under ΔEOK 0.05
-two colours read as the same at a glance, and under 0.15 as close. The watch items from the
-decision record show in the apps' runs: Lockdown's `primary-soft` and `success-surface` on
-graphite are 0.007 apart, and Synapse's `primary-soft` and `critical-soft` 0.033 apart.
+two colours read as the same at a glance, and under 0.15 as close. In
+most apps `primary-soft` and `success-surface` read as the same wash (Fontface's on stone are 0.007
+apart), and Synapse's `primary-soft` and `critical-soft` are 0.040 to 0.044 apart. So a wash never
+says something on its own: it always has words or a mark with it.
 
 ### Recipes, and where they live
 
@@ -679,7 +726,7 @@ file in that folder. The format is in
 measures the twelve swatches ([Swatches](#swatches)).
 
 `pnpm --filter @unicron/tokens test` runs it three times (so CI does): on the default theme, on
-the example app layer (`examples/app-extension.css`), and on the four apps' themes in the
+the example app layer (`examples/app-extension.css`), and on the five apps' themes in the
 playground. Each run prints one line per recipe, with the measure in each mode, then the
 exceptions and the must-differ rows, and fails on any miss that is not a named exception.
 `--rows` adds the drawn colours, the WCAG ratio and the APCA Lc for every recipe and mode;
@@ -688,20 +735,21 @@ exceptions and the must-differ rows, and fails on any miss that is not a named e
 ## Figma parity
 
 `packages/tokens/tokens/figma/theme-2026-11-24.json` is a checked-in snapshot of the Figma read-out:
-the 21 theme roles in the 8 modes, the 23 text styles, and the space, radius and size numbers.
+the 80 theme roles in the 10 modes, the 22 text styles, and the space, radius and size numbers.
 `scripts/figma-parity.mjs` (part of `pnpm test`) resolves the built CSS as a browser would and
 fails if anything differs:
 
-- the roles every theme shares (needs-you, critical, scrim), on both grounds, against every Figma
+- the roles every theme shares (all but the five `primary-*`), on both grounds, against every Figma
   mode of that ground;
 - the default theme against Figma's `Default` mode. **A known gap:** Figma has no `Default` mode,
   so the default's five accent roles per ground are reported, not compared;
-- the four apps' themes the playground carries (`apps/playground/src/app-themes/<app>.json`),
-  laid over the build, in their 8 modes: every role, every slot's hex and the Figma variable id
-  in its `$description`. Each app owns its theme now; these copies still have to be Figma's;
-- every type role: family, weight, size, line height, letter spacing, case. A role marked
-  `"figma": "pending"` (`mono-row`) is reported until Figma has its style;
-- `size/control`, `size/touch-min`, `radius/control`;
+- the five apps' themes the playground carries (`apps/playground/src/app-themes/<app>.json`),
+  laid over the build, in their 10 modes: every role and every slot's hex. Each app owns its theme now; these copies still have to be Figma's;
+- every type role: family, weight, size, line height, letter spacing, case. Three
+  kinds are reported and never fail: `mono-row` and `nav-title`, which Figma has no style for yet
+  (`"figma": "pending"`), `overline`, where the code is ahead of Figma (`"ahead"`), and the eight
+  older roles (`"retired"`);
+- the nine sizes and the radius scale;
 - every spacing step against Tailwind's 4px unit.
 
 A value changes in Figma first. Then a new read-out, a new snapshot
@@ -745,9 +793,8 @@ documented example is `packages/tokens/examples/app-extension.css`. Rules:
 
 - Declare the theme in the layer: all 10 accent slots under `[data-theme="<app>"]`, as raw values
   (the example's first block). Switch it on in the HTML (`data-theme`, the `dark` class), not in
-  CSS. Measure it with `unicron-contrast` in CI ([05 · Consuming](05-consuming.md#declare-your-apps-theme)).
-- Alias a role (`--*`), not a raw value. The deprecated `--g-neutral-*` ramp is not themed, so a
-  surface or an ink built on it will not follow the theme or the tint.
+  CSS. Measure it with `unicron-contrast` in CI ([05 · Consuming](05-consuming.md#3a-declare-your-apps-theme)).
+- Alias a role (`--*`), not a raw value: a raw value does not change with the ground.
 - A role that only points at core roles is the same on both grounds: declare it once, on
   `:root, .light, .dark, [data-theme]`, so it follows a nested box too.
 - A role that differs by ground swaps on the core's two ground selectors, copied as they are
@@ -777,9 +824,10 @@ Figma holds the system in three collections. The code mirrors them, under its ow
 
 | Figma collection | Holds | In code |
 |---|---|---|
-| `Unicron / Primitives` | 128 colours, one per app, ground and slot | the theme slots: `global.json` holds the Unicron default (not in Figma yet); each app's slots are in the app's own layer (the playground's copies: `apps/playground/src/app-themes/`) |
-| `Unicron / Theme` | 80 roles, two modes per app | the Figma roles in `semantic.json`; the shared colours are in `global.json` |
-| `Unicron / Space` | 18 spacing steps, 3 radii, 2 sizes | Tailwind's 4px unit, `radius.base`, `size.control`, `size.touch-min` |
+| `Unicron / Primitives` | the raw colours, by app and ground | the shared colours are in `global.json`, with the Unicron default accent (not in Figma yet); each app's accent is in the app's own layer (the playground's copies: `apps/playground/src/app-themes/`) |
+| `Unicron / Theme` | 80 roles, two modes per app | the Figma roles in `semantic.json` |
+| `Unicron / Space` | 19 spacing steps, 7 radii, 9 sizes | Tailwind's 4px unit, `radius.*`, `size.*` |
 
-The 23 text styles of `Unicron Type/` are `type.json`, with `mono-row` waiting on its style. Figma has no variable for a stroke width,
-a state colour, `success`, `warning` or `info`: those exist only in code.
+The 22 text styles of `Unicron Type/`, and the eight in its `Retired` folder, are in `type.json`. Figma
+has no variable for a stroke width, `success`, `warning`, or the edge, mark and small-text roles: those
+exist only in code.

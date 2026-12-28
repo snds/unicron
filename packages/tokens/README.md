@@ -74,21 +74,20 @@ file does not name (`--print-exceptions` writes the first list for you). See
 | Script | Fails when |
 |---|---|
 | `scripts/check.mjs` | a contract name is missing, an alias points somewhere else, the block layout is wrong |
-| `scripts/figma-parity.mjs` | a built value differs from Figma's (the four apps' themes are checked as the playground's copies in `apps/playground/src/app-themes/`) |
-| `scripts/contrast.mjs` | a painted pair is under its floor and is not a named exception: on the default theme, on the example layer's theme, and on the four apps' themes in the playground, each with its own exceptions |
+| `scripts/figma-parity.mjs` | a built value differs from Figma's (the five apps' themes are checked as the playground's copies in `apps/playground/src/app-themes/`) |
+| `scripts/contrast.mjs` | a painted pair is under its floor and is not a named exception: on the default theme, on the example layer's theme, and on the five apps' themes in the playground, each with its own exceptions |
 | `scripts/lint.mjs` (`pnpm lint:tokens`, from the repo root) | a role or a knob holds a raw colour, or a source file breaks its shape |
 
 Component areas add their contrast recipes in `scripts/recipes/<area>.mjs`
 ([format](./scripts/recipes/README.md)).
 
-**Coming from 1.0?** The four app themes left this package: copy your app's 28 slots into your
+**Coming from 1.0?** The four app themes left this package: declare your app's 10 accent slots in your
 own layer (the playground has them, with their Figma ids, in `apps/playground/src/app-themes/`).
 With no `data-theme` the values are now Unicron's default, not Warpcore's. `plain.css` with no
-class now follows the browser. The neutral and accent ramps are deprecated (removed in 2.0). The
-changelog has the rest.
+class now follows the browser. The changelog has the rest.
 
 **Coming from 0.x?** `primary` now means the app's identity colour, not the strongest ink;
-`--radius` is 2px; the fonts are Geist and Geist Mono. Follow
+corners come from a radius scale; the fonts are Geist and Geist Mono. Follow
 [Migrating to 1.0](https://github.com/snds/unicron/blob/main/docs/07-migrating-to-1.0.md).
 
 Docs: [tokens](https://github.com/snds/unicron/blob/main/docs/02-tokens.md) ·

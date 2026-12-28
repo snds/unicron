@@ -4,11 +4,12 @@ Copyright 2026 Sean Sands
 Portions derived from snds/mailbird, Apache-2.0, and shadcn/ui, MIT.
 
 The icon drawings in packages/ui/src/icons/data.gen.ts, and in the published
-@unicron/ui, are from IBM Carbon (@carbon/icons,
-https://github.com/carbon-design-system/carbon), Copyright IBM Corp., licensed under
-the Apache License, Version 2.0. Each drawing is Carbon's 32 px art, unchanged, stored
-as the inner markup of its SVG. @carbon/icons itself is a development dependency and
-is not redistributed.
+@unicron/ui, are Google's Material Symbols Rounded
+(https://github.com/google/material-design-icons), taken from
+@material-symbols/svg-400, Copyright Google LLC, licensed under the Apache License,
+Version 2.0. Each drawing is scaled onto a 32 px grid and stored as the inner markup of
+its SVG. The icons keep IBM Carbon's names. Neither package is redistributed; both
+are development dependencies.
 
 The toast module in packages/ui/vendor/sonner.js, and in the published @unicron/ui, is
 sonner (https://github.com/emilkowalski/sonner), Copyright (c) 2023 Emil Kowalski,

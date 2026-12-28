@@ -1,6 +1,6 @@
 # 05 · Consuming unicron
 
-How the four apps (Vale, Warpcore, Lockdown and Synapse) use the system. The shape is the same
+How the five apps (Vale, Warpcore, Lockdown, Synapse, and Fontface) use the system. The shape is the same
 for each: install two packages, import one stylesheet, set your theme, add your extension layer,
 import components.
 
@@ -41,7 +41,7 @@ overrides:
 Without it, pnpm looks for `@unicron/tokens@1.0.0` on the registry and the install fails. One
 override means one copy of the tokens, so the app and `@unicron/ui` read the same CSS.
 
-- **pnpm 10.6 or later** reads the override from `pnpm-workspace.yaml` (the four apps pin 10.28).
+- **pnpm 10.6 or later** reads the override from `pnpm-workspace.yaml` (the apps pin 10.28).
 - **Not in `package.json`**, under `"pnpm": { "overrides": { … } }`. pnpm 11 and later ignore that
   field with a warning, and the install then fails as above. On pnpm 10.5 or older it is the one
   place that works.
@@ -154,8 +154,8 @@ Copy `@unicron/tokens/examples/app-extension.css` as a starting point. Put roles
 has there: panes, per-area hues, status markers, tints, plus `--c-*` knobs for app-only
 components. Never edit the core semantic tier to add a role.
 
-- **Alias a role, not a raw value.** `--g-neutral-*` and the other old ramps are not themed: a
-  surface or an ink built on them does not follow your app's tint.
+- **Alias a role, not a raw value.** A `--g-*` value is made for one ground, so a
+  surface or an ink built on it is wrong on the other.
 - **A role that only points at core roles** is the same on both grounds. Declare it once, on all
   four selectors, so it also follows a nested box:
 
@@ -225,7 +225,7 @@ only their accent differs:
 There are two axes, both on `<html>` (or any subtree root):
 
 - **Your app's theme**: `data-theme="<app>"`, the name your layer declares
-  ([3a](#3a-declare-your-apps-theme)). It picks your identity colour and neutrals. Set it once;
+  ([3a](#3a-declare-your-apps-theme)). It picks your identity colour. Set it once;
   with no attribute you get Unicron's own default theme.
 - **The ground**: the `dark` class is graphite, `light` (or no class) is stone.
 
@@ -354,7 +354,7 @@ import { Button, Icon, TextField } from "@unicron/ui"
   [07 → The new shells](07-migrating-to-1.0.md#9-the-new-shells)).
 - **Put the `Toaster` inside the `AppFrame`,** and raise toasts with `toast` from `@unicron/ui`.
 - **The look is not yours to restyle.** One solid primary on a screen; the identity colour for
-  that action, identity text and selection; `secondary-live` for live work; the yellow only for
+  that action, identity text and selection; `secondary-live` for live work; the amber only for
   "this needs you". [DESIGN.md](../DESIGN.md) has the rules.
 
 ## 5a. Fit every screen

@@ -1,7 +1,7 @@
 # unicron
 
-Sean Sands' shared design system. One set of tokens and one set of React components that four
-apps build on: Vale, Warpcore, Lockdown and Synapse. Public, personal, Apache-2.0.
+Sean Sands' shared design system. One set of tokens and one set of React components that five
+apps build on: Vale, Warpcore, Lockdown, Synapse, and Fontface. Public, personal, Apache-2.0.
 
 > **A personal project.** Unicron is public so that Sean's apps can install it without logging in.
 > It isn't a community project: pull requests from outside contributors aren't accepted, and issues
@@ -10,8 +10,8 @@ apps build on: Vale, Warpcore, Lockdown and Synapse. Public, personal, Apache-2.
 
 | Package | What it is |
 |---|---|
-| `@unicron/tokens` (`packages/tokens`) | Design tokens as DTCG JSON in three tiers (global → semantic → component), for four app themes (`warpcore`, `vale`, `lockdown`, `synapse`) on two grounds (graphite is dark, stone is light), with 23 type roles. Built to `dist/tokens.css` (CSS custom properties and a Tailwind v4 `@theme inline` map), `dist/plain.css` (the same, for a page with no Tailwind) and `dist/tokens.json` (flat). |
-| `@unicron/ui` (`packages/ui`) | The React components: the app frame and its chrome, rows, forms, overlays, chat and security parts. Base UI for behaviour, IBM Carbon icons as inline SVG, Tailwind v4 classes bound to the tokens. The small primitives began as shadcn/ui (`base-nova`); all of it is owned source, compiled with `tsc`, no bundler. Ships two tools: `unicron-codemod` (moves an app's icon names to Carbon) and `unicron-sources` (writes a smaller stylesheet entry). |
+| `@unicron/tokens` (`packages/tokens`) | Design tokens as DTCG JSON in three tiers (global → semantic → component), with one default theme, on two grounds (graphite is dark, stone is light), with 32 type roles. Built to `dist/tokens.css` (CSS custom properties and a Tailwind v4 `@theme inline` map), `dist/plain.css` (the same, for a page with no Tailwind) and `dist/tokens.json` (flat). |
+| `@unicron/ui` (`packages/ui`) | The React components: the app frame and its chrome, rows, forms, overlays, chat and security parts. Base UI for behaviour, Material Symbols icons as inline SVG, Tailwind v4 classes bound to the tokens. The small primitives began as shadcn/ui (`base-nova`); all of it is owned source, compiled with `tsc`, no bundler. Ships two tools: `unicron-codemod` (moves an app's icon names to Carbon) and `unicron-sources` (writes a smaller stylesheet entry). |
 | `playground` (`apps/playground`) | Vite + React 19 page: one view per file in `src/views`, with a switcher for the app theme and the ground, `scripts/shots.mjs` for screenshots, and the browser checks in `tests/`. It is also what `dsa` scans. |
 
 Docs: [principles](docs/01-principles.md) · [tokens](docs/02-tokens.md) · [components](docs/03-components.md) ·
@@ -22,7 +22,7 @@ Docs: [principles](docs/01-principles.md) · [tokens](docs/02-tokens.md) · [com
 
 React 19 · Vite 8 · Tailwind v4 (`@tailwindcss/vite`) · `@base-ui/react` (shadcn/ui `base-nova` as the
 starting anatomy) · `class-variance-authority` · `clsx` · `tailwind-merge` · Geist and Geist Mono ·
-IBM Carbon icons · `oxlint` · TypeScript ~5.9 · pnpm 10 · Node 22 · ESM throughout.
+Material Symbols Rounded icons · `oxlint` · TypeScript ~5.9 · pnpm 10 · Node 22 · ESM throughout.
 
 ## Develop
 
@@ -33,13 +33,13 @@ pnpm typecheck
 pnpm lint                # oxlint
 pnpm lint:tokens         # roles and knobs alias lower tiers; no colour, motion or px literals in packages/ui/src
 pnpm build               # tokens → ui (tsc + styles copy) → playground (vite), in dependency order
-pnpm test                # tokens: round trip, Figma parity, contrast in all 8 modes. ui: icon data, the codemod, unit tests
+pnpm test                # tokens: round trip, Figma parity, contrast in every theme and ground. ui: icon data, the codemod, unit tests
 pnpm --filter playground test:motion   # the browser checks (run pnpm build first; needs `playwright install chromium` once)
 pnpm dev                 # builds @unicron/ui (+tokens), then the playground on http://localhost:5180
 ```
 
 The browser checks cover the motion contracts, every view mounting, the foundations, the shells
-and the rules of the look (the 4px grid, the type roles, the spacing scale, no blur). Set
+and the rules of the look (the 4px grid, the type roles, the spacing scale, blur only on menus). Set
 `PW_PORT` to a port that is free: the config reuses a server already on its port, and would then
 test another build ([contributing](docs/06-contributing.md#contracts-not-goodwill)).
 
@@ -78,7 +78,7 @@ separator: pnpm 10 forwards `--` literally and dsa then reads it as the director
 shadcn's CLI only ships Lucide, Tabler, Hugeicons, Phosphor and Remix icons, so the primitives
 are produced by a local transform, [`tools/shadcn-material`](tools/shadcn-material/README.md). It
 reads a checkout of `shadcn-ui/ui`, inlines the `base-nova` style classes, swaps every Lucide icon
-for a Carbon icon name, and writes the package-relative imports `@unicron/ui` uses:
+for a unicron icon name (IBM Carbon's names), and writes the package-relative imports `@unicron/ui` uses:
 
 ```bash
 git clone --depth 1 https://github.com/shadcn-ui/ui /tmp/shadcn
@@ -91,26 +91,26 @@ If a component uses a Lucide icon that is not mapped yet, the transform stops; a
 
 A file fresh from the transform is in shadcn's look, with raw sizes, type classes and durations.
 Token lint fails on it until it is restyled to the direction: type roles, rules instead of
-borders, the 2px corner, the motion roles ([what a component needs](docs/06-contributing.md#what-a-new-or-changed-component-needs)).
+borders, the radius scale, the motion roles ([what a component needs](docs/06-contributing.md#what-a-new-or-changed-component-needs)).
 
 ## Layout
 
 ```
 packages/tokens/tokens/{global,semantic,component}.json   DTCG sources (the truth)
-apps/playground/src/app-themes/<app>.json                 the 28 theme slots of one app (an example; each app's own layer holds them)
-packages/tokens/tokens/type.json                          the 23 type roles
+apps/playground/src/app-themes/<app>.json                 the 10 theme slots of one app (an example; each app's own layer holds them)
+packages/tokens/tokens/type.json                          the 32 type roles
 packages/tokens/tokens/component/<area>.json              component knobs, one file per area
-packages/tokens/tokens/figma/theme-2026-11.json           a snapshot of Figma, for the parity check
+packages/tokens/tokens/figma/theme-2026-11-24.json        a snapshot of Figma, for the parity check
 packages/tokens/scripts/{build,check,figma-parity,contrast,lint}.mjs   the builder and the gates
 packages/tokens/scripts/recipes/<area>.mjs                contrast recipes, one file per area
 packages/tokens/examples/app-extension.css                how an app adds its own roles
 packages/ui/src/components/ui/*.tsx                       the components (owned source)
 packages/ui/src/components/security/*.tsx                 the security components (specs in docs/specs/security)
-packages/ui/src/components/icon.tsx                       Carbon <Icon> (curated set: src/icons/names.json)
+packages/ui/src/components/icon.tsx                       <Icon> (curated set: src/icons/names.json)
 packages/ui/src/styles/index.css                          Tailwind entry: tokens, type utilities, rules, base layer
 packages/ui/codemod/                                      unicron-codemod (Material → Carbon icon names)
 packages/ui/bin/ · packages/ui/vendor/                    unicron-sources · sonner without its style tag
-apps/playground/src/views/                                one view per file; 4 app themes × 2 grounds
+apps/playground/src/views/                                one view per file; 5 app themes × 2 grounds
 apps/playground/tests/                                    the browser checks
 docs/                                                     principles, tokens, components, patterns, consuming, contributing, migrating
 dsa.config.json · .github/workflows/ci.yml                analytics wiring · CI
@@ -122,7 +122,7 @@ dsa.config.json · .github/workflows/ci.yml                analytics wiring · C
 
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Portions are derived from
 [snds/mailbird](https://github.com/snds/mailbird) (Apache-2.0) and [shadcn/ui](https://ui.shadcn.com) (MIT).
-The icon drawings are [IBM Carbon](https://github.com/carbon-design-system/carbon)'s (Apache-2.0).
+The icon drawings are Google's [Material Symbols](https://github.com/google/material-design-icons) (Apache-2.0).
 The toast module is a copy of [sonner](https://github.com/emilkowalski/sonner) (MIT). The fonts,
 Geist and Geist Mono (SIL Open Font License 1.1), are installed as packages and are not
 redistributed here.

@@ -25,7 +25,7 @@ _The six components Lockdown's brief §5.7 asked unicron to grow, written as the
 | LargeTypeView | Built as specified, with two gaps | `open` / `onOpenChange`, `onCopy(bytes)`, wake and brightness hooks, `gate`, `onExpire`; the size step persists in `localStorage`. Gaps: no lock hook (the host closes it); `print` relies on the host printing in light mode |
 | CrownJewel | Built as specified | `useCrownJewel()` is `{ gated, requestProof(kind) }`; built-in gate with `onConfirm` / `onBiometric` / `onLock`, or a host `requestProof`; `appName`, `biometricName` (`null` since 0.6.0: no biometric on this device); `crownJewelGateErrors`; a core that judges the proof at call time uses a host `requestProof` and the standalone gate (the pattern is in the spec); `host="page"` logs and renders null. Closed in 1.0: the password step is SecretField's edit box. `--c-crown-jewel-reveal-lifetime` is read by nested SecretFields since 0.4.1 |
 
-**1.0 (2026-11-13).** Every component above is restyled to the 2026-11 direction (each spec opens with a "1.0" section that says what changed): SecretField and the facts of ApprovalSheet in the Field Row look, SecretField's edit mode in the Text Field box, CodeDisplay's 30-cell countdown in four layouts, ApprovalSheet, CrownJewelGate and LargeTypeView in one review frame (a sheet on a phone, a dialog by name wider), RiskTierBadge as a Badge. New: the matching modes `compare` and `none`, `dismiss="keep"`, the remote buttons, `fillOnly`, DigitGroups and QrCode. No safety behaviour and no host contract changed.
+**How they look.** Each spec says it near the top, under "How it looks": SecretField and the facts of ApprovalSheet in the Field Row look, SecretField's edit mode in the Text Field box, CodeDisplay's countdown bar in four layouts, ApprovalSheet, CrownJewelGate and LargeTypeView in one review frame (a sheet on a phone, a dialog by name wider), RiskTierBadge as a Badge.
 
 ## Shared behaviors
 
@@ -37,9 +37,9 @@ Core copy names no product ("we", "the app", "device codes"); the host's localiz
 
 | Role | Light | Dark | Users |
 |---|---|---|---|
-| `warning` / `warning-foreground` | `{amber.500}` / `{neutral.950}` | `{amber.400}` / `{neutral.950}` | CodeDisplay expiring, ApprovalSheet timer, SecretField revealed tint and fair strength, RiskTierBadge tolerated, LargeTypeView symbols |
-| `info` / `info-foreground` | `{blue.500}` / `{neutral.0}` | `{blue.400}` / `{neutral.950}` | RiskTierBadge official, LargeTypeView digits |
-| `protected` / `protected-foreground` | `{neutral.950}` / `{neutral.25}` | `{neutral.25}` / `{neutral.950}` | CrownJewel surface |
+| `warning` / `warning-foreground` | the amber count fill and its ink | the same, for graphite | CodeDisplay's notices, SecretField's fair strength, RiskTierBadge tolerated, LargeTypeView symbols |
+| `info` / `info-foreground` | the blue count fill and its ink | the same, for graphite | LargeTypeView digits |
+| `protected` / `protected-foreground` | `{text-body}` / `{surface-ground}` | the same, for graphite | CrownJewel surface |
 
 ## Conventions every spec follows
 
