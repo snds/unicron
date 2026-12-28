@@ -1,5 +1,11 @@
 # @unicron/tokens
 
+## 2.7.1
+
+### Patch Changes
+
+- 0891ac1: The READMEs describe the current look, and NOTICE credits the icon drawings to Google's Material Symbols.
+
 ## 2.7.0
 
 ### Minor Changes
