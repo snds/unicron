@@ -1,14 +1,12 @@
 # RiskTierBadge
 
-_Spec v0.2 · 2026-10-17 · Proposed by Lockdown (brief §2.9 risk tiers, §5.7; `03-architecture.md` §9) · Status: built in `@unicron/ui` 0.4.0 (PR #16); this spec describes the build. v1.0 (2026-11-13) draws it as a Badge; the 1.0 section says what changed and wins where an older section disagrees_
+_Spec v0.2 · 2026-10-17 · Proposed by Lockdown (brief §2.9 risk tiers, §5.7; `03-architecture.md` §9) · Status: built in `@unicron/ui` 0.4.0 (PR #16); this spec describes the build. v1.0 (2026-11-13) draws it as a Badge; "How it looks" says what it draws now and wins where an older section disagrees_
 
-## 1.0: the 2026-11 look (contract 5.1a)
+## How it looks (contract 5.1a)
 
-The pill is `Badge` (round 1): mono caps (`type-overline`), square on the 2px corner, 20 tall (`md`: 24, `--c-risk-tier-height-md`), a 16px glyph. The tone sorts the states and never carries them alone: **Built in** and **Checking** neutral (label ink in a hairline box; Checking pulses, not under reduced motion), **Verified** neutral in body ink, **Use with care** the warning tone, **Unverified** the critical tone. No tier takes the live colour or the identity colour: neither is about trust. Under high contrast and forced colours a real 1px border in the tier ink replaces the inset edges, which the browser drops. The explain control is a 16px `help` glyph with the explain content as its tooltip and, as before, its description.
+The pill is `Badge`: `type-overline` in sentence case, a 12px corner that rounds its ends, 20 tall (`md`: 24, `--c-risk-tier-height-md`), a 16px glyph. The tone sorts the states and never carries them alone: **Built in** and **Checking** neutral (label ink in a hairline box; Checking pulses, not under reduced motion), **Verified** neutral in body ink, **Use with care** the warning tone, **Unverified** the critical tone. No tier takes the live colour or the identity colour: neither is about trust. Under high contrast and forced colours a real 1px border in the tier ink replaces the inset edges, which the browser drops. The explain control is a 16px `help` glyph with the explain content as its tooltip and, as before, its description.
 
-**On the needs-you yellow** (`surface="needs-you"`, 2026-11-14): an asking `AgentPrompt` draws the badge in its header, on the yellow. The page's inks are near-white on graphite and read 1.15:1 there, so on that surface the word, the glyph and the 1px edge take `needs-you-on-fill`; the word and the glyph still tell the tiers apart. **Unverified** keeps its critical tile, which brings its own ground. The contrast gate holds the pair (`security:tier-on-needs-you`).
-
-The `--c-risk-tier-*-ink` and `-bg` knobs are removed in 1.0 (no longer read).
+**On the needs-you amber** (`surface="needs-you"`, 2026-11-14): an asking `AgentPrompt` draws the badge in its header, on the amber. The page's inks are near-white on graphite and read 1.15:1 there, so on that surface the word, the glyph and the 1px edge take `needs-you-on-fill`; the word and the glyph still tell the tiers apart. **Unverified** keeps its critical tile, which brings its own ground. The contrast gate holds the pair (`security:tier-on-needs-you`).
 
 ## Purpose and the user job
 

@@ -1,10 +1,10 @@
 # 01 · Principles
 
-## One system, four products
+## One system, five products
 
-unicron is the shared design system for four apps: **Vale** (mail, calendar, contacts, notes),
+unicron is the shared design system for five apps: **Vale** (mail, calendar, contacts, notes),
 **Warpcore** (agent work), **Lockdown** (password manager, passkey
-provider, authenticator) and **Synapse**. They look like siblings because they draw from the
+provider, authenticator), **Synapse**, and **Fontface**. They look like siblings because they draw from the
 same tokens and primitives, and they behave like natives because behaviour follows the platform
 each one ships on.
 
@@ -21,11 +21,11 @@ each one ships on.
 ```
 tier 1  global     --g-*     raw values, and the theme slots of Unicron's own default theme
 tier 2  semantic   --*       roles: Figma's names, with the shadcn names as aliases (the ground swaps here)
-type roles         --type-*  24 text styles, one set for every app
+type roles         --type-*  32 text styles, one set for every app
 tier 3  component  --c-*     knobs the components read (alias tier 2)
 app extension                the product's own theme (its 10 accent slots) and roles only it has
                              (declared by that product)
-components                   @unicron/ui: Base UI behaviour, IBM Carbon icons
+components                   @unicron/ui: Base UI behaviour, Material Symbols icons
 patterns                     compositions promoted by people from dsa suggestions
 ```
 
@@ -48,7 +48,7 @@ component never sets either ([02 · Tokens](02-tokens.md#two-axes)).
    construction; those pieces live here so every product gets the same guarantees.
 
 Rule 1 holds for the core too. The core names no product's theme: it ships one generic default
-theme, and each app declares its own hues and modes in its own layer and measures them with the
+theme, and each app declares its own accent in its own layer and measures them with the
 contrast tool the core ships (`unicron-contrast`). A product's theme, like any role only one
 product understands, is an app extension.
 
@@ -66,11 +66,11 @@ here so that nothing product-local grows in their place.
 | **ApprovalSheet**, with number matching | Confirm a sign-in or an action by matching the number the other device shows; resists approval fatigue. |
 | **RiskTierBadge** | A fixed vocabulary of trust tiers, shown as plain words: **Built in** (`standard`), **Verified** (`official`), **Use with care** (`tolerated`), with one word and one glyph each, never reinterpreted per product. Crown jewel is an item class with its own treatment, not a tier. |
 | **SecretField**, with a clipboard timer | Reveal on hold, copy with an automatic clipboard clear and a visible countdown. |
-| **CodeDisplay** | 6- and 8-digit one-time codes and Steam's 5-character codes, grouped for reading, with the time left as a row of cells, and copy. |
+| **CodeDisplay** | 6- and 8-digit one-time codes and Steam's 5-character codes, grouped for reading, with the time left as a bar that empties, and copy. |
 | **LargeTypeView** | A secret in large type, for reading across a room or typing on another device. |
 | **CrownJewel** treatment | For secrets that never autofill and never reach agents: its own surface, a lock mark, an extra confirmation. |
 | **AgentPrompt** | An agent's question in a conversation, answered once, safely, by a press or a key. |
 | **DigitGroups**, **QrCode** | Digits in groups for reading aloud and comparing; a code another device reads from the screen. |
 
 They follow the same rules as every other part: tokens only, Base UI behaviour where a primitive
-exists, Carbon icons, and a playground view in the app themes on both grounds.
+exists, icons from the one set, and a playground view in the app themes on both grounds.

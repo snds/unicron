@@ -1,18 +1,21 @@
 ---
 name: unicron
-version: 1.0.0
-description: The shared look of Vale, Warpcore, Lockdown and Synapse. Calm, rounded and ink-first; Geist in sentence case, fill before line, neutral graphite; one identity colour per app, one live colour, one yellow for "this needs you".
+version: 2
+description: The shared look of Vale, Warpcore, Lockdown, Synapse, and Fontface. Calm, rounded and ink-first; Geist in sentence case, fill before line, neutral graphite; one identity colour per app, one live colour, one amber for "this needs you".
 themes:
-  apps: [warpcore, vale, lockdown, synapse]  # each declares its theme in its own layer (1.1)
+  apps: [warpcore, vale, lockdown, synapse, fontface]  # each declares its accent in its own layer
   default: unicron
   grounds: { graphite: dark, stone: light }
 colors:
-  # Unicron's own default theme (global.json → theme). Each app sets the same 28 slots in its own layer
-  # under [data-theme="<app>"]; the playground's copies are in apps/playground/src/app-themes/<app>.json.
+  # Unicron's own default theme (global.json). Each app sets only the five primary-* colours, on each
+  # ground, in its own layer under [data-theme="<app>"]; the playground's copies are in
+  # apps/playground/src/app-themes/<app>.json. Every other colour is shared.
   graphite:
     surface-ground: "#171717"
+    surface-sunken: "#101010"
     surface-raised: "#1D1D1D"
     line-rule: "#EDEDED14"
+    line-field: "#EDEDED24"
     line-grid-dot: "#EDEDED24"
     text-body: "#EDEDED"
     text-secondary: "#D4D4D4"
@@ -21,13 +24,15 @@ colors:
     primary-fill: "#4778B5"
     primary-on-fill: "#FFFFFF"
     primary-text: "#A1C7F8"
-    primary-soft: "#1E2C3F"
+    primary-soft: "#4778B52E"
     primary-display: "#7AAEEF"
-    secondary-live: "#57D4D4"
+    secondary-live: "#6CA8F5"
   stone:
     surface-ground: "#FFFFFF"
+    surface-sunken: "#F6F6F7"
     surface-raised: "#FFFFFF"
     line-rule: "#1A1B1E14"
+    line-field: "#1A1B1E24"
     line-grid-dot: "#1A1B1E24"
     text-body: "#1A1B1E"
     text-secondary: "#4F5157"
@@ -36,11 +41,11 @@ colors:
     primary-fill: "#255B9C"
     primary-on-fill: "#FFFFFF"
     primary-text: "#225899"
-    primary-soft: "#E4F0FF"
+    primary-soft: "#255B9C1A"
     primary-display: "#255B9C"
-    secondary-live: "#007176"
+    secondary-live: "#1F64C8"
   # The same in every app.
-  needs-you: { fill: "#EDE54A", on-fill: "#1C1C1C" }
+  needs-you: { fill: "#F0B429", on-fill: "#1A1B1E" }
   critical:
     graphite: { fill: "#BE2323", on-fill: "#FFFFFF", text: "#FF978A", soft: "#3E1F1B" }
     stone: { fill: "#B7191C", on-fill: "#FFFFFF", text: "#B6322D", soft: "#FFD9D3" }
@@ -48,7 +53,7 @@ colors:
 typography:
   sans: '"Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif'
   mono: '"Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace'
-  roles: 23
+  roles: 32
 rounded:
   xs: 0.25rem
   control: 0.375rem
@@ -59,7 +64,10 @@ rounded:
 spacing:
   unit: 0.25rem
 size:
-  control: 3rem
+  control-s: 1.75rem
+  control-m: 2rem
+  control-l: 2.75rem
+  control: 3rem  # the phone's floating controls
   touch-min: 2.75rem
 stroke:
   rule: 1px
@@ -76,22 +84,20 @@ motion:
   ease-move: cubic-bezier(0.65, 0, 0.35, 1)
   press-depth: 1px
 iconography:
-  family: IBM Carbon (inline SVG, 32 px art)
+  family: Material Symbols Rounded, outlined, weight 400 (inline SVG, under IBM Carbon's names)
   sizes: { md: 20px, sm: 16px }
 ---
 
 # unicron: the look
 
-This file says what the four apps look like and why. Values live in
+This file says what the five apps look like and why. Values live in
 [`@unicron/tokens`](docs/02-tokens.md), parts in [`@unicron/ui`](docs/03-components.md). Where
 this file and Figma disagree, Figma's `Unicron / Components` page and Sean's decisions win, and
 this file is wrong.
 
 ## The look
 
-Calm, rounded, ink-first. Close to the Claude apps: quiet chrome, the content in front. The
-Swiss "Industrial Spec" look (mono caps labels, `//` separators, zero-padded numbers, numbered
-rows, segmented bars, square corners) was retired in 2.26 (Sean, 2026-11-28 and 2026-12-10).
+Calm, rounded, ink-first. Close to the Claude apps: quiet chrome, the content in front.
 
 - **Content is the focal point.** The open message, the task, the password's details: that is what
   the screen is for. Headings and chrome stay quiet.
@@ -103,7 +109,7 @@ rows, segmented bars, square corners) was retired in 2.26 (Sean, 2026-11-28 and 
 - **Neutral graphite.** The dark ground's greys carry no hue; colour is rare, so it means
   something when it shows. Raised is lighter than the ground.
 - **One mark per state.** The Status Mark (needs you, working, failed …) says a state wherever it
-  shows; needs you is always the yellow.
+  shows; needs you is always the amber.
 - **Separators are ` · `.** Plain numbers, never padded (`3 of 6`). The copy lint holds both.
 - **Real data.** Every label, number and mark is real and relevant. No lorem, no decorative codes.
 
@@ -112,48 +118,53 @@ built, not to how it looks.
 
 ## Colour
 
-**One system, four apps.** Each app declares two colours. The neutrals are shared; graphite's are hue-free (2.26).
+**One system, five apps.** Each app declares one colour, its accent. Everything else is shared, and
+graphite's neutrals have no hue.
 
-| App | Primary: its identity | Secondary: live work |
-|---|---|---|
-| Warpcore | blue-violet (hue 277) | plasma cyan (215) |
-| Vale | Japanese indigo (228) | fog teal (165) |
-| Lockdown | signal green (152) | steel blue (245) |
-| Synapse | magenta (352) | synaptic teal (195) |
+| App | Accent | On graphite | On stone |
+|---|---|---|---|
+| Warpcore | indigo | `#5B54E8` | `#4F46E5` |
+| Vale | Japanese indigo | `#27728F` | `#186683` |
+| Lockdown | bronze | `#8A6A5E` | `#7D5E54` |
+| Synapse | magenta | `#B42A72` | `#A8226A` |
+| Fontface | teal | `#0F766E` | `#0F766E` |
 
-Lockdown's steel blue is a proposal Sean has not confirmed. Two pairs sit close and are watched:
-Lockdown's green beside `success`, and Synapse's magenta beside `critical`.
+Synapse's magenta sits close to `critical`, so that pair is watched.
 
 **Two axes,** set on `<html>` (or any box). A component never sets either.
 
-- **App:** `data-theme="warpcore" | "vale" | "lockdown" | "synapse"`. With none, Warpcore's.
+- **App:** `data-theme="warpcore" | "vale" | "lockdown" | "synapse" | "fontface"`. With none,
+  Unicron's own default.
 - **Ground:** graphite (dark, the `dark` class) or stone (light). Both come from the same roles.
 
 So Figma's mode `vale / graphite` is `<html data-theme="vale" class="dark">`.
 
 **The roles**
 
-- **Surfaces and lines.** `surface-ground` is the page. `surface-raised` is a field, a menu, a
-  dialog, a bubble. `line-rule` is every hairline. `surface-scrim` dims the page behind a layer.
+- **Surfaces and lines.** `surface-ground` is the page. `surface-sunken` is a step below it, for
+  a sidebar or a track. `surface-raised` is a step above: a field, a popover, a card.
+  `line-rule` is a hairline and `line-field` a field's edge. `surface-scrim` dims the page behind a layer.
 - **Text, three levels and a faint.** `text-body` for reading and titles; `text-secondary` for
   the lines that explain; `text-label` for labels, meta, overlines and placeholders; `text-faint`
   for an index number, and never as the only way to read something.
 - **Primary is identity.** `primary-fill` with `primary-on-fill` is the one solid action.
   `primary-text` is identity-coloured words. `primary-soft` is a selected row. `primary-display`
   is identity at 36px and up.
-- **Secondary is live.** `secondary-live` marks work happening now: an agent, a sync, the lit
-  part of a progress bar. Nothing else.
-- **Needs you** is one yellow, the same in every app and on both grounds, with dark ink on it.
+- **Secondary is live.** `secondary-live` is one blue in every app. It marks work happening now:
+  an agent, a sync, the lit part of a progress bar. Nothing else.
+- **Needs you** is one amber, the same in every app and on both grounds, with dark ink on it.
 - **Critical** is the error set, the same in every app: fill, on-fill, text, soft.
 - **Swatches,** `swatch-01` to `swatch-12`, are a person's own colours for a calendar, a note or
-  a label. A swatch is a bar, an edge or a square beside a name. It is never a status and never a
+  a label. A swatch is a bar, an edge or a small tile beside a name. It is never a status and never a
   fill behind text.
-- `success`, `warning` and `info` keep their own ramps. The shadcn names (`background`,
-  `foreground`, `muted`, `border`, `ring`, …) still work; each is an alias of a role above.
+- **Status, counts, labels, and charts** have their own shared sets
+  ([02 · Tokens](docs/02-tokens.md)). `success`, `warning` and `info` read them.
+- The shadcn names (`background`,
+  `foreground`, `muted`, `border`, `ring`, …) still work; each is an alias of a role.
 
 **Contrast is solved, then measured.** Text is held to APCA: body Lc 90, secondary 75, labels and
 coloured text 60, large display 45, text on a fill 75. Every pair a component paints is measured
-in all 8 modes. A miss that is Figma's own value is a named exception, reported for a decision,
+on both grounds, in the default theme and all five apps. A miss that is Figma's own value is a named exception, reported for a decision,
 never hidden ([02 · Tokens → Contrast](docs/02-tokens.md#contrast)).
 
 ## Type
@@ -168,9 +179,9 @@ Geist for every word and number; Geist Mono for code alone. Every text is a type
 `tab-label-selected` · `number-count` 24/32 · `code-inline` mono 13/20 · `code-reveal` mono
 15/24 · `mono-row` mono 13/20.
 
-- Retired, kept only until the apps stop using them: `display`, `display-compact`,
+- Kept only until the apps stop using them: `display`, `display-compact`,
   `code-display`, `number-hero`, `number-metric`, `number-index`, `brand-wordmark`,
-  `icon-glyph`. The parts no longer use them (2.26).
+  `icon-glyph`. The parts don't use them.
 - Every line height is a multiple of 4, except `large-title`, which stands alone on its row.
 - No role sets a case; write sentence case.
 - `response` is for what a model wrote, and for a mail's body. `body` is the app's own voice.
@@ -180,14 +191,15 @@ Geist for every word and number; Geist Mono for code alone. Every text is a type
 
 ## Icons
 
-IBM Carbon, drawn as inline SVG from a curated, typed set.
+Material Symbols Rounded, outlined, drawn as inline SVG from a curated, typed set. The names are IBM
+Carbon's.
 
-- 20px by default. 16px only inside a compact control (a button, a top tab, a chip, inline meta),
+- 20px by default. 16px only inside a compact control (a button, a tab, a chip, inline meta),
   and the control sets that itself.
 - An icon takes the ink of the text around it. A current item does not fill its icon.
 - An icon alone is never the only name of a control.
 - **No sparkle icons.** What a model wrote is marked by a live-coloured edge and an overline.
-- An app registers its own glyph only where Carbon has none.
+- An app registers its own glyph only where the set has none.
 
 ## Layout and grid
 
@@ -199,17 +211,19 @@ IBM Carbon, drawn as inline SVG from a curated, typed set.
   so a row is the same height with or without one.
 - **Group by space.** The space inside a group is clearly smaller than the space between two
   groups: 1 to 2 or wider (16 inside, 32 between).
-- **Rules and space, not cards.** A list is rows under hairlines. A panel is a column with a
-  rule. A raised surface is for things that sit on the page: a field, a bubble, a layer.
+- **Rules and space, not cards.** A list is rows with space, or a hairline between them. A panel
+  is a column with a rule. A raised surface is for things that sit on the page: a field, a bubble, a layer.
 - **Flush left.** Text and rows start at one edge. A reading column is 720 wide at most.
-- **Sizes.** A control is 48 tall at most (`size-control`). Nothing a finger presses is under 44
+- **Sizes.** A button, a field, or a menu row is 32 tall (`size-control-m`), a small one 28, and a
+  large one 44. The phone's floating controls are 48 (`size-control`). Nothing a finger presses is under 44
   (`size-touch-min`): a smaller control widens its target, not its drawing.
 - **Width classes.** Compact (under 600) is the phone chrome. Medium (600 to 1023) is the desktop
   shell with one content column. Expanded (1024 and up) puts list and detail side by side.
 
 ## Chrome
 
-The patterns are Apple's floating chrome. The look is this system's: solid, square, no glass.
+The patterns are Apple's floating chrome. The look is this system's: solid and fully round,
+with no glass.
 
 **Phone.** Content is full bleed under two floating rows.
 
@@ -225,13 +239,14 @@ The patterns are Apple's floating chrome. The look is this system's: solid, squa
 - **Scroll edge:** content fades into the ground under the chrome. It is a masked fill of the
   ground, the one gradient in the system. It is not a blur.
 
-**Desktop.** Vale, Lockdown and Synapse have a sidebar: the lockup, sections of nav items under
-mono caps headings, a foot. It sits on the page's own ground, set apart by space, with a status
-line across the top of the content. Warpcore has a top bar: the lockup, numbered top tabs, a
-status and one action. Either way the content is columns with rules between them.
+**Desktop.** A sidebar, edge to edge on the sunken surface: the lockup, sections of nav items under
+quiet headings, and a foot with status, the account, and Settings. A 48-tall title row runs across the
+top, with the window's own buttons at its start in a desktop app. The content is columns with rules
+between them.
 
-**Layers** (a dialog, a sheet, a menu, a popover, a toast) are the raised surface with a 1px
-rule. Behind a layer the page dims through `surface-scrim`: on graphite 50% behind a sheet, 60%
+**Layers.** A menu is frosted: it lets the page through, blurred, with a soft shadow. A dialog is
+solid, with its own shadow. A sheet, a popover, and a toast are the raised surface with a 1px rule.
+Behind a layer the page dims through `surface-scrim`: on graphite 50% behind a sheet, 60%
 behind a dialog, 32% behind a menu; on stone the role's own 64% for all three. A scrim is never
 opaque. On a phone a dialog, a menu and a popover become a bottom sheet.
 
@@ -257,11 +272,11 @@ opaque. On a phone a dialog, a menu and a popover become a bottom sheet.
 Figma draws no states. These are the system's own, and they are still Sean's to confirm.
 
 - **Hover:** a 5% ink wash (`surface-hover`) on a neutral part; a solid fill goes to 90%.
-- **Pressed:** an 8% wash (`surface-selected`); a solid goes to 80%.
-- **Focus:** one 2px ink ring, 2px clear, on every control. A field shows a 2px inside border in
-  the identity colour instead. On the yellow the ring takes the yellow's ink.
+- **Pressed:** an 8% wash (`surface-selected`); a solid goes to 85%.
+- **Focus:** one 2px ring in the accent, 2px clear, on every control. A field shows a 2px inside
+  border in the accent instead. On the amber the ring takes the amber's ink.
 - **Selected, current:** the 8% wash (`surface-selected`) with an inset identity bar. Text keeps its inks.
-- **On** (a pressed toggle, an active filter chip): a 12% wash in body ink. A chosen segment is a raised pill on its sunken track.
+- **On:** an active filter chip takes a 12% wash in body ink. A pressed toggle is inverted ink. A chosen segment is a raised pill on its sunken track.
 - **Disabled:** 50%. When the reason is one the person can fix, the control says it in a line
   underneath and stays reachable.
 - **Loading:** a spinner where the icon was; the label stays. The "agent is working" motion is
@@ -287,23 +302,23 @@ reduced motion.
    it under a tenth of the screen.
 3. **Selection is never solid.** It is the 8% wash and an inset bar.
 4. **The live colour appears only on live or agent work.**
-5. **The yellow means "this needs you", and nothing else.** At most one block or strip on a
+5. **The amber means "this needs you", and nothing else.** At most one block or strip on a
    screen. One solid action inside it; a second action is text only. No other solid primary
    shape within 96px of it in the content.
 6. **Colour never carries a meaning alone.** A status has a word, a shape or a glyph beside it.
-7. **Do not let three heavy shapes compete:** a primary button, a yellow block and a solid
+7. **Do not let three heavy shapes compete:** a primary button, an amber block and a solid
    anything else.
 
 ## Banned
 
-- Glass, blur, frosted surfaces, `backdrop-blur`. Apple's patterns, not Liquid Glass.
+- Glass, blur, or frost on anything but a menu or a small group of floating controls.
 - Gradients as decoration. The scroll edge is the one gradient.
-- Shadows on surfaces, and glow.
+- Shadows on anything but a menu, a dialog, or a small group of floating controls. Glow, anywhere.
 - Sparkle icons and glowing orbs.
-- Swiss leftovers: mono caps labels, `//` separators, zero-padded or numbered rows, segmented
+- Mono caps labels, `//` separators, zero-padded or numbered rows, segmented
   progress as decoration, dashed bars.
 - A solid primary for selection, or more than one solid primary on a screen.
-- The yellow for anything but "this needs you".
+- The amber for anything but "this needs you".
 - Fake data: lorem, invented codes, decorative barcodes.
 - Stock photography. An empty state is words and one action.
 - Three bars at the foot of a phone.
@@ -312,10 +327,21 @@ reduced motion.
 
 ## Role list (tier 2)
 
-Figma's roles: `surface-ground` `surface-raised` `surface-scrim` `line-rule` `line-grid-dot`
+Figma's roles: `surface-ground` `surface-sunken` `surface-raised` `surface-popover`
+`surface-popover-frost` `surface-scrim` `line-rule` `line-strong` `line-field` `line-focus`
+`line-invalid` `line-grid-dot`
 `text-body` `text-secondary` `text-label` `text-faint` `primary-fill` `primary-on-fill`
-`primary-text` `primary-soft` `primary-display` `secondary-live` `needs-you-fill` `needs-you-on-fill`
+`primary-mark` `primary-text` `primary-soft` `primary-display` `secondary-live` `secondary-soft` `needs-you-fill` `needs-you-on-fill`
 `critical-fill` `critical-on-fill` `critical-text` `critical-soft`.
+
+Small text: `small-label` `small-primary` `small-critical` `small-live`.
+
+Status and counts: `status-done` `status-working` `status-failed` `status-idle` `status-needs-you`
+`info-fill` `info-on-fill` `severity-concerning-fill` `severity-concerning-on-fill`
+`severity-urgent-fill` `severity-urgent-on-fill`.
+
+Labels, charts, and codes: `label-<colour>`, `viz-<name>`, `qr-plate` `qr-module`
+([02 · Tokens](docs/02-tokens.md) lists each).
 
 States and diff: `surface-hover` `surface-selected` `state-hover` `state-pressed` `diff-added` `diff-removed`.
 
@@ -329,12 +355,15 @@ Aliases (the shadcn contract): `background` `foreground` `card` `card-foreground
 `sidebar` `sidebar-foreground` `sidebar-primary` `sidebar-primary-foreground` `sidebar-accent`
 `sidebar-accent-foreground` `sidebar-border` `sidebar-ring`.
 
-Status: `success` `success-foreground` `success-surface` `warning` `warning-foreground` `info`
+Older status names: `success` `success-foreground` `success-surface` `warning` `warning-foreground` `info`
 `info-foreground` `attention` `attention-foreground` `attention-surface` `running`
 `running-foreground` `running-surface`.
 
-Sizes: `--size-control` `--size-touch-min`. Strokes: `--stroke-rule` `--stroke-emphasis`.
-Radius: `--radius`. Fonts: `font-sans` `font-mono` `font-heading` (an alias of sans).
+Sizes: `--size-control-s` `--size-control-m` `--size-control-l` `--size-control`
+`--size-touch-min` `--size-icon`. Strokes: `--stroke-rule` `--stroke-emphasis`.
+Radius: `--radius-xs` `--radius-control` (also `--radius`)
+`--radius-md` `--radius-lg` `--radius-xl` `--radius-round`. Shadow and blur: `--shadow-popover`
+`--shadow-dialog` `--blur-frost`. Fonts: `font-sans` `font-mono` `font-heading` (an alias of sans).
 
 Motion: `--motion-press` `--motion-fast` `--motion-base` `--motion-state` `--motion-move`
 `--motion-tick` `--motion-spin` `--motion-pulse`; the curves `--motion-ease` `--motion-ease-enter`

@@ -2,18 +2,17 @@
 
 _Spec v0.1 · 2026-11-07 · Hand-raised from the Mercury review (U5) · Status: built in `@unicron/ui` (this PR)_
 
-## 1.0: the 2026-11 look (contract 5.1b row 44, 5.1c C15)
+## How it looks (contract 5.1b row 44, 5.1c C15)
 
-While it waits, the prompt is **the needs-you block**: the yellow field, 24 of padding, 16
-between parts, its text in the yellow's own ink. It is the screen's one yellow shape. Once
-answered it turns quiet: the raised surface with a hairline, the answer marked. The header icon
-and the attention edge on the left are gone. The sections below describe the behaviour, which
-1.0 kept, with these changes:
+While it waits, the prompt is **the needs-you block**: the amber field, 24 of padding, 16
+between parts, its text in the amber's own ink. It is the screen's one amber shape. Once
+answered it turns quiet: the raised surface with a hairline and a 12px corner, the answer marked.
+It has no header icon. The sections below describe the behaviour, with these props:
 
 | Prop | Values | Notes |
 |---|---|---|
-| `overline` | node | The mono caps line that names the prompt ("Question", "Ask first // GitHub"). Default: the kind's title. The countdown and `// +1` follow it |
-| `more` | number | More questions wait behind this one: `// +1` after the overline |
+| `overline` | node | The line that names the prompt ("Question", "Ask first · GitHub"). Default: the kind's title. The countdown and `· +1` follow it |
+| `more` | number | More questions wait behind this one: `· +1` after the overline |
 | `options[].safe` | boolean | The answer that does no harm (Deny, Stop). It is the one solid button, and it takes focus when the prompt arrives |
 | `options[].key` | `"y"`, `"n"`, `"3"`, … | The key that answers this option, by meaning, not by place |
 | `options[].standing` | boolean | An answer that keeps applying ("Always"). Its key works only with focus inside the prompt |
@@ -22,22 +21,21 @@ and the attention edge on the left are gone. The sections below describe the beh
 | `layout` | `adaptive` (default) · `inline` | `adaptive`: on a phone an Answer button opens the options in a bottom sheet. `inline`: the options stay in place at every width |
 
 - **The safe answer is first and solid** (`Button variant="needs-you"`); every other answer is a
-  text button (`needs-you-text`). The defaults changed order and words to match: **Deny, Allow
+  text button (`needs-you-text`). The defaults are **Deny, Allow
   once** for a permission, **Stop, Continue** for a continue. A reply keeps its send button
   solid.
 - **Keys answer by meaning** (`agentPromptKeys`). An option's own `key` wins. Otherwise N is the
   safe answer and Y the first other one. Only an option left with no key answers to its place,
   1 to 9, and never to a digit another option claims. So with the defaults, 1 and 2 answer
   nothing.
-- **The countdown** follows the system's one form: `01:05`, then `45 S` under a minute
+- **The countdown** follows the system's one form: `1:05`, then `45s` under a minute
   (`formatPromptCountdown`). It sits after the overline.
 - **The trust tier** is a `RiskTierBadge` with `surface="needs-you"`, so its word, glyph and edge
-  take the yellow's ink.
+  take the amber's ink.
 - **A reply's field** is `TextField multiline`.
 - **The body** shows six lines, then scrolls. Long or detailed options are numbered rows that
   wrap.
-- **Tokens.** `--c-agent-prompt-edge`, `-edge-color` and `-edge-answered` are gone. The one knob
-  is `--c-agent-prompt-arm-delay` (500ms). The colours are the needs-you roles.
+- **Tokens.** The one knob is `--c-agent-prompt-arm-delay` (500ms). The colours are the needs-you roles.
 
 ## 1.1 (decided 2026-11-16)
 
@@ -45,7 +43,7 @@ and the attention edge on the left are gone. The sections below describe the beh
   `CodeBlock` of its arguments. It is not capped (the body's six lines do not apply), and it is in
   the phone's sheet too (Synapse 18).
 - **The countdown says what happens at zero** (Unicron 92): the visible words are
-  `QUESTION // DENIES IN 28:14`, and the timer's name is "Denies in 28:14". Once time runs out it
+  `Question · Denies in 28:14`, and the timer's name is "Denies in 28:14". Once time runs out it
   says the core's "Timed out" in every app.
 - **Timed announcements** (Unicron 33): `announceAt`, the seconds left at which the countdown is
   said once, never each tick (WCAG 2.2.1). The default is `[60]`: "1 minute left. Then it denies."
@@ -93,17 +91,17 @@ Layout: up to 3 options with no detail and labels of 24 characters or fewer make
 
 | State | What changes |
 |---|---|
-| waiting | The needs-you yellow, keys live, announced once |
+| waiting | The needs-you amber, keys live, announced once |
 | answered | The raised surface with a hairline, options disabled, the answer `aria-pressed` with a check |
 | sending | `data-pending`; the chosen option shows a Spinner ("Sending"); nothing else can be picked |
 | failed | The error line (`role="alert"`, destructive ink) under the options; waiting again |
-| counting down | A timer after the overline: the time on screen (`04:59`, then `45 S`), "Deny in 04:59" as its name |
+| counting down | A timer after the overline: the time on screen (`4:59`, then `45s`), "Denies in 4:59" as its name |
 | timed out | `data-expired`, answered with the safe option; the timer reads "Timed out" |
 | compact width | `layout="adaptive"`: the options move into a bottom sheet that opens by itself; closing it leaves an Answer button. `layout="inline"`: they stay in place |
 
 ## Keyboard and screen reader
 
-- Y answers the yes and N the safe answer of `permission` and `continue`; an option's own `key` wins. An option with no key answers to its place, 1 to 9 (see 1.0, above).
+- Y answers the yes and N the safe answer of `permission` and `continue`; an option's own `key` wins. An option with no key answers to its place, 1 to 9 (see [How it looks](#how-it-looks-contract-51b-row-44-51c-c15)).
 - A reply's field: Enter sends, Shift+Enter is a new line. Keys typed there never answer an option.
 - The timer is `role="timer"`, so it isn't read out on every tick; its name says what happens and when.
 - Keys count only when focus isn't in something that takes text (an input, a textarea, a select, an editable region, or a part with the role `textbox`, `combobox`, `searchbox` or `spinbutton`), and with no modifier key. A held key (auto-repeat) does not count.

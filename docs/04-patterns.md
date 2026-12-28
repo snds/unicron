@@ -34,7 +34,7 @@ assemble from primitives; climb an escalation ladder only on evidence.
 | **Wizard / multi-step** | Sequence a long task | `Steps` (on a phone, `StepsFolio`) → one form per step → `toast` on completion. A first run sits in `AppFrameFocus` |
 | **The async triad** | Survive every data condition | `Skeleton variant="row"` or `Spinner` (loading) → content → `EmptyState` (no data) → `EmptyState tone="critical"` or a `Banner` (error). Every data view needs all three |
 | **Confirmation** | Prevent costly mistakes | `ConfirmDialog` (irreversible; focus starts on Cancel, the yes repeats the verb) *or* `toast` with Undo (reversible); choose by reversibility |
-| **Filtering** | Narrow a large set | `SearchField` → `FilterChipGroup` (what is on shows as inverted chips) → `Highlight` on the matches → results |
+| **Filtering** | Narrow a large set | `SearchField` → `FilterChipGroup` (what is on shows as a darker chip) → `Highlight` on the matches → results |
 
 Escalation ladders: NativeSelect → Select (an option needs more than plain text) → Combobox (list
 grows past ~15); Tooltip → Popover (content becomes interactive); toast → Banner → NeedsYou (the

@@ -1,6 +1,6 @@
 # 03 · Components
 
-`@unicron/ui` is the set of React parts the four apps share. Most of the small ones are
+`@unicron/ui` is the set of React parts the five apps share. Most of the small ones are
 shadcn/ui primitives (`base-nova` style) on Base UI, generated once and then owned as source.
 The shell, the rows, and the chat and security parts are hand-written from Figma. Every one draws with the tokens in [02 · Tokens](02-tokens.md) and follows
 the look in [DESIGN.md](../DESIGN.md).
@@ -51,11 +51,14 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `page-head` | `PageHead` (`title`, `overline`, `size`: lg, md, sm, xs; `count`, `meta`, `metaPosition`, `onMetaClick`, `metaLabel`, `status`, `actions`, `switcher`, `collapsed`) | Shell | h1 + Base UI Button. 1.0 |
 | `top-bar` | `TopBar` (`title`, `titleAs`, `onBack`, `backLabel`, `start`, `actions`, `align`: leading (the default: a plain chevron and the title after it), centred): a phone's pushed screen | Shell | Button, FloatButton. 1.0 |
 
+| `title-row` | `TitleRow` (`kind`: breadcrumb, settings; `parent`, `current`, `currentMenu`, `windowButtons`, `sidebarToggle`, `sidebarActions`, `status`, `actions`, `panelToggle`): the 48-tall line across the top of a desktop app | Shell · Desktop | header |
+| `sidebar-foot` | `SidebarFoot` (`status`, `account`, `secondAction`, `settings`, `collapsed`): the foot of a `flush` sidebar | Shell · Desktop | div + Base UI Button |
+
 ### Actions
 
 | Module | Exports | Family | Base |
 |---|---|---|---|
-| `button` | `Button` (`variant`: default (Primary), secondary = outline (the ink outline), ghost, destructive (the critical fill), link, ghost-muted, ghost-destructive, needs-you, needs-you-outline, needs-you-text; `size`: default 40, sm 32, lg 48, icon, icon-sm, icon-lg, inline; `block`; `wrap`; `loading`; `disabledReason`; `indicator`), `buttonVariants`, `ButtonProps` | Action | Base UI Button |
+| `button` | `Button` (`variant`: default (Primary), secondary = outline (the ink outline), ghost, destructive (the critical fill), link, ghost-muted, ghost-destructive, needs-you, needs-you-outline, needs-you-text; `size`: default 32, sm 28, lg 44, icon 32, icon-sm 28, icon-lg 44, inline; `block`; `wrap`; `loading`; `disabledReason`; `indicator`), `buttonVariants`, `ButtonProps` | Action | Base UI Button |
 | `float-button` | `FloatButton` (`label`, `icon`, `avatar`: a person's photo, filling it; `kind`: neutral, primary; `size`: m 44, l 48; `current`; `extended`; `mark`; `onLongPress`, `longPressLabel`; `tooltip`), `floatButtonVariants`, `floatButtonLongPressKeys` | Action | Tooltip + Base UI Button. 1.0 |
 | `icon-button` | `IconButton` (`label`, `icon`, `tooltip`, `shortcut`, `render`, `indicator`; Button's `variant` and `size`) | Action | Tooltip + Button, or any `render` |
 | `split-button` | `SplitButton` (`menuLabel`, `menu`, `menuProps`, `menuDisabled`; Button's props) | Action | Button + DropdownMenu. 1.0 |
@@ -73,13 +76,13 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `input` | `Input`, `fieldBoxVariants` (the Text Field box, for a part that draws its own field) | Form | Base UI Input |
 | `textarea` | `Textarea` (as tall as `rows`; for a field that grows, `TextField multiline`) | Form | textarea |
 | `input-group` | `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupText`, `InputGroupInput`, `InputGroupTextarea` | Form | div |
-| `label` | `Label` (`variant`: field, the mono caps overline; choice, running text beside a checkbox, radio or switch), `labelVariants` | Form | label |
+| `label` | `Label` (`variant`: field, the overline; choice, running text beside a checkbox, radio or switch), `labelVariants` | Form | label |
 | `field` | `Field`, `FieldSet`, `FieldLegend`, `FieldGroup`, `FieldLabel`, `FieldContent`, `FieldTitle`, `FieldDescription`, `FieldSeparator`, `FieldError`, `FieldDisabledReason`, `useDisabledReason` | Form | div / fieldset |
-| `checkbox` | `Checkbox` (a 16px square; checked is ink with a check; `indeterminate`) | Form | Base UI Checkbox |
-| `radio-group` | `RadioGroup`, `RadioGroupItem` (a 16px circle; chosen is an 8px ink dot; 1.1), `RadioRow` (a choice with a sentence; `rule`, `leading`, `trailing`, `variant`: row, card) | Form | Base UI RadioGroup, Radio. 1.0 |
-| `switch` | `Switch` (Figma's Toggle: a 44 × 24 track and a square knob; one size) | Form | Base UI Switch |
+| `checkbox` | `Checkbox` (16px; checked is filled with a check; `indeterminate`) | Form | Base UI Checkbox |
+| `radio-group` | `RadioGroup`, `RadioGroupItem` (a 16px circle; chosen has a dot in it), `RadioRow` (a choice with a sentence; `rule`, `leading`, `trailing`, `variant`: row, card) | Form | Base UI RadioGroup, Radio. 1.0 |
+| `switch` | `Switch` (Figma's Toggle: a 44 × 24 round track and a round knob; one size) | Form | Base UI Switch |
 | `toggle-row` | `ToggleRow` (Switch's props, plus `label`, `description`, `badge`, `meta`, `rule`, `inset`, `disabledReason`; the whole row is the target) | Form | Base UI Switch. 1.0 |
-| `select` | `Select`, `SelectTrigger` (`size`: default 48, sm 40), `SelectValue`, `SelectContent` (`width`, `alignItemWithTrigger`), `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton` | Form | Base UI Select |
+| `select` | `Select`, `SelectTrigger` (`size`: default 32, sm 28; 44 on touch), `SelectValue`, `SelectContent` (`width`, `alignItemWithTrigger`), `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton` | Form | Base UI Select |
 | `native-select` | `NativeSelect` (`size`: default, sm), `NativeSelectOption`, `NativeSelectOptGroup` | Form | select |
 | `filter-bar` | `FilterBar` (`label`), `FilterButton` (`count`), `FilterToken` (`field`, `onRemove`), `FilterClear` | Form | Owned. 2.26: filters as filters, not chips: a status menu and a Filter button, the filters that are on as removable 24-tall tokens on the 5% wash, then Clear |
 | `segmented-toggle` | `SegmentedToggle` (`value`, `onValueChange`, `size`: default, sm), `SegmentedToggleItem` (`value`, `icon`) | Form | Base UI RadioGroup. 2.26: picks how a set is shown (List / Board), never what is in it. A round sunken track, 32 tall; the chosen segment the popover surface with a hairline, no accent |
@@ -91,6 +94,8 @@ own families: a shell part sets the layout an app would otherwise write with cla
 |---|---|---|---|
 | `list-group` | `ListGroup` (`label`, `state`, `count`, `defaultOpen`, `open`, `onOpenChange`, `headingLevel`) | Data Display | Base UI Collapsible in a section; the header is a heading holding one button. 2.26 |
 | `list-row` | `ListRow` (`layout`: inline, message; `selected`, `tone`: neutral, live; `metaStyle`: label, plain; `size`: default, compact; inline: `index`, `title`, `meta`, `status`, `badge`, `detail`, `progress`; message: `sender`, `time`, `subject`, `preview`, `unread`, `count`, `tag`, `account`, `previewLines`; both: `leading`, `marks`, `action`, `menu`, `disabled`, `disabledReason`, `href` or `onClick` or `mainRender`, `render`), `formatListCount` | Data Display | div + a link or a Base UI Button. 1.0 |
+| `task-row` | `TaskRow` (`state`, `title`, `time`, `line`, `meta`, `project`, `helpers`, `unread`, `selected`): one piece of an agent's work in a list | Data Display | a link or a Base UI Button |
+| `ask-row` | `AskRow` (`question`, `source`, `choices` with one `recommended`, `reply`): a question answered in one click, with Undo after | Data Display | div + Button |
 | `swipe-row` | `SwipeRow` (`leading`, `trailing`, `defaultOpen`, `onOpenChange`, `menuLabel`), `SwipeAction` (`tone`: primary, neutral, needs-you), `swipeActionVariants`, `useSwipeRowActions`, `SwipeRowMenuItems`, types `SwipeRowAction`, `SwipeRowRunAction`, `SwipeRowConfirmAction` | Data Display | pointer events + Base UI Menu. 1.0 |
 | `field-row` | `FieldRow` (`size`: default 52, display 64, stacked 64; `label`, the value as children, `badge`, `description`, `meta`, `action`, `menu`, `menuLabel`, `rule`, `inset`, `disabledReason`), `FieldRowAction` (a text action, flush right; `href` for a link), `FieldRowValue` (`truncate`: middle, end, wrap; `keepEnd`), `FieldRowOverflow`, `useFieldRow`, `fieldRowVariants` | Data Display | div (role group) + Button. 1.0 |
 | `item` | `Item` (`variant`: default, outline, muted; `size`: default, sm, xs; `indicator`), `ItemMain`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemHeader`, `ItemFooter`, `ItemGroup` (a list; each row is a list item), `ItemSeparator` | Data Display | div (useRender) |
@@ -98,7 +103,7 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `section-header` | `SectionHeader` (`title`, `count`, `level`, `variant`: default, index; `inset`, `action`, `collapsible`, `summary`) | Layout | h2 to h6 + Base UI Collapsible. 1.0 |
 | `table` | `Table` (`stickyHeader`, `selectable`, `label`), `TableHeader`, `TableBody`, `TableFooter`, `TableRow` (`selected`), `TableHead` (`numeric`), `TableCell` (`numeric`), `TableCaption` | Data Display | table. 1.0 |
 | `metric` | `Metric` (`label`, `value`, `delta`, `tone`: neutral, up, down, live; `size`: default, hero; `unit`, `valueTone`, `badge`, `href` or `render`; `live` sets tabular figures for a value that changes while you watch, 1.1) | Data Display | div or a link (useRender). 1.0 |
-| `meta-list` | `MetaList`, `MetaItem` (`label`): a mono label over a value, in columns | Data Display | dl. 1.0 |
+| `meta-list` | `MetaList`, `MetaItem` (`label`): a label over a value, in columns | Data Display | dl. 1.0 |
 | `steps` | `Steps`, `Step` (`title`, `status`: done, current, upcoming, failed; `statusLabel`, `live`, `index`, `leading`, `detail`, `badge`, `action`, `href` or `onClick`, `disabled`), `StepsFolio` (`current`, `total`, `title`), `stepStatusWords` | Navigation | ol. 1.0 |
 | `step-rail` | `StepRail`, `StepRailItem` (`title`, `status`: done, current, upcoming, failed; `current`, `onClick`), `stepRailWords` | Navigation | nav + ol, Base UI Button. The named steps of a setup, with no numbers |
 | `tile` | `Tile` (`edge`: primary, none; `swatch`, `size`: default, compact; `selected`, `href` or `onClick`), `tileVariants`, `swatchFillClasses`, `SwatchId` | Layout | div, button or link (useRender). 1.0 |
@@ -110,6 +115,8 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `truncated-text` | `TruncatedText` (`lines`, `cut`: end, middle; `side`, `render`), `middleCut`, `TRUNCATION_MARK` | Data Display | Base UI Tooltip. 1.0 |
 | `initial-tile` | `InitialTile` (`initials`, `src`, `name`, `size`: s 24, m 40, l 64, fill), `initialTileVariants` | Data Display | Base UI Avatar. 1.0. Round at every size |
 | `avatar` | `Avatar` (`size`: default, sm, lg), `AvatarImage`, `AvatarFallback`, `AvatarBadge` (`tone`: neutral, live), `AvatarGroup`, `AvatarGroupCount` | Data Display | Base UI Avatar. Round at every size |
+| `icon-tile` | `IconTile` (`icon`, `swatch`, `size`: s 22, m 32), `iconGlyphInk`, `ICON_TILE_SWATCHES`, `iconTileSwatch` | Data Display | span. An icon on a tile in the person's chosen colour |
+| `count-badge` | `CountBadge` (`count`, `severity`: minor, default, concerning, urgent; `max`, 99 by default) | Data Display | span. How many things are new or waiting |
 | `badge` | `Badge` (`tone`: neutral, live, needs-you, critical, warning, success; `variant` is deprecated), `badgeVariants`, `BadgeTone`, `BadgeVariant` | Data Display | span (useRender) |
 | `chip` | `Chip` (`variant`: muted, secondary, outline; `tone`: neutral, critical), `ChipAction`, `ChipRemove` | Data Display | span (useRender) + Base UI Button |
 | `kbd` | `Kbd`, `KbdGroup` | Data Display | kbd |
@@ -126,6 +133,7 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `spinner` | `Spinner` (svg props, plus `label`, "Loading" by default). One eased turn a second; still under reduced motion | Feedback | an SVG arc on the icons' 32 grid |
 | `sonner` | `Toaster`, `toast` (`toast.success`, `.info`, `.warning`, `.error`, `.dismiss`; options `description`, `action`, `takeFocus`, `returnFocus`, `tone`, `duration`), `toastDurations`, `ToastOptions`, `ToastAction` | Feedback | a copy of sonner with no style tag (`vendor/sonner.js`) |
 | `status-orb` | `StatusOrb` (ten states, told apart by shape and motion as well as colour), `statusOrbCopy`, `statusOrbStates` | Feedback · Agent | span + Icon + Tooltip |
+| `status-label` | `StatusLabel` (`state`, with its word as children): a 12px status mark and the word | Feedback · Agent | span + StatusOrb |
 | `indicator` | `IndicatorMark`, `indicatorCopy`, `indicatorLabel`, `indicatorCount`, `indicatorsOf`, `indicatorOnControl`, types `Indicator`, `IndicatorProp` (the `indicator` prop on Button, IconButton, ToggleGroupItem and Item: unread or attention, a dot or a count; `severity` colours an unread one, the words in the name) | Feedback | span |
 | `rolling-number` | `RollingNumber` (`value`, `format`: `Intl.NumberFormatOptions`, `locales`). Changed characters roll to the new value, up when it grew and down when it shrank; the rest hold still; read once as text | Feedback | span + `motion-roll-in`, `motion-roll-out` |
 | `run-trace` | `RunTrace` (an agent run: open on the current step while live, one line when done; `marks` between steps; step detail in a popover, a sheet on a phone), `runTraceCopy`, `formatRunDuration`, types `RunStep`, `RunStepState`, `RunMark` | Feedback · Agent | Collapsible + StatusOrb + IconButton + Popover / AdaptiveSheetContent |
@@ -142,9 +150,10 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `adaptive` | `AdaptiveDialog`, `AdaptiveMenu`, `AdaptiveMenuItem` (`icon`, `shortcut`, `count`, `current`, `variant`), `AdaptiveMenuGroup`, `AdaptiveMenuSeparator`, `AdaptiveMenuRadioGroup`, `AdaptiveMenuRadioItem`, `AdaptiveMenuCheckboxItem`, `AdaptivePopover`, `OverflowMenu` (`label`, rows, `trigger`), `overflowMenuLabel`, `useAdaptiveSheet`, `useLayerOpen`; `presentation`: auto, desktop, sheet | Overlay | Dialog, DropdownMenu, Popover, Sheet + `useViewport`. 1.0 |
 | `popover` | `Popover`, `PopoverTrigger`, `PopoverContent` (`scrim`, `bleed`, `container`), `PopoverHeader` (`overline`, `title`, `showCloseButton`), `PopoverTitle`, `PopoverDescription`, `PopoverClose` | Overlay | Base UI Popover |
 | `tooltip` | `Tooltip`, `TooltipTrigger`, `TooltipContent` (`container`), `TooltipProvider` | Overlay | Base UI Tooltip |
+| `hover-card` | `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, `HoverCardTitle`, `HOVER_CARD_DELAY_MS` (500): a read-only look at one thing, 240 wide | Overlay | Base UI PreviewCard |
 | `dropdown-menu` | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent` (`width`, `scrim`, `container`), `DropdownMenuItem` (`variant`: default, destructive; `current`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuGroup`, `DropdownMenuPortal`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `DropdownMenuWidth` | Navigation | Base UI Menu |
 | `command` | `Command` (`match`), `CommandDialog` (`size`, `container`, `beforeContent`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandItemAction`, `CommandShortcut`, `CommandSeparator`, `commandItemActionShortcut` | Overlay | cmdk + Dialog |
-| `tabs` | `Tabs`, `TabsList` (`variant`: default, a square segmented control; line, the Top Tab look; `size`: default, fill), `TabsTrigger` (`index`), `TabsContent`, `tabsListVariants` | Navigation | Base UI Tabs |
+| `tabs` | `Tabs`, `TabsList` (`variant`: default; `line` still works and draws the same round pills; `size`: default, fill), `TabsTrigger` (`index`), `TabsContent`, `tabsListVariants` | Navigation | Base UI Tabs |
 
 ### Chat and content
 
@@ -154,7 +163,7 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `chat-message` | `ChatMessage` (`role`: user, agent; `meta`, `state`: done, streaming, error; `phase`, `orb`, `endMarks`, `error`, `retry`, `actions`), `ChatMessageMetaButton`, `chatMessageCopy` | Chat | article. 1.0 |
 | `artifact-card` | `ArtifactCard` (`icon`, `title`, `meta`, `selected`, `state`: ready, writing; `href`, `render`) | Chat | button or link (useRender). 1.0 |
 | `summary-block` | `SummaryBlock` (`overline`, `lines`, children, `footer`, `caption`, `actions`, `state`: ready, loading, error; `error`), `summaryBlockCopy` | Chat | section. 1.0 |
-| `prose` | `Prose` (`variant`: body, 16/24 with blocks 16 apart; response, 17/28 with blocks 24 apart, for what a model wrote and for a mail's body), `proseVariants` | Content | div. 1.0 |
+| `prose` | `Prose` (15/24; `variant`: body, with blocks 16 apart; response, with blocks 24 apart, for what a model wrote and for a mail's body), `proseVariants` | Content | div. 1.0 |
 | `code-block` | `CodeBlock` (`code`, `label`, `language`, `copy`, `wrap`), `CopyButton` (`text`, `label`, `copiedLabel`), `COPIED_FOR_MS`, `codeBlockCopy`, `copyButtonCopy` | Content · Action | figure + pre; IconButton. 1.0 |
 | `icon` | `Icon` (`name`, `size`: md 20, sm 16, or a number; `label`, `tone`), `IconName`, `CoreIconName`, `IconSize`, `IconTone`, `UnicronIconRegistry`, `registerIcons`, `isIconName`, `iconNames`, `iconFromMaterial` | Content | inline SVG; Material Symbols Rounded drawings under the 1.x Carbon names (`src/icons/names.json`, `src/icons/drawings.json`) |
 
@@ -175,7 +184,7 @@ subpath (`@unicron/ui/security/<name>`).
 | Module | Exports | Family | Base |
 |---|---|---|---|
 | `security/secret-field` | `SecretField` (read: `size`: auto, default, stacked; `revealMode`, `format`, `gate`, `remote`, `fillOnly`, `menu`; edit: `value`, `onChange`, `strength`, `placeholder`, `stateText`, `actions`), `SecretFieldRemoteButton`, `useSecretFieldRemote`, `SecretFieldMenuItem`, `secretStrengthFromScore`, `spellSecret`, `secretFieldWords`, `secretFieldAnnouncements`, `secretFieldErrors`, `secretFieldFillOnlyText` | Form (security) | the Field Row look; the Text Field box; FloatButton |
-| `security/code-display` | `CodeDisplay` (`layout`: field, row, tile, compact; `label`, `rule`, `menu`; `density` is deprecated), `CodeDisplayList` (`layout`: list, grid), `CodeDisplayMenuItem`, `codeDisplaySegments`, `groupCode`, `spellCode`, `codeDisplayAnnouncements` | Data Display (security) | segmented Progress, Badge |
+| `security/code-display` | `CodeDisplay` (`layout`: field, row, tile, compact; `label`, `rule`, `menu`; `density` is deprecated), `CodeDisplayList` (`layout`: list, grid), `CodeDisplayMenuItem`, `codeDisplaySegments`, `groupCode`, `spellCode`, `codeDisplayAnnouncements` | Data Display (security) | Progress, Badge |
 | `security/approval-sheet` | `ApprovalSheet` (`kind`, `origin`, `context`, `matching`: enter, choose, compare, none; `title`, `overline`, `note`, `approveLabel`, `approveIcon`, `denyLabel`, `dismiss`: deny, keep), `approvalSheetCopy`, `approvalSheetOverline`, `approvalSheetWords`, `approvalSheetComparePrompt`, `approvalSheetOriginCopy`, `approvalSheetAnnouncements` | Overlay (security) | the review frame (Base UI Dialog), DigitGroups, Button, Progress |
 | `security/agent-prompt` | `AgentPrompt` (`kind`: permission, continue, choice, reply; `options` with `safe`, `key` and `standing`; `overline`, `more`, `tier`, `expiresAt` with `safeAnswer`, `listen`, `autoFocus`, `sendLabel`, `layout`: adaptive, inline), `agentPromptKeys`, `agentPromptCopy`, `agentPromptLayout`, `formatPromptCountdown`, `AGENT_PROMPT_REPLY` | Feedback (security) | section + Button + Kbd + RiskTierBadge + TextField; a sheet on a phone |
 | `security/crown-jewel` | `CrownJewelSurface`, `CrownJewelMark`, `CrownJewelGate`, `useCrownJewel`, `crownJewelGateErrors`, `CrownJewelProof` | Layout (security) | a section with re-mapped roles; the review frame |
@@ -188,7 +197,7 @@ subpath (`@unicron/ui/security/<name>`).
 Also exported: `cn` (clsx + tailwind-merge), and the motion helpers and contracts
 ([Motion recipes](#motion-recipes)).
 
-Not yet present (next candidates, in order of need across the four apps): `card`, `combobox`,
+Not yet present (next candidates, in order of need across the five apps): `card`, `combobox`,
 `alert-dialog` (a question is `ConfirmDialog`), `accordion`, `slider`. Generate them with the
 transform (README → Regenerating components) rather than hand-writing.
 
@@ -220,18 +229,19 @@ transform (README → Regenerating components) rather than hand-writing.
 
 - **Strokes never add height.** An edge on a control or a row is an inset shadow, never a border:
   `rule-t`, `rule-r`, `rule-b`, `rule-l` (1px `line-rule`), `rule-box` (all four),
-  `rule-box-emphasis` (2px; `--rule-color`, `primary-fill` by default), and the 2px identity edges
-  `edge-l`, `edge-t`, `edge-b` (`--edge-color`, `primary-fill` by default). Each has its own
+  `rule-box-emphasis` (2px; `--rule-color`, `line-focus` by default), and the 2px identity edges
+  `edge-l`, `edge-t`, `edge-b` (`--edge-color`, `primary-mark` by default). Each has its own
   layer, so they compose with each other and with a state's ring. On an element with a rule, set
   a shadow through those utilities, never a raw `box-shadow`.
-- **A row draws its hairline on top** (`rule="top"`), so a list that mixes List Rows, Field Rows
-  and Toggle Rows has one line between each.
+- **Field Rows and Toggle Rows draw a hairline between them** (`rule="between"`: above every row
+  but the first). List Rows and Task Rows have no lines: each is a rounded shape that fills when
+  pointed at or selected.
 - **Everything sits on the 4px grid.** A component's box is a multiple of 4px tall, and a gap
   between parts is a 4px step (2, 6, 10 and 14 only inside a component). The browser gate measures
   it on every view (`apps/playground/tests/rules.spec.ts`).
-- **Every radius is 2px** (`rounded` and every `rounded-*` step). Marks are squares: unread, live,
-  an indicator, a status orb's dot. `rounded-full` is not a control shape. The one round control
-  is the radio (1.1).
+- **Corners come from the radius scale** ([tokens → Radius](02-tokens.md#sizes-radius-strokes-spacing)). Buttons, tabs,
+  chips, switches, and marks are fully round. Fields and tooltips are 6, rows, tiles, and menus 8,
+  dialogs and banners 12, and the Composer 24.
 - **A control under 44px tall takes `hit-area`.** It widens the target to `size-touch-min` on a
   coarse pointer without moving anything drawn.
 
@@ -239,14 +249,18 @@ transform (README → Regenerating components) rather than hand-writing.
 
 - **Hover and pressed.** Neutral and transparent parts take `bg-state-hover` and
   `bg-state-pressed` (5% and 8% of the body ink). A solid fill goes to 90% and 85% of itself.
-- **Focus.** The stylesheet draws one ring for every element: 2px solid `--ring` (the body ink),
+- **Focus.** The stylesheet draws one ring for every element: 2px solid `--ring` (the app's accent),
   2px clear. A control never writes `outline-none`. Three parts draw focus another way on purpose:
-  a field shows a 2px inside border in `primary-fill` (`critical-fill` when invalid); a row draws
+  a field shows a 2px inside border in `line-focus` (`line-invalid` when invalid); a row draws
   the ring inside itself, so a scroller never clips it; inside a needs-you block, or on
   `on-needs-you`, the ring takes `needs-you-on-fill`.
-- **Selected and current.** `primary-soft` with a 2px `primary-fill` left edge (`edge-l`), text
-  in its usual inks. Never a solid primary. A pressed toggle, a chosen segment and an active
-  Filter Chip are inverted ink (the body ink as the fill), never the identity colour.
+- **Selected and current.** A selected List Row, Task Row, or Nav Item takes the 8% wash
+  (`surface-selected`) and a 2px bar in the accent, set in from its left edge. An Item or a table
+  row takes `primary-soft` with a 2px `primary-mark` left edge (`edge-l`). The chosen tab in a
+  phone's tab bar and the current item in a `Rail` take `primary-soft`. Never a solid primary.
+- **Chosen in a set.** A tab takes the 8% wash and an active Filter Chip a 12% wash. A chosen
+  segment is a raised pill on its sunken track. Only a pressed Toggle and a `current` FloatButton
+  are inverted ink.
 - **Disabled.** 50% opacity and no pointer events. A control that is off for a reason the person
   can fix takes `disabledReason` instead: a visible line under it, tied by `aria-describedby`, and
   the control stays in the tab order (`aria-disabled`). Button, SplitButton, TextField, ChipField,
@@ -257,8 +271,8 @@ transform (README → Regenerating components) rather than hand-writing.
 **Emphasis** (the rules are in [DESIGN.md](../DESIGN.md#emphasis))
 
 - One solid primary on a screen. The identity colour is for that action, for identity text and
-  for selection. Live work is `secondary-live`. Only "this needs you" is yellow.
-- On the yellow, use the `needs-you*` Button kinds: `needs-you` (the one solid action),
+  for selection. Live work is `secondary-live`. Only "this needs you" is amber.
+- On the amber, use the `needs-you*` Button kinds: `needs-you` (the one solid action),
   `needs-you-text` (the second action) and `needs-you-outline`. They carry `on-needs-you`.
 - Colour never carries a meaning alone: a status has a word, a shape or a glyph beside it.
 
@@ -270,8 +284,8 @@ transform (README → Regenerating components) rather than hand-writing.
   it yourself.
 - A countdown reads `8s` under a minute and `1:34` from a minute up (`formatCountdown`). Its
   ticking text is `aria-hidden`; a stable sentence goes to a polite region.
-- Labels in mono caps (`type-overline`) are typed in sentence case; CSS sets the capitals, so a
-  screen reader reads a word. `//` separates facts on one line (`Inbox // 12 unread`).
+- Labels (`type-overline`) are written and shown in sentence case. A middle dot separates facts on
+  one line (`Inbox · 12 unread`).
 - A copy control shows "Copied" for 2 seconds and raises no toast (`CopyButton`).
 - What a model wrote is marked by `SummaryBlock` or an agent's `ChatMessage`, never by a sparkle.
 
@@ -299,12 +313,12 @@ transform (README → Regenerating components) rather than hand-writing.
 `<Icon name="arrow--right" />` draws an inline SVG from the curated set. Every drawing
 is Material Symbols Rounded (outlined, weight 400), as Figma draws it. The names are IBM Carbon's, and `src/icons/drawings.json` maps each to the Material file that draws it. The
 name is typed (`IconName`); a name not in the set is a type error. The set is Figma's 57, what the components
-draw, and the Carbon match for every Material name the four apps used. The data is one object a
+draw, and the Carbon match for every Material name the apps used. The data is one object a
 bundler cannot trim, so every icon in it costs every app: a name joins `src/icons/names.json` only
 when a component or the icon map needs it (then `pnpm --filter @unicron/ui icons:build`). Anything
 else is the app's, with `registerIcons`.
 
-- 20px by default. A compact control (Button, Top Tab, a chip, inline meta) draws its icon at
+- 20px by default. A compact control (Button, a tab, a chip, inline meta) draws its icon at
   16px itself; callers do not pass a size. `Icon` sets its size with `width` and `height`, not a
   class, so a control's own svg sizing rule still applies.
 - The colour is the parent's text colour. `tone="muted" | "destructive"` is for an icon that
@@ -337,18 +351,19 @@ else is the app's, with `registerIcons`.
   `FloatButton` for the frame's own chrome (search, create, back).
 - **When not to use it:** to go to another page, use a link. For a setting that stays on, use `ToggleRow`.
 
-- **Button.** The label is `type-overline` (mono caps) at every boxed size. An outlined kind draws
-  its 1px edge inside the box, so every kind is the same width. `default` is the Primary;
+- **Button.** Every button is fully round. The label is `type-ui-emphasis`, and
+  `type-control-strong` at `lg`. An outlined kind draws its 1px edge inside the box, so every kind
+  is the same width. `default` is the Primary;
   `secondary` (and its alias `outline`) is the ink outline; `ghost` is text only with the same
   padding; `destructive` is the solid critical fill, for the one action a dialog exists to
   confirm; `ghost-muted` is a quiet secondary action; `ghost-destructive` is a destructive action
   that should not shout. `block` stretches it; `wrap` lets a long label take a second line.
-  `shape` is deprecated: `pill` is accepted and draws the 2px corner.
+  `shape` is deprecated and does nothing, since every button is a pill.
 - **`size="inline"`** is a text action inside a sentence ("Your account needs you to **sign in
   again**"). It has no height or padding of its own and sits on the sentence's baseline. Pair it
   with `variant="link"`. It is underlined at rest, because its colour alone is under 3:1 against
   the sentence around it (WCAG 1.4.1).
-- **FloatButton** is the button of the floating chrome.
+- **FloatButton** is the round button of the floating chrome.
   `label` is its name and its tooltip. `current` draws inverted ink. `extended` shows the label as
   a word beside the glyph. `onLongPress` has a keyboard path: Shift+F10, the context-menu key or
   a right click (`floatButtonLongPressKeys`); ListRow, SwipeRow and the sidebar's primary open
@@ -368,8 +383,8 @@ else is the app's, with `registerIcons`.
 | `mark` | Draws | Joins the name as |
 |---|---|---|
 | `12` or `{ count: 12 }` | the count | "12", or its `label` |
-| `{ count: 1, tone: "needs-you" }` | the count on the yellow | "1 waiting on you" |
-| `{ square: true, label: "Update ready" }` | a 6px square | its `label` (required) |
+| `{ count: 1, tone: "needs-you" }` | the count on the amber | "1 waiting on you" |
+| `{ square: true, label: "Update ready" }` | a 6px dot | its `label` (required) |
 | `{ keys: "/" }` | a `Kbd` after a label; in the tooltip on an icon | nothing; it sets `aria-keyshortcuts` |
 
 `NavItem` also takes `status` (dots) and `pulls` (a pull request's mark), drawn as a `StatusStack`
@@ -387,23 +402,23 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
 
 - **The Text Field box.** `TextField`, `Input`, `Textarea`, `Select`'s trigger, `NativeSelect`,
   `InputGroup`, `ChipField`, `CommandInput`, the Composer and SecretField's edit box are one box:
-  the raised surface, a 1px rule, 48 tall, 16 inside, the value in `type-ui`. Focus is a 2px
-  inside border in `primary-fill`; an error is the same in `critical-fill`, with the label and the
-  help in `critical-text`. A read-only field drops the fill.
+  the raised surface, a 1px `line-field` edge, a 6px corner, 32 tall (44 on touch), 10 inside, the
+  value in `type-ui`. The Composer is taller, with a 24px corner. Focus is a 2px inside border in
+  `line-focus`; an error is the same in `line-invalid`, with the label and the help in
+  `critical-text`. A read-only field drops the fill.
 - **16px on touch.** On a coarse pointer a field's value is 16px, so iOS does not zoom the page.
   Every field does it and nothing else may; a custom field uses `fieldBoxVariants`.
 - **Use `TextField`** for a labelled field: it wires the label, the helper and the error. The
   error replaces the helper and is `role="alert"`.
-- **Label.** Above a field it is a mono caps overline. Beside a checkbox, a radio or a switch it
+- **Label.** Above a field it is an overline. Beside a checkbox, a radio or a switch it
   is running text, and takes that look by itself. A `Label` used anywhere else as running text
   needs `variant="choice"`.
 - **Keep a field's label short.** The overline is a name, not a sentence: one to three words
   that say what goes in the box ("Backup password", "Server", "Recovery email"). Anything
   longer (when to leave it empty, what it is for, a limit) goes in the helper line under the box,
   in sentence case. So "A new backup password (leave empty to keep the one you have)" is the label
-  `Backup password` with the helper `Leave empty to keep the one you have.` A long overline wraps
-  into a block of mono capitals that is slow to read and pushes the box down, out of line with
-  its neighbours.
+  `Backup password` with the helper `Leave empty to keep the one you have.` A long overline wraps,
+  is slow to read, and pushes the box down, out of line with its neighbours.
 - **Select or NativeSelect.** `NativeSelect` is the default for a form: the system draws the list,
   and on a phone that is the picker people know. Use `Select` when an option needs more than a
   line of plain text, or when the list has to match the menus beside it. Past about 15 options,
@@ -411,9 +426,9 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
   the list has opened. Label it with `Label htmlFor` pointing at an `id` on `SelectTrigger`.
   `SelectContent alignItemWithTrigger` lays the chosen option over the trigger (a pointer only);
   a list taller than the screen then scrolls behind an arrow, with no bar.
-- **A radio is the one round control; a checkbox shows a check** (1.1). A radio is a 16px circle
-  with an 8px ink dot when chosen, so one choice of many never looks like a checkbox. Every other
-  control keeps the 2px corner. `RadioRow` is a choice with a sentence.
+- **A chosen radio shows a dot; a chosen checkbox shows a check.** Both are 16px. Use a radio for
+  one choice of many and a checkbox for each thing that can be on or off. `RadioRow` is a choice
+  with a sentence.
 
 ### Rows
 
@@ -422,7 +437,8 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
 - **Accessibility:** each row is one control with one name. Its menu opens from the keyboard too.
 
 - **ListRow or Item.** `ListRow` is the drawn row of a list of things (a task, a message, a vault
-  item): 88, 92 or 100 tall, with an index or a leading part, a title, meta and a status. `Item`
+  item): 56 or 60 tall for one line and 84 for a message, with an index or a leading part, a
+  title, meta, and a status. `Item`
   is the generic row for everything else: media, a title, a hint and actions.
 - **A row's whole surface is its main control.** Its `action` and its `menu` are separate controls
   on top, never nested in it. `ListRow` does this itself. In an `Item`, render the row as its one
@@ -446,7 +462,7 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
 - **Progress `size`**: a segmented bar is 4 tall by default, 8 for a hero bar (Warpcore's Spend).
 - **Side padding is opt-in** (`inset` on FieldRow, ToggleRow and SectionHeader). A desktop column
   draws rows flush; a phone draws them 16 in with a full-bleed rule.
-- **A swatch** (`swatch-01` to `swatch-12`) is only a bar, an edge or a square
+- **A swatch** (`swatch-01` to `swatch-12`) is only a bar, an edge or a tile
   (`swatchFillClasses`), never text and never a fill behind text. Its meaning is the person's, so
   the name always shows beside it.
 
@@ -487,8 +503,7 @@ can apply the safety rules and build its menu from one list.
 - **FilterChip** filters a list. A `FilterChipGroup type="single"` (the default) is a radio group:
   the arrow keys move and choose. `type="multiple"` is a group of toggles. Fill-only: off is a 5%
   wash with no edge, on a 12% wash in body ink.
-  `kind="trigger"` opens a picker (a trailing chevron; inverted ink while its picker is open, as
-  drawn, and `aria-expanded`); `kind="button"` is a plain action. An icon goes in `icon`, never in
+  `kind="trigger"` opens a picker (a trailing chevron, and `aria-expanded`); `kind="button"` is a plain action. An icon goes in `icon`, never in
   `children`: inside the words it sits on their baseline and lifts the label off the chip's centre.
 - **`keepCase`** on FilterChip, `TabsTrigger` and `TopTab` keeps a label in its own case, for a label
   that is data such as a person's name. Chip always keeps case (its value is in `caption`).
@@ -502,8 +517,10 @@ can apply the safety rules and build its menu from one list.
 - **When not to use it:** for a long task or one people come back to, use a page. For news that needs no
   answer, use a toast or a `Banner`.
 
-Menus are frosted: `surface-frost`, with a blur and a soft shadow. A dialog is solid, with its own
-shadow (`surface-dialog`). Both draw a 1px rule and rounded corners. The dim behind a layer is `scrim-dialog`,
+Menus are frosted: `surface-frost`, with a blur, a soft shadow, and an 8px corner. A dialog is
+solid, with its own shadow (`surface-dialog`) and a 12px corner. A popover, the command menu, and a
+toast are the raised surface with a 1px rule and a 6px corner. A sheet is the raised surface,
+square, with a hairline. The dim behind a layer is `scrim-dialog`,
 `scrim-sheet` or `scrim-menu`, never an opaque fill.
 
 - **A dialog centres on the app's content**, not on the window: `AppFrame` says how far the two
@@ -535,11 +552,11 @@ shadow (`surface-dialog`). Both draw a 1px rule and rounded corners. The dim beh
   review, `lg` → form, `xl` → compose, `2xl` → viewer.
 - Every dialog scrolls inside itself when it is taller than the window. No dialog sets its own
   width or scrolling.
-- **Header.** `DialogOverline` over `DialogTitle` (`type-lead`). `DialogTitle` lays a leading Back
+- **Header.** `DialogOverline` over `DialogTitle` (`type-title`), with a hairline below. The footer has one above. `DialogTitle` lays a leading Back
   button out inline with the text, for a dialog with steps. `DialogDescription` is the caption
   note under a review's rows by default; `size="body"` is for a question whose sentence is its
   whole content.
-- **Padding** is `--c-dialog-padding` (1.5rem; 1rem above the header). `DialogFooter` reads the
+- **Padding** is `--c-dialog-padding` (1.5rem at the sides) and `--c-dialog-padding-top` (1.25rem). `DialogFooter` reads the
   same knob to run edge to edge when sticky. To change one dialog, set the variable on
   `DialogContent`; do not put `p-8` on it, because the footer cannot see a class.
 - **DialogActions** is the dialog's actions as one row on every screen: each `DialogAction` keeps
@@ -598,9 +615,10 @@ put; from the element on keyboard focus; on a tap on a touch screen.
 - **When not to use it:** for the one action people came for, show a `Button`. To pick a value in a form,
   use `Select` or `NativeSelect`.
 
-- **Menu rows are Nav Items**: the label role in the secondary ink, body ink when highlighted,
-  checked or `current`; 36 tall (44 on touch); a 20px glyph. `DropdownMenuLabel` is an overline.
-  `DropdownMenuShortcut` and `CommandShortcut` draw a `Kbd`.
+- **Menu rows** are `type-ui` in body ink, at least 32 tall (44 on touch), with a 20px glyph. The
+  highlighted row takes the 5% wash and the `current` one the 8%. A command row is 36 tall and a
+  `Select` row 40. `DropdownMenuLabel` is an overline. `DropdownMenuShortcut` is plain
+  `type-meta` text; `CommandShortcut` draws a `Kbd`.
 - **Menu width** (`width` on `DropdownMenuContent`, `DropdownMenuSubContent` and `SelectContent`,
   where the default is `fit`):
 
@@ -698,9 +716,11 @@ no shell CSS and no media query, and puts no `className` on a system component t
 - **Minimized tab bar.** Keyboard focus coming in expands it until focus leaves; a tap on the one
   tab still goes back to the top.
 - **Scroll edge.** `AppFrameScrollEdge` is a masked fill of the ground under the chrome. No blur.
-- **Desktop with a sidebar** (Vale, Lockdown, Synapse). `AppFrameSidebar` (204 wide) holds the
+- **Desktop with a sidebar** (Vale, Lockdown, Synapse). `AppFrameSidebar` holds the
   lockup, an optional switcher, an optional primary action, `NavSection`s of `NavItem`s, and a
-  pinned foot. It is on the page's ground, set apart by space. `AppFrameStatusLine` is the top
+  pinned foot. Pass `flush` for the current look: 240 wide, edge to edge on `surface-sunken`, with
+  a 56 rail and `SidebarFoot` as its foot. Without it the sidebar is the older one, 204 wide on the
+  page's ground. `AppFrameStatusLine` is the top
   line: crumbs left, up to two `StatusItem`s right, a hairline below. From 1024 to 1099 the
   sidebar is its rail on every screen, so it never changes width from one section to the next;
   expanding it opens the drawer. `AppFrameSwitcher accounts` opens the accounts as a menu of radio
@@ -718,7 +738,7 @@ no shell CSS and no media query, and puts no `className` on a system component t
   shows as its rail first; narrower still, the detail is pushed. The frame decides; the knobs are
   `--c-app-frame-list-compact`, `-split-gap` and `-detail-min`.
 - **Beside the content.** `AppFrameSidePanel` is a 312 column when the content keeps its room,
-  and a sheet the person opens otherwise. `AppFramePeek` lies over the right 648 with no scrim.
+  and a sheet the person opens otherwise. `AppFramePeek` lies over the right 696 with no scrim.
   `AppFrameCompanion` is a resizable pane for what belongs to the content (a conversation's
   documents, an artifact): beside it, on the far side of a book fold, or in a sheet on a phone.
 - **`AppFrameFocus`** is a frame with no chrome: one centred column (432) for sign-in, unlock and
@@ -731,7 +751,7 @@ no shell CSS and no media query, and puts no `className` on a system component t
 - **`SettingsFrame`** is the settings layout: a section list (204) beside one column up to 720;
   groups under overlines past seven sections; "Find a setting" from ten. On a phone the list
   pushes each section.
-- **`ContextPanel`** has three states: open (400, with tabs), a rail of icons and counts, and
+- **`ContextPanel`** has three states: open (360, with tabs; the person can drag it from 320 to 560), a rail of icons and counts, and
   hidden.
 - **`FoldPanes`** puts two parts either side of a fold when a device is partly folded, and
   otherwise shares the space. `split="columns"` is for a fold down the middle: use it when
@@ -754,11 +774,12 @@ no shell CSS and no media query, and puts no `className` on a system component t
   the page, `StatusOrb` for the state of one item.
 - **When not to use it:** `NeedsYou` for news or for something that can wait. For a small success, use a toast.
 
-- **NeedsYou** is the yellow block for something that waits on the person. At most one shows on a
+- **NeedsYou** is the amber block for something that waits on the person. At most one shows on a
   screen. It holds one solid action (`Button variant="needs-you"`) and up to two text actions. It
-  has no corner and no dismiss. `more` adds `// +1` when more wait behind it.
+  has no dismiss. `more` adds ` · +1` when more wait behind it. `look="card"` is the quiet form for
+  a panel beside the work: the raised surface, a 16px corner, and an amber dot before the title.
 - **`size="compact"`** is one 48px line for the top of an open layer (`notice`). While it shows,
-  the full block behind the scrim hides by itself, so one yellow shape shows. Its action is 40
+  the full block behind the scrim hides by itself, so one amber shape shows. Its action is 40
   high, 44 on a coarse pointer, and it is said to a screen reader each time it appears.
 - **A strip, not a block, on a phone.** There the same thing is an `Accessory tone="needs-you"`
   above the bottom row. It cannot be dismissed or swiped away.
@@ -778,8 +799,8 @@ no shell CSS and no media query, and puts no `className` on a system component t
 - **Skeleton** is sized by `className` (a tile, a line of text), or by `variant="row"` for one
   list row: two 12px bars over a hairline, 76 tall. `--c-skeleton-row-height` is the row's least
   height; an app with a density setting re-maps it once.
-- **Progress.** `variant="segmented"` cuts `segments` cells (32 by default; 3 to 64), 4 tall and 2
-  apart. A lit cell is the live colour by default. `tone="primary"` is for a quantity that is not
+- **Progress.** The bar is one solid line. `variant="segmented"` cuts `segments` cells (32 by default; 3 to
+  64), 4 tall and 2 apart. A lit cell is the live colour by default. `tone="primary"` is for a quantity that is not
   live (a spend, a score); `critical` for a countdown near its end. For a checklist pass
   `segments={max}`.
 
@@ -789,12 +810,12 @@ no shell CSS and no media query, and puts no `className` on a system component t
 - **When not to use it:** for a single question with set answers, use a form or `AgentPrompt`. For comments
   on a document, keep them beside the text.
 
-- **Composer.** Enter sends and Shift+Enter makes a line (`sendKey` changes that); it never sends
+- **Composer.** The raised surface with a 24px corner. Enter sends and Shift+Enter makes a line (`sendKey` changes that); it never sends
   while an input method composes. While a reply streams the button is Stop. An empty composer's
   Send is dimmed to 50%, `aria-disabled` and still in the tab order; a press does nothing (1.1). `status`, `chips` and `attach` are
   slots above and inside the box.
-- **ChatMessage.** A person's message is a fill-only bubble at the right (`--c-chat-bubble-fill`, no
-  line), up to 300 wide. An agent's
+- **ChatMessage.** A person's message is a fill-only bubble at the right (`--c-chat-bubble-fill`, a
+  16px corner, no line), up to 300 wide. An agent's
   has no bubble, runs the full width in `type-response`, and its meta is in the live colour. While
   it streams, one polite line says "Reply finished" at the end, never the text.
 - **Prose** styles plain elements (headings, lists, links, quotes, inline code, tables) from the
@@ -861,9 +882,9 @@ own duration or curve. It picks a recipe from
 
 | Recipe | Class or attribute | For | Runs | Under reduced motion |
 |---|---|---|---|---|
-| push | `motion-push` | the 1.0 press: a control pressed 1px into the page (Button, IconButton, a lone Toggle) | translate 1px down in `--motion-press`; back in `--motion-fast`. A popup trigger (`aria-haspopup`) does not move | no movement; colour still changes |
-| press | `motion-press`, `motion-press-sm` | a control shrinking under a press. Not used by a core part: it is for the expressive stylesheet | scale to `--motion-press-depth` in `--motion-press`; back in `--motion-fast` | no scale; colour still changes |
-| indicator | `motion-indicator` | a mark that slides to the chosen item (the line Tabs' one indicator) | translate, and the mark's length, `--motion-base`, move curve | the mark is under the new item at once |
+| push | `motion-push` | a control pressed 1px into the page (Button, IconButton, a lone Toggle) | translate 1px down in `--motion-press`; back in `--motion-fast`. A popup trigger (`aria-haspopup`) does not move | no movement; colour still changes |
+| press | `motion-press`, `motion-press-sm` | a control shrinking under a press. `FloatButton` and the expressive stylesheet use it | scale to `--motion-press-depth` in `--motion-press`; back in `--motion-fast` | no scale; colour still changes |
+| indicator | `motion-indicator` | a mark that slides to the chosen item (the Tabs' one indicator) | translate, and the mark's length, `--motion-base`, move curve | the mark is under the new item at once |
 | pop | `motion-pop` | a small surface arriving from its anchor | opacity and scale from 0.96, `--motion-base` in, `--motion-fast` out | fades in place |
 | fade | `motion-fade` (+ `motion-fade-fast`) | a surface that appears where it is: a dialog, a tooltip, the dim behind a layer | opacity, `--motion-base` in, `--motion-fast` out; `-fast` is `--motion-fast` both ways | the same |
 | anchor | `motion-anchor` (+ `motion-anchor-fast`) | a surface that opens off its trigger: a popover, a menu, a select's list | opacity, and 8px away from the trigger on the side Base UI places it (`data-side`); `--motion-base` in, `--motion-fast` out; `-fast` is `--motion-fast` both ways and still when opened or closed from the keyboard | fades in place |
@@ -877,18 +898,18 @@ own duration or curve. It picks a recipe from
 | roll | `motion-roll-in`, `motion-roll-out` (`RollingNumber`) | a changed character of a number | the new one rises in as the old one rises out (falls, with `data-direction="down"`), `--motion-state`, move curve | the new value at once |
 | release | `data-release="drag"`, `"settle"`, `"dismiss"` (lib/motion → drag-release) | a dragged surface let go | none while dragging; back on the firm spring; out on the exit curve in `--motion-base` × `--motion-release-share` (0.5 for a fast flick, 1 for a let-go) | the drag still follows the finger; let go, it is back or gone at once |
 
-- **Overlays on recipes, in the 1.0 look** (fade, or fade and a step; no zoom, no blur):
+- **Overlays on recipes** (fade, or fade and a step; no zoom, no blur):
   Dialog and its dim fade in place, 200ms in and 120ms out. Popover is the anchor recipe, 200ms
   in and 120ms out. Tooltip and the command palette use the short fade, 120ms both ways.
   DropdownMenu and Select use the short anchor: 120ms both ways, and still when opened or closed
   from the keyboard. Each has a contract and browser checks, including one that it never zooms
   or blurs on the way in.
-- **Selection, in the 1.0 look** (mechanical, no zoom): a Button, an IconButton and a lone Toggle
+- **Selection** (mechanical, no zoom): a Button, an IconButton and a lone Toggle
   press 1px into the page (`motion-push`); a menu or popover trigger does not move, and the items of
   a joined ToggleGroup change colour only, so they stay in line. The Switch knob slides on
   `--motion-fast`. A Checkbox's mark fades in and out on `--motion-fast` rather than drawing: it is
-  a state, met many times a minute. The line Tabs have one indicator that slides to the chosen tab
-  on `--motion-base`; a segmented list fills the chosen segment in place. Each has a contract and
+  a state, met many times a minute. Tabs have one indicator that slides to the chosen tab
+  on `--motion-base`; a Segmented Toggle fills the chosen segment in place. Each has a contract and
   browser checks.
 - **Panels and measures.** CollapsibleContent (and RunTrace's steps) opens by height on the
   collapse recipe, `--motion-state`; its chevron turns on `--motion-fast`. A Progress bar's fill
@@ -914,7 +935,7 @@ own duration or curve. It picks a recipe from
   0.96 on the emphasis curve, and adds `motion-burst` for a success mark, on the pop spring ([consuming → expressive
   motion](05-consuming.md#expressive-motion-opt-in)). It is the one place the pop spring is read.
   No ripple: it needs the pointer's position and adds nothing the burst does not.
-- **Lockdown's feedback, in the 1.0 look** (words, not icons): the clipboard countdown's words on
+- **Lockdown's feedback** (words, not icons): the clipboard countdown's words on
   SecretField and CodeDisplay ("Clears in 28 s", "Cleared") fade in over 120ms when they appear and
   when the phase changes, and hold still as the seconds tick. A SecretField's value fades in where
   the dots were when shown, and the dots fade back in when hidden, 120ms. The strength rule's
@@ -953,8 +974,7 @@ surface, or the extension's top-layer frame, never in web content. Every tier, s
 carries a word. The host's core does the cryptography; a component only ever receives short
 strings or a one-shot handle.
 
-Each has a one-page spec under [`docs/specs/security/`](specs/security/README.md) that opens with
-what 1.0 changed. The specs are the reference; this is the summary.
+Each has a one-page spec under [`docs/specs/security/`](specs/security/README.md). The specs are the reference; this is the summary.
 
 - **SecretField** ([spec](specs/security/secret-field.md)). Use a hidden value without exposing it
   longer than the job takes.
@@ -969,8 +989,8 @@ what 1.0 changed. The specs are the reference; this is the summary.
   - `remote` lets a float button elsewhere run the field's own reveal and copy
     (`SecretFieldRemoteButton`). `fillOnly` is a value that can be filled but never shown.
 - **CodeDisplay** ([spec](specs/security/code-display.md)). A one-time code grouped for reading
-  (6 → 3+3, 8 → 4+4, Steam's 5 as one group), with its time left as 30 cells: the live colour,
-  then critical in the last 5 seconds. The next code shows early, and a copy in the last seconds
+  (6 → 3+3, 8 → 4+4, Steam's 5 as one group), with its time left as a bar that empties: the live
+  colour, then critical in the last 5 seconds. The next code shows early, and a copy in the last seconds
   takes the next code. Four layouts: `field` (on an item), `row` (a phone's Codes list), `tile`
   (the desktop grid) and `compact` (one line). The code itself is the copy control. A counter
   code has no countdown; "Next code" calls `onAdvance`. A code is exposed to assistive tech one
@@ -978,7 +998,7 @@ what 1.0 changed. The specs are the reference; this is the summary.
 - **ApprovalSheet** ([spec](specs/security/approval-sheet.md)). Approve or deny a request from
   another device, an agent, a TV or a contact. It opens in one review frame: a bottom sheet under
   600, a 560 dialog above. The facts are Field Rows, the trust tier is a row, and the time left
-  is in the overline and a 30-cell rule. `matching` is `enter` (type the number), `choose` (pick
+  is in the overline and a bar that empties. `matching` is `enter` (type the number), `choose` (pick
   it from three), `compare` (two codes, in `DigitGroups`) or `none`.
   - *Safety:* the yes is inert for a 500ms arming delay; the timeout denies;
     two tries at a number; "This wasn't me" reports; a `device-code` request approves only from a
@@ -990,9 +1010,9 @@ what 1.0 changed. The specs are the reference; this is the summary.
   key from answering: keys are inert for 500ms after a prompt starts listening, a `standing`
   answer ("Always") takes its key only with focus inside the prompt, and `listen={false}` turns
   the keys off. On a phone the options open in a sheet, or stay in place with `layout="inline"`.
-- **AgentPrompt in 1.1.** `details` is a slot between the question and the options for what the
+- **AgentPrompt's extra parts.** `details` is a slot between the question and the options for what the
   call carries (a `CodeBlock` of its arguments), not capped, and in the phone's sheet too. The
-  countdown says what happens at zero (`QUESTION // DENIES IN 28:14`, named "Denies in 28:14"),
+  countdown says what happens at zero (`Question · Denies in 28:14`),
   and "Timed out" once time runs out.
 - **SecretField in an AppFrame.** A copy's "Copied. Clipboard clears in 30 seconds." and
   "Clipboard cleared." go through the frame's one polite region, never talking over a strip.
