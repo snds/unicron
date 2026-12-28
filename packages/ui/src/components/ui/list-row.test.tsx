@@ -245,6 +245,15 @@ describe("ListRow (Figma 9:181)", () => {
     expect(await screen.findByRole("menu")).toBeInTheDocument()
   })
 
+  it("the menu takes the status's place on hover, unless the row keeps its status", () => {
+    const menu = <DropdownMenuItem>Open chat</DropdownMenuItem>
+    const { container, rerender } = render(<ListRow {...TASK} status="$3.80/$5" menu={menu} />)
+    expect(slot(container, "list-row-words")!.className).toContain("group-hover/list-row:invisible")
+    rerender(<ListRow {...TASK} status="$3.80/$5" keepStatus menu={menu} />)
+    expect(slot(container, "list-row-words")!.className).not.toContain("invisible")
+    expect(slot(container, "list-row-menu")!.className).not.toContain("absolute")
+  })
+
   it("with no menu, a right click is the browser's", () => {
     render(<ListRow {...TASK} href="#sea-51" />)
     const event = fireEvent.contextMenu(screen.getByRole("link", { name: TASK.title }))
