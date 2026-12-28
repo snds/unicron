@@ -43,8 +43,8 @@ override means one copy of the tokens, so the app and `@unicron/ui` read the sam
 
 - **pnpm 10.6 or later** reads the override from `pnpm-workspace.yaml` (the four apps pin 10.28).
 - **Not in `package.json`**, under `"pnpm": { "overrides": { … } }`. pnpm 11 and later ignore that
-  field with a warning, and the install then fails as above. Only pnpm 10 and older read it;
-  before 10.6 it is the one place that works.
+  field with a warning, and the install then fails as above. On pnpm 10.5 or older it is the one
+  place that works.
 - **npm needs no override.** The tokens tarball you install also serves `@unicron/ui`'s dependency.
 - **Tests that run in Node need one more line.** pnpm names a tarball's store folder after its
   URL, so the path carries the encoded `/` (`%2F`). Node's own module loader refuses such a path
@@ -90,10 +90,8 @@ entry (adjust the relative path to your CSS file).
 **A page with no Tailwind** (an extension's in-page frame) links `@unicron/tokens/plain.css`
 instead. It is the same custom properties, flat: use the roles by name
 (`var(--surface-raised)`), link your theme's own sheet after it, and load the fonts from the
-page's own origin. Since 1.1 a root with no ground class follows the browser's light or dark
+page's own origin. A root with no ground class follows the browser's light or dark
 setting; `class="stone"` or `class="graphite"` forces one ([02 · Tokens → Plain CSS](02-tokens.md#plain-css-for-a-page-with-no-tailwind)).
-A frame that set `class="system"` keeps working; one that relied on no class meaning stone adds
-`class="stone"`.
 
 ### A smaller stylesheet
 
@@ -118,7 +116,7 @@ the tool again when the list changes. The file it writes scans the package's com
 out the rest with `@source not`, because Tailwind 4.3 does not narrow a scan inside `node_modules`
 to single files.
 
-Measured on 2026-11-14, a Vite app, stylesheet minified, gzip -9:
+Measured at 1.0 in a Vite app, stylesheet minified, gzip -9. Measure your own app before you set a budget:
 
 | What the app imports | Stylesheet | gzip |
 |---|---|---|
@@ -126,11 +124,6 @@ Measured on 2026-11-14, a Vite app, stylesheet minified, gzip -9:
 | lean, about 50 modules (a whole app: frame, lists, chat, overlays, forms) | 207 kB | 32.9 kB |
 | lean, `button` alone | 99 kB | 17.6 kB |
 | lean, no module (tokens, type roles, fonts, base, motion, sonner's rules) | 77 kB | 14.1 kB |
-
-For scale: 0.24 measured 157 kB / 25.5 kB for the first row. 1.0 adds four themes on two grounds,
-23 type roles, about 50 more modules and sonner's rules as a file (2.5 kB gzip; they used to
-arrive in a `<style>` tag, uncounted). An app that held its initial CSS to 25 kB on 0.24 has to
-set that budget again on purpose: the lean entry gets a whole app to about 33 kB, not to 25.
 
 ### Expressive motion (opt-in)
 
@@ -178,8 +171,8 @@ components. Never edit the core semantic tier to add a role.
 
 ## 3a. Declare your app's theme
 
-Since 1.1 the core ships no app's theme (Unicron 1): it ships one generic default, and each app
-declares its own. Since 2.0 your theme is the **accent only: 10 slots**, 5 per ground, as raw
+The core ships no app's theme: it ships one generic default, and each app
+declares its own. Your theme is the **accent only: 10 slots**, 5 per ground, as raw
 colours, under your own `data-theme` (the first block of the example layer). Surfaces, inks,
 lines, status, counts, labels and charts are shared by every app, so the apps look the same and
 only their accent differs:
@@ -233,7 +226,7 @@ There are two axes, both on `<html>` (or any subtree root):
 
 - **Your app's theme**: `data-theme="<app>"`, the name your layer declares
   ([3a](#3a-declare-your-apps-theme)). It picks your identity colour and neutrals. Set it once;
-  with no attribute you get Unicron's own default theme (before 1.1 it was Warpcore's values).
+  with no attribute you get Unicron's own default theme.
 - **The ground**: the `dark` class is graphite, `light` (or no class) is stone.
 
 ```html
@@ -305,8 +298,8 @@ Browser checks hold this: the Toaster, a `ScrollArea` and a `Select` are loaded 
 
 ## 4a. Icons (Carbon)
 
-Icons are IBM Carbon, drawn as inline SVG by `<Icon name="…" />`. There is no icon font to load
-and nothing to configure. Coming from Material Symbols (before 1.0):
+Icons are Material Symbols Rounded under IBM Carbon's names, drawn as inline SVG by `<Icon name="…" />`. There is no icon font to load
+and nothing to configure. If your app uses Material Symbols names:
 
 1. Run `npx unicron-codemod icons <src> --dry` and read its report, then run it once without
    `--dry`. It rewrites known Material names in `name=` / `icon=` attributes and `icon:` /
@@ -318,7 +311,7 @@ and nothing to configure. Coming from Material Symbols (before 1.0):
 2. Run `tsc`: `IconName` no longer accepts Material names, so it finds the rest. `Icon` lost
    `fill`, `weight`, `grade` and `opticalSize`, so tsc names each one still passed
    ("Property 'fill' does not exist"). Where `fill` was the only cue for a state, keep the cue:
-   pick the `--filled` name, or show the state another way; do not just delete the prop.
+   pick the `--filled` name, or show the state another way. Deleting the prop alone loses the cue.
 3. **Names that arrive as data.** Neither step reaches a name a server sends or a saved template
    stores: cast to `IconName`, it draws an empty box marked `data-icon-missing`. Change names a
    server or a build step writes at their source, with the map. Translate names already stored
@@ -381,7 +374,7 @@ never do:
 | `ultrawide` | 2560 | the same | ultrawide monitors |
 
 `medium` (600) has no Tailwind twin. Decide a layout from the hook or from a frame part, never
-from an `sm:` or `md:` class. (Before 1.0 `medium` began at 640 and `expanded` at 768.)
+from an `sm:` or `md:` class.
 
 Width does not tell you a phone from a tablet: an iPhone on its side (667 to 956 wide) is as wide
 as an iPad, at a third of the height. So the frame checks `short` first, and so should you before
@@ -425,33 +418,7 @@ checkout (see the README → Regenerating components). An app that needs a primi
 with `@/…` aliases, runs the same tool with `--alias-mode app`. Do not fork a primitive into your app under the same name;
 `dsa` reports local look-alikes of system names as violations.
 
-## 7. Moving off the submodule (history)
-
-Kept for the record: no app uses the submodule today. Vale, when it was called Mailbird,
-consumed unicron as a git submodule at `vendor/unicron` with `workspace:*` links during week one.
-The versioned packages replaced it; nothing in `src/` changed.
-
-1. **Remove the submodule.** `git submodule deinit -f vendor/unicron && git rm -f vendor/unicron`,
-   delete the `vendor/unicron` entry from `.gitmodules` (and the directory under `.git/modules`),
-   and drop `vendor/unicron/packages/*` from `pnpm-workspace.yaml`.
-2. **Replace the links.** In the app's `package.json`, change
-   `"@unicron/ui": "workspace:*"` and `"@unicron/tokens": "workspace:*"` to the versioned
-   dependencies from step 1 above (npm ranges, or the two release-tarball URLs plus the
-   `@unicron/tokens` override in `pnpm-workspace.yaml`, which the `workspace:*` link used to make
-   unnecessary). Run `pnpm install` so the lockfile re-resolves. Mailbird's move is ADR-0052 in
-   its repo: 68 screens and 133 tokens identical before and after.
-3. **Keep your extension layer.** `src/styles/app-extension.css` stays exactly where it is and
-   keeps importing after `@unicron/ui/styles`; the core never ships your roles. Remove any
-   `@source` that pointed into `vendor/unicron`, and any `paths` alias in `tsconfig.json` that did.
-4. **Check.** `pnpm typecheck && pnpm build && pnpm dsa ratchet`. The ratchet baseline does not
-   move: the components are the same, only the path they come from changed.
-5. **Bump inside the window.** Watch the unicron Releases page; take each `minor` within the
-   support window (current and previous minor). A `major` arrives with a codemod and a migration
-   guide; follow the guide.
-
-Synapse, Lockdown and Warpcore never had the submodule.
-
-## 8. Measure
+## 7. Measure
 
 Add `dsa.config.json` to your app (copy unicron's; set `system.packages` to `["@unicron/ui"]`,
 and `localAliases` to your shadcn alias, e.g. `["@/components/ui"]`), then:
@@ -462,7 +429,7 @@ pnpm dsa patterns  # candidate compositions to promote
 pnpm dsa ratchet   # keep violations from growing
 ```
 
-## 9. Desktop title bar
+## 8. Desktop title bar
 
 A desktop app (Tauri on macOS, say) often hides the native title bar and uses its own top row as
 the title bar: the window buttons sit there and pressing the row moves the window

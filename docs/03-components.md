@@ -1,9 +1,8 @@
 # 03 · Components
 
-`@unicron/ui` is the set of React parts the four apps share. Most of the small ones began as
+`@unicron/ui` is the set of React parts the four apps share. Most of the small ones are
 shadcn/ui primitives (`base-nova` style) on Base UI, generated once and then owned as source.
-The parts 1.0 added (the shell, the rows, the chat and security parts) are hand-written from the
-2026-11 Figma file. Every one draws with the tokens in [02 · Tokens](02-tokens.md) and follows
+The shell, the rows, and the chat and security parts are hand-written from Figma. Every one draws with the tokens in [02 · Tokens](02-tokens.md) and follows
 the look in [DESIGN.md](../DESIGN.md).
 
 Import from the package root:
@@ -19,12 +18,12 @@ for their sibling files; those helpers are not exported from the root
 
 ## Modules
 
-The family column is framework 09's taxonomy. `dsa` uses the same families to tell a **variant**
+The family column sorts parts by the job they do. `dsa` uses the same families to tell a **variant**
 (one family) from a **pattern** (two or more). `Shell`, `Chat` and `Security` are this system's
 own families: a shell part sets the layout an app would otherwise write with classes.
 
-"1.0" in the last column marks a module that is new in 1.0. Every other module existed before and
-was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what changed in each.
+"1.0" in the last column marks a part you won't find in [07 · Migrating to
+1.0](07-migrating-to-1.0.md): it replaces nothing older.
 
 ### Shell: the frame and its chrome
 
@@ -38,7 +37,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `app-frame` (deprecated) | `AppFrameNav`, `AppFrameNavItem`, `AppFrameNavEnd`: the 0.x capsule's names, drawn as a plain row of float buttons so old code compiles. They will be removed | Shell | nav |
 | `settings-frame` | `SettingsFrame` (`sections`, `value`, `onValueChange`, `search`, `overview`, `head`), `SettingsSection` | Shell · Pattern | AppFrameList + AppFrameDetail, NavItem, NavSection. 1.0 |
 | `context-panel` | `ContextPanel` (`state`: open, rail, hidden; `tabs`, `value`, `actions`, `toolbar`, `foot`, `flush`, `sheet`, `artifact`), `ContextPanelTab`, `ContextPanelState` | Shell · Navigation | aside, a tablist of Base UI Buttons, Rail. 1.0 |
-| `use-viewport` | `useViewport`, `viewportWidthFor`, `detailPlacementFor`, `VIEWPORT_WIDTHS`, `SHORT_HEIGHT`, `DETAIL_MIN_WIDTH`, types `Viewport`, `ViewportWidth`, `ViewportFold`, `ViewportRoom`, `ViewportNavPlacement`, `ViewportDetailPlacement`. Width classes: `compact` under 600, `medium` 600 to 1023, `expanded` from 1024, `wide` from 1280, `ultrawide` from 2560 | Layout | hook. Widths changed in 1.0 |
+| `use-viewport` | `useViewport`, `viewportWidthFor`, `detailPlacementFor`, `VIEWPORT_WIDTHS`, `SHORT_HEIGHT`, `DETAIL_MIN_WIDTH`, types `Viewport`, `ViewportWidth`, `ViewportFold`, `ViewportRoom`, `ViewportNavPlacement`, `ViewportDetailPlacement`. Width classes: `compact` under 600, `medium` 600 to 1023, `expanded` from 1024, `wide` from 1280, `ultrawide` from 2560 | Layout | hook |
 | `app-lockup` | `AppLockup` (`name`, `initial`, `showName`, `mark`, `render`) | Shell | div (useRender). 1.0 |
 | `tab-bar` | `TabBar` (`label`, `value`, `onValueChange`, `onReselect`, `navigation`: tabs, links; `orientation`: horizontal, vertical; `minimized`), `TabBarItem` (`value`, `icon`, `label`, `mark`, `href`, `render`) | Shell · Navigation | tablist or nav; buttons or links (useRender). 1.0 |
 | `accessory` | `Accessory` (`tone`: neutral, live, needs-you, critical; `meta`, `title`, `action`, `compact`, `onOpen`, `openLabel`, `onSwipeUp`, `onDismiss`, `progress`, `countdown`, `announce`) | Shell · Feedback | div + Base UI Button, Button, Progress. 1.0 |
@@ -50,7 +49,7 @@ was restyled; [07 · Migrating to 1.0](07-migrating-to-1.0.md) lists what change
 | `top-tabs` | `TopTabs` (`label`), `TopTab` (`label`, `index`, `icon`, `current`, `mark`, `href` or `render`) | Shell · Navigation | nav of links (useRender). 1.0 |
 | `rail` | `Rail` (`edge`), `RailItem` (`label`, `icon`, `state`: default, active, live; `mark` or `count`, `liveLabel`), `railItemVariants`. The shared mark: `NavMark`, `NavMarkTooltipKeys`, `formatNavCount`, types `NavMarkProp`, `NavMarkTone`, `NavMarkResolved`, `NavMarkPlacement` | Shell · Navigation | toolbar of Tooltip + Base UI Button. 1.0 |
 | `page-head` | `PageHead` (`title`, `overline`, `size`: lg, md, sm, xs; `count`, `meta`, `metaPosition`, `onMetaClick`, `metaLabel`, `status`, `actions`, `switcher`, `collapsed`) | Shell | h1 + Base UI Button. 1.0 |
-| `top-bar` | `TopBar` (`title`, `titleAs`, `onBack`, `backLabel`, `start`, `actions`, `align`: leading (default since 2.20, a plain chevron and the title after it), centred): a phone's pushed screen | Shell | Button, FloatButton. 1.0 |
+| `top-bar` | `TopBar` (`title`, `titleAs`, `onBack`, `backLabel`, `start`, `actions`, `align`: leading (the default: a plain chevron and the title after it), centred): a phone's pushed screen | Shell | Button, FloatButton. 1.0 |
 
 ### Actions
 
@@ -236,10 +235,10 @@ transform (README → Regenerating components) rather than hand-writing.
 - **A control under 44px tall takes `hit-area`.** It widens the target to `size-touch-min` on a
   coarse pointer without moving anything drawn.
 
-**States** (Figma draws none; these are the system's, and each is a question for Sean)
+**States**
 
 - **Hover and pressed.** Neutral and transparent parts take `bg-state-hover` and
-  `bg-state-pressed` (6% and 10% of the body ink). A solid fill goes to 90% and 80% of itself.
+  `bg-state-pressed` (5% and 8% of the body ink). A solid fill goes to 90% and 85% of itself.
 - **Focus.** The stylesheet draws one ring for every element: 2px solid `--ring` (the body ink),
   2px clear. A control never writes `outline-none`. Three parts draw focus another way on purpose:
   a field shows a 2px inside border in `primary-fill` (`critical-fill` when invalid); a row draws
@@ -265,11 +264,11 @@ transform (README → Regenerating components) rather than hand-writing.
 
 **Words, counts and time**
 
-- A count is written one way everywhere (`formatListCount`, `formatNavCount`): three digits, as
-  every Figma sidebar draws them (`007`, `012`, `248`), then `1,204` (1.1, Unicron 13). A mark at
-  an icon's corner keeps a badge's two digits (`07`) and stops at `99+`. Zero draws nothing. A
-  count inside a sentence is a plain number ("3 new senders"): write it yourself (Vale 6).
-- A countdown reads `8s` under a minute and `1:34` from a minute up (`formatCountdown`; 2.26 dropped the zero padding and the caps `S`). Its
+- A count is written one way everywhere (`formatListCount`, `formatNavCount`): a plain number
+  (`7`, `12`, `248`), with a comma from 1,000 (`1,204`). A mark at an icon's corner stops at
+  `99+`. Zero draws nothing. These don't write a count inside a sentence ("3 new senders"): write
+  it yourself.
+- A countdown reads `8s` under a minute and `1:34` from a minute up (`formatCountdown`). Its
   ticking text is `aria-hidden`; a stable sentence goes to a polite region.
 - Labels in mono caps (`type-overline`) are typed in sentence case; CSS sets the capitals, so a
   screen reader reads a word. `//` separates facts on one line (`Inbox // 12 unread`).
@@ -294,12 +293,13 @@ transform (README → Regenerating components) rather than hand-writing.
 
 ### Icons
 
-`<Icon name="arrow--right" />` draws an inline SVG from the curated set. Since 2.0 every drawing
-is Material Symbols Rounded (outlined, weight 400), as Figma draws it; the names stay the 1.x
-Carbon names, and `src/icons/drawings.json` maps each to the Material file that draws it. The
+- **When to use it:** to help people spot an action, a kind of thing or a state faster.
+- **When not to use it:** as the only sign of what something means, or as decoration beside a clear label.
+
+`<Icon name="arrow--right" />` draws an inline SVG from the curated set. Every drawing
+is Material Symbols Rounded (outlined, weight 400), as Figma draws it. The names are IBM Carbon's, and `src/icons/drawings.json` maps each to the Material file that draws it. The
 name is typed (`IconName`); a name not in the set is a type error. The set is Figma's 57, what the components
-draw, and the Carbon match for every Material name the four apps used (265 since 1.1; the 47
-extras left, see [08 · Migrating to 1.1](08-migrating-to-1.1.md#icons)). The data is one object a
+draw, and the Carbon match for every Material name the four apps used. The data is one object a
 bundler cannot trim, so every icon in it costs every app: a name joins `src/icons/names.json` only
 when a component or the icon map needs it (then `pnpm --filter @unicron/ui icons:build`). Anything
 else is the app's, with `registerIcons`.
@@ -325,13 +325,17 @@ else is the app's, with `registerIcons`.
     interface UnicronIconRegistry { "vale--forward": true }
   }
   ```
-- `timer` (Carbon's stopwatch) and `snooze` (its alarm clock with a z) are their own icons since
-  1.1, not `time`; `time` is the plain clock. The left panel pair is Figma's `open-panel` family,
+- `timer` (Carbon's stopwatch) and `snooze` (its alarm clock with a z) are their own icons.
+  `time` is the plain clock. The left panel pair is Figma's `open-panel` family,
   as on the right (`open-panel--left`, `open-panel--filled--left` while open). A spec that asks for
   `key` means `password`, and `link--off` means `unlink` (MAPPING.md → Names Carbon spells another way).
 - No sparkle icons.
 
 ### Button, FloatButton, IconButton
+
+- **When to use it:** `Button` for an action in words, `IconButton` for a familiar tool inside content,
+  `FloatButton` for the frame's own chrome (search, create, back).
+- **When not to use it:** to go to another page, use a link. For a setting that stays on, use `ToggleRow`.
 
 - **Button.** The label is `type-overline` (mono caps) at every boxed size. An outlined kind draws
   its 1px edge inside the box, so every kind is the same width. `default` is the Primary;
@@ -356,6 +360,9 @@ else is the app's, with `registerIcons`.
 
 ### Marks on navigation
 
+- **When to use it:** when a place has something new, waiting, or ready since the person last looked.
+- **When not to use it:** for a total that never needs a look, or for news already on the screen.
+
 `TabBarItem`, `TopTab`, `RailItem`, `NavItem` and `FloatButton` share one `mark` prop:
 
 | `mark` | Draws | Joins the name as |
@@ -374,6 +381,9 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
 `attention`.
 
 ### Fields
+
+- **When to use it:** when a person types a value or picks one from a list.
+- **When not to use it:** to show a value nobody can change, use `FieldRow`. For on or off, use `ToggleRow`.
 
 - **The Text Field box.** `TextField`, `Input`, `Textarea`, `Select`'s trigger, `NativeSelect`,
   `InputGroup`, `ChipField`, `CommandInput`, the Composer and SecretField's edit box are one box:
@@ -407,6 +417,10 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
 
 ### Rows
 
+- **When to use it:** for a list of things people scan down and open, or settings read line by line.
+- **When not to use it:** to compare several values across items, use a table.
+- **Accessibility:** each row is one control with one name. Its menu opens from the keyboard too.
+
 - **ListRow or Item.** `ListRow` is the drawn row of a list of things (a task, a message, a vault
   item): 88, 92 or 100 tall, with an index or a leading part, a title, meta and a status. `Item`
   is the generic row for everything else: media, a title, a hint and actions.
@@ -438,6 +452,10 @@ The mark is `aria-hidden`; its words are in the host's name. The older `indicato
 
 ### SwipeRow
 
+- **When to use it:** on a phone, for one or two actions people repeat down a list, such as archive.
+- **When not to use it:** as the only way to an action, or for one that can't be undone.
+- **Accessibility:** every swipe action is also in the row's menu, for a keyboard or a screen reader.
+
 Wrap a `ListRow` in a `SwipeRow` and pass the actions as data (`leading`, `trailing`), so the row
 can apply the safety rules and build its menu from one list.
 
@@ -457,6 +475,10 @@ can apply the safety rules and build its menu from one list.
 
 ### Chip and FilterChip
 
+- **When to use it:** `Chip` for a short value attached to something, `FilterChip` to narrow a list.
+- **When not to use it:** for a page's main action, use `Button`. For a count or a status, use a mark or
+  `Badge`. To switch between views, use tabs.
+
 - **Chip** holds a short value: a tag, a label, a linked thing. `variant` is `muted` (the default,
   for values in forms), `secondary` (tags) or `outline` (a linked thing). `tone="critical"` marks
   a wrong value; say what is wrong in words too. `ChipAction` is its main action and fills the
@@ -475,9 +497,13 @@ can apply the safety rules and build its menu from one list.
 
 ### Overlays
 
-Every layer is solid and square: the raised surface, a 1px rule, the 2px corner. No glass, no
-blur, no shadow. (This reverses the frosted menus of 2026-10-15; see the
-[promotion log](04-patterns.md#promotion-log).) The dim behind a layer is `scrim-dialog`,
+- **When to use it:** a dialog for a decision or a short task that has to finish first, a popover for a
+  little more about one thing, a tooltip to name a control.
+- **When not to use it:** for a long task or one people come back to, use a page. For news that needs no
+  answer, use a toast or a `Banner`.
+
+Menus are frosted: `surface-frost`, with a blur and a soft shadow. A dialog is solid, with its own
+shadow (`surface-dialog`). Both draw a 1px rule and rounded corners. The dim behind a layer is `scrim-dialog`,
 `scrim-sheet` or `scrim-menu`, never an opaque fill.
 
 - **A dialog centres on the app's content**, not on the window: `AppFrame` says how far the two
@@ -505,7 +531,7 @@ blur, no shadow. (This reverses the frosted menus of 2026-10-15; see the
   An app that wants a size to widen for a table or a long path raises its max.
 - A dialog is never wider than the window less 24 a side. In a window narrower than a size plus
   48, the dialog draws `full` (and `data-size-asked` keeps the name it was given).
-- The names from before 1.0 still work and take the nearest size: `xs` and `sm` → question, `md` →
+- These older names still work and take the nearest size: `xs` and `sm` → question, `md` →
   review, `lg` → form, `xl` → compose, `2xl` → viewer.
 - Every dialog scrolls inside itself when it is taller than the window. No dialog sets its own
   width or scrolling.
@@ -539,7 +565,7 @@ blur, no shadow. (This reverses the frosted menus of 2026-10-15; see the
 - **`beforeContent`** on `DialogContent`, `SheetContent`, `AdaptiveSheetContent` and
   `CommandDialog` renders between the backdrop and the popup. A desktop app with its own title
   bar puts its window drag strip there. The popups keep clear of `--c-dialog-titlebar-inset`
-  (0px by default). Recipe: [05 · Consuming → Desktop title bar](05-consuming.md#9-desktop-title-bar).
+  (0px by default). Recipe: [05 · Consuming → Desktop title bar](05-consuming.md#8-desktop-title-bar).
 
 **Sheet**
 
@@ -567,6 +593,10 @@ Only when it is cut does it become a tab stop. The full text opens where the poi
 put; from the element on keyboard focus; on a tap on a touch screen.
 
 ### Menus and the command menu
+
+- **When to use it:** a menu for a few actions on one thing, the command menu to find anything by name.
+- **When not to use it:** for the one action people came for, show a `Button`. To pick a value in a form,
+  use `Select` or `NativeSelect`.
 
 - **Menu rows are Nav Items**: the label role in the secondary ink, body ink when highlighted,
   checked or `current`; 36 tall (44 on touch); a 20px glyph. `DropdownMenuLabel` is an overline.
@@ -621,6 +651,12 @@ put; from the element on keyboard focus; on a tap on a touch screen.
 
 ### Toasts
 
+- **When to use it:** to confirm something that just happened, with Undo when it can be taken back.
+- **When not to use it:** for an error the person has to fix, use a `Banner`. For a question, use a dialog
+  or `NeedsYou`. A toast goes away on its own, so never put anything there that people must read.
+- **Accessibility:** a screen reader says it without moving focus. Its action needs another way in, since
+  the toast may be gone first.
+
 - **Raise a toast with `toast` from `@unicron/ui`**, not from `sonner`. The Toaster listens to its
   own copy of sonner (one with no `<style>` tag), so sonner's `toast` never reaches it.
 - One action at most (`action: { label, onClick }`). A plain toast stays 4 seconds, one with an
@@ -655,7 +691,7 @@ no shell CSS and no media query, and puts no `className` on a system component t
 - **Scrolled.** Past 64px (`--c-app-frame-minimize-threshold`) the chrome minimizes: the wordmark
   hides, the page head becomes a small centred title, the tab bar shrinks to its active tab, the
   strip moves into the bottom row, and a hairline shows under the top row. It comes back on any
-  scroll up, as Safari's bar does, and at the top (1.1, Unicron 68); the rubber band below the
+  scroll up, as Safari's bar does, and at the top; the rubber band below the
   end of a page is not a scroll up. There are never more than two bars at the foot.
 - **Vertical tab bar** (the short screen's trailing column): every tab is 44 tall, never squeezed;
   when the tabs do not fit, the bar scrolls and the create button under it stays on screen.
@@ -709,10 +745,14 @@ no shell CSS and no media query, and puts no `className` on a system component t
   `onLayoutChanged` from `useResizablePanesLayout({ id })`. Pass them by name: `dsa` counts a
   spread onto a system component. When the set of panes changes, also pass `panelIds`.
 
-A document or a marketing page should not use `AppFrame`: those need the page to scroll.
-[05 · Consuming → Fit every screen](05-consuming.md#5a-fit-every-screen) has the responsive rules.
+- **When not to use it:** for a document or a marketing page. Those need the page to scroll.
+  [05 · Consuming → Fit every screen](05-consuming.md#5a-fit-every-screen) has the responsive rules.
 
 ### Needs you, banners and status
+
+- **When to use it:** `NeedsYou` when work has stopped until the person answers, `Banner` for news about
+  the page, `StatusOrb` for the state of one item.
+- **When not to use it:** `NeedsYou` for news or for something that can wait. For a small success, use a toast.
 
 - **NeedsYou** is the yellow block for something that waits on the person. At most one shows on a
   screen. It holds one solid action (`Button variant="needs-you"`) and up to two text actions. It
@@ -745,6 +785,10 @@ A document or a marketing page should not use `AppFrame`: those need the page to
 
 ### Chat
 
+- **When to use it:** for a conversation with an agent or a person, where each turn builds on the last.
+- **When not to use it:** for a single question with set answers, use a form or `AgentPrompt`. For comments
+  on a document, keep them beside the text.
+
 - **Composer.** Enter sends and Shift+Enter makes a line (`sendKey` changes that); it never sends
   while an input method composes. While a reply streams the button is Stop. An empty composer's
   Send is dimmed to 50%, `aria-disabled` and still in the tab order; a press does nothing (1.1). `status`, `chips` and `attach` are
@@ -757,6 +801,9 @@ A document or a marketing page should not use `AppFrame`: those need the page to
   roles. `variant="response"` is for what a model wrote and for a mail's body.
 
 ### Updates
+
+- **When to use it:** in Settings, About, in every app that can update itself.
+- **When not to use it:** to announce what is new, or to interrupt someone with an update that can wait.
 
 `UpdateStatusRow` and `AutoCheckSwitch` are the updates part of an app's Settings → About, so
 every app shows its updates the same way. Pass the update kit's `UpdateStatus`
@@ -825,7 +872,7 @@ own duration or curve. It picks a recipe from
 | slide | `motion-slide` + `motion-slide-from-{top,bottom,left,right}` | a surface arriving from an edge | opacity and translate on `--motion-spring-firm`; `--motion-base` out | fades in place |
 | collapse | `motion-collapse` | a panel opening by height | height and opacity, `--motion-state`, move curve | height changes at once; content fades |
 | stagger | `motion-stagger` on the parent | a list appearing for the first time | children rise 4px, `--motion-stagger` apart, capped at `--motion-stagger-max` steps | every row is there at once |
-| draw | `motion-draw` (`CheckDraw`) | a success mark | a stroke draws in `--motion-base` | the mark is simply there |
+| draw | `motion-draw` (`CheckDraw`) | a success mark | a stroke draws in `--motion-base` | the mark is there at once |
 | shake | `data-shake` (`useShake`) | a refusal | three swings that die away, `--motion-state` | no movement; the error colour and text carry it |
 | roll | `motion-roll-in`, `motion-roll-out` (`RollingNumber`) | a changed character of a number | the new one rises in as the old one rises out (falls, with `data-direction="down"`), `--motion-state`, move curve | the new value at once |
 | release | `data-release="drag"`, `"settle"`, `"dismiss"` (lib/motion → drag-release) | a dragged surface let go | none while dragging; back on the firm spring; out on the exit curve in `--motion-base` × `--motion-release-share` (0.5 for a fast flick, 1 for a let-go) | the drag still follows the finger; let go, it is back or gone at once |
@@ -933,7 +980,7 @@ what 1.0 changed. The specs are the reference; this is the summary.
   600, a 560 dialog above. The facts are Field Rows, the trust tier is a row, and the time left
   is in the overline and a 30-cell rule. `matching` is `enter` (type the number), `choose` (pick
   it from three), `compare` (two codes, in `DigitGroups`) or `none`.
-  - *Safety, unchanged in 1.0:* the yes is inert for a 500ms arming delay; the timeout denies;
+  - *Safety:* the yes is inert for a 500ms arming delay; the timeout denies;
     two tries at a number; "This wasn't me" reports; a `device-code` request approves only from a
     `scan`; Enter never approves; Escape denies (or decides nothing with `dismiss="keep"`).
 - **AgentPrompt** ([spec](specs/security/agent-prompt.md)). An agent's question in the

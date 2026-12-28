@@ -6,8 +6,8 @@ Source of truth: the JSON files in `packages/tokens/tokens/`, in the
 and `dist/tokens.json`. Nothing reads the JSON directly at runtime; everything reads the CSS custom
 properties.
 
-The colour, type and size values are Figma's (the file "Unicron explorations", read on
-2026-11-13). `pnpm test` fails if a built value differs from Figma's
+The colour, type and size values are Figma's, kept as a snapshot in
+`packages/tokens/tokens/figma/`. `pnpm test` fails if a built value differs from it
 ([Figma parity](#figma-parity)).
 
 ## Two axes
@@ -25,7 +25,7 @@ A screen has a **theme** and a **ground**. They are set apart, on the page's roo
 <html data-theme="vale" class="dark">   <!-- Vale's own theme on graphite, once Vale declares it -->
 ```
 
-**No app's theme lives in the core** (Unicron 1, Sean's ruling of 2026-11-16; [principle 1](01-principles.md)).
+**No app's theme lives in the core** ([principle 1](01-principles.md)).
 The core ships one generic default theme, solved so that every pair the contrast gate measures
 clears its floor. Each app declares its own 10 accent slots in its own layer, under its own
 `[data-theme]`, and measures them with the contrast tool this package ships
@@ -44,8 +44,8 @@ and agents), with neutrals to match.
 | Lockdown | signal green (152) | steel blue (245). A proposal in the decision record, not confirmed | Lockdown's layer; `app-themes/lockdown.*` |
 | Synapse | magenta (352) | synaptic teal (195) | Synapse's layer; `app-themes/synapse.*` |
 
-The four apps' themes are Figma's eight modes of `Unicron / Theme`. Figma has no `Default` mode
-yet: Sean adds one with the default's values ([Figma parity](#figma-parity)).
+Each app's theme is two modes of Figma's `Unicron / Theme`, one per ground. Figma has no `Default`
+mode, so the default theme's accent is not compared with it ([Figma parity](#figma-parity)).
 
 **Nesting.** Either axis can also be set on a box inside the page: a `dark` or `light` box, a
 `data-theme` box, or both on one element. A box takes the ground of its nearest `dark` or `light`
@@ -64,7 +64,7 @@ box.
 | Tier | File | CSS prefix | Holds | Example |
 |---|---|---|---|---|
 | 1 Global | `global.json` | `--g-` | Raw values: the 10 accent slots (the Unicron default), the shared 2.0 neutrals (`base`), labels and charts, the shared needs-you, critical and scrim colours, the twelve swatches, sizes, strokes, radius base, durations, easing, font stacks, and the deprecated ramps | `--g-theme-stone-ground: #F3F4F6` |
-| 1, an app's theme | the app's own layer | `--g-theme-` | The same 10 accent slots, with the app's values (not in this package since 1.1) | `[data-theme="vale"] { --g-theme-stone-ground: #ECF1F4 }` |
+| 1, an app's theme | the app's own layer | `--g-theme-` | The same 10 accent slots, with the app's values (not in this package) | `[data-theme="vale"] { --g-theme-stone-ground: #ECF1F4 }` |
 | 2 Semantic | `semantic.json` | `--` | Roles. Figma's theme roles, plus the shadcn/ui and sidebar contracts as aliases of them. Light = `$value`; dark = `$extensions["unicron.modes"].dark` | `--surface-ground: var(--g-theme-stone-ground)` / `.dark { --surface-ground: var(--g-theme-graphite-ground) }` |
 | Type roles | `type.json` | `--type-` | 24 text styles (Figma's 23 and `mono-row`), five variables each | `--type-body-size: 1rem` |
 | 3 Component | `component.json` and `component/<area>.json` | `--c-` | Knobs the core primitives read; they alias tier 2 or hold per-component sizes | `--c-scrim-sheet: 0.5` (graphite) |
@@ -153,7 +153,7 @@ under its own name, so the class is the utility prefix plus the role: `bg-surfac
 | `text/body` | `--text-body` | `text-text-body` | Main text, icons by default, the unread mark. APCA Lc 90 on the ground |
 | `text/secondary` | `--text-secondary` | `text-text-secondary` | Supporting text: helper lines, descriptions. Lc 75 |
 | `text/label` | `--text-label` | `text-text-label` | Labels, meta, overlines, counts, placeholders. Lc 60 |
-| `text/faint` | `--text-faint` | `text-text-faint` | Only a disabled control's words and decoration, which WCAG exempts. Never something a person reads to act: an index number, a count, a hint or a placeholder takes `text-label` (Unicron 25) |
+| `text/faint` | `--text-faint` | `text-text-faint` | Only a disabled control's words and decoration, which WCAG exempts. Never something a person reads to act: an index number, a count, a hint or a placeholder takes `text-label` |
 | `primary/fill` | `--primary-fill` | `bg-primary-fill` | The identity as a fill that holds a label: the one primary action, a switch that is on, the app mark. A mark with no words takes `primary-mark`; a focus border, `line-focus` |
 | `primary/on-fill` | `--primary-on-fill` | `text-primary-on-fill` | Text on `primary-fill`. Lc 75 |
 | `primary/text` | `--primary-text` | `text-primary-text` | The identity as small text, or an icon on `primary-soft`. Lc 60 |
@@ -167,22 +167,22 @@ under its own name, so the class is the utility prefix plus the role: `bg-surfac
 | `critical/text` | `--critical-text` | `text-critical-text` | Error text |
 | `critical/soft` | `--critical-soft` | `bg-critical-soft` | A critical banner's background |
 
-### Roles added in 1.1 (not in Figma yet)
+### Roles for edges, marks and small text
 
 | Role | Value | Tailwind | Use |
 |---|---|---|---|
-| `line-field` | three parts `text-label` to one part `line-rule` | `border-line-field`; `input` is its alias | A field's resting border, 1px: 3:1 or more against the field and the ground, on both grounds, in the default and all four apps' themes (Unicron 18) |
-| `line-focus` | `primary-fill` on stone, `primary-text` on graphite | `border-line-focus`, `inset-ring-line-focus` | A field's 2px focus border, and the focus edge of a button, switch or checkbox that draws one: 3:1 or more (Unicron 17) |
+| `line-field` | the body ink at 14%, as Figma draws it | `border-line-field`; `input` is its alias | A field's resting border, 1px |
+| `line-focus` | `primary-fill` on stone, `primary-text` on graphite | `border-line-focus`, `inset-ring-line-focus` | A field's 2px focus border, and the focus edge of a button, switch or checkbox that draws one: 3:1 or more |
 | `line-invalid` | `critical-fill` on stone, `critical-text` on graphite | `inset-ring-line-invalid` | An error border or edge: an invalid field, button, switch or checkbox; a critical Banner's, Badge's or Accessory's edge. 3:1 or more |
-| `primary-mark` | `primary-fill` on stone, `primary-text` on graphite | `bg-primary-mark` | The identity as a mark with no words: the selected-row edge, the tab indicator, a progress cell, a dot. Lc 30 or more (Unicron 19) |
-| `small-label` | `text-label` moved towards `text-secondary` (93% on graphite, 99% on stone) | `text-small-label` | Label text under 16px where an app holds small text to Lc 75 and 4.5:1 (Synapse 1). Never stronger than secondary |
+| `primary-mark` | `primary-fill` on stone, `primary-text` on graphite | `bg-primary-mark` | The identity as a mark with no words: the selected-row edge, the tab indicator, a progress cell, a dot. Lc 30 or more |
+| `small-label` | `text-label` moved towards `text-secondary` (93% on graphite, 99% on stone) | `text-small-label` | Label text under 16px where an app holds small text to Lc 75 and 4.5:1. Never stronger than secondary |
 | `small-primary`, `small-critical`, `small-live` | `primary-text`, `critical-text`, `secondary-live`, each moved about half way towards `text-body` | `text-small-primary` … | The identity, error and live colours as text under 16px, at Lc 75 and 4.5:1 on the ground, `surface-raised`, `primary-soft` and `critical-soft`. Text only: fills, marks and edges keep the Figma role |
 
 Each is held by `scripts/check.mjs` and measured by the contrast gate. On graphite the identity
 and critical fills are mid-tones, dark enough to hold a white label but under Lc 30 and 3:1
 against the dark surfaces. So on graphite a mark, a focus border and an error border take the
 text colour, which clears both; a fill that holds a label stays the fill, and its label carries it.
-Sean adds `line/field`, `line/focus`, `line/invalid` and `primary/mark` to Figma's `Unicron / Theme`.
+Of these, only `line-field` is a Figma variable.
 
 Two names to keep apart. `text-text-secondary` is Figma's secondary **text**. `bg-secondary` and
 `text-secondary` are the shadcn neutral **fill**, an alias of `surface-raised`. And
@@ -190,76 +190,65 @@ Two names to keep apart. `text-text-secondary` is Figma's secondary **text**. `b
 
 ### State and diff roles
 
-Figma draws no states yet. These are the system's states (build contract §6), adopted with
-lighter washes in 1.1 (Unicron 16 and 35); Sean draws them on the `Unicron / Components` page.
+Hover and pressed are the shared surfaces `surface-hover` and `surface-selected` under a state's
+name. The diff washes exist only in code.
 
 | Role | Value | Tailwind | Use |
 |---|---|---|---|
-| `state-hover` | 4% of `text-body`, over whatever is underneath (6% before 1.1) | `bg-state-hover` | Hover on a neutral or transparent control or row |
-| `state-pressed` | 6% of `text-body` (10% before 1.1) | `bg-state-pressed` | Pressed |
-| `diff-added` | a neutral wash of `text-body` in `surface-ground`: 8% on graphite, 3% on stone (8% before 1.1) | `bg-diff-added`, `bg-(--c-diff-added)` | The wash behind an added line, the same rule in every theme (Synapse's `primary-soft` and `critical-soft` read as one colour). On stone 3% keeps body text on it at Lc 90 (Unicron 28). The `+` mark always shows |
+| `state-hover` | `surface-hover`: the body ink at 5%, over whatever is underneath | `bg-state-hover` | Hover on a neutral or transparent control or row |
+| `state-pressed` | `surface-selected`: the body ink at 8% | `bg-state-pressed` | Pressed |
+| `diff-added` | a neutral wash of `text-body` in `surface-ground`: 8% on graphite, 3% on stone | `bg-diff-added`, `bg-(--c-diff-added)` | The wash behind an added line, the same rule in every theme (Synapse's `primary-soft` and `critical-soft` read as one colour). On stone 3% keeps body text on it at Lc 90. The `+` mark always shows |
 | `diff-removed` | `critical-soft` | `bg-diff-removed` | The wash behind a removed line. The `−` mark always shows |
 
 A solid fill (`primary-fill`, `critical-fill`, the needs-you button) shows hover as itself at 90%
-and pressed at 85% (80% before 1.1, which took the label on the lightest fills under Lc 75;
-Unicron 28). Focus is one 2px `--ring` outline, 2px clear; disabled is 50%; loading keeps the label
+and pressed at 85%, the most that keeps the label on the lightest fills at Lc 75. Focus is one 2px `--ring` outline, 2px clear; disabled is 50%; loading keeps the label
 and shows a spinner. Selected is `primary-soft` with a 2px `primary-mark` edge, never a solid.
 Every floor holds in every state: a state that takes text under its floor is a miss, listed and
 flagged, never a lower floor.
 
 ### The shadcn contract, as aliases
 
-Every name from before 1.0 still exists and still makes its Tailwind class. Each now points at a
-Figma role. `scripts/check.mjs` pins each line of this table.
+Every shadcn name makes its Tailwind class and points at a Figma role. `scripts/check.mjs` pins each line of this table.
 
-| Role (Tailwind class) | Now |
+| Role (Tailwind class) | Reads |
 |---|---|
 | `background` (`bg-background`) | `surface-ground` |
 | `foreground`, `card-foreground`, `popover-foreground`, `accent-foreground`, `secondary-foreground` | `text-body` |
-| `card`, `popover`, `muted`, `secondary` | `surface-raised` |
-| `accent` | 8% of `text-body` in `surface-raised`: the opaque hover and highlight fill |
+| `card`, `muted`, `secondary` | `surface-raised` |
+| `popover` | `surface-popover` |
+| `accent` | `surface-hover`: the hover and highlight fill |
 | `support-foreground` | `text-secondary` |
 | `muted-foreground`, `muted-foreground-on-fill` | `text-label` |
-| `faint-foreground` (new) | `text-faint` |
+| `faint-foreground` | `text-faint` |
 | `primary` / `primary-foreground` | `primary-fill` / `primary-on-fill` |
 | `border` | `line-rule` |
-| `input` | `line-field`: a field's resting border, 3:1 (Unicron 18; it was the `line-rule` hairline in 1.0) |
-| `ring` | `text-body`: focus is a solid 2px ink outline, offset 2px |
+| `input` | `line-field`: a field's resting border |
+| `ring` | `primary-fill`: focus is a solid 2px outline in the accent, offset 2px |
 | `destructive` | `critical-text` |
 | `protected` / `protected-foreground` | `text-body` / `surface-ground` |
-| `sidebar` | `surface-ground` |
+| `sidebar` | `surface-sunken` |
 | `sidebar-foreground` | `text-secondary` |
-| `sidebar-accent` / `sidebar-accent-foreground` | `primary-soft` / `text-body` |
+| `sidebar-accent` / `sidebar-accent-foreground` | `surface-selected` / `text-body` |
 | `sidebar-border`, `sidebar-ring` | `line-rule`, `ring` |
 | `sidebar-primary` / `sidebar-primary-foreground` | `primary` / `primary-foreground` |
 
-**`primary` changed meaning.** Before 1.0 it was near-black (the strongest ink). It is now the
-app's colour, for the one primary action of a screen. Code that used `text-primary` or
-`bg-primary` to mean "strongest ink" wants `text-foreground` or `bg-foreground`.
+**`primary` is the app's colour**, for the one primary action of a screen. For the strongest ink,
+use `text-foreground` or `bg-foreground`.
 
 ### Status roles
 
 | Role | Means | Fill (`bg-*`) | Text (`text-*-foreground`) | Wash (`bg-*-surface`) |
 |---|---|---|---|---|
-| `running` | working now | `secondary-live` | `secondary-live` | 6% of `secondary-live` in the ground (14% before 1.1; Unicron 27) |
-| `attention` | waiting on the person | `needs-you-fill`, the yellow, on both grounds | amber (`amber.600`) on stone, where the yellow does not read; the yellow on graphite | pale amber (`amber.50`) on stone; 14% of the yellow in the ground on graphite |
-| `success` | done, worked | `green.500` / `400` | `green.600` / `300` | `green.50` / `900` |
-| `warning` | something is wrong | `amber.575` / `300`, under `warning-foreground` (white / near-black) | — | — |
-| `info` | for your information | `blue.550` / `300`, under `info-foreground` (white / near-black) | — | — |
+| `running` | working now | `status-working` | `status-working` | 6% of `secondary-live` in the ground |
+| `attention` | waiting on the person | `needs-you-fill`, on both grounds | `label-amber` on stone; `needs-you-fill` on graphite | 14% of `needs-you-fill` in the ground |
+| `success` | done, worked | `status-done` | `status-done` | a wash of `status-done` in the ground |
+| `warning` | something is wrong | `severity-concerning-fill`, under `warning-foreground` | — | — |
+| `info` | for your information | `info-fill`, under `info-foreground` | — | — |
 
-- `running` and `attention` follow the app and the direction. `success`, `warning` and `info`
-  keep their accent ramps, the same in every app.
-- `warning` and `info` were re-picked at 1.0. Text on a fill went from Lc 60 to Lc 75, which the
-  old pairs missed (62 and 72). The light fills are darker and take a white label; the dark
-  fills are lighter and take a near-black one. Both also read as an ink on the ground (Lc 60 or
-  more), for a warning glyph or a digit.
-- The stone `warning` went darker again in 1.1 (`amber.550` → `amber.575`, `#906106`): as small
-  text it measured 4.0:1 on the stone ground, under WCAG's 4.5:1, so an app could not put the
-  warning word in it. It is now 4.7:1 or more on every stone ground and raised surface, and holds
-  its white label at Lc 81 (Warpcore 2; gated as `warning-ink-*`).
-- The running wash went from 14% to 6% in 1.1: live text on 14% measured Lc 55.6 to 58.6. 6% is
-  the strongest wash that keeps it at Lc 60 in the default and in three of the four apps' themes
-  (Vale's graphite measures 59.6; Vale lists it).
+- Every status reads a shared role, so it looks the same in every app: `running` and `success` read
+  the status roles, `attention` reads `needs-you`, `warning` reads `severity-concerning`, and `info`
+  reads `info`.
+- The running wash stays at 6%, so live text on it is easy to read.
 - `attention` is not `warning`. `warning` says something is wrong; `attention` says the person is
   needed. Failed is `destructive`.
 - Colour is never the only cue. A status also differs by shape or motion (`StatusOrb`).
@@ -352,11 +341,10 @@ does not own: Lockdown's in-page extension frames (build contract 5.1b #54).
   Tailwind's `--color-*` names are not in it. The font roles, which `tokens.css` hands to
   Tailwind, are root variables here: `--font-sans`, `--font-mono`, `--font-heading`. The fonts
   themselves load from the page's own origin.
-- **It follows the browser by default** (Unicron 14). A root with no ground class takes the
+- **It follows the browser by default.** A root with no ground class takes the
   browser's light or dark setting (`prefers-color-scheme`), with no script; it is the one `@media`
   block in the file. `class="stone"` forces stone and `class="graphite"` forces graphite. The
-  core's `light` and `dark` classes still force a ground too, and the 1.0 `system` class still
-  works (it is now the same as no class). Before 1.1 a root with no class was stone.
+  core's `light` and `dark` classes force a ground too. The `system` class is the same as no class.
 
 ```html
 <html data-theme="lockdown">                  <!-- follows the browser -->
@@ -405,7 +393,7 @@ never a raw `text-sm` or `font-medium`.
 | `overline` | Geist Mono | 500 | 11 / 16 | 0.04em | The small label above a title. Upper case: the only role with a case |
 | `folio` | Geist Mono | 500 | 12 / 20 | 0 | Running headers, step markers |
 | `meta` | Geist Mono | 400 | 12 / 20 | 0 | Timestamps, model name, counts |
-| `mono-row` | Geist Mono | 400 | 13 / 20 | 0 | A row's mono line that holds a person's own words (a username, a site), as typed, at 13px (Lockdown 4, 1.1). Not in Figma yet: Sean adds `Unicron Type/mono/row` |
+| `mono-row` | Geist Mono | 400 | 13 / 20 | 0 | A row's mono line that holds a person's own words (a username, a site), as typed, at 13px. Not in Figma yet |
 | `code-inline` | Geist Mono | 400 | 15 / 20 | 0 | Inline code |
 | `code-display` | Geist Mono | 500 | 36 / 40 | 0.12em | Large codes, such as a one-time code |
 | `number-hero` | Geist | 700 | 168 / 148 | -0.05em | Hero numbers |
@@ -420,7 +408,7 @@ never a raw `text-sm` or `font-medium`.
 - Case and figure style are not variables. The stylesheet sets them: `type-overline` is upper
   case; the mono roles (overline, folio, meta, mono-row, code-inline, code-display, number-count)
   use tabular figures.
-- **Still numbers are proportional; live numbers are tabular** (Unicron 11). The three sans
+- **Still numbers are proportional; live numbers are tabular.** The three sans
   number roles (number-hero, number-metric, number-index) keep Geist's proportional figures, as
   Figma draws them ("145" is 71px wide; 77 with tabular figures). A number that changes in place
   while a person watches (a countdown, a live metric, a running total) adds the modifier
@@ -437,7 +425,7 @@ never a raw `text-sm` or `font-medium`.
 - No role holds a colour. Three utilities add a default ink: `type-overline` and `type-meta`
   take the label ink, and the old `type-support` takes the secondary ink. A colour class on the
   same element wins; a colour set on a parent does not reach them.
-- The utilities from before 1.0 stay as deprecated aliases in the stylesheet:
+- These older utilities are deprecated aliases in the stylesheet:
   `type-page-title` → `title`, `type-section-title` → `subtitle`, `type-group-title` → `label`,
   `type-support` → `caption`. `type-body`, `type-body-strong`, `type-meta` and `type-overline`
   keep their names and take the new values.
@@ -479,9 +467,7 @@ shows is a tier 3 knob, set per ground as Figma draws it:
 | `--c-scrim-menu` | 0.32 | 1 | a menu that dims the screen (quick create) |
 
 On stone the knob is 1, so the role's own 64% is the whole dim behind every layer: Figma's stone
-frames dim 64% behind sheets, dialogs and menus alike. (Until 2026-11-14 the stone knobs were the
-graphite numbers, which multiplied to about 32%, 38% and 20%: half of what the frames draw.) A
-scrim is never opaque and never blurred: no `backdrop-blur` anywhere.
+frames dim 64% behind sheets, dialogs and menus alike. A scrim is never opaque and never blurred.
 
 ## Motion
 
@@ -615,12 +601,11 @@ Contrast is judged by APCA first; WCAG 2.x is kept for borders and rings. The me
   | `control-edge` | 3:1 (WCAG 1.4.11) | the edge that alone shows a control: an unchecked checkbox, a field's resting border (`line-field`) |
   | `fill`, `text-faint`, `border-rest`, `border-decorative`, `state`, `surface` | reported, not gated | a fill that holds a label (a button); the faintest ink; a decorative 1px edge; separators; how far a hover or a surface moves |
 
-- **A field's resting border is gated again** (Unicron 18). `line-field` holds 3:1 against the
-  field's `surface-raised` box and the ground outside it, on both grounds, in every theme the run
-  measures; it is still 1px. In 1.0 it was the `line-rule` hairline (1.3:1 to 1.4:1), reported. A
+- **A field's resting border is held to 3:1**, against the field's `surface-raised` box and the
+  ground outside it. `line-field`, as Figma draws it, falls short, so it is a named exception. A
   resting edge that something else backs up (a switch's knob, a float button's glyph, a button's
   label) is still reported.
-- **A mark with no words is gated; a fill with a label is not** (Unicron 19). A progress cell, a
+- **A mark with no words is gated; a fill with a label is not.** A progress cell, a
   dot, an edge or a tab indicator has only its lightness to show it, so it holds Lc 30. A button
   is found by its label, which is gated as `on-fill`; its fill is reported (`fill`). On graphite
   the identity and critical fills are under Lc 30, so marks there take `primary-mark` and
@@ -633,18 +618,14 @@ Contrast is judged by APCA first; WCAG 2.x is kept for borders and rings. The me
   hairline.
 - **The three neutral text levels read apart.** Body, secondary and label are each gated at
   least Lc 10 from the next, on every surface they share (the ground, a raised surface, a
-  selected row). The default theme's stone secondary sits 11.7 under body (Unicron 21); and
-  `small-label` is gated never to read stronger than secondary on the ground and a raised surface.
+  selected row). `small-label` is gated never to read stronger than secondary on the ground and a raised surface.
 - **A plain alias is not measured twice.** `check.mjs` pins each shadcn name to its Figma role,
   and the role is measured.
 - **Disabled controls are exempt.** A disabled control draws at 50% opacity, so its label reads
   under every floor above, on purpose (WCAG 2 exempts inactive controls). No recipe measures a
   disabled state. Do not leave a control disabled with no other cue.
-- **`text-faint` is for disabled words and decoration only** (Unicron 25), which WCAG exempts,
+- **`text-faint` is for disabled words and decoration only**, which WCAG exempts,
   so it is reported. Anything a person reads to act takes `text-label`.
-- **The deprecated accent ramps keep their text steps** until 2.0. Apps draw the accent hues as
-  text on the deprecated neutral ramp: `600` in light and `300` in dark (red: `700` and `200`),
-  still held to Lc 75.
 
 ### Exceptions: misses, named and reported
 
@@ -660,8 +641,7 @@ has to match its run's misses exactly, so an exception that starts passing fails
 - **An app's list** is its own file, passed to the tool. The four apps' lists are in
   `apps/playground/src/app-themes/<app>.exceptions.json`: their Figma values were solved to the
   ground with no room, so a label on a raised surface, any text under the hover and pressed washes,
-  and body and secondary on stone (under Lc 10 apart, which Unicron 21 asks Figma to fix by
-  lightening stone secondary about 0.5 Lc) land just under.
+  and body and secondary on stone (under Lc 10 apart) land just under.
 
 The core's list, in short:
 
@@ -677,8 +657,8 @@ The run lists 124 measures in 94 recipes. In short:
 
 The table is written from the default run (`node scripts/contrast.mjs --write-docs`), and every
 default run fails when it differs, so its numbers stay current. Run
-`pnpm --filter @unicron/tokens contrast` for the full list. These are Sean's to decide: change a
-value in Figma, accept the miss, or change a floor.
+`pnpm --filter @unicron/tokens contrast` for the full list. For each miss, change the
+value in Figma, accept the miss, or change the floor.
 
 ### Must differ
 
@@ -714,8 +694,8 @@ fails if anything differs:
 
 - the roles every theme shares (needs-you, critical, scrim), on both grounds, against every Figma
   mode of that ground;
-- the default theme against Figma's `Default` mode. **A known gap:** Figma has no `Default` mode
-  yet, so until Sean adds one these 14 roles per ground are reported, not compared;
+- the default theme against Figma's `Default` mode. **A known gap:** Figma has no `Default` mode,
+  so the default's five accent roles per ground are reported, not compared;
 - the four apps' themes the playground carries (`apps/playground/src/app-themes/<app>.json`),
   laid over the build, in their 8 modes: every role, every slot's hex and the Figma variable id
   in its `$description`. Each app owns its theme now; these copies still have to be Figma's;
@@ -726,8 +706,8 @@ fails if anything differs:
 
 A value changes in Figma first. Then a new read-out, a new snapshot
 (`node scripts/figma-snapshot.mjs <figma-tokens.json>`), and the sources follow until the check
-passes. The snapshot is never edited by hand. The roles added in 1.1 (`line-field`,
-`line-focus`, `line-invalid`, `primary-mark`, the small inks) are not Figma variables yet.
+passes. The snapshot is never edited by hand. `line-focus`, `line-invalid`, `primary-mark` and
+the small inks are not Figma variables.
 
 ## How to add a token
 
@@ -779,27 +759,17 @@ documented example is `packages/tokens/examples/app-extension.css`. Rules:
 
 See [05-consuming.md](05-consuming.md).
 
-## Deprecated, and what stayed as legacy
+## Legacy names
 
-**Deprecated in 1.1, removed in 2.0** (Unicron 7). They stay, unchanged, for all of 1.x, because
-app layers alias them. 2.0 removes them once no app reads them; `docs/` will carry the 2.0
-migration guide.
-
-| Deprecated | Why it stays for now | Use instead |
-|---|---|---|
-| `--g-neutral-*` (hue 260) and `--g-white-alpha-*` | Vale and Lockdown alias them. Not themed: they do not follow the theme or its tint | a role: `surface-ground`, `surface-raised`, `line-rule`, `line-field`, `text-body`, `text-secondary`, `text-label` |
-| `--g-blue-*`, `--g-coral-*`, `--g-green-*`, `--g-amber-*`, `--g-red-*` | App layers use them for per-area hues. `success`, `warning` and `info` still read their steps; 2.0 moves those to status-named tokens | a status role (`success`, `warning`, `info`, `critical-*`) or a swatch (`swatch-01` … `swatch-12`) |
-
-Kept as legacy, not deprecated:
+These still work. Don't reach for them in new code.
 
 | Legacy | Why it stays |
 |---|---|
 | `--g-hue-*` | Bare hue angles for an app's tinted surfaces |
-| `muted-foreground-on-fill` | Fills re-point `--muted-foreground` at it. It now equals `muted-foreground`: Figma has one label ink |
+| `muted-foreground-on-fill` | Fills re-point `--muted-foreground` at it. It equals `muted-foreground`: Figma has one label ink |
 
-Changed in value, not in name: `font.sans` and `font.mono` (Inter and the system mono stack
-became Geist and Geist Mono), `radius.base` (10px became 2px), and every role in the alias table
-above.
+The colour ramps (`--g-neutral-*`, `--g-blue-*` and the rest) are gone:
+[10 · Migrating to 2.0](10-migrating-to-2.0.md) says what to read instead.
 
 ## Figma variables
 
@@ -808,7 +778,7 @@ Figma holds the system in three collections. The code mirrors them, under its ow
 | Figma collection | Holds | In code |
 |---|---|---|
 | `Unicron / Primitives` | 128 colours, one per app, ground and slot | the theme slots: `global.json` holds the Unicron default (not in Figma yet); each app's slots are in the app's own layer (the playground's copies: `apps/playground/src/app-themes/`) |
-| `Unicron / Theme` | 21 roles in 8 modes; Sean adds a `Default` pair | the Figma roles in `semantic.json`; `critical/*` and `surface/scrim` hold literals in Figma, and sit in `global.json` here |
+| `Unicron / Theme` | 80 roles, two modes per app | the Figma roles in `semantic.json`; the shared colours are in `global.json` |
 | `Unicron / Space` | 18 spacing steps, 3 radii, 2 sizes | Tailwind's 4px unit, `radius.base`, `size.control`, `size.touch-min` |
 
 The 23 text styles of `Unicron Type/` are `type.json`, with `mono-row` waiting on its style. Figma has no variable for a stroke width,

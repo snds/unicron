@@ -18,7 +18,7 @@ gets added.
    overshoot under 3% (`firm`) or about 8% (`settle`, kept for things that arrive). The 20% `pop`
    spring is reachable only from the expressive stylesheet.
 5. **Reduced motion loses movement, never information.** Every recipe says what is left: a
-   surface still fades, a refusal still shows its colour and its words, a value is simply there.
+   surface still fades, a refusal still shows its colour and its words, a value is there at once.
 6. **Interrupted, it turns round.** Entrances and exits are transitions on Base UI's
    `data-starting-style` / `data-ending-style`, so a layer closed mid-open reverses from where it
    is. One-shot animations (a shake, a burst, a rolling digit) start over.
