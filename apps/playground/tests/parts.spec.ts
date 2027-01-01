@@ -82,7 +82,7 @@ for (const [theme, ground] of [
     expect((await ringOf(first)).style).toBe("solid")
   })
 
-  test(`a focused toast keeps its 1px rule and shows the ink ring; its description is text-secondary (${theme} / ${ground})`, async ({ page }) => {
+  test(`a focused toast keeps its 1px rule and shows the ink ring; its description takes the message's ink (${theme} / ${ground})`, async ({ page }) => {
     await open(page, "toaster", theme, ground)
     const toast = page.locator("[data-sonner-toast]").filter({ hasText: "Couldn't move Steam" }).first()
     await expect(toast).toBeVisible()
@@ -102,7 +102,7 @@ for (const [theme, ground] of [
     expect(ring.shadow).toBe(atRest.shadow)
     expect(ring.shadow).not.toMatch(/12px/)
     // On a dark theme sonner's own grey (#E8E8E8) reached the description of an unstyled toast.
-    expect(await colorOf(toast.locator("[data-description]"))).toBe(await role(page, "--text-secondary"))
+    expect(await colorOf(toast.locator("[data-description]"))).toBe(await role(page, "--message-critical-ink"))
   })
 }
 
@@ -925,10 +925,10 @@ test("a trigger FilterChip takes the on look while its picker is open, and says 
   await open(page, "filter-chip")
   const open_ = page.locator('[data-slot="filter-chip"][data-kind="trigger"][aria-expanded="true"]').first()
   const shut = page.locator('[data-slot="filter-chip"][data-kind="trigger"][aria-expanded="false"]').first()
-  // Fill-only (2.26): shut rests on the 5% wash; open takes the on chip's deeper 12% wash under body ink.
+  // Fill-only (2.26): shut rests on the hover wash (neutral alpha 2, 4%); open takes the on chip's deeper 12% wash under body ink.
   const alpha = (el: Locator) => el.evaluate((n) => Number(/rgba?\([^)]*,\s*([\d.]+)\)/.exec(getComputedStyle(n).backgroundColor)?.[1] ?? 1))
   expect(await colorOf(open_)).toBe(await role(page, "--text-body"))
-  expect(await alpha(shut)).toBeCloseTo(0.05, 2)
+  expect(await alpha(shut)).toBeCloseTo(0.04, 2)
   expect(await alpha(open_)).toBeGreaterThan(await alpha(shut))
 })
 

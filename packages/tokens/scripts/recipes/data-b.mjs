@@ -61,7 +61,5 @@ export const recipes = [
 // --print-exceptions` prints them). Each is a contract state (§6.1: the hover or pressed wash) laid
 // over a colour every theme shares, or over a selection tint on stone, where no ink is dark enough.
 // An app's theme lists its own misses in its exceptions file.
-const SHARED_CRITICAL = "a hover or pressed wash over Figma's critical colours, which every theme shares (critical-text solved to Lc 60 on the graphite ground with no room; black ink at Lc 88.6 on the stone critical-soft); flagged for Sean"
-const SELECTED_PRESSED = "the pressed wash on a selected row: on stone no ink is dark enough to hold Lc 90 over a selection tint that still shows; flagged for Sean"
 
 export const exceptions = []

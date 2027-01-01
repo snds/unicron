@@ -111,6 +111,5 @@ export default recipes
 // The list has to match the misses exactly (`node scripts/contrast.mjs --print-exceptions` prints
 // them). Each row is a value that is Figma's, or a contract state laid over one; none is a paint
 // this file's components chose for themselves.
-const SHARED_CRITICAL = "Figma's critical-soft, which every theme shares: black ink tops out at Lc 88.6 on it on stone (the critical Chip's own pair); flagged for Sean"
 
 export const exceptions = []

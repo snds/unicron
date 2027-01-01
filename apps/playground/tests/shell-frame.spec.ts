@@ -580,12 +580,12 @@ test.describe("the phone's bottom row", () => {
 
   test("the active tab's icon is primary-text, as Figma's Dock Tab and the phone frames draw it", async ({ page }) => {
     for (const [name, theme, ink] of [
-      ["shell-warpcore", "warpcore", "rgb(163, 168, 255)"],
-      ["shell-lockdown", "lockdown", "rgb(212, 179, 165)"],
+      ["shell-warpcore", "warpcore", "rgb(163, 172, 255)"],
+      ["shell-lockdown", "lockdown", "rgb(204, 176, 165)"],
     ] as const) {
       await open(page, name, theme)
       const active = page.locator('[data-slot="tab-bar"] [data-active]')
-      // primary/text in the 2.0 library: Warpcore graphite #A3A8FF, Lockdown graphite #D4B3A5.
+      // Step 11 of each accent's palette on graphite.
       expect(await active.evaluate((el) => getComputedStyle(el).color)).toBe(ink)
     }
   })
