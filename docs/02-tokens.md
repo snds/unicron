@@ -817,7 +817,7 @@ fails if anything differs:
 - the roles every theme shares (all but the `primary-*`), on both grounds, against every Figma
   mode of that ground;
 - the default theme against Figma's `Default` mode. **A known gap:** Figma has no `Default` mode,
-  so the default's five accent roles per ground are reported, not compared;
+  so the default's seven accent roles per ground are reported, not compared;
 - the five apps' themes the playground carries (`apps/playground/src/app-themes/<app>.json`),
   laid over the build, in their 10 modes: every role and every slot's hex. Each app owns its theme now; these copies still have to be Figma's;
 - every type role: family, weight, size, line height, letter spacing, case. Three
@@ -831,14 +831,14 @@ A value changes in Figma first. Then a new read-out, a new snapshot
 (`node scripts/figma-snapshot.mjs <figma-tokens.json>`), and the sources follow until the check
 passes. The snapshot is never edited by hand.
 
-**Ahead of Figma.** The palette change (3.0) landed in code first. `tokens/figma/ahead-of-figma.json`
-names each role whose colour Figma has yet to take, with both values. A role on the list that comes
-to match fails the check until the line is deleted, so the list only shrinks. The check also compares
-what a role is linked to in Figma, not only its colour. `node scripts/figma-parity.mjs --write-ahead`
-writes the list again.
- 
-`line-focus`, `line-invalid`, `primary-mark`, the small inks, `message-*` and the `-fill-hover`
-roles are not Figma variables yet.
+**Ahead of Figma.** When a colour has to land in code first, `tokens/figma/ahead-of-figma.json` names
+each role whose colour Figma has yet to take, with both values. A role on the list that comes to
+match fails the check until the line is deleted, so the list only shrinks. It is empty now: Figma has
+the 3.0 palettes, published on 2027-01-01. The check also compares what a role is linked to in Figma,
+not only its colour. `node scripts/figma-parity.mjs --write-ahead` writes the list again.
+
+`line-focus` and `primary-mark` are not Figma variables yet. Each points at `primary-fill` or
+`primary-text`, depending on the ground.
 
 ## How to add a token
 

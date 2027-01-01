@@ -70,8 +70,10 @@ const same = (where, got, want) => {
 const SLOT_OF = {
   "primary/fill": "primary-fill", "primary/on-fill": "primary-on-fill", "primary/text": "primary-text",
   "primary/soft": "primary-soft", "primary/display": "primary-display",
+  "primary/fill-hover": "primary-fill-hover", "small/primary": "primary-strong",
 }
-const cssName = (figmaName) => `--${figmaName.replace(/\//g, "-")}`
+// A message surface is named for the message alone in code: message/info/surface is --message-info.
+const cssName = (figmaName) => `--${figmaName.replace(/^(message\/.+)\/surface$/, "$1").replace(/\//g, "-")}`
 
 const gaps = []
 const DEFAULT_MODE = "Default"
