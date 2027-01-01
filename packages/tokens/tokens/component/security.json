@@ -1,7 +1,7 @@
 {
   "$description": "Tier 3 · Component knobs for the security set and the update kit (packages/ui: components/security/*, ui/update-status.tsx), restyled for the 2026-11 direction. Merged with component.json at build and emitted as --c-*. It adds knobs and re-declares a few that component.json holds (secret-field revealed-bg and meter colours, code group-gap): the security area owns them from 1.0. Every colour reads a role. Sizes that sit on the 4px spacing scale or the size roles need no knob.",
   "review": {
-    "$description": "The review frame (ApprovalSheet, CrownJewelGate, LargeTypeView): a sheet in the compact width class, a dialog wider. Its dialog widths, margin and label column are the shared parts' own knobs (--c-dialog-question-min-width, -review-, -viewer-, --c-dialog-margin in overlays.json; --c-field-row-label-width in data-b.json), so the security set cannot drift from them. Only what the shared Sheet has no knob for stays here.",
+    "$description": "The review frame (ApprovalSheet, CrownJewelGate, LargeTypeView): a sheet in the compact width class, a dialog wider. Its dialog widths, margin and label column are the shared parts' own knobs (--c-dialog-question-width, -review-, -viewer-, with their min and max, and --c-dialog-margin in overlays.json; --c-field-row-label-width in data-b.json), so the security set cannot drift from them. Only what the shared Sheet has no knob for stays here.",
     "sheet-top-gap": {
       "$type": "dimension",
       "$value": "{size-control}",

@@ -9,7 +9,7 @@ export default function ConfirmDialogView() {
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
       <div className="flex flex-wrap gap-6">
-        <Stage label="Destructive · question 480 (Lockdown X5)" width={960} height={480} app="lockdown">
+        <Stage label="Destructive · question (Lockdown X5)" width={960} height={480} app="lockdown">
           {(container) => (
             <ConfirmDialog
               open

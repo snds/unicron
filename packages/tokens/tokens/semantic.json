@@ -1515,6 +1515,41 @@
     "$value": "{elevation.blur}",
     "$description": "The backdrop blur under surface-popover-frost: 24px."
   },
+  "inset-fluid-s": {
+    "$type": "number",
+    "$value": "{percent.2}",
+    "$description": "2%: tight space around a small floating part."
+  },
+  "inset-fluid-m": {
+    "$type": "number",
+    "$value": "{percent.4}",
+    "$description": "4%: the default. A dialog's space above and below."
+  },
+  "inset-fluid-l": {
+    "$type": "number",
+    "$value": "{percent.8}",
+    "$description": "8%: roomy space around a part."
+  },
+  "inset-side-s": {
+    "$type": "number",
+    "$value": "{percent.16}",
+    "$description": "16% on each side, so the part takes 68% of its window. The larger the inset, the narrower the part."
+  },
+  "inset-side-m": {
+    "$type": "number",
+    "$value": "{percent.24}",
+    "$description": "24% on each side: 52% of the window."
+  },
+  "inset-side-l": {
+    "$type": "number",
+    "$value": "{percent.28}",
+    "$description": "28% on each side: 44% of the window."
+  },
+  "inset-side-xl": {
+    "$type": "number",
+    "$value": "{percent.32}",
+    "$description": "32% on each side: 36% of the window."
+  },
   "stroke-rule": {
     "$type": "dimension",
     "$value": "{stroke.rule}",

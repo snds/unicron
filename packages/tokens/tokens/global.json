@@ -2151,6 +2151,16 @@
       "$description": "A field's text size on a touch screen: iOS zooms the page into a focused field set under 16px. Not in Figma: a platform floor, not a style (Unicron 2.0, where body went to 15px)."
     }
   },
+  "percent": {
+    "$description": "Shares of a box, as plain numbers (0.04 is 4%): DTCG gives a dimension only px and rem. What a share is of (a window, a container) and its px limits are said where it is used, in tier 3.",
+    "2": { "$type": "number", "$value": 0.02, "$description": "2%. Space around a small floating part." },
+    "4": { "$type": "number", "$value": 0.04, "$description": "4%. Space above and below a dialog." },
+    "8": { "$type": "number", "$value": 0.08, "$description": "8%. Roomy space around a part." },
+    "16": { "$type": "number", "$value": 0.16, "$description": "16%. Each side of a dialog that takes 68% of its window." },
+    "24": { "$type": "number", "$value": 0.24, "$description": "24%. Each side of a dialog that takes 52%." },
+    "28": { "$type": "number", "$value": 0.28, "$description": "28%. Each side of a dialog that takes 44%." },
+    "32": { "$type": "number", "$value": 0.32, "$description": "32%. Each side of a dialog that takes 36%." }
+  },
   "stroke": {
     "$description": "The two stroke widths the direction draws. Figma types them in; it has no stroke variable.",
     "rule": {

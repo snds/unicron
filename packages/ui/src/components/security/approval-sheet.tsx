@@ -15,6 +15,7 @@ import { cn } from "../../lib/utils"
 import { Icon, type IconName } from "../icon"
 import { Button } from "../ui/button"
 import { Progress } from "../ui/progress"
+import { useViewport } from "../use-viewport"
 import { readSecondsToken, useReducedMotion } from "./copy-countdown"
 import { DigitGroups } from "./digit-groups"
 import { ReviewCountdownRule, ReviewFrame, formatCountdown, rowClasses } from "./parts"
@@ -374,7 +375,8 @@ export function ApprovalSheet({
   const ruleUrgent = remaining <= urgentAt
   const yes = approveLabel ?? (matching.mode === "compare" ? approvalSheetWords.match : approvalSheetWords.approve)
   const no = expired ? approvalSheetWords.close : (denyLabel ?? (matching.mode === "compare" ? approvalSheetWords.mismatch : approvalSheetWords.deny))
-  const row = rowClasses("auto")
+  // In the dialog a label keeps its column at every width (the floor leaves it room); a phone's sheet stacks.
+  const row = rowClasses(useViewport().widthClass === "compact" ? "auto" : "default")
 
   return (
     <ReviewFrame
@@ -477,7 +479,7 @@ export function ApprovalSheet({
 
         {hasPrompt && (
           <div data-slot="approval-sheet-match" className="flex flex-col gap-3">
-            <p id={promptId} data-slot="approval-sheet-match-prompt" className="type-body text-text-body">
+            <p id={promptId} data-slot="approval-sheet-match-prompt" className="type-body max-w-(--c-dialog-text-max-width) text-text-body">
               {matching.mode === "compare"
                 ? (matching.prompt ?? approvalSheetComparePrompt)
                 : copy.prompt.replace("the digits", `the ${WORD[digitCount as 2 | 3]} digits`)}
@@ -539,7 +541,7 @@ export function ApprovalSheet({
         <p
           data-slot="approval-sheet-notice"
           role={error || (notice && phase === "default") ? "alert" : undefined}
-          className={cn("type-caption min-h-5", error || notice ? "text-critical-text" : "text-text-secondary")}
+          className={cn("type-caption max-w-(--c-dialog-text-max-width) min-h-5", error || notice ? "text-critical-text" : "text-text-secondary")}
         >
           {error ? (
             <>

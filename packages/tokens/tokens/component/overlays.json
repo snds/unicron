@@ -13,33 +13,43 @@
     },
     "margin": {
       "$type": "dimension",
-      "$value": "1.5rem",
-      "$description": "The least space a dialog leaves to the screen's edge on every side. Every size is capped at the screen less twice this, so below a size's width a dialog is as wide as it can be (Synapse SNA5: the viewport less 48px)."
+      "$value": "clamp(1.5rem, round({inset-fluid-m} * 100cqmin, 4px), 4rem)",
+      "$description": "The least space a dialog leaves to its window on every side: 4% of the window's shorter side, on the 4px grid, never under 24 or over 64 (Sean, 2026-12-31). cqmin reads the window, or the nearest size container when an app opens dialogs in a frame of its own. A dialog that goes edge to edge in a narrow window leaves it out."
+    },
+    "text-max-width": {
+      "$type": "dimension",
+      "$value": "32.5rem",
+      "$description": "The widest a paragraph in a dialog gets (DialogDescription): 520, about 80 characters a line. Fields, tables and code take the whole width."
     },
     "question": {
-      "$description": "size=\"question\": a confirmation, a one-field layer, the gate (cross-app decisions §14). Min and max are the drawn width; raise the max to let wide content widen it.",
-      "min-width": { "$type": "dimension", "$value": "30rem" },
-      "max-width": { "$type": "dimension", "$value": "30rem" }
-    },
-    "review": {
-      "$description": "size=\"review\": read one thing and answer it (Figma: Lockdown D09, 560).",
-      "min-width": { "$type": "dimension", "$value": "35rem" },
+      "$description": "size=\"question\": a confirmation, a one-field layer, the gate (cross-app decisions §14). Each size is a share of its window (width) between a floor and a cap (Sean, 2026-12-31). The percentage is of the window the dialog is fixed to. This one keeps the margin in a narrow window too: one sentence does not need the whole screen.",
+      "width": { "$type": "dimension", "$value": "round((1 - 2 * {inset-side-xl}) * 100%, 8px)" },
+      "min-width": { "$type": "dimension", "$value": "25rem" },
       "max-width": { "$type": "dimension", "$value": "35rem" }
     },
-    "form": {
-      "$description": "size=\"form\", the default: a form (Figma: Lockdown D05 and Vale D08, 640).",
-      "min-width": { "$type": "dimension", "$value": "40rem" },
-      "max-width": { "$type": "dimension", "$value": "40rem" }
-    },
-    "compose": {
-      "$description": "size=\"compose\": writing at length (Figma: Vale D02, 720).",
-      "min-width": { "$type": "dimension", "$value": "45rem" },
+    "review": {
+      "$description": "size=\"review\": read one thing and answer it. 36% of the window.",
+      "width": { "$type": "dimension", "$value": "round((1 - 2 * {inset-side-xl}) * 100%, 8px)" },
+      "min-width": { "$type": "dimension", "$value": "30rem" },
       "max-width": { "$type": "dimension", "$value": "45rem" }
     },
-    "viewer": {
-      "$description": "size=\"viewer\": a diff review, a merge, a page to print or read large (960).",
-      "min-width": { "$type": "dimension", "$value": "60rem" },
+    "form": {
+      "$description": "size=\"form\", the default: a form. 44% of the window.",
+      "width": { "$type": "dimension", "$value": "round((1 - 2 * {inset-side-l}) * 100%, 8px)" },
+      "min-width": { "$type": "dimension", "$value": "35rem" },
       "max-width": { "$type": "dimension", "$value": "60rem" }
+    },
+    "compose": {
+      "$description": "size=\"compose\": writing at length. 52% of the window.",
+      "width": { "$type": "dimension", "$value": "round((1 - 2 * {inset-side-m}) * 100%, 8px)" },
+      "min-width": { "$type": "dimension", "$value": "40rem" },
+      "max-width": { "$type": "dimension", "$value": "70rem" }
+    },
+    "viewer": {
+      "$description": "size=\"viewer\": a diff review, a merge, a page to print or read large. 68% of the window, with no cap but the margin.",
+      "width": { "$type": "dimension", "$value": "round((1 - 2 * {inset-side-s}) * 100%, 8px)" },
+      "min-width": { "$type": "dimension", "$value": "50rem" },
+      "max-width": { "$type": "dimension", "$value": "100%" }
     }
   },
   "sheet": {

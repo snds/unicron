@@ -91,7 +91,7 @@ export function Stage({
       <div
         ref={setEl}
         data-stage=""
-        className="bg-surface-ground rule-box relative max-w-full overflow-hidden [transform:translateZ(0)]"
+        className="bg-surface-ground rule-box relative max-w-full overflow-hidden [container-type:size] [transform:translateZ(0)]"
         style={{ width, height }}
       >
         <PageBehind app={app} />

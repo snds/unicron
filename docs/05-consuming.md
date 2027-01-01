@@ -474,8 +474,17 @@ same condition the strip renders under, in your app-extension layer:
 html[data-own-title-bar] { --c-dialog-titlebar-inset: 3.25rem; } /* h-13 */
 ```
 
-A dialog taller than the area below the inset still overflows it, as it overflows the viewport
-today; give such a dialog a scrolling body.
+A dialog taller than the area below the inset scrolls its body.
+
+### Dialogs in a frame of your own
+
+`container` puts a dialog in a box of the app's own (an extension's frame, a preview). The dialog
+takes its width from that box. Its margin is a share of the box's shorter side only when the box is a
+size container; without that it is a share of the window.
+
+```css
+.my-frame { container-type: size; transform: translateZ(0); } /* the transform holds a fixed dialog inside */
+```
 
 ## Shared direction for agents (Ghost)
 

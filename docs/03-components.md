@@ -537,23 +537,37 @@ square, with a hairline. The dim behind a layer is `scrim-dialog`,
 
 **Dialog sizes** (`DialogContent size`) are named for the job:
 
-| `size` | Width | For |
-|---|---|---|
-| `question` | 480 | a confirmation, one field, the gate |
-| `review` | 560 | read one thing and answer it |
-| `form` (default) | 640 | a form; the command menu |
-| `compose` | 720 | writing at length |
-| `viewer` | 960 | a diff, a merge, a page to read large |
-| `full` | all | the window less 24 on every side |
+| `size` | Each side | Of the window | Never under | Never over | For |
+|---|---|---|---|---|---|
+| `question` | 32% | 36% | 400 | 560 | a confirmation, one field, the gate |
+| `review` | 32% | 36% | 480 | 720 | read one thing and answer it |
+| `form` (default) | 28% | 44% | 560 | 960 | a form; the command menu |
+| `compose` | 24% | 52% | 640 | 1120 | writing at length |
+| `viewer` | 16% | 68% | 800 | — | a diff, a merge, a page to read large |
+| `full` | the margin | all | | | the window less the margin on every side |
 
-- Each size is two knobs, `--c-dialog-<size>-min-width` and `-max-width`, both the drawn width.
-  An app that wants a size to widen for a table or a long path raises its max.
-- A dialog is never wider than the window less 24 a side. In a window narrower than a size plus
-  48, the dialog draws `full` (and `data-size-asked` keeps the name it was given).
+- **The window sets the width**, less a percentage on each side ([Percentages](02-tokens.md#percentages)).
+  What a dialog holds does not. In a 1440 window a form is 632; in a 1920 window it is 848.
+- Each size is three knobs: `--c-dialog-<size>-width`, and its floor and cap, `-min-width` and
+  `-max-width`. For one fixed width, set the floor and the cap to the same length. Keep the floor a
+  plain `px` or `rem`: script reads it.
+- A paragraph (`DialogDescription`) stops at 520 (`--c-dialog-text-max-width`), about 80 characters.
+  Fields, tables and code take the whole width.
+- **In a window narrower than a size's floor plus the margins, the dialog goes edge to edge**, on all
+  four sides (`data-size` is `full`, and `data-size-asked` keeps the name it was given). For a form
+  that is under 608. A `question` and the command menu narrow instead, and keep their margin.
 - These older names still work and take the nearest size: `xs` and `sm` → question, `md` →
   review, `lg` → form, `xl` → compose, `2xl` → viewer.
-- Every dialog scrolls inside itself when it is taller than the window. No dialog sets its own
-  width or scrolling.
+- **A dialog never leaves its window, and never touches it on one axis alone.** It keeps
+  `--c-dialog-margin` clear on all four sides at every window size and text size: 4% of the window's
+  shorter side, never under 24 or over 64. The one exception is a full-screen dialog in a narrow
+  window, which meets all four edges. A bottom sheet is a different layer: it meets the sides and the bottom by design.
+- When it runs out of height, `DialogBody` scrolls between a header and a footer that stay put. In
+  a window too short for those and one line of the body, the whole content scrolls instead. Put
+  `DialogHeader`, `DialogBody` and `DialogFooter` right inside `DialogContent`; in a wrapper of the
+  app's own (a `<form>`) everything scrolls together. No dialog sets its own width or scrolling.
+- The command menu hangs a third of the way down, so it has the two thirds below that, less the
+  margin. Past that its results scroll and its search field stays.
 - **Header.** `DialogOverline` over `DialogTitle` (`type-title`), with a hairline below. The footer has one above. `DialogTitle` lays a leading Back
   button out inline with the text, for a dialog with steps. `DialogDescription` is the caption
   note under a review's rows by default; `size="body"` is for a question whose sentence is its
@@ -578,7 +592,8 @@ square, with a hairline. The dim behind a layer is `scrim-dialog`,
   own `disablePointerDismissal` wins if both are passed.
 - **Sticky footers** (`sticky` on `DialogFooter`, `DialogActions` and `SheetFooter`). The footer
   stays at the bottom of what scrolls around it and is opaque, so content scrolls under it. In a
-  dialog the popup scrolls, so `<DialogFooter sticky>` is all it takes. In a sheet, `SheetBody`
+  dialog a footer beside a `DialogBody` already stays put; `sticky` is for a dialog with no body, or
+  one in a wrapper of the app's own. In a sheet, `SheetBody`
   scrolls and a `SheetFooter` after it already stays put; `sticky` is for a footer inside
   something that scrolls.
 - **`beforeContent`** on `DialogContent`, `SheetContent`, `AdaptiveSheetContent` and

@@ -90,7 +90,7 @@ export interface AdaptiveDialogProps {
   /** The control that opens it, if the layer owns one (`<Button>New login</Button>`). */
   trigger?: React.ReactElement<Record<string, unknown>>
   presentation?: AdaptivePresentation
-  /** The dialog's width by name: `form` (640) by default (cross-app decisions §14). */
+  /** The dialog's width by name: `form` (44% of the window) by default (cross-app decisions §14). */
   size?: DialogSize
   /** The sheet's height on a phone: `content` (the default) or `full` (a list, a long form). */
   height?: SheetHeight
@@ -100,7 +100,7 @@ export interface AdaptiveDialogProps {
   title: React.ReactNode
   /** One sentence under the header. It describes the layer for assistive tech. */
   description?: React.ReactNode
-  /** The actions: one primary at most, last. Right-aligned in a dialog; sharing the width on a phone. */
+  /** The actions: one primary at most, last. Right-aligned in a dialog; sharing the width on a phone. They stay in view while the content scrolls. */
   footer?: React.ReactNode
   /** What the layer holds. */
   children?: React.ReactNode
