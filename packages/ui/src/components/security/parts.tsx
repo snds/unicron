@@ -237,7 +237,9 @@ export function ReviewFrame({
           // The size it was asked for, when the screen is too narrow for it and it draws `full`.
           data-size-asked={full ? size : undefined}
           className={cn(
-            "group/review bg-surface-raised text-text-body fixed z-50 flex flex-col overflow-hidden outline-none",
+            // The body scrolls. Only when the header and footer alone outgrow the frame (large text, a
+            // small window) does the frame scroll as well, so an answer can always be reached.
+            "group/review bg-surface-raised text-text-body fixed z-50 flex flex-col overflow-x-hidden overflow-y-auto overscroll-contain outline-none",
             "transition-[opacity,translate] duration-(--motion-base) ease-enter data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-opacity",
             // A phone: a sheet from the bottom edge, square, a hairline on top; or the whole screen.
             fullscreenOnPhone
@@ -283,7 +285,7 @@ export function ReviewFrame({
           <div
             data-slot="review-body"
             className={cn(
-              "flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain fade-y px-4 pt-4 group-data-[form=dialog]/review:px-6",
+              "flex min-h-9 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain fade-y px-4 pt-4 group-data-[form=dialog]/review:px-6",
               !footer && "pb-[calc(--spacing(10)+env(safe-area-inset-bottom))] group-data-[form=dialog]/review:pb-6",
               bodyClassName
             )}

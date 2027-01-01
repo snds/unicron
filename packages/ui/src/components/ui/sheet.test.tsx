@@ -340,7 +340,7 @@ describe("Sheet in the 2026-11 look (Figma 32:122 Sheet Header; Vale 05, Lockdow
   it("the body pads 16 at the sides and scrolls", () => {
     render(<Review />)
     const body = document.querySelector('[data-slot="sheet-body"]') as HTMLElement
-    expect(body.className.split(" ")).toEqual(expect.arrayContaining(["px-4", "overflow-y-auto", "min-h-0", "flex-1"]))
+    expect(body.className.split(" ")).toEqual(expect.arrayContaining(["px-4", "overflow-y-auto", "min-h-9", "flex-1"]))
   })
 })
 

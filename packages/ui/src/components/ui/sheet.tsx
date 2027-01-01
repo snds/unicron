@@ -198,7 +198,9 @@ function SheetContent({
         className={cn(
           // Solid and square: the raised surface (as Figma's sheets are drawn), a 1px rule on the
           // edge that faces the page, no shadow, no radius.
-          "bg-surface-raised text-text-body type-body fixed z-50 flex flex-col gap-2 outline-none transition duration-(--motion-base) ease-move data-ending-style:opacity-0 data-starting-style:opacity-0",
+          // The body scrolls. Only when the header and footer alone outgrow the sheet (large text, a
+          // small window) does the sheet scroll as well, so its buttons can always be reached.
+          "bg-surface-raised text-text-body type-body fixed z-50 flex flex-col gap-2 overflow-x-hidden overflow-y-auto overscroll-contain outline-none transition duration-(--motion-base) ease-move data-ending-style:opacity-0 data-starting-style:opacity-0",
           "data-[side=left]:pl-[env(safe-area-inset-left)] data-[side=right]:pr-[env(safe-area-inset-right)] data-[side=bottom]:px-[max(env(safe-area-inset-left),env(safe-area-inset-right))]",
           // Bottom: no grabber (it cannot be dragged; only AdaptiveSheetContent's can, Unicron 54),
           // so the header is 16 from the top, as on every other side.
@@ -427,12 +429,12 @@ function SheetHeaderActions({ className, ...props }: React.ComponentProps<"div">
   )
 }
 
-/** What the sheet holds, under its header: rows, fields, a sentence. 16 from the sides. */
+/** What the sheet holds, under its header: rows, fields, a sentence. 16 from the sides. It scrolls, and never shrinks under one 20px line over its padding. */
 function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-body"
-      className={cn("flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain fade-y has-[>[data-sticky]]:[--fade-y-end:0px] px-4 pb-4", className)}
+      className={cn("flex min-h-9 min-w-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain fade-y has-[>[data-sticky]]:[--fade-y-end:0px] px-4 pb-4", className)}
       {...props}
     />
   )
