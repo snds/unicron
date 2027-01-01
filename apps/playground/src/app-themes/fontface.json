@@ -1,5 +1,5 @@
 {
-  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Fontface. The 10 theme slots, 5 per ground: the accent, all an app sets since Unicron 2.0 (every other role is shared). Figma's `fontface / graphite` and `fontface / stone` modes of `Unicron / Theme`, read 2026-11-24 from the published library. This file and fontface.css beside it are the playground's copy of the theme Fontface declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: fontface.exceptions.json). Raw hex only; a change is a change in Figma first (scripts/figma-parity.mjs holds this file to the read-out).",
+  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Fontface. The 14 theme slots, 7 per ground: the accent, all an app sets. Each is an original step of Fontface's palette in palettes.json beside this file, and scripts/palettes.mjs in @unicron/tokens holds it to that. This file and fontface.css are the playground's copy of the theme Fontface declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: fontface.exceptions.json).",
   "$extensions": {
     "unicron.app": {
       "name": "fontface",
@@ -15,54 +15,74 @@
       "primary-fill": {
         "$type": "color",
         "$value": "#0F766E",
-        "$description": "Figma primary/fill in fontface / graphite."
+        "$description": "fontface on graphite: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#17665F",
+        "$description": "fontface on graphite: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in fontface / graphite."
+        "$description": "fontface on graphite: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#5EC4B6",
-        "$description": "Figma primary/text in fontface / graphite."
+        "$value": "#75CCC3",
+        "$description": "fontface on graphite: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#A9F0E7",
+        "$description": "fontface on graphite: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#0F766E2E",
-        "$description": "Figma primary/soft in fontface / graphite."
+        "$value": "#0D2D2A",
+        "$description": "fontface on graphite: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#5EC4B6",
-        "$description": "Figma primary/display in fontface / graphite."
+        "$value": "#75CCC3",
+        "$description": "fontface on graphite: step 11 of its palette."
       }
     },
     "stone": {
       "primary-fill": {
         "$type": "color",
         "$value": "#0F766E",
-        "$description": "Figma primary/fill in fontface / stone."
+        "$description": "fontface on stone: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#006860",
+        "$description": "fontface on stone: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in fontface / stone."
+        "$description": "fontface on stone: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#0F766E",
-        "$description": "Figma primary/text in fontface / stone."
+        "$value": "#10766E",
+        "$description": "fontface on stone: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#1A423E",
+        "$description": "fontface on stone: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#0F766E1A",
-        "$description": "Figma primary/soft in fontface / stone."
+        "$value": "#DEF8F4",
+        "$description": "fontface on stone: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#0F766E",
-        "$description": "Figma primary/display in fontface / stone."
+        "$value": "#10766E",
+        "$description": "fontface on stone: step 11 of its palette."
       }
     }
   }

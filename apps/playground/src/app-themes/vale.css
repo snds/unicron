@@ -1,19 +1,23 @@
 /*
  * Vale's theme, as Vale declares it in its own layer (Unicron 1.1: no app's theme lives in the
- * core). Since Unicron 2.0 a theme is the accent only: the 10 slots, 5 per ground, from Figma's
- * `vale / graphite` and `vale / stone` modes. The playground loads it so its theme switcher can show
- * Vale; vale.json beside it holds the same values, and `unicron-contrast` measures them (its misses
- * are listed in vale.exceptions.json). The contrast run fails if this file and vale.json differ.
+ * core). A theme is the accent only: 14 slots, 7 per ground, each an original step of Vale's
+ * Radix-generated palette (palettes.json beside this file). The playground loads it so its theme
+ * switcher can show Vale; vale.json holds the same values, and `unicron-contrast` measures them (its
+ * misses are listed in vale.exceptions.json). The contrast run fails if this file and vale.json differ.
  */
 [data-theme="vale"] {
   --g-theme-graphite-primary-fill: #27728F;
+  --g-theme-graphite-primary-fill-hover: #146480;
   --g-theme-graphite-primary-on-fill: #FFFFFF;
-  --g-theme-graphite-primary-text: #86BDD7;
-  --g-theme-graphite-primary-soft: #27728F38;
-  --g-theme-graphite-primary-display: #58A0BE;
+  --g-theme-graphite-primary-text: #6FC7ED;
+  --g-theme-graphite-primary-strong: #C2EDFF;
+  --g-theme-graphite-primary-soft: #082B38;
+  --g-theme-graphite-primary-display: #6FC7ED;
   --g-theme-stone-primary-fill: #186683;
+  --g-theme-stone-primary-fill-hover: #005774;
   --g-theme-stone-primary-on-fill: #FFFFFF;
-  --g-theme-stone-primary-text: #186683;
-  --g-theme-stone-primary-soft: #1866831A;
-  --g-theme-stone-primary-display: #186683;
+  --g-theme-stone-primary-text: #2A7491;
+  --g-theme-stone-primary-strong: #1F3F4D;
+  --g-theme-stone-primary-soft: #E6F5FC;
+  --g-theme-stone-primary-display: #2A7491;
 }

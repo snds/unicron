@@ -3,7 +3,7 @@
 // (docs/02-tokens.md), and must NOT carry app roles — those live in a consumer's extension layer
 // (examples/app-extension.css), never in the core.
 //
-//   - the theme slots: 28 on :root, Unicron's default theme, and no [data-theme="<app>"] block:
+//   - the theme slots: 14 on :root, Unicron's default theme, and no [data-theme="<app>"] block:
 //     an app's theme lives in the app (Unicron 1)
 //   - Figma's theme roles, each reading its stone slot in light and its graphite slot in dark
 //   - the shadcn/ui contract and the sidebar contract, each pinned to the role it aliases
@@ -81,22 +81,22 @@ assert.ok(light.size && dark.size && theme.size && root.size, "expected :root, l
 
 // ── Theme slots: the theme axis ──────────────────────────────────────────────────────────────
 // The core holds Unicron's own default theme on :root, and no app's theme (Unicron 1). An app
-// declares the same 10 slots under its own [data-theme] (examples/app-extension.css). Since 2.0 a
+// declares the same 14 slots under its own [data-theme] (examples/app-extension.css). Since 2.0 a
 // theme is the accent only: every other role is shared by every app.
-const SLOTS = ["primary-fill", "primary-on-fill", "primary-text", "primary-soft", "primary-display"]
+const SLOTS = ["primary-fill", "primary-fill-hover", "primary-on-fill", "primary-text", "primary-strong", "primary-soft", "primary-display"]
 const slotNames = ["graphite", "stone"].flatMap((ground) => SLOTS.map((slot) => `--g-theme-${ground}-${slot}`))
 assert.deepEqual(Object.keys(built.themes), [], "tokens.css declares no [data-theme=\"<app>\"] block: an app's theme lives in the app")
 assert.ok(!("themes" in builtJson) && !("defaultApp" in builtJson), "tokens.json carries no app themes and no default app")
-assert.deepEqual(themeSlots, slotNames, "tokens.json themeSlots: the 10 slot names, graphite then stone, in Figma's order")
+assert.deepEqual(themeSlots, slotNames, "tokens.json themeSlots: the 14 slot names, graphite then stone")
 for (const name of slotNames) assert.match(root.get(name) ?? "", /^#[0-9A-F]{6}([0-9A-F]{2})?$/, `missing theme slot ${name} on :root`)
 assert.ok(!fs.existsSync(path.join(here, "..", "tokens", "themes")), "tokens/themes/ is gone: an app's theme lives in the app")
-// The example app layer declares a whole theme: all 10 slots under its own [data-theme].
+// The example app layer declares a whole theme: all 14 slots under its own [data-theme].
 {
   const example = fs.readFileSync(path.join(here, "..", "examples", "app-extension.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "")
   const block = /\[data-theme="([\w-]+)"\]\s*\{([^}]*)\}/.exec(example)
   assert.ok(block, "examples/app-extension.css: expected a [data-theme=\"<app>\"] block that declares the app's theme")
   const declared = [...block[2].matchAll(/(--g-theme-[\w-]+)\s*:/g)].map((m) => m[1])
-  assert.deepEqual([...declared].sort(), [...slotNames].sort(), "examples/app-extension.css: the theme block declares the 10 slots, and nothing else")
+  assert.deepEqual([...declared].sort(), [...slotNames].sort(), "examples/app-extension.css: the theme block declares the 14 slots, and nothing else")
 }
 
 // ── Figma's theme roles (contract §1.3) ──────────────────────────────────────────────────────
@@ -108,19 +108,21 @@ const FIGMA_ROLES = {
     "line-rule", "line-strong", "line-field", "line-grid-dot", "text-body", "text-secondary", "text-label", "text-faint",
     "secondary-live", "secondary-soft", "status-done", "status-working", "status-failed", "status-idle", "info-fill", "info-on-fill",
     "severity-concerning-fill", "severity-concerning-on-fill", "severity-urgent-fill", "severity-urgent-on-fill", "qr-plate", "qr-module",
+    "warning-text", "small-critical", "small-live",
   ].map((n) => [n, base(n)])),
   "surface-scrim": ["var(--g-scrim-stone)", "var(--g-scrim-graphite)"],
   "primary-fill": slotRole("primary-fill"),
+  "primary-fill-hover": slotRole("primary-fill-hover"),
+  "small-primary": slotRole("primary-strong"),
   "primary-on-fill": slotRole("primary-on-fill"),
   "primary-text": slotRole("primary-text"),
   "primary-soft": slotRole("primary-soft"),
   "primary-display": slotRole("primary-display"),
-  "needs-you-fill": ["var(--g-needs-you-fill)", "var(--g-needs-you-fill)"],
-  "needs-you-on-fill": ["var(--g-needs-you-on-fill)", "var(--g-needs-you-on-fill)"],
-  "critical-fill": ["var(--g-critical-fill-stone)", "var(--g-critical-fill-graphite)"],
-  "critical-on-fill": ["var(--g-critical-on-fill-stone)", "var(--g-critical-on-fill-graphite)"],
-  "critical-text": ["var(--g-critical-text-stone)", "var(--g-critical-text-graphite)"],
-  "critical-soft": ["var(--g-critical-soft-stone)", "var(--g-critical-soft-graphite)"],
+  ...Object.fromEntries([["needs-you", ["fill", "fill-hover", "on-fill", "text"]], ["critical", ["fill", "fill-hover", "on-fill", "text", "soft"]]].flatMap(([group, parts]) =>
+    parts.map((part) => [`${group}-${part}`, [`var(--g-${group}-${part}-stone)`, `var(--g-${group}-${part}-graphite)`]]))),
+  // A message in a tone: step 3 behind, 6 for the edge, 12 for the words.
+  ...Object.fromEntries(["needs-you", "critical", "warning", "info", "success"].flatMap((tone) =>
+    [["", "surface"], ["-edge", "edge"], ["-ink", "ink"]].map(([role, part]) => [`message-${tone}${role}`, [`var(--g-message-${tone}-${part}-stone)`, `var(--g-message-${tone}-${part}-graphite)`]]))),
 }
 for (const [name, [stone, graphite]] of Object.entries(FIGMA_ROLES)) {
   assert.equal(light.get(`--${name}`), stone, `--${name} (light) must read ${stone}`)
@@ -139,7 +141,10 @@ const ALIASES = {
   popover: "var(--surface-popover)",
   ...same("accent", "state-hover")("var(--surface-hover)"),
   "state-pressed": "var(--surface-selected)",
-  "status-needs-you": "var(--needs-you-fill)",
+  ...same("status-needs-you", "attention-foreground")("var(--needs-you-text)"),
+  "attention-surface": "var(--message-needs-you)",
+  "success-surface": "var(--message-success)",
+  "small-label": "var(--text-secondary)",
   ...same("support-foreground", "sidebar-foreground")("var(--text-secondary)"),
   ...same("muted-foreground", "muted-foreground-on-fill")("var(--text-label)"),
   "faint-foreground": "var(--text-faint)",
@@ -155,7 +160,7 @@ const ALIASES = {
   "warning-foreground": "var(--severity-concerning-on-fill)",
   info: "var(--info-fill)",
   "info-foreground": "var(--info-on-fill)",
-  "running-surface": "color-mix(in oklab, var(--secondary-live) 6%, var(--surface-ground))",
+  "running-surface": "var(--message-info)",
   "sidebar-accent": "var(--surface-selected)",
   "sidebar-primary": "var(--primary)",
   "sidebar-primary-foreground": "var(--primary-foreground)",
@@ -180,14 +185,6 @@ for (const [name, [stone, graphite]] of Object.entries(BY_GROUND)) {
   assert.equal(light.get(`--${name}`), stone, `--${name} (light) must be ${stone}`)
   assert.equal(dark.get(`--${name}`), graphite, `--${name} (dark) must be ${graphite}`)
 }
-// The small-text inks (Synapse 1): each moves its ink towards a stronger one; the label ink only
-// as far as secondary, never past it. Their contrast is gated in contrast.mjs (text-small).
-for (const [name, toward, from] of [["small-label", "text-secondary", "text-label"], ["small-primary", "text-body", "primary-text"], ["small-critical", "text-body", "critical-text"], ["small-live", "text-body", "secondary-live"]]) {
-  for (const [ground, block] of [["light", light], ["dark", dark]]) {
-    assert.match(block.get(`--${name}`) ?? "", new RegExp(`^color-mix\\(in oklab, var\\(--${toward}\\) \\d+%, var\\(--${from}\\)\\)$`), `--${name} (${ground}) must mix --${from} towards --${toward}`)
-  }
-}
-
 const CORE = [
   "background", "foreground", "card", "card-foreground", "popover", "popover-foreground",
   "primary", "primary-foreground", "secondary", "secondary-foreground", "muted", "muted-foreground",
@@ -398,20 +395,20 @@ console.log(
 // ── Swatches (contract 5.1b #55) ─────────────────────────────────────────────────────────────
 // Twelve roles, swatch-01 … swatch-12, each reading a tier 1 value per ground (global.json →
 // swatch, named by hue) and the same in every app. Their hues are evenly spaced: 30° apart from
-// the system's red hue angle (hue.red). Neighbours must not read as one colour at a glance, and
-// none may pass for the needs-you yellow. Their contrast is gated in scripts/recipes/foundation.mjs.
+// the system's red hue angle (hue.red). Neighbours must not read as one colour at a glance. How
+// near one sits to needs-you is reported. Their contrast is gated in scripts/recipes/foundation.mjs.
 const SWATCHES = ["red", "orange", "ochre", "olive", "green", "jade", "teal", "azure", "blue", "violet", "plum", "rose"]
 // Two colours closer than this in OKLab read as one at a glance (the reading aid of contrast.mjs).
 const SWATCH_SAME = 0.05
-// No swatch may pass for the needs-you yellow (Vale U23: "the yellow of the set is an ochre").
+// A swatch this near needs-you could be taken for it: reported, because needs-you always has its ring or its words.
 const SWATCH_NEEDS_YOU = 0.1
 let swatchMeasures = 0
 {
   const start = Number(literal("--g-hue-red"))
   assert.ok(Number.isFinite(start), "--g-hue-red must be a hue angle")
   const rgb = (name) => toSrgb(parseColor(root.get(name))).rgb
-  const needsYou = rgb("--g-needs-you-fill")
   for (const ground of ["stone", "graphite"]) {
+    const needsYou = rgb(`--g-needs-you-text-${ground}`)
     const colors = SWATCHES.map((hue, i) => {
       const n = String(i + 1).padStart(2, "0")
       const raw = `--g-swatch-${hue}-${ground}`
@@ -429,11 +426,8 @@ let swatchMeasures = 0
       const b = colors[(i + 1) % colors.length]
       const near = difference(a.rgb, b.rgb).dE
       assert.ok(near >= SWATCH_SAME, `${a.raw} and ${b.raw} are ΔEOK ${near.toFixed(3)} apart: under ${SWATCH_SAME}, they read as one colour`)
-      // Since 2.0 needs-you is amber (#F0B429, Sean 2026-11-24), so the orange and ochre swatches sit
-      // nearer it than they did to 1.1's yellow. Reported, not failed: needs-you always draws its dot
-      // and word, a swatch never does, and the swatches give way to the label hues (label-*) in 2.1.
-      const yellow = difference(a.rgb, needsYou).dE
-      if (yellow < SWATCH_NEEDS_YOU) console.log(`  note: ${a.raw} is ΔEOK ${yellow.toFixed(3)} from the needs-you amber (under ${SWATCH_NEEDS_YOU})`)
+      const apart = difference(a.rgb, needsYou).dE
+      if (apart < SWATCH_NEEDS_YOU) console.log(`  note: ${a.raw} is ΔEOK ${apart.toFixed(3)} from the needs-you purple (under ${SWATCH_NEEDS_YOU})`)
       swatchMeasures += 2
     })
   }

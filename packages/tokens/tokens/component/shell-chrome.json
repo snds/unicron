@@ -56,7 +56,7 @@
     "open": { "$type": "color", "$value": "{status-done}", "$description": "A pull request that is open, or ready to merge." },
     "checks": { "$type": "color", "$value": "{status-working}", "$description": "Checks running." },
     "failed": { "$type": "color", "$value": "{critical-text}", "$description": "A check failed." },
-    "caution": { "$type": "color", "$value": "{label-amber}", "$description": "It clashes with main, or work goes straight to main." },
+    "caution": { "$type": "color", "$value": "{warning-text}", "$description": "It clashes with main, or work goes straight to main." },
     "merged": { "$type": "color", "$value": "{swatch-10}", "$description": "Merged: the violet people know from GitHub. The one mark that takes a swatch, because no status role means part of main, and label-purple is too dark on graphite." }
   },
   "status-stack": {
@@ -64,8 +64,7 @@
     "size": { "$type": "dimension", "$value": "0.75rem", "$description": "A dot, 12px: the size of an xs Status Mark." },
     "overlap": { "$type": "dimension", "$value": "0.125rem", "$description": "How far each dot tucks under the one before it: 2px, and the ring around the one on top hides 2 more." },
     "gap": { "$type": "dimension", "$value": "0.125rem", "$description": "The ring of the row's own ground around each dot, so overlapping dots stay apart." },
-    "needs-you": { "$type": "color", "$value": "{needs-you-fill}" },
-    "needs-you-edge": { "$type": "color", "$value": "{needs-you-on-fill}", "$description": "The yellow's ink: on stone it draws the shape." },
+    "needs-you": { "$type": "color", "$value": "{needs-you-text}" },
     "failed": { "$type": "color", "$value": "{critical-text}" },
     "working": { "$type": "color", "$value": "{status-working}" },
     "scheduled": { "$type": "color", "$value": "{primary-mark}" },
@@ -75,7 +74,7 @@
   "left-meter": {
     "$description": "LeftRing and LeftBars: how much of a limit is left, never how much is used. Under a fifth left it turns to low, under a twentieth to out; the empty part is tinted with the same colour, so a sliver still shows its state.",
     "ok": { "$type": "color", "$value": "{primary-mark}" },
-    "low": { "$type": "color", "$value": "{label-amber}" },
+    "low": { "$type": "color", "$value": "{warning-text}" },
     "out": { "$type": "color", "$value": "{critical-text}" },
     "track": { "$type": "color", "$value": "{line-strong}", "$description": "The empty part while there is plenty left." }
   },

@@ -30,39 +30,29 @@
     }
   },
   "status-orb": {
-    "$description": "StatusOrb, drawn as the 2.0 Figma Status Mark (143:540). Each state takes its shared status colour (status/idle, working, done, failed), the same in every app; needs-you takes the yellow, with the yellow's own ink as an outline, because the yellow has no lightness contrast with the stone surfaces (Lc 0 on the ground) and a small yellow square alone does not show there.",
+    "$description": "StatusOrb, drawn as the 2.0 Figma Status Mark (143:540). Each state takes its shared status colour (status/idle, working, done, failed), the same in every app; needs-you takes the needs-you purple, which shows on both grounds without an outline.",
     "idle": { "$type": "color", "$value": "{status-idle}", "$description": "Figma Status Mark Idle: a hollow ring." },
     "queued": { "$type": "color", "$value": "{status-idle}", "$description": "A clock glyph: waiting its turn." },
     "paused": { "$type": "color", "$value": "{status-idle}", "$description": "A pause glyph: on hold, and it picks up again." },
     "stopped": { "$type": "color", "$value": "{status-idle}", "$description": "A stop glyph: someone ended it. Not a failure, so not critical." },
     "thinking": { "$type": "color", "$value": "{status-working}", "$description": "Live: the shared working blue (Figma status/working)." },
     "working": { "$type": "color", "$value": "{status-working}", "$description": "Figma Status Mark Working: a faint track and a turning quarter arc." },
-    "needs-you": { "$type": "color", "$value": "{needs-you-fill}", "$description": "The yellow, the same in every app." },
-    "needs-you-edge": {
-      "$type": "color",
-      "$value": "{needs-you-on-fill}",
-      "$description": "A 1px outline in the yellow's ink around the needs-you square, so the mark reads on stone, where the yellow alone has no lightness contrast."
-    },
+    "needs-you": { "$type": "color", "$value": "{status-needs-you}", "$description": "The needs-you purple, the same in every app." },
     "done": { "$type": "color", "$value": "{status-done}", "$description": "Figma Status Mark Done: a filled circle." },
-    "done-ink": { "$type": "color", "$value": "{primary-on-fill}", "$description": "The check inside the done circle (Figma primary/on-fill)." },
+    "done-ink": { "$type": "color", "$value": "{surface-ground}", "$description": "The check inside the done circle: the page's colour, because the circle is a light step on graphite and a dark one on stone." },
     "failed": { "$type": "color", "$value": "{status-failed}", "$description": "Figma Status Mark Failed: a filled circle." },
-    "failed-ink": { "$type": "color", "$value": "{critical-on-fill}", "$description": "The cross inside the failed circle (Figma critical/on-fill)." },
+    "failed-ink": { "$type": "color", "$value": "{surface-ground}", "$description": "The cross inside the failed circle: the page's colour, as the check." },
     "offline": { "$type": "color", "$value": "{status-idle}", "$description": "A dashed hollow ring: not reachable." }
   },
   "indicator": {
-    "$description": "IndicatorMark, re-declared for the 2026-11 restyle. A dot is a square: unread is the ink square Figma draws on a message row (6 × 6, text-body); attention is the yellow square with a 1px ink outline (needs-you-edge), so it reads on stone. A badge is the count on the same two fills.",
+    "$description": "IndicatorMark, re-declared for the 2026-11 restyle. A dot is a square: unread is the ink square Figma draws on a message row (6 × 6, text-body); attention is the needs-you purple. A badge is the count on the solid of each.",
     "dot-size": {
       "$type": "dimension",
       "$value": "0.375rem",
       "$description": "6px: Figma's Unread mark (List Row, Message layout)."
     },
-    "attention": { "$type": "color", "$value": "{needs-you-fill}", "$description": "The attention square." },
-    "attention-edge": {
-      "$type": "color",
-      "$value": "{needs-you-on-fill}",
-      "$description": "The 1px ink outline on the attention square and the attention badge."
-    },
-    "unread": { "$type": "color", "$value": "{info-fill}", "$description": "The unread mark: the shared count blue (2.0: counts and unread are info/fill in every app)." },
+    "attention": { "$type": "color", "$value": "{needs-you-text}", "$description": "The attention square." },
+    "unread": { "$type": "color", "$value": "{secondary-live}", "$description": "The unread mark: the shared blue as a mark. The solid (info-fill) is too dark for a dot on graphite; a count keeps it." },
     "attention-badge-bg": { "$type": "color", "$value": "{needs-you-fill}" },
     "attention-badge-ink": { "$type": "color", "$value": "{needs-you-on-fill}" },
     "unread-badge-bg": { "$type": "color", "$value": "{info-fill}", "$description": "Count Badge, Severity=Default (Figma 193:593)." },

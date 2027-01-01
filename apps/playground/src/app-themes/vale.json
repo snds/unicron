@@ -1,5 +1,5 @@
 {
-  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Vale. The 10 theme slots, 5 per ground: the accent, all an app sets since Unicron 2.0 (every other role is shared). Figma's `vale / graphite` and `vale / stone` modes of `Unicron / Theme`, read 2026-11-24 from the published library. This file and vale.css beside it are the playground's copy of the theme Vale declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: vale.exceptions.json). Raw hex only; a change is a change in Figma first (scripts/figma-parity.mjs holds this file to the read-out).",
+  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Vale. The 14 theme slots, 7 per ground: the accent, all an app sets. Each is an original step of Vale's palette in palettes.json beside this file, and scripts/palettes.mjs in @unicron/tokens holds it to that. This file and vale.css are the playground's copy of the theme Vale declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: vale.exceptions.json).",
   "$extensions": {
     "unicron.app": {
       "name": "vale",
@@ -15,54 +15,74 @@
       "primary-fill": {
         "$type": "color",
         "$value": "#27728F",
-        "$description": "Figma primary/fill in vale / graphite."
+        "$description": "vale on graphite: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#146480",
+        "$description": "vale on graphite: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in vale / graphite."
+        "$description": "vale on graphite: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#86BDD7",
-        "$description": "Figma primary/text in vale / graphite."
+        "$value": "#6FC7ED",
+        "$description": "vale on graphite: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#C2EDFF",
+        "$description": "vale on graphite: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#27728F38",
-        "$description": "Figma primary/soft in vale / graphite."
+        "$value": "#082B38",
+        "$description": "vale on graphite: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#58A0BE",
-        "$description": "Figma primary/display in vale / graphite."
+        "$value": "#6FC7ED",
+        "$description": "vale on graphite: step 11 of its palette."
       }
     },
     "stone": {
       "primary-fill": {
         "$type": "color",
         "$value": "#186683",
-        "$description": "Figma primary/fill in vale / stone."
+        "$description": "vale on stone: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#005774",
+        "$description": "vale on stone: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in vale / stone."
+        "$description": "vale on stone: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#186683",
-        "$description": "Figma primary/text in vale / stone."
+        "$value": "#2A7491",
+        "$description": "vale on stone: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#1F3F4D",
+        "$description": "vale on stone: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#1866831A",
-        "$description": "Figma primary/soft in vale / stone."
+        "$value": "#E6F5FC",
+        "$description": "vale on stone: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#186683",
-        "$description": "Figma primary/display in vale / stone."
+        "$value": "#2A7491",
+        "$description": "vale on stone: step 11 of its palette."
       }
     }
   }

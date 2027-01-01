@@ -24,9 +24,9 @@
 //       A component knob for a corner (a dimension whose last name part is `radius`: `x-radius`
 //       or `x.radius`) is the one 2px corner: it must be the bare reference `{radius}`, so no
 //       component draws a rounder part.
-//   (t) The theme slots in global.json (Unicron's default accent, 10 of them): a raw six-digit hex
+//   (t) The theme slots in global.json (Unicron's default accent, 14 of them): a raw six-digit hex
 //       each, with where it came from in `$description`: the Figma variable id, or, until Figma
-//       has a Default mode, the words "Not in Figma yet" and the OKLCH it was solved as. No app's
+//       has a Default mode, the words "Not in Figma yet" and the palette step it is. No app's
 //       theme lives in the core (Unicron 1): tokens/themes/ must not exist.
 //   (y) Type roles (tokens/type.json) are typography composites: the family is a `{font.*}`
 //       reference; size and line height are px, the line height a multiple of 4; letter spacing
@@ -178,7 +178,7 @@ for (const tier of tiers) {
 
 // ── (t) theme slots ───────────────────────────────────────────────────────────────────────────
 // The theme axis is tier 1: raw values, one per Figma primitive. A slot is a six-digit hex, written
-// as Figma writes it (eight digits for primary-soft, a wash with its alpha), and says where it came from.
+// as Figma writes it, and says where it came from.
 const HEX = /^#[0-9A-F]{6}([0-9A-F]{2})?$/
 function checkSlot(file, dotted, token) {
   if (token.$type !== "color") fail(`${file} ${dotted}`, `a theme slot is a colour, got $type ${JSON.stringify(token.$type)}`)
@@ -186,15 +186,15 @@ function checkSlot(file, dotted, token) {
     fail(`${file} ${dotted}`, `a theme slot is a raw six- or eight-digit hex in capitals, as Figma writes it; got ${JSON.stringify(token.$value)}`)
   }
   const said = token.$description ?? ""
-  if (!/VariableID:\d+:\d+/.test(said) && !(/Not in Figma yet/.test(said) && /oklch\(/.test(said))) {
-    fail(`${file} ${dotted}`, "$description must name the Figma variable the value came from (VariableID:…), or say \"Not in Figma yet\" with the oklch() it was solved as")
+  if (!/VariableID:\d+:\d+/.test(said) && !(/Not in Figma yet/.test(said) && /step \d+/.test(said))) {
+    fail(`${file} ${dotted}`, "$description must name the Figma variable the value came from (VariableID:…), or say \"Not in Figma yet\" with the palette step it is")
   }
 }
 const defaultSlots = tiers[0].tokens.filter((t) => t.path[0] === "theme")
 const slotPaths = defaultSlots.map((t) => t.path.join("."))
-if (slotPaths.length !== 10) fail("global.json theme", `expected the 10 theme slots (the accent, Unicron 2.0), found ${slotPaths.length}`)
+if (slotPaths.length !== 14) fail("global.json theme", `expected the 14 theme slots (the accent), found ${slotPaths.length}`)
 for (const { path: p, token } of defaultSlots) checkSlot("global.json", p.join("."), token)
-if (fs.existsSync(path.join(tokensRoot, "tokens", "themes"))) fail("tokens/themes", "no app's theme lives in the core (Unicron 1): an app declares its 10 slots in its own layer")
+if (fs.existsSync(path.join(tokensRoot, "tokens", "themes"))) fail("tokens/themes", "no app's theme lives in the core (Unicron 1): an app declares its 14 slots in its own layer")
 
 // ── (y) type roles ────────────────────────────────────────────────────────────────────────────
 const TYPE_KEYS = ["fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"]

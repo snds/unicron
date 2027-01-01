@@ -1,5 +1,5 @@
 {
-  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Synapse. The 10 theme slots, 5 per ground: the accent, all an app sets since Unicron 2.0 (every other role is shared). Figma's `synapse / graphite` and `synapse / stone` modes of `Unicron / Theme`, read 2026-11-24 from the published library. This file and synapse.css beside it are the playground's copy of the theme Synapse declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: synapse.exceptions.json). Raw hex only; a change is a change in Figma first (scripts/figma-parity.mjs holds this file to the read-out).",
+  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Synapse. The 14 theme slots, 7 per ground: the accent, all an app sets. Each is an original step of Synapse's palette in palettes.json beside this file, and scripts/palettes.mjs in @unicron/tokens holds it to that. This file and synapse.css are the playground's copy of the theme Synapse declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: synapse.exceptions.json).",
   "$extensions": {
     "unicron.app": {
       "name": "synapse",
@@ -15,54 +15,74 @@
       "primary-fill": {
         "$type": "color",
         "$value": "#B42A72",
-        "$description": "Figma primary/fill in synapse / graphite."
+        "$description": "synapse on graphite: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#982E63",
+        "$description": "synapse on graphite: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in synapse / graphite."
+        "$description": "synapse on graphite: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#F28FC4",
-        "$description": "Figma primary/text in synapse / graphite."
+        "$value": "#FF87C2",
+        "$description": "synapse on graphite: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#FFCFE4",
+        "$description": "synapse on graphite: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#B42A722E",
-        "$description": "Figma primary/soft in synapse / graphite."
+        "$value": "#3C1025",
+        "$description": "synapse on graphite: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#F28FC4",
-        "$description": "Figma primary/display in synapse / graphite."
+        "$value": "#FF87C2",
+        "$description": "synapse on graphite: step 11 of its palette."
       }
     },
     "stone": {
       "primary-fill": {
         "$type": "color",
         "$value": "#A8226A",
-        "$description": "Figma primary/fill in synapse / stone."
+        "$description": "synapse on stone: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#97075C",
+        "$description": "synapse on stone: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in synapse / stone."
+        "$description": "synapse on stone: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#A3195F",
-        "$description": "Figma primary/text in synapse / stone."
+        "$value": "#BC387B",
+        "$description": "synapse on stone: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#611B3E",
+        "$description": "synapse on stone: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#A8226A1A",
-        "$description": "Figma primary/soft in synapse / stone."
+        "$value": "#FEEAF1",
+        "$description": "synapse on stone: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#A3195F",
-        "$description": "Figma primary/display in synapse / stone."
+        "$value": "#BC387B",
+        "$description": "synapse on stone: step 11 of its palette."
       }
     }
   }

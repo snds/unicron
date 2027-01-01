@@ -55,7 +55,7 @@
         "dark": "{base.surface-raised.graphite}"
       }
     },
-    "$description": "Figma surface/raised. Cards, the right panel, the composer. On stone it equals the ground, set apart by a hairline."
+    "$description": "Figma surface/raised. Cards, the right panel, the composer. It equals the ground on both grounds, set apart by a hairline."
   },
   "surface-popover": {
     "$type": "color",
@@ -85,7 +85,7 @@
         "dark": "{base.surface-hover.graphite}"
       }
     },
-    "$description": "Figma surface/hover. A row or quiet control under the pointer: the body ink at 5%, over whatever is underneath."
+    "$description": "Figma surface/hover. A row or quiet control under the pointer: a see-through neutral step, over whatever is underneath."
   },
   "surface-selected": {
     "$type": "color",
@@ -95,7 +95,7 @@
         "dark": "{base.surface-selected.graphite}"
       }
     },
-    "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the body ink at 8%. A selected row adds an inset colour bar (Sean, 2026-11-24), never an accent fill."
+    "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the next see-through neutral step. A selected row adds an inset colour bar (Sean, 2026-11-24), never an accent fill."
   },
   "surface-scrim": {
     "$type": "color",
@@ -185,7 +185,7 @@
         "dark": "{base.text-secondary.graphite}"
       }
     },
-    "$description": "Figma text/secondary. Secondary ink: support text."
+    "$description": "Figma text/secondary. Support text. The same step as text-body, because the next Radix step down is under the Lc 75 support text is held to; size and weight set it apart."
   },
   "text-label": {
     "$type": "color",
@@ -217,6 +217,16 @@
     },
     "$description": "Figma primary/fill. The app's identity as a solid: the one primary action of a screen, the selected-row edge, the tab indicator, a switch that is on, a field's focus border, the app mark."
   },
+  "primary-fill-hover": {
+    "$type": "color",
+    "$value": "{theme.stone.primary-fill-hover}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{theme.graphite.primary-fill-hover}"
+      }
+    },
+    "$description": "primary-fill under the pointer, and pressed: step 10. Not in Figma yet."
+  },
   "primary-mark": {
     "$type": "color",
     "$value": "{primary-fill}",
@@ -245,7 +255,7 @@
         "dark": "{theme.graphite.primary-text}"
       }
     },
-    "$description": "Figma primary/text. The identity as small text, or as an icon on primary-soft. Solved to APCA Lc 60 on the ground."
+    "$description": "Figma primary/text. The accent as text, or as an icon on primary-soft: step 11."
   },
   "primary-soft": {
     "$type": "color",
@@ -255,7 +265,7 @@
         "dark": "{theme.graphite.primary-soft}"
       }
     },
-    "$description": "Figma primary/soft. The quiet identity tint: a selected row, the current nav item, the active dock tab, a calendar event, an artifact tile. Selection is this fill plus a 2px primary-fill edge, never a solid."
+    "$description": "Figma primary/soft. The quiet accent surface: the active dock tab, a calendar event, an artifact tile: step 3, solid. Selection is this fill plus a 2px edge, never a solid."
   },
   "primary-display": {
     "$type": "color",
@@ -265,7 +275,7 @@
         "dark": "{theme.graphite.primary-display}"
       }
     },
-    "$description": "Figma primary/display. The identity as large type, 36px and up. Solved to APCA Lc 45, so it stays closer to the identity hue than primary-text. Never under 36px."
+    "$description": "Figma primary/display. The accent as large type, 36px and up: step 11, as primary-text."
   },
   "secondary-live": {
     "$type": "color",
@@ -289,53 +299,78 @@
   },
   "small-label": {
     "$type": "color",
-    "$value": "color-mix(in oklab, {text-secondary} 99%, {text-label})",
-    "$extensions": {
-      "unicron.modes": {
-        "dark": "color-mix(in oklab, {text-secondary} 93%, {text-label})"
-      }
-    },
-    "$description": "Label ink for text under 16px, where an app holds small text to APCA Lc 75 and 4.5:1 (Synapse's gate; Synapse 1): the label ink moved towards the secondary ink until it reads Lc 75 and 4.5:1 on the ground, surface-raised, primary-soft and critical-soft, in the default theme and in all four apps' themes (93% of the way on graphite, 99% on stone). Mixed towards secondary, never past it, so it stays under text-secondary on every surface; in the apps' themes the step is under 2 Lc, because their label and secondary inks were solved to the ground with no room. text-label (Lc 60) stays the ink for everything else."
+    "$value": "{text-secondary}",
+    "$description": "Label ink for text under 16px, where an app holds small text to APCA Lc 75 and 4.5:1 (Synapse 1): an alias of text-secondary. text-label (Lc 60) stays the ink for everything else."
   },
   "small-primary": {
     "$type": "color",
-    "$value": "color-mix(in oklab, {text-body} 45%, {primary-text})",
+    "$value": "{theme.stone.primary-strong}",
     "$extensions": {
       "unicron.modes": {
-        "dark": "color-mix(in oklab, {text-body} 51%, {primary-text})"
+        "dark": "{theme.graphite.primary-strong}"
       }
     },
-    "$description": "The identity as text under 16px, held to APCA Lc 75 and 4.5:1 on the ground, surface-raised, primary-soft and critical-soft (Synapse 1): primary-text moved towards the body ink (45% on stone, 51% on graphite, solved over the default theme and the four apps' themes). primary-text (Lc 60) stays for larger text and icons."
+    "$description": "The accent as text under 16px, held to APCA Lc 75 and 4.5:1 (Synapse 1): step 12 of the accent. primary-text (step 11) stays for larger text and icons."
   },
   "small-critical": {
     "$type": "color",
-    "$value": "color-mix(in oklab, {text-body} 48%, {critical-text})",
+    "$value": "{base.small-critical.stone}",
     "$extensions": {
       "unicron.modes": {
-        "dark": "color-mix(in oklab, {text-body} 51%, {critical-text})"
+        "dark": "{base.small-critical.graphite}"
       }
     },
-    "$description": "Error text under 16px, held to APCA Lc 75 and 4.5:1 on the ground, surface-raised, primary-soft and critical-soft (Synapse 1): critical-text moved towards the body ink (48% on stone, 51% on graphite)."
+    "$description": "Error text under 16px, held to APCA Lc 75 and 4.5:1 (Synapse 1): step 12 of the critical family."
   },
   "small-live": {
     "$type": "color",
-    "$value": "color-mix(in oklab, {text-body} 51%, {secondary-live})",
+    "$value": "{base.small-live.stone}",
     "$extensions": {
       "unicron.modes": {
-        "dark": "color-mix(in oklab, {text-body} 50%, {secondary-live})"
+        "dark": "{base.small-live.graphite}"
       }
     },
-    "$description": "Live text under 16px, held to APCA Lc 75 and 4.5:1 on the ground, surface-raised, primary-soft and critical-soft (Synapse 1): the live colour moved towards the body ink (51% on stone, 50% on graphite). Text only: fills, marks and edges keep secondary-live."
+    "$description": "Live text under 16px, held to APCA Lc 75 and 4.5:1 (Synapse 1): step 12 of the info family. Text only: marks and edges keep secondary-live."
   },
   "needs-you-fill": {
     "$type": "color",
-    "$value": "{needs-you.fill}",
-    "$description": "Figma needs-you/fill. The yellow block that waits on the person, the same in every app and both grounds. Also the label on the dark needs-you button. At most one per screen."
+    "$value": "{needs-you.fill.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{needs-you.fill.graphite}"
+      }
+    },
+    "$description": "Figma needs-you/fill. Waiting on the person, as a solid: the main button, a count, an approval's swipe tile. Purple, the same in every app (Sean, 2026-12-31). Never behind a message: that is message-needs-you."
+  },
+  "needs-you-fill-hover": {
+    "$type": "color",
+    "$value": "{needs-you.fill-hover.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{needs-you.fill-hover.graphite}"
+      }
+    },
+    "$description": "needs-you-fill under the pointer, and pressed: step 10. Not in Figma yet."
   },
   "needs-you-on-fill": {
     "$type": "color",
-    "$value": "{needs-you.on-fill}",
-    "$description": "Figma needs-you/on-fill. Text on the yellow; also the fill of the solid needs-you button and the border of the outline one."
+    "$value": "{needs-you.on-fill.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{needs-you.on-fill.graphite}"
+      }
+    },
+    "$description": "Figma needs-you/on-fill. The label on needs-you-fill."
+  },
+  "needs-you-text": {
+    "$type": "color",
+    "$value": "{needs-you.text.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{needs-you.text.graphite}"
+      }
+    },
+    "$description": "Waiting on the person, as text or a mark on a surface: the status ring, a dot, a glyph: step 11. Not in Figma yet."
   },
   "critical-fill": {
     "$type": "color",
@@ -346,6 +381,16 @@
       }
     },
     "$description": "Figma critical/fill. Error as a solid: the destructive button, an invalid field's 2px border, a critical banner's edge."
+  },
+  "critical-fill-hover": {
+    "$type": "color",
+    "$value": "{critical.fill-hover.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{critical.fill-hover.graphite}"
+      }
+    },
+    "$description": "critical-fill under the pointer, and pressed: step 10. Not in Figma yet."
   },
   "critical-on-fill": {
     "$type": "color",
@@ -365,7 +410,7 @@
         "dark": "{critical.text.graphite}"
       }
     },
-    "$description": "Figma critical/text. Error text and a critical banner's icon."
+    "$description": "Figma critical/text. Error text and a critical mark: step 11."
   },
   "critical-soft": {
     "$type": "color",
@@ -375,7 +420,7 @@
         "dark": "{critical.soft.graphite}"
       }
     },
-    "$description": "Figma critical/soft. A critical banner's background."
+    "$description": "Figma critical/soft. Behind an error: step 3. A critical message reads it as message-critical."
   },
   "status-done": {
     "$type": "color",
@@ -405,7 +450,7 @@
         "dark": "{base.status-failed.graphite}"
       }
     },
-    "$description": "Figma status/failed. Failed: the cross and its word."
+    "$description": "Figma status/failed. Failed: the cross and its word: step 11 of the critical family."
   },
   "status-idle": {
     "$type": "color",
@@ -419,8 +464,8 @@
   },
   "status-needs-you": {
     "$type": "color",
-    "$value": "{needs-you-fill}",
-    "$description": "Needs you: the filled amber dot and its word (an alias of needs-you-fill, so the five marks read from one family of names)."
+    "$value": "{needs-you-text}",
+    "$description": "Needs you: the ring with a dot, and its word (an alias of needs-you-text, so the five marks read from one family of names)."
   },
   "info-fill": {
     "$type": "color",
@@ -462,6 +507,16 @@
     },
     "$description": "Figma severity/concerning/on-fill."
   },
+  "warning-text": {
+    "$type": "color",
+    "$value": "{base.warning-text.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{base.warning-text.graphite}"
+      }
+    },
+    "$description": "A warning as text or a mark: a glyph, a budget past 70%. Step 11. The solid (warning, severity-concerning-fill) is too light to show on stone. Not in Figma yet."
+  },
   "severity-urgent-fill": {
     "$type": "color",
     "$value": "{base.severity-urgent-fill.stone}",
@@ -481,6 +536,156 @@
       }
     },
     "$description": "Figma severity/urgent/on-fill."
+  },
+  "message-needs-you": {
+    "$type": "color",
+    "$value": "{message.needs-you.surface.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.needs-you.surface.graphite}"
+      }
+    },
+    "$description": "Behind a message in this tone (waiting on the person): a banner, a toast, a strip, a callout, a badge. Step 3, never the solid (Sean, 2026-12-31). Not in Figma yet."
+  },
+  "message-needs-you-edge": {
+    "$type": "color",
+    "$value": "{message.needs-you.edge.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.needs-you.edge.graphite}"
+      }
+    },
+    "$description": "The 1px edge of that message. Step 6. Not in Figma yet."
+  },
+  "message-needs-you-ink": {
+    "$type": "color",
+    "$value": "{message.needs-you.ink.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.needs-you.ink.graphite}"
+      }
+    },
+    "$description": "Every word in that message. Step 12. Its mark takes step 11. Not in Figma yet."
+  },
+  "message-critical": {
+    "$type": "color",
+    "$value": "{message.critical.surface.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.critical.surface.graphite}"
+      }
+    },
+    "$description": "Behind a message in this tone (something broke): a banner, a toast, a strip, a callout, a badge. Step 3, never the solid (Sean, 2026-12-31). Not in Figma yet."
+  },
+  "message-critical-edge": {
+    "$type": "color",
+    "$value": "{message.critical.edge.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.critical.edge.graphite}"
+      }
+    },
+    "$description": "The 1px edge of that message. Step 6. Not in Figma yet."
+  },
+  "message-critical-ink": {
+    "$type": "color",
+    "$value": "{message.critical.ink.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.critical.ink.graphite}"
+      }
+    },
+    "$description": "Every word in that message. Step 12. Its mark takes step 11. Not in Figma yet."
+  },
+  "message-warning": {
+    "$type": "color",
+    "$value": "{message.warning.surface.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.warning.surface.graphite}"
+      }
+    },
+    "$description": "Behind a message in this tone (worth a look): a banner, a toast, a strip, a callout, a badge. Step 3, never the solid (Sean, 2026-12-31). Not in Figma yet."
+  },
+  "message-warning-edge": {
+    "$type": "color",
+    "$value": "{message.warning.edge.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.warning.edge.graphite}"
+      }
+    },
+    "$description": "The 1px edge of that message. Step 6. Not in Figma yet."
+  },
+  "message-warning-ink": {
+    "$type": "color",
+    "$value": "{message.warning.ink.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.warning.ink.graphite}"
+      }
+    },
+    "$description": "Every word in that message. Step 12. Its mark takes step 11. Not in Figma yet."
+  },
+  "message-info": {
+    "$type": "color",
+    "$value": "{message.info.surface.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.info.surface.graphite}"
+      }
+    },
+    "$description": "Behind a message in this tone (news, or something running): a banner, a toast, a strip, a callout, a badge. Step 3, never the solid (Sean, 2026-12-31). Not in Figma yet."
+  },
+  "message-info-edge": {
+    "$type": "color",
+    "$value": "{message.info.edge.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.info.edge.graphite}"
+      }
+    },
+    "$description": "The 1px edge of that message. Step 6. Not in Figma yet."
+  },
+  "message-info-ink": {
+    "$type": "color",
+    "$value": "{message.info.ink.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.info.ink.graphite}"
+      }
+    },
+    "$description": "Every word in that message. Step 12. Its mark takes step 11. Not in Figma yet."
+  },
+  "message-success": {
+    "$type": "color",
+    "$value": "{message.success.surface.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.success.surface.graphite}"
+      }
+    },
+    "$description": "Behind a message in this tone (done): a banner, a toast, a strip, a callout, a badge. Step 3, never the solid (Sean, 2026-12-31). Not in Figma yet."
+  },
+  "message-success-edge": {
+    "$type": "color",
+    "$value": "{message.success.edge.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.success.edge.graphite}"
+      }
+    },
+    "$description": "The 1px edge of that message. Step 6. Not in Figma yet."
+  },
+  "message-success-ink": {
+    "$type": "color",
+    "$value": "{message.success.ink.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{message.success.ink.graphite}"
+      }
+    },
+    "$description": "Every word in that message. Step 12. Its mark takes step 11. Not in Figma yet."
   },
   "qr-plate": {
     "$type": "color",
@@ -505,12 +710,12 @@
   "state-hover": {
     "$type": "color",
     "$value": "{surface-hover}",
-    "$description": "The hover wash on a neutral or transparent control or row: an alias of surface-hover (5%, Unicron 2.0)."
+    "$description": "The hover wash on a neutral or transparent control or row: an alias of surface-hover."
   },
   "state-pressed": {
     "$type": "color",
     "$value": "{surface-selected}",
-    "$description": "The pressed wash: an alias of surface-selected (8%, Unicron 2.0). A solid fill shows pressed as itself at 85%."
+    "$description": "The pressed wash: an alias of surface-selected. A solid fill shows hover and pressed as its own -hover step."
   },
   "diff-added": {
     "$type": "color",
@@ -1125,7 +1330,7 @@
   "warning": {
     "$type": "color",
     "$value": "{severity-concerning-fill}",
-    "$description": "Something is wrong: an alias of severity-concerning-fill (Unicron 2.0)."
+    "$description": "A warning as a solid: an alias of severity-concerning-fill. It holds warning-foreground. As text or a mark, use warning-text."
   },
   "warning-foreground": {
     "$type": "color",
@@ -1154,33 +1359,23 @@
   },
   "success-surface": {
     "$type": "color",
-    "$value": "color-mix(in oklab, {status-done} 10%, {surface-ground})",
-    "$extensions": {
-      "unicron.modes": {
-        "dark": "color-mix(in oklab, {status-done} 14%, {surface-ground})"
-      }
-    },
-    "$description": "A quiet success wash: 10% (stone) or 14% (graphite) of the done colour in the ground."
+    "$value": "{message-success}",
+    "$description": "A quiet success surface: an alias of message-success."
   },
   "attention": {
     "$type": "color",
     "$value": "{needs-you-fill}",
-    "$description": "Waiting on the person. An alias of needs-you-fill: the yellow, in both grounds. As a fill it holds needs-you-on-fill text; as a small mark on stone it barely differs from the ground in lightness (scripts/contrast.mjs lists it), so pair it with a shape."
+    "$description": "Waiting on the person, as a solid. An alias of needs-you-fill. It holds needs-you-on-fill text; as a mark, use needs-you-text."
   },
   "attention-foreground": {
     "$type": "color",
-    "$value": "{label-amber}",
-    "$extensions": {
-      "unicron.modes": {
-        "dark": "{needs-you-fill}"
-      }
-    },
-    "$description": "Attention as text and icons, on a surface: label/amber on stone, where the amber fill would not read, and the fill itself on graphite."
+    "$value": "{needs-you-text}",
+    "$description": "Attention as text and icons, on a surface: an alias of needs-you-text."
   },
   "attention-surface": {
     "$type": "color",
-    "$value": "color-mix(in oklab, {needs-you-fill} 14%, {surface-ground})",
-    "$description": "A quiet attention wash: 14% of the needs-you amber in the ground."
+    "$value": "{message-needs-you}",
+    "$description": "A quiet attention surface: an alias of message-needs-you."
   },
   "running": {
     "$type": "color",
@@ -1194,8 +1389,8 @@
   },
   "running-surface": {
     "$type": "color",
-    "$value": "color-mix(in oklab, {secondary-live} 6%, {surface-ground})",
-    "$description": "A quiet running wash behind a row or a callout: 6% of the live colour in the ground. It was 14% before 1.1, which took live text on it under Lc 60 in every mode (Unicron 27); 6% is the strongest wash that keeps it there."
+    "$value": "{message-info}",
+    "$description": "A quiet running surface behind a row or a callout: an alias of message-info."
   },
   "protected": {
     "$type": "color",
