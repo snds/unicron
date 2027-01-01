@@ -514,21 +514,21 @@ test("Composer: Stop does not send the draft, and cancelling a wait does not sen
   await expect(log).toHaveText("send: first · stop · send: a draft typed while the reply streams · stop · cancel waiting")
 })
 
-// ── ink on the needs-you yellow ────────────────────────────────────────────────────────────────
+// ── ink on the needs-you message ────────────────────────────────────────────────────────────────
 
 for (const theme of ["warpcore", "lockdown"] as const) {
-  test(`AgentPrompt: the tier badge on the yellow is drawn in the yellow's own ink (${theme} / graphite)`, async ({ page }) => {
+  test(`AgentPrompt: the tier badge on the needs-you message is drawn in the message's own ink (${theme} / graphite)`, async ({ page }) => {
     await open(page, "agent-prompt", theme, "graphite")
     const prompt = page.locator('[data-slot="agent-prompt"]').filter({ has: page.locator('[data-slot="risk-tier-badge"]') }).first()
     await expect(prompt).toBeVisible()
-    const yellow = await role(page, "--needs-you-fill")
-    const onYellow = await role(page, "--needs-you-on-fill")
-    expect(await colorOf(prompt, "background-color")).toBe(yellow)
+    const surface = await role(page, "--message-needs-you")
+    const ink = await role(page, "--message-needs-you-ink")
+    expect(await colorOf(prompt, "background-color")).toBe(surface)
     const pill = prompt.locator('[data-slot="risk-tier-badge-pill"]')
-    // It was the page's ink: near-white on the yellow, 1.15:1.
-    expect(await colorOf(pill)).toBe(onYellow)
-    expect(await colorOf(pill.locator('[data-slot="icon"]'))).toBe(onYellow)
-    expect(await colorOf(pill.locator('[data-slot="risk-tier-badge-label"]'))).toBe(onYellow)
+    // Not the page's ink: the message sets its own.
+    expect(await colorOf(pill)).toBe(ink)
+    expect(await colorOf(pill.locator('[data-slot="icon"]'))).toBe(ink)
+    expect(await colorOf(pill.locator('[data-slot="risk-tier-badge-label"]'))).toBe(ink)
   })
 }
 

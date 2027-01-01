@@ -21,7 +21,7 @@ const DECLARATION = new RegExp(`^[ \\t]*--g-theme-(?:${GROUND})-(?:${SLOT})[ \\t
 const SLOT_READ = new RegExp(`var\\(\\s*--g-theme-(?:${GROUND})-(?:${SLOT})\\b`, "g")
 const RAMP_READ = new RegExp(`--g-(?:${REMOVED_RAMPS.join("|")})-[a-z0-9-]+`, "g")
 
-function lineOf(source, index) {
+export function lineOf(source, index) {
   let line = 1
   for (let i = 0; i < index; i++) if (source.charCodeAt(i) === 10) line++
   return line

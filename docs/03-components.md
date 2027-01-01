@@ -253,7 +253,7 @@ transform (README → Regenerating components) rather than hand-writing.
   2px clear. A control never writes `outline-none`. Three parts draw focus another way on purpose:
   a field shows a 2px inside border in `line-focus` (`line-invalid` when invalid); a row draws
   the ring inside itself, so a scroller never clips it; inside a needs-you block, or on
-  `on-needs-you`, the ring takes `needs-you-on-fill`.
+  `on-needs-you`, the ring takes `message-needs-you-ink`.
 - **Selected and current.** A selected List Row, Task Row, or Nav Item takes the 8% wash
   (`surface-selected`) and a 2px bar in the accent, set in from its left edge. An Item or a table
   row takes `primary-soft` with a 2px `primary-mark` left edge (`edge-l`). The chosen tab in a
@@ -271,8 +271,8 @@ transform (README → Regenerating components) rather than hand-writing.
 **Emphasis** (the rules are in [DESIGN.md](../DESIGN.md#emphasis))
 
 - One solid primary on a screen. The identity colour is for that action, for identity text and
-  for selection. Live work is `secondary-live`. Only "this needs you" is amber.
-- On the amber, use the `needs-you*` Button kinds: `needs-you` (the one solid action),
+  for selection. Live work is `secondary-live`. Only "this needs you" is purple.
+- In a needs-you message, use the `needs-you*` Button kinds: `needs-you` (the one solid action),
   `needs-you-text` (the second action) and `needs-you-outline`. They carry `on-needs-you`.
 - Colour never carries a meaning alone: a status has a word, a shape or a glyph beside it.
 
@@ -383,7 +383,7 @@ else is the app's, with `registerIcons`.
 | `mark` | Draws | Joins the name as |
 |---|---|---|
 | `12` or `{ count: 12 }` | the count | "12", or its `label` |
-| `{ count: 1, tone: "needs-you" }` | the count on the amber | "1 waiting on you" |
+| `{ count: 1, tone: "needs-you" }` | the count on the needs-you purple | "1 waiting on you" |
 | `{ square: true, label: "Update ready" }` | a 6px dot | its `label` (required) |
 | `{ keys: "/" }` | a `Kbd` after a label; in the tooltip on an icon | nothing; it sets `aria-keyshortcuts` |
 
@@ -683,7 +683,9 @@ put; from the element on keyboard focus; on a tap on a touch screen.
 - **Raise a toast with `toast` from `@unicron/ui`**, not from `sonner`. The Toaster listens to its
   own copy of sonner (one with no `<style>` tag), so sonner's `toast` never reaches it.
 - One action at most (`action: { label, onClick }`). A plain toast stays 4 seconds, one with an
-  action 6. `toast.error` is the only tone with colour.
+  action 6. `toast.success`, `.info`, `.warning` and `.error` take their palette's soft
+  surface, edge and ink (`message-*`); a plain toast is neutral. `tone` sets it by hand, `"needs-you"`
+  included. A toast is never the full solid colour.
 - **Put the `Toaster` inside the `AppFrame`.** It then stands where the frame says: the bottom
   left of the content on a desktop, three at most; the status strip's slot above the bottom row
   on a phone, one at a time, the rest waiting in order.
@@ -779,12 +781,12 @@ no shell CSS and no media query, and puts no `className` on a system component t
   the page, `StatusOrb` for the state of one item.
 - **When not to use it:** `NeedsYou` for news or for something that can wait. For a small success, use a toast.
 
-- **NeedsYou** is the amber block for something that waits on the person. At most one shows on a
+- **NeedsYou** is the soft purple block for something that waits on the person. At most one shows on a
   screen. It holds one solid action (`Button variant="needs-you"`) and up to two text actions. It
   has no dismiss. `more` adds ` · +1` when more wait behind it. `look="card"` is the quiet form for
-  a panel beside the work: the raised surface, a 16px corner, and an amber dot before the title.
+  a panel beside the work: the raised surface, a 16px corner, and a purple dot before the title.
 - **`size="compact"`** is one 48px line for the top of an open layer (`notice`). While it shows,
-  the full block behind the scrim hides by itself, so one amber shape shows. Its action is 40
+  the full block behind the scrim hides by itself, so one needs-you shape shows. Its action is 40
   high, 44 on a coarse pointer, and it is said to a screen reader each time it appears.
 - **A strip, not a block, on a phone.** There the same thing is an `Accessory tone="needs-you"`
   above the bottom row. It cannot be dismissed or swiped away.

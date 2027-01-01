@@ -84,7 +84,7 @@ export default function AppFrameBottomRowView() {
             <AppFrameAccessory tone="live" meta="Tasks · 3 running" title="SEA-48 running 04:12" />
             <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />
           </FrameBox>
-          <FrameBox width={390} height={300} layout="phone" minimized label="Synapse · needs-you keeps its yellow">
+          <FrameBox width={390} height={300} layout="phone" minimized label="Synapse · needs-you keeps its purple">
             <Rows />
             <AppFrameAccessory tone="needs-you" meta="Awaiting your review · 2" title="Harness changes from agents" />
             <AppFrameBottomRow start={search} tabs={<ValeSections />} end={create} />

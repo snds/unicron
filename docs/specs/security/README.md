@@ -37,7 +37,7 @@ Core copy names no product ("we", "the app", "device codes"); the host's localiz
 
 | Role | Light | Dark | Users |
 |---|---|---|---|
-| `warning` / `warning-foreground` | the amber count fill and its ink | the same, for graphite | CodeDisplay's notices, SecretField's fair strength, RiskTierBadge tolerated, LargeTypeView symbols |
+| `warning` / `warning-foreground` | the yellow count fill and its ink | the same, for graphite | CodeDisplay's notices, SecretField's fair strength, RiskTierBadge tolerated, LargeTypeView symbols |
 | `info` / `info-foreground` | the blue count fill and its ink | the same, for graphite | LargeTypeView digits |
 | `protected` / `protected-foreground` | `{text-body}` / `{surface-ground}` | the same, for graphite | CrownJewel surface |
 

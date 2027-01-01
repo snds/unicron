@@ -110,7 +110,7 @@ export default function NeedsYouView() {
           </Stage>
         </NeedsYouProvider>
         <NeedsYouProvider>
-          <Stage label="A form is open · the request shows as the line at the dialog's top; the block behind the scrim hides: one yellow shape" width={760} height={560} app="lockdown">
+          <Stage label="A form is open · the request shows as the line at the dialog's top; the block behind the scrim hides: one purple shape" width={760} height={560} app="lockdown">
             {(container) => (
               <>
                 <PageBlock />

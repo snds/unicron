@@ -26,5 +26,5 @@ toggle tracks are washes with no outline.
 - Compose before you create. A new need is first a pattern of existing
   components; it becomes a component only when it repeats and a person
   promotes it.
-- An app owns only its 10 accent slots and roles only it understands.
+- An app owns only its 14 accent slots and roles only it understands.
 - Behaviour follows the platform the app ships on.

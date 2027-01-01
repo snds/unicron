@@ -1,54 +1,60 @@
 ---
 name: unicron
 version: 2
-description: The shared look of Vale, Warpcore, Lockdown, Synapse, and Fontface. Calm, rounded and ink-first; Geist in sentence case, fill before line, neutral graphite; one identity colour per app, one live colour, one amber for "this needs you".
+description: The shared look of Vale, Warpcore, Lockdown, Synapse, and Fontface. Calm, rounded and ink-first; Geist in sentence case, fill before line, neutral graphite; one identity colour per app, one live colour, one purple for "this needs you".
 themes:
   apps: [warpcore, vale, lockdown, synapse, fontface]  # each declares its accent in its own layer
   default: unicron
   grounds: { graphite: dark, stone: light }
 colors:
-  # Unicron's own default theme (global.json). Each app sets only the five primary-* colours, on each
+  # Unicron's own default theme (global.json). Each app sets only the seven primary-* slots, on each
   # ground, in its own layer under [data-theme="<app>"]; the playground's copies are in
   # apps/playground/src/app-themes/<app>.json. Every other colour is shared.
   graphite:
-    surface-ground: "#171717"
+    surface-ground: "#191919"
     surface-sunken: "#101010"
-    surface-raised: "#1D1D1D"
+    surface-raised: "#191919"
     line-rule: "#EDEDED14"
     line-field: "#EDEDED24"
     line-grid-dot: "#EDEDED24"
-    text-body: "#EDEDED"
-    text-secondary: "#D4D4D4"
-    text-label: "#BABABA"
-    text-faint: "#606060"
+    text-body: "#EEEEEE"
+    text-secondary: "#EEEEEE"
+    text-label: "#B4B4B4"
+    text-faint: "#6E6E6E"
     primary-fill: "#4778B5"
+    primary-fill-hover: "#3A6BA7"
     primary-on-fill: "#FFFFFF"
-    primary-text: "#A1C7F8"
-    primary-soft: "#4778B52E"
-    primary-display: "#7AAEEF"
-    secondary-live: "#6CA8F5"
+    primary-text: "#8DBCF7"
+    primary-strong: "#D2E8FF"
+    primary-soft: "#142740"
+    primary-display: "#8DBCF7"
+    secondary-live: "#73B7FF"
   stone:
     surface-ground: "#FFFFFF"
-    surface-sunken: "#F6F6F7"
+    surface-sunken: "#F9F9FB"
     surface-raised: "#FFFFFF"
     line-rule: "#1A1B1E14"
     line-field: "#1A1B1E24"
     line-grid-dot: "#1A1B1E24"
-    text-body: "#1A1B1E"
-    text-secondary: "#4F5157"
-    text-label: "#686A70"
-    text-faint: "#9A9CA1"
+    text-body: "#1F2024"
+    text-secondary: "#1F2024"
+    text-label: "#62646A"
+    text-faint: "#8B8E95"
     primary-fill: "#255B9C"
+    primary-fill-hover: "#144C8B"
     primary-on-fill: "#FFFFFF"
-    primary-text: "#225899"
-    primary-soft: "#255B9C1A"
-    primary-display: "#255B9C"
-    secondary-live: "#1F64C8"
+    primary-text: "#3369AB"
+    primary-strong: "#1F3755"
+    primary-soft: "#EBF3FE"
+    primary-display: "#3369AB"
+    secondary-live: "#0E75CF"
   # The same in every app.
-  needs-you: { fill: "#F0B429", on-fill: "#1A1B1E" }
+  needs-you:
+    graphite: { fill: "#8E4EC6", on-fill: "#FFFFFF", text: "#D19DFF", message: "#301C3B" }
+    stone: { fill: "#8E4EC6", on-fill: "#FFFFFF", text: "#8145B5", message: "#F7EDFE" }
   critical:
-    graphite: { fill: "#BE2323", on-fill: "#FFFFFF", text: "#FF978A", soft: "#3E1F1B" }
-    stone: { fill: "#B7191C", on-fill: "#FFFFFF", text: "#B6322D", soft: "#FFD9D3" }
+    graphite: { fill: "#BE2323", on-fill: "#FFFFFF", text: "#FF9083", soft: "#410A09" }
+    stone: { fill: "#B7191C", on-fill: "#FFFFFF", text: "#CB322E", soft: "#FEECE9" }
   scrim: { graphite: "#000000", stone: "rgb(20 22 24 / 0.64)" }
 typography:
   sans: '"Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif'
@@ -107,9 +113,9 @@ Calm, rounded, ink-first. Close to the Claude apps: quiet chrome, the content in
 - **Fill before line.** A chip, a bubble, a toggle's track is a soft wash with no outline. The
   composer and fields keep a line; dividers segment content, never decorate it.
 - **Neutral graphite.** The dark ground's greys carry no hue; colour is rare, so it means
-  something when it shows. Raised is lighter than the ground.
+  something when it shows. A popover is lighter than the page; a card is set apart by its hairline.
 - **One mark per state.** The Status Mark (needs you, working, failed …) says a state wherever it
-  shows; needs you is always the amber.
+  shows; needs you is always the purple.
 - **Separators are ` · `.** Plain numbers, never padded (`3 of 6`). The copy lint holds both.
 - **Real data.** Every label, number and mark is real and relevant. No lorem, no decorative codes.
 
@@ -131,6 +137,11 @@ graphite's neutrals have no hue.
 
 Synapse's magenta sits close to `critical`, so that pair is watched.
 
+**Every colour is a Radix step.** Palettes start from Radix, unedited, and a role picks the step Radix
+meant for its job: 1 and 2 backgrounds, 3 to 5 interactive parts, 6 to 8 borders, 9 and 10 solids, 11
+and 12 text. When a pair misses its contrast floor, change the step, never the colour. The hairlines
+are Unicron's own and fainter ([02 · Tokens](docs/02-tokens.md#palettes)).
+
 **Two axes,** set on `<html>` (or any box). A component never sets either.
 
 - **App:** `data-theme="warpcore" | "vale" | "lockdown" | "synapse" | "fontface"`. With none,
@@ -142,7 +153,8 @@ So Figma's mode `vale / graphite` is `<html data-theme="vale" class="dark">`.
 **The roles**
 
 - **Surfaces and lines.** `surface-ground` is the page. `surface-sunken` is a step below it, for
-  a sidebar or a track. `surface-raised` is a step above: a field, a popover, a card.
+  a sidebar or a track. `surface-raised` is a field or a card: the page's own shade inside a hairline. `surface-popover` is a
+  step above.
   `line-rule` is a hairline and `line-field` a field's edge. `surface-scrim` dims the page behind a layer.
 - **Text, three levels and a faint.** `text-body` for reading and titles; `text-secondary` for
   the lines that explain; `text-label` for labels, meta, overlines and placeholders; `text-faint`
@@ -152,7 +164,10 @@ So Figma's mode `vale / graphite` is `<html data-theme="vale" class="dark">`.
   is identity at 36px and up.
 - **Secondary is live.** `secondary-live` is one blue in every app. It marks work happening now:
   an agent, a sync, the lit part of a progress bar. Nothing else.
-- **Needs you** is one amber, the same in every app and on both grounds, with dark ink on it.
+- **Needs you** is one purple, the same in every app. Purple has no alert meaning, so waiting on a
+  person never looks like a mild error. Yellow means warning and nothing else.
+- **Messages are soft.** A toast, a banner, a strip and the needs-you block take their palette's
+  background step with its edge and ink (`message-*`), never the full solid. A button inside may be solid.
 - **Critical** is the error set, the same in every app: fill, on-fill, text, soft.
 - **Swatches,** `swatch-01` to `swatch-12`, are a person's own colours for a calendar, a note or
   a label. A swatch is a bar, an edge or a small tile beside a name. It is never a status and never a
@@ -271,10 +286,10 @@ opaque. On a phone a dialog, a menu and a popover become a bottom sheet.
 
 Figma draws no states. These are the system's own, and they are still Sean's to confirm.
 
-- **Hover:** a 5% ink wash (`surface-hover`) on a neutral part; a solid fill goes to 90%.
-- **Pressed:** an 8% wash (`surface-selected`); a solid goes to 85%.
+- **Hover:** a 5% ink wash (`surface-hover`) on a neutral part; a solid fill takes its own hover step.
+- **Pressed:** an 8% wash (`surface-selected`); a solid keeps its hover step and goes down.
 - **Focus:** one 2px ring in the accent, 2px clear, on every control. A field shows a 2px inside
-  border in the accent instead. On the amber the ring takes the amber's ink.
+  border in the accent instead. In a needs-you message the ring takes the message's ink.
 - **Selected, current:** the 8% wash (`surface-selected`) with an inset identity bar. Text keeps its inks.
 - **On:** an active filter chip takes a 12% wash in body ink. A pressed toggle is inverted ink. A chosen segment is a raised pill on its sunken track.
 - **Disabled:** 50%. When the reason is one the person can fix, the control says it in a line
@@ -302,11 +317,11 @@ reduced motion.
    it under a tenth of the screen.
 3. **Selection is never solid.** It is the 8% wash and an inset bar.
 4. **The live colour appears only on live or agent work.**
-5. **The amber means "this needs you", and nothing else.** At most one block or strip on a
+5. **The purple means "this needs you", and nothing else.** At most one block or strip on a
    screen. One solid action inside it; a second action is text only. No other solid primary
    shape within 96px of it in the content.
 6. **Colour never carries a meaning alone.** A status has a word, a shape or a glyph beside it.
-7. **Do not let three heavy shapes compete:** a primary button, an amber block and a solid
+7. **Do not let three heavy shapes compete:** a primary button, a needs-you block and a solid
    anything else.
 
 ## Banned
@@ -318,7 +333,7 @@ reduced motion.
 - Mono caps labels, `//` separators, zero-padded or numbered rows, segmented
   progress as decoration, dashed bars.
 - A solid primary for selection, or more than one solid primary on a screen.
-- The amber for anything but "this needs you".
+- The needs-you purple for anything but "this needs you", and a full solid fill behind a message.
 - Fake data: lorem, invented codes, decorative barcodes.
 - Stock photography. An empty state is words and one action.
 - Three bars at the foot of a phone.

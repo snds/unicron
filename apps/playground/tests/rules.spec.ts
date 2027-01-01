@@ -292,7 +292,7 @@ test.describe("the shell demos keep the signal rules (rules.md 2.5 and 12)", () 
               return value
             }
             const primary = colorOf("primary-fill")
-            const needsYou = colorOf("needs-you-fill")
+            const needsYou = colorOf("message-needs-you")
             const screen = { width: innerWidth, height: innerHeight }
             const filled = (color: string) =>
               [...document.body.querySelectorAll("*")].filter((el) => {

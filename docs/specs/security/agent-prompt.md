@@ -4,8 +4,8 @@ _Spec v0.1 · 2026-11-07 · Hand-raised from the Mercury review (U5) · Status: 
 
 ## How it looks (contract 5.1b row 44, 5.1c C15)
 
-While it waits, the prompt is **the needs-you block**: the amber field, 24 of padding, 16
-between parts, its text in the amber's own ink. It is the screen's one amber shape. Once
+While it waits, the prompt is **the needs-you block**: the soft purple surface, 24 of padding, 16
+between parts, its text in the message's own ink. It is the screen's one needs-you shape. Once
 answered it turns quiet: the raised surface with a hairline and a 12px corner, the answer marked.
 It has no header icon. The sections below describe the behaviour, with these props:
 
@@ -31,7 +31,7 @@ It has no header icon. The sections below describe the behaviour, with these pro
 - **The countdown** follows the system's one form: `1:05`, then `45s` under a minute
   (`formatPromptCountdown`). It sits after the overline.
 - **The trust tier** is a `RiskTierBadge` with `surface="needs-you"`, so its word, glyph and edge
-  take the amber's ink.
+  take the message's ink.
 - **A reply's field** is `TextField multiline`.
 - **The body** shows six lines, then scrolls. Long or detailed options are numbered rows that
   wrap.
@@ -91,7 +91,7 @@ Layout: up to 3 options with no detail and labels of 24 characters or fewer make
 
 | State | What changes |
 |---|---|
-| waiting | The needs-you amber, keys live, announced once |
+| waiting | The needs-you message, keys live, announced once |
 | answered | The raised surface with a hairline, options disabled, the answer `aria-pressed` with a check |
 | sending | `data-pending`; the chosen option shows a Spinner ("Sending"); nothing else can be picked |
 | failed | The error line (`role="alert"`, destructive ink) under the options; waiting again |

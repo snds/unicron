@@ -172,7 +172,7 @@ components. Never edit the core semantic tier to add a role.
 ## 3a. Declare your app's theme
 
 The core ships no app's theme: it ships one generic default, and each app
-declares its own. Your theme is the **accent only: 10 slots**, 5 per ground, as raw
+declares its own. Your theme is the **accent only: 14 slots**, 7 per ground, as raw
 colours, under your own `data-theme` (the first block of the example layer). Surfaces, inks,
 lines, status, counts, labels and charts are shared by every app, so the apps look the same and
 only their accent differs:
@@ -180,18 +180,25 @@ only their accent differs:
 ```css
 [data-theme="vale"] {
   --g-theme-graphite-primary-fill: #27728F;
+  --g-theme-graphite-primary-fill-hover: #146480;
   --g-theme-graphite-primary-on-fill: #FFFFFF;
-  --g-theme-graphite-primary-text: #86BDD7;
-  --g-theme-graphite-primary-soft: #27728F38;
-  --g-theme-graphite-primary-display: #58A0BE;
-  /* … then the same five for stone … */
+  --g-theme-graphite-primary-text: #6FC7ED;
+  --g-theme-graphite-primary-strong: #C2EDFF;
+  --g-theme-graphite-primary-soft: #082B38;
+  --g-theme-graphite-primary-display: #6FC7ED;
+  /* … then the same seven for stone … */
 }
 ```
 
-- **The slots.** Per ground: `primary-fill`, `primary-on-fill`, `primary-text`, `primary-soft`
-  (a wash: the fill with its alpha, eight hex digits), `primary-display`. The full names are in
-  `@unicron/tokens`'s `dist/tokens.json` (`themeSlots`). Declare all 10: a slot you leave out
-  shows Unicron's default. Coming from 1.1? See [10 · Migrating to 2.0](10-migrating-to-2.0.md).
+- **The slots.** Each is a step of your accent's palette: `primary-fill` (9), `primary-fill-hover`
+  (10), `primary-on-fill` (the ink Radix gives for 9), `primary-text` (11), `primary-strong` (12),
+  `primary-soft` (3), `primary-display` (11). The full names are in `@unicron/tokens`'s
+  `dist/tokens.json` (`themeSlots`). Declare all 14: a slot you leave out shows Unicron's default.
+- **Where the steps come from.** Use a named palette (`@unicron/tokens/palettes/<name>.css` has all
+  31), or put your accent in [Radix's generator](https://www.radix-ui.com/colors/custom) with the
+  background `#101010` for graphite and `#FFFFFF` for stone. Take the steps as they are. If one
+  misses a contrast floor, pick another step or name the miss; never edit the colour. Coming from
+  2.x? See [11 · Migrating to 3.0](11-migrating-to-3.0.md).
 - **Switch it on in the HTML**, once: `<html data-theme="vale">`. Every core role, knob and
   component follows; nothing else changes.
 - **Keep a copy as JSON if you like** (the shape of `global.json`'s `theme` group, with each
@@ -217,7 +224,7 @@ only their accent differs:
   ```
 
   `modes` is `"all"`, `"graphite"`, `"stone"`, or mode names (`"vale / stone"`). Misses every
-  theme shares (Unicron's critical and needs-you colours) are the core's, already named.
+  theme shares are the core's, already named.
   Add it to your `check` script, beside your other gates.
 
 ## 4. Switch themes
@@ -354,7 +361,7 @@ import { Button, Icon, TextField } from "@unicron/ui"
   [07 → The new shells](07-migrating-to-1.0.md#9-the-new-shells)).
 - **Put the `Toaster` inside the `AppFrame`,** and raise toasts with `toast` from `@unicron/ui`.
 - **The look is not yours to restyle.** One solid primary on a screen; the identity colour for
-  that action, identity text and selection; `secondary-live` for live work; the amber only for
+  that action, identity text and selection; `secondary-live` for live work; the purple only for
   "this needs you". [DESIGN.md](../DESIGN.md) has the rules.
 
 ## 5a. Fit every screen

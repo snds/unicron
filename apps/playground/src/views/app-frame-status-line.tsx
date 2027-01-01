@@ -60,7 +60,7 @@ export default function AppFrameStatusLineView() {
           </FrameBox>
         </div>
       </Specimen>
-      <Specimen label="Warning and critical · never yellow: the status line is not where something waits on you">
+      <Specimen label="Warning and critical · never purple: the status line is not where something waits on you">
         <div className="flex flex-col gap-4">
           <FrameBox width={1180} height={120} layout="expanded" label="Vale · an account stopped syncing">
             <Line crumbs={["Mail", "Inbox"]}>

@@ -781,7 +781,7 @@ test.describe("the desktop demos against their Figma frames (1440 wide)", () => 
     const head = await box(detail.locator('[data-slot="page-head"]'))
     const request = await box(detail.locator('[data-slot="needs-you"]'))
     const field = await box(detail.locator('[data-slot="field-row"]').first())
-    // Figma (1.x frame) drew the yellow block from y 216 to 376 and the first field's rule at y 400.
+    // Figma (1.x frame) drew the needs-you block from y 216 to 376 and the first field's rule at y 400.
     // 2.0 type moves the head 4 up; the 16 under it, the block and the 24 after it are unchanged.
     // 2.26: the head's title is lead (24/32), not the 72px display role: 36 up.
     expect([head.bottom, request.y, request.bottom, field.y]).toEqual([160, 176, 328, 352]) // 2.0: the request's buttons are 32, not 40
