@@ -6,7 +6,8 @@
     "extracted": "2026-11-24",
     "method": "read-only Plugin API scripts",
     "reread": "2026-11-24, after Sean's republish: text/secondary and text/label in the 5 graphite modes read #D3D4D7 and #B9BABE (read-only Plugin API script).",
-    "reread2": "2026-12-10: hue-free graphite (Sean, Unicron visual QA): the graphite neutral primitives were set to greys of the same OKLCH lightness in Figma by Plugin API script, then read back; every graphite mode now reads #171717 ground, #1D1D1D raised, #101010 sunken, #242424 popover, #EDEDED ink (and its alpha lines and washes), #D4D4D4, #BABABA, #606060. Sean publishes the library."
+    "reread2": "2026-12-10: hue-free graphite (Sean, Unicron visual QA): the graphite neutral primitives were set to greys of the same OKLCH lightness in Figma by Plugin API script, then read back; every graphite mode now reads #171717 ground, #1D1D1D raised, #101010 sunken, #242424 popover, #EDEDED ink (and its alpha lines and washes), #D4D4D4, #BABABA, #606060. Sean publishes the library.",
+    "reread3": "2026-12-31: status/idle reads #BABABA in graphite and #686A70 in stone, and viz/ink reads #D4D4D4 in graphite, in all 5 apps' modes (read-only Plugin API script). They point at text/label and text/secondary in Figma and moved with them on 2026-11-24 and 2026-12-10; those re-reads missed them. The same read recorded each role that points at another role (`alias`)."
   },
   "modes": [
     "warpcore / graphite",
@@ -1387,6 +1388,7 @@
       }
     },
     "status/failed": {
+      "alias": "critical/fill",
       "modes": {
         "warpcore / graphite": {
           "hex": "#BE2323",
@@ -1431,45 +1433,46 @@
       }
     },
     "status/idle": {
+      "alias": "text/label",
       "modes": {
         "warpcore / graphite": {
-          "hex": "#8A8C92",
+          "hex": "#BABABA",
           "alpha": 1
         },
         "warpcore / stone": {
-          "hex": "#6A6C72",
+          "hex": "#686A70",
           "alpha": 1
         },
         "vale / graphite": {
-          "hex": "#8A8C92",
+          "hex": "#BABABA",
           "alpha": 1
         },
         "vale / stone": {
-          "hex": "#6A6C72",
+          "hex": "#686A70",
           "alpha": 1
         },
         "lockdown / graphite": {
-          "hex": "#8A8C92",
+          "hex": "#BABABA",
           "alpha": 1
         },
         "lockdown / stone": {
-          "hex": "#6A6C72",
+          "hex": "#686A70",
           "alpha": 1
         },
         "synapse / graphite": {
-          "hex": "#8A8C92",
+          "hex": "#BABABA",
           "alpha": 1
         },
         "synapse / stone": {
-          "hex": "#6A6C72",
+          "hex": "#686A70",
           "alpha": 1
         },
         "fontface / graphite": {
-          "hex": "#8A8C92",
+          "hex": "#BABABA",
           "alpha": 1
         },
         "fontface / stone": {
-          "hex": "#6A6C72",
+          "hex": "#686A70",
           "alpha": 1
         }
       }
@@ -3367,6 +3370,7 @@
       }
     },
     "viz/grid": {
+      "alias": "line/rule",
       "modes": {
         "warpcore / graphite": {
           "hex": "#EDEDED",
@@ -3411,6 +3415,7 @@
       }
     },
     "viz/axis": {
+      "alias": "line/strong",
       "modes": {
         "warpcore / graphite": {
           "hex": "#EDEDED",
@@ -3455,9 +3460,10 @@
       }
     },
     "viz/ink": {
+      "alias": "text/secondary",
       "modes": {
         "warpcore / graphite": {
-          "hex": "#B3B5BA",
+          "hex": "#D4D4D4",
           "alpha": 1
         },
         "warpcore / stone": {
@@ -3465,7 +3471,7 @@
           "alpha": 1
         },
         "vale / graphite": {
-          "hex": "#B3B5BA",
+          "hex": "#D4D4D4",
           "alpha": 1
         },
         "vale / stone": {
@@ -3473,7 +3479,7 @@
           "alpha": 1
         },
         "lockdown / graphite": {
-          "hex": "#B3B5BA",
+          "hex": "#D4D4D4",
           "alpha": 1
         },
         "lockdown / stone": {
@@ -3481,7 +3487,7 @@
           "alpha": 1
         },
         "synapse / graphite": {
-          "hex": "#B3B5BA",
+          "hex": "#D4D4D4",
           "alpha": 1
         },
         "synapse / stone": {
@@ -3489,7 +3495,7 @@
           "alpha": 1
         },
         "fontface / graphite": {
-          "hex": "#B3B5BA",
+          "hex": "#D4D4D4",
           "alpha": 1
         },
         "fontface / stone": {
@@ -3499,6 +3505,7 @@
       }
     },
     "viz/focus": {
+      "alias": "text/body",
       "modes": {
         "warpcore / graphite": {
           "hex": "#EDEDED",

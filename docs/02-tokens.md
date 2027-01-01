@@ -157,7 +157,7 @@ surfaces are all white, so a hairline or a shadow sets them apart. The greys car
 |---|---|---|---|
 | `secondary-live` | `#6CA8F5` | `#1F64C8` | Live activity and agents only: live status, the filled part of a live progress bar. The same blue in every app |
 | `secondary-soft` | `#19353D` | `#C9DCE5` | The live hue as a soft wash |
-| `status-done`, `status-working`, `status-failed`, `status-idle` | `#4CC38A`, `#6CA8F5`, `#BE2323`, `#8A8C92` | `#1C7C4D`, `#1F64C8`, `#B7191C`, `#6A6C72` | A status mark and its word. The word never shows without its mark |
+| `status-done`, `status-working`, `status-failed`, `status-idle` | `#4CC38A`, `#6CA8F5`, `#BE2323`, `#BABABA` | `#1C7C4D`, `#1F64C8`, `#B7191C`, `#686A70` | A status mark and its word. The word never shows without its mark |
 | `status-needs-you` | an alias of `needs-you-fill` | the same | The fifth status, so all five share a family of names |
 | `needs-you-fill`, `needs-you-on-fill` | `#F0B429`, `#1A1B1E` | the same | The amber that means "this waits on you", and the ink on it. At most one block per screen |
 | `info-fill`, `info-on-fill` | `#2870BD`, white | `#0D74CE`, white | Counts and unread dots |
@@ -745,6 +745,8 @@ fails if anything differs:
   so the default's five accent roles per ground are reported, not compared;
 - the five apps' themes the playground carries (`apps/playground/src/app-themes/<app>.json`),
   laid over the build, in their 10 modes: every role and every slot's hex. Each app owns its theme now; these copies still have to be Figma's;
+- a role that points at another role in Figma (`status/idle` at `text/label`, `viz/ink` at
+  `text/secondary`): both hold the same value in the snapshot, so a part re-read can't leave one behind;
 - every type role: family, weight, size, line height, letter spacing, case. Three
   kinds are reported and never fail: `mono-row` and `nav-title`, which Figma has no style for yet
   (`"figma": "pending"`), `overline`, where the code is ahead of Figma (`"ahead"`), and the eight

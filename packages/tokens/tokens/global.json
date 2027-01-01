@@ -366,13 +366,13 @@
       "$description": "Figma status/idle. Idle or paused: the hollow ring and its word.",
       "graphite": {
         "$type": "color",
-        "$value": "#8A8C92",
-        "$description": "Figma status/idle, every graphite mode."
+        "$value": "#BABABA",
+        "$description": "Figma status/idle, every graphite mode. The same as text/label, which it points at in Figma."
       },
       "stone": {
         "$type": "color",
-        "$value": "#6A6C72",
-        "$description": "Figma status/idle, every stone mode."
+        "$value": "#686A70",
+        "$description": "Figma status/idle, every stone mode. The same as text/label, which it points at in Figma."
       }
     },
     "info-fill": {
@@ -932,8 +932,8 @@
     "ink": {
       "graphite": {
         "$type": "color",
-        "$value": "#B3B5BA",
-        "$description": "Figma viz/ink, graphite."
+        "$value": "#D4D4D4",
+        "$description": "Figma viz/ink, graphite. The same as text/secondary, which it points at in Figma."
       },
       "stone": {
         "$type": "color",

@@ -13,6 +13,9 @@
 //   - the five apps' themes the playground carries as fixtures (apps/playground/src/app-themes/),
 //     laid over the build, in their 10 Figma modes: every role, and each slot's hex. Each app owns
 //     its theme; these files are the playground's copies, so they must still be exactly Figma's.
+//   - the snapshot against itself: a role that points at another role in Figma (`alias`: status/idle
+//     at text/label) holds that role's value in every mode. A part re-read that took the new label
+//     grey and left status/idle behind passed until this was checked.
 //   - the type roles: family, weight, size, line height, letter spacing, case. A role marked
 //     `"figma": "pending"` (mono-row, 1.1) is not in Figma yet, and one marked `"figma": "retired"`
 //     is in Figma's Retired folder: both reported, not failed. One marked `"figma": "ahead"` (overline,
@@ -97,6 +100,24 @@ function compareRole(where, name, vars, want, onMiss = differ) {
   if (!got) return differences.push(`${where}: ${name} is not in the built CSS`)
   if (got.hex !== want.hex || Math.abs(got.alpha - want.alpha) > 0.6 / 255) {
     onMiss(where, `${got.hex} @ ${got.alpha}`, `${want.hex} @ ${want.alpha}`)
+  }
+}
+
+// ── Roles that point at another role in Figma ────────────────────────────────────────────────
+// Each must equal its target in the snapshot. If not, the snapshot was re-read in part and is out of
+// date: read the role again from Figma.
+let linksCompared = 0
+for (const [role, { alias, modes }] of Object.entries(snapshot.roles)) {
+  if (!alias) continue
+  const target = snapshot.roles[alias]
+  if (!target) {
+    differences.push(`${role}: points at ${alias}, which the snapshot does not hold`)
+    continue
+  }
+  linksCompared++
+  for (const mode of snapshot.modes) {
+    const show = ({ hex, alpha }) => `${hex} @ ${alpha}`
+    if (show(modes[mode]) !== show(target.modes[mode])) differences.push(`${role} (${mode}): the snapshot holds ${show(modes[mode])}, but in Figma it points at ${alias}, ${show(target.modes[mode])}. Read it again`)
   }
 }
 
@@ -230,6 +251,6 @@ if (gaps.length) {
 }
 console.log(
   `✓ figma parity: the shared roles on both grounds, ${fixtures.length} app themes (playground fixtures) × ${Object.keys(snapshot.roles).length} roles in their ${appModes.length} modes (${colorsCompared} colours), ` +
-    `${slotsCompared} fixture slots, ${Object.keys(snapshot.type).length} type roles, ` +
+    `${linksCompared} links between roles, ${slotsCompared} fixture slots, ${Object.keys(snapshot.type).length} type roles, ` +
     `${Object.keys(snapshot.size).length} sizes, ${Object.keys(snapshot.radius).length} radii, ${Object.keys(snapshot.space).length} spacing steps on the ${TAILWIND_UNIT_PX}px unit — all equal Figma (read ${snapshot.source.extracted})`
 )
