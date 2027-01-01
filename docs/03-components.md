@@ -597,6 +597,9 @@ square, with a hairline. The dim behind a layer is `scrim-dialog`,
 
 **Sheet**
 
+- `SheetBody` scrolls and the header and footer stay put. When large text or a small window leaves no
+  room for them and one line of the body, the whole sheet scrolls too, so its buttons can always be
+  reached. The review frame (ApprovalSheet, CrownJewelGate, LargeTypeView) does the same.
 - A bottom sheet hugs its content (`height="content"`, up to the screen less 48) or takes the
   whole screen (`height="full"`; `fullscreen` is the deprecated name). Only the sheet that drags
   draws a grabber, `AdaptiveSheetContent` on a phone (1.1); on the others the header and the
