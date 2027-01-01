@@ -51,7 +51,7 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `page-head` | `PageHead` (`title`, `overline`, `size`: lg, md, sm, xs; `count`, `meta`, `metaPosition`, `onMetaClick`, `metaLabel`, `status`, `actions`, `switcher`, `collapsed`) | Shell | h1 + Base UI Button. 1.0 |
 | `top-bar` | `TopBar` (`title`, `titleAs`, `onBack`, `backLabel`, `start`, `actions`, `align`: leading (the default: a plain chevron and the title after it), centred): a phone's pushed screen | Shell | Button, FloatButton. 1.0 |
 
-| `title-row` | `TitleRow` (`kind`: breadcrumb, settings; `parent`, `current`, `currentMenu`, `windowButtons`, `sidebarToggle`, `sidebarActions`, `status`, `actions`, `panelToggle`): the 48-tall line across the top of a desktop app | Shell · Desktop | header |
+| `title-row` | `TitleRow` (`kind`: breadcrumb, settings; `parent`, `current`, `currentMenu`, `windowButtons`, `sidebarToggle`, `sidebarActions`, `back`, `status`, `actions`, `panelToggle`): the 48-tall line across the top of a desktop app | Shell · Desktop | header |
 | `sidebar-foot` | `SidebarFoot` (`status`, `account`, `secondAction`, `settings`, `collapsed`): the foot of a `flush` sidebar | Shell · Desktop | div + Base UI Button |
 
 ### Actions

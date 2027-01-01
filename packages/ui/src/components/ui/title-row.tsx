@@ -53,6 +53,12 @@ export type TitleRowProps = Omit<React.ComponentProps<"header">, "children"> & {
    * away with it (a notifications bell while the sidebar is hidden).
    */
   sidebarActions?: React.ReactNode
+  /**
+   * Back to where the person came from, right before the breadcrumb. Say the place: "Back to Home".
+   * It follows the trip, and the breadcrumb says where this page lives, so the two can differ. Leave
+   * it out when there is nowhere to go back to.
+   */
+  back?: { label: string; onClick: () => void }
   /** A Status Mark and its word, after the breadcrumb. */
   status?: React.ReactNode
   /** Icon Buttons at the end, before the panel toggle (filter, search). */
@@ -66,7 +72,7 @@ export type TitleRowProps = Omit<React.ComponentProps<"header">, "children"> & {
 
 /**
  * TitleRow: the 2.0 desktop title row (Figma 192:589), 48 tall in every app, over a hairline.
- * From the start: room for the Mac window buttons, the sidebar toggle, the breadcrumb (header size:
+ * From the start: room for the Mac window buttons, the sidebar toggle, Back, the breadcrumb (header size:
  * the parent in crumb 15/500 secondary ink, a chevron in label ink, the current page in subtitle
  * 15/600 body ink), an optional status, then the actions and the panel toggle at the end. 20 in at
  * the start, 12 at the end, 12 between the parts.
@@ -85,6 +91,7 @@ function TitleRow({
   windowButtons = false,
   sidebarToggle,
   sidebarActions,
+  back,
   status,
   actions,
   panelToggle,
@@ -118,6 +125,7 @@ function TitleRow({
           {sidebarActions}
         </span>
       ) : null}
+      {back ? <IconButton data-slot="title-row-back" icon="arrow--left" label={back.label} size="icon-sm" onClick={back.onClick} /> : null}
       <nav data-slot="title-row-crumbs" aria-label="Breadcrumb" className="flex min-w-0 items-center">
         <ol className={cn("flex min-w-0 items-center", settings ? "gap-3" : "gap-1")}>
           {parent ? (

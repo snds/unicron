@@ -40,6 +40,17 @@ describe("TitleRow (Figma 192:589)", () => {
     expect(container.querySelector('[data-slot="title-row-sidebar-toggle"]')!.nextElementSibling).toContainElement(screen.getByRole("button", { name: "Bell" }))
   })
 
+  it("goes back to where the person came from, right before the breadcrumb, and only when there is a place", async () => {
+    const onBack = vi.fn()
+    const { container, rerender } = wrap(<TitleRow parent={{ label: "Lockdown", href: "/p" }} current="Sign-in" back={{ label: "Back to Home", onClick: onBack }} />)
+    const back = screen.getByRole("button", { name: "Back to Home" })
+    expect(back.nextElementSibling).toBe(screen.getByRole("navigation", { name: "Breadcrumb" }))
+    await userEvent.click(back)
+    expect(onBack).toHaveBeenCalledOnce()
+    rerender(<TooltipProvider><TitleRow current="Home" /></TooltipProvider>)
+    expect(container.querySelector('[data-slot="title-row-back"]')).toBeNull()
+  })
+
   it("toggles the sidebar and the panel, says pressed, and carries ⌘. and the needs-you dot", async () => {
     const onSidebar = vi.fn()
     const onPanel = vi.fn()
