@@ -1,5 +1,12 @@
 # @unicron/ui
 
+## 2.37.1
+
+### Patch Changes
+
+- 976948e: Rail: the source comment points to the live Figma Rail Item (259:32500) instead of the retired part. No change to how it looks or works.
+- 26e53c0: Sheets and the security review frame (ApprovalSheet, CrownJewelGate, LargeTypeView): with large text in a small window the whole sheet scrolls when its header and buttons do not fit, so every button can be reached. They were cut off before. Nothing changes at the normal text size.
+
 ## 2.37.0
 
 ### Minor Changes
