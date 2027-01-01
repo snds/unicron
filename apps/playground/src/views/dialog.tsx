@@ -24,7 +24,7 @@ export default function DialogView() {
   const rowSize = useViewport().widthClass === "compact" ? "stacked" : "default"
   return (
     <div className="flex flex-col gap-10 p-6 max-sm:p-4">
-      <Stage label="Form · 640, the default (Lockdown D05)" width={1392} height={720} app="lockdown">
+      <Stage label="Form · 44% of the window, the default (Lockdown D05)" width={1392} height={720} app="lockdown">
         {(container) => (
           <Dialog open modal={false}>
             <DialogContent container={container}>
@@ -50,7 +50,7 @@ export default function DialogView() {
         )}
       </Stage>
 
-      <Stage label="Review · 560 (Lockdown D09)" width={1392} height={640} app="lockdown">
+      <Stage label="Review · 36% of the window (Lockdown D09)" width={1392} height={640} app="lockdown">
         {(container) => (
           <Dialog open modal={false}>
             <DialogContent size="review" container={container}>
@@ -82,7 +82,7 @@ export default function DialogView() {
         )}
       </Stage>
 
-      <Stage label="Compose · 720, with a sticky footer (Vale D02)" width={1392} height={480} app="vale">
+      <Stage label="Compose · 52% of the window, with a sticky footer (Vale D02)" width={1392} height={480} app="vale">
         {(container) => (
           <Dialog open modal={false}>
             <DialogContent size="compose" container={container}>
@@ -112,23 +112,23 @@ export default function DialogView() {
       </Stage>
 
       <div className="flex flex-wrap gap-6">
-        <Stage label="Viewer · 960 in a window of 1100 (it fits: 960 + 48)" width={1100} height={480} app="synapse">
+        <Stage label="Viewer · in a window of 1100 it holds its floor, 800" width={1100} height={480} app="synapse">
           {(container) => <MergeDialog container={container} />}
         </Stage>
-        <Stage label="Viewer · the same dialog in a window of 760: narrower than 960 + 48, so it draws full (Synapse SNA5)" width={760} height={480} app="synapse">
+        <Stage label="Viewer · the same dialog in a window of 760: too narrow for 800, so it goes edge to edge (Synapse SNA5)" width={760} height={480} app="synapse">
           {(container) => <MergeDialog container={container} />}
         </Stage>
       </div>
 
-      <Specimen label="Sizes by name · question 480, review 560, form 640, compose 720, viewer 960, full; below a size's width plus 48 the dialog draws full">
+      <Specimen label="Sizes by name · a share of the window, between a floor and a cap; below its floor a dialog goes edge to edge">
         <div className="grid grid-cols-6 gap-2 max-sm:grid-cols-2">
           {[
-            ["question", "480", "a confirmation, one field"],
-            ["review", "560", "read one thing, answer"],
-            ["form", "640", "a form (the default)"],
-            ["compose", "720", "writing at length"],
-            ["viewer", "960", "a diff, a page to read"],
-            ["full", "all", "the window less 24"],
+            ["question", "36%", "400 to 560 · a confirmation, one field"],
+            ["review", "36%", "480 to 720 · read one thing, answer"],
+            ["form", "44%", "560 to 960 · a form (the default)"],
+            ["compose", "52%", "640 to 1120 · writing at length"],
+            ["viewer", "68%", "800 or more · a diff, a page to read"],
+            ["full", "all", "the window less its margin"],
           ].map(([name, width, job]) => (
             <div key={name} className="rule-box flex flex-col gap-1 p-3">
               <span className="type-overline">{name}</span>

@@ -99,12 +99,13 @@ describe("DialogContent size", () => {
     readFileSync(resolve(import.meta.dirname, "../../../../tokens/tokens/component/overlays.json"), "utf8")
   )
   it.each([
-    ["question", "30rem"],
-    ["review", "35rem"],
-    ["form", "40rem"],
-    ["compose", "45rem"],
-    ["viewer", "60rem"],
-  ] as const)("%s is %s, read from its two knobs", (size, width) => {
+    // The side inset it reads, then its floor and its cap.
+    ["question", "xl", "25rem", "35rem"],
+    ["review", "xl", "30rem", "45rem"],
+    ["form", "l", "35rem", "60rem"],
+    ["compose", "m", "40rem", "70rem"],
+    ["viewer", "s", "50rem", "100%"],
+  ] as const)("%s is its share of the window (inset-side-%s), from %s to %s, read from its three knobs", (size, side, min, max) => {
     render(
       <Dialog open>
         <DialogContent size={size}>
@@ -116,8 +117,10 @@ describe("DialogContent size", () => {
     expect(popup()).toHaveAttribute("data-size", size)
     expect(cls).toContain(`[--dialog-min-width:var(--c-dialog-${size}-min-width)]`)
     expect(cls).toContain(`[--dialog-max-width:var(--c-dialog-${size}-max-width)]`)
-    expect(tokens.dialog[size]["min-width"].$value).toBe(width)
-    expect(tokens.dialog[size]["max-width"].$value).toBe(width)
+    expect(cls).toContain(`[--dialog-width:var(--c-dialog-${size}-width)]`)
+    expect(tokens.dialog[size].width.$value).toBe(`round((1 - 2 * {inset-side-${side}}) * 100%, 8px)`)
+    expect(tokens.dialog[size]["min-width"].$value).toBe(min)
+    expect(tokens.dialog[size]["max-width"].$value).toBe(max)
   })
 
   it("never outgrows the screen less --c-dialog-margin on each side, at any width (Synapse SNA5)", () => {
@@ -131,15 +134,16 @@ describe("DialogContent size", () => {
     const cls = popup().className.split(" ")
     expect(cls).toEqual(
       expect.arrayContaining([
-        "w-max",
-        "min-w-[min(var(--dialog-min-width),calc(100%-2*var(--c-dialog-margin)))]",
-        "max-w-[min(var(--dialog-max-width),calc(100%-2*var(--c-dialog-margin)))]",
-        "max-h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]",
+        "[--dialog-edge:var(--c-dialog-margin)]",
+        "w-(--dialog-width)",
+        "min-w-[min(var(--dialog-min-width),calc(100%-2*var(--dialog-edge)))]",
+        "max-w-[min(var(--dialog-max-width),calc(100%-2*var(--dialog-edge)))]",
+        "max-h-[calc(100%-2*var(--dialog-edge)-var(--c-dialog-titlebar-inset))]",
       ])
     )
     // Not only from sm up: a phone keeps the margin too.
     expect(cls.some((c) => c.startsWith("sm:"))).toBe(false)
-    expect(tokens.dialog.margin.$value).toBe("1.5rem")
+    expect(tokens.dialog.margin.$value).toBe("clamp(1.5rem, round({inset-fluid-m} * 100cqmin, 4px), 4rem)")
   })
 
   it("full takes the whole window less the margin, both ways", () => {
@@ -153,14 +157,17 @@ describe("DialogContent size", () => {
     const cls = popup().className.split(" ")
     expect(cls).toEqual(
       expect.arrayContaining([
+        "[--dialog-width:100%]",
         "[--dialog-min-width:100%]",
         "[--dialog-max-width:100%]",
-        "h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]",
+        "h-[calc(100%-2*var(--dialog-edge)-var(--c-dialog-titlebar-inset))]",
+        // Asked for by name it keeps the margin; only a dialog that no longer fits goes edge to edge.
+        "[--dialog-edge:var(--c-dialog-margin)]",
       ])
     )
   })
 
-  it("is form (640) by default", () => {
+  it("is form by default", () => {
     render(
       <Dialog open>
         <DialogContent>
@@ -191,7 +198,7 @@ describe("DialogContent size", () => {
     expect(all[all.length - 1]).toHaveAttribute("data-size", name)
   })
 
-  it("CommandDialog keeps a fixed width, the size's min, so it doesn't resize as results change", () => {
+  it("CommandDialog takes the size's width, whatever its results, and keeps its margin in a narrow window", () => {
     render(
       <CommandDialog open size="review">
         <Command>
@@ -201,7 +208,7 @@ describe("DialogContent size", () => {
       </CommandDialog>
     )
     const cls = popup().className.split(" ")
-    expect(cls).toContain("w-[min(var(--dialog-min-width),calc(100%-2*var(--c-dialog-margin)))]")
+    expect(cls).toEqual(expect.arrayContaining(["w-(--dialog-width)", "[--dialog-width:var(--c-dialog-review-width)]", "[--dialog-edge:var(--c-dialog-margin)]", "rounded-lg"]))
     expect(cls).not.toContain("w-max")
   })
 })
@@ -576,18 +583,19 @@ describe("Dialog anatomy (2026-11: Lockdown D05, D09; Vale D02)", () => {
       </Dialog>
     )
     const classes = screen.getByText(/brought back/).className.split(" ")
-    expect(classes).toEqual(expect.arrayContaining(["type-body", "text-text-secondary"]))
+    // A paragraph stays readable in a wide dialog.
+    expect(classes).toEqual(expect.arrayContaining(["type-body", "text-text-secondary", "max-w-(--c-dialog-text-max-width)"]))
     expect(classes).not.toContain("type-caption")
   })
 })
 
-describe("DialogContent fits the window: below a size's own width it draws full (contract 5.1c C10, Synapse SNA5)", () => {
+describe("DialogContent fits the window: below a size's floor it goes edge to edge (contract 5.1c C10, Synapse SNA5)", () => {
   // The knobs as the stylesheet sets them; jsdom has no stylesheet, so the test sets them on :root.
   const knobs: Record<string, string> = {
     "--c-dialog-margin": "1.5rem",
-    "--c-dialog-question-min-width": "30rem",
-    "--c-dialog-form-min-width": "40rem",
-    "--c-dialog-viewer-min-width": "60rem",
+    "--c-dialog-question-min-width": "25rem",
+    "--c-dialog-form-min-width": "35rem",
+    "--c-dialog-viewer-min-width": "50rem",
   }
   const width = (px: number) => Object.defineProperty(window, "innerWidth", { configurable: true, value: px })
   beforeEach(() => {
@@ -600,17 +608,16 @@ describe("DialogContent fits the window: below a size's own width it draws full 
   })
 
   it.each([
-    // The size's width plus 24 on each side is the least window that holds it.
+    // The size's floor plus 24 on each side is the least window that holds it.
     [1440, "viewer", "viewer"],
-    [1008, "viewer", "viewer"],
-    [1007, "viewer", "full"],
-    [800, "viewer", "full"],
+    [848, "viewer", "viewer"],
+    [847, "viewer", "full"],
     [800, "form", "form"],
-    [688, "form", "form"],
-    [687, "form", "full"],
+    [608, "form", "form"],
+    [607, "form", "full"],
     [600, "question", "question"],
-    [528, "question", "question"],
-    [527, "question", "full"],
+    // One sentence doesn't need the whole screen: it narrows, and keeps its margin.
+    [390, "question", "question"],
   ] as const)("at %ipx, %s draws %s", (px, size, drawn) => {
     width(px)
     render(
@@ -624,8 +631,9 @@ describe("DialogContent fits the window: below a size's own width it draws full 
     // The name it was asked for stays readable when it had to draw full.
     if (drawn === "full") expect(popup()).toHaveAttribute("data-size-asked", size)
     else expect(popup()).not.toHaveAttribute("data-size-asked")
-    // Full is the window less the margin both ways, so the cap holds at every width.
-    if (drawn === "full") expect(popup().className.split(" ")).toContain("h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]")
+    // Then it meets all four edges, square; else it keeps its margin.
+    expect(popup().className.split(" ")).toContain(drawn === "full" ? "[--dialog-edge:0px]" : "[--dialog-edge:var(--c-dialog-margin)]")
+    expect(popup().className.split(" ")).toContain(drawn === "full" ? "rounded-none" : "rounded-lg")
   })
 
   it("follows the window as it is resized, both ways", () => {
@@ -639,7 +647,7 @@ describe("DialogContent fits the window: below a size's own width it draws full 
     )
     expect(popup()).toHaveAttribute("data-size", "viewer")
     act(() => {
-      width(900)
+      width(800)
       window.dispatchEvent(new Event("resize"))
     })
     expect(popup()).toHaveAttribute("data-size", "full")

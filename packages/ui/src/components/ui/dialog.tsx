@@ -11,7 +11,7 @@ import { cn } from "../../lib/utils"
 import { useFocusFirstControl } from "../../lib/focus"
 
 import { Button } from "./button"
-import { DIALOG_SIZES, dialogSizeName, useFittedSize, type DialogSize } from "./dialog-size"
+import { DIALOG_EDGE_TO_EDGE, DIALOG_SIZES, DIALOG_WIDTH, dialogSizeName, useFittedSize, type DialogSize } from "./dialog-size"
 import { Icon, type IconName } from "../icon"
 
 function Dialog({
@@ -86,7 +86,7 @@ function DialogContent({
   showCloseButton?: boolean
   /** The close button's accessible name and tooltip. */
   closeLabel?: string
-  /** Its width, by name (DIALOG_SIZES): `form` (640) by default. */
+  /** Its width, by name (DIALOG_SIZES): a share of the window between a floor and a cap. `form` (44%) by default. */
   size?: DialogSize
   /**
    * Rendered in the portal between the backdrop and the popup, so it paints above the
@@ -137,12 +137,13 @@ function DialogContent({
           "surface-dialog text-text-body type-body fixed top-[calc(50%+var(--c-dialog-titlebar-inset)/2)] left-1/2 z-50 flex overlay-center-x -translate-y-1/2 flex-col overflow-hidden rounded-lg outline-none",
           // A percentage of a fixed box is of the screen it is fixed to (or a host's frame), and unlike
           // 100dvh it never runs past a home-screen app's real height.
-          "max-h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]",
-          // As wide as its content, between the size's min and max, never wider than the screen less the margin.
-          "w-max min-w-[min(var(--dialog-min-width),calc(100%-2*var(--c-dialog-margin)))] max-w-[min(var(--dialog-max-width),calc(100%-2*var(--c-dialog-margin)))]",
+          "max-h-[calc(100%-2*var(--dialog-edge)-var(--c-dialog-titlebar-inset))]",
+          // The window sets the width: the size's share of it, between its floor and its cap.
+          DIALOG_WIDTH,
           // Fades in place: no zoom, no slide. 200ms in, 120ms out, as a transition (motion-fade).
           "motion-fade",
           DIALOG_SIZES[name],
+          name !== asked && DIALOG_EDGE_TO_EDGE,
           className
         )}
         {...props}
@@ -305,7 +306,7 @@ function DialogDescription({
       data-size={size}
       className={cn(
         size === "body" ? "type-body" : "type-caption",
-        "text-text-secondary *:[a]:hover:text-text-body *:[a]:underline *:[a]:underline-offset-3",
+        "max-w-(--c-dialog-text-max-width) text-text-secondary *:[a]:hover:text-text-body *:[a]:underline *:[a]:underline-offset-3",
         className
       )}
       {...props}

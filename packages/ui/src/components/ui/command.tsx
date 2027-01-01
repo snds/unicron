@@ -94,7 +94,7 @@ function CommandDialog({
   title?: string
   description?: string
   className?: string
-  /** How wide it is: `DialogContent`'s sizes by name, `form` (640) by default, as the command menu is in the cross-app decisions (§14). */
+  /** How wide it is: `DialogContent`'s sizes by name, `form` (44% of the window) by default, as the command menu is in the cross-app decisions (§14). */
   size?: DialogSize
   showCloseButton?: boolean
   /** Passed to `DialogContent`: rendered between the backdrop and the popup (a desktop app's drag strip). */
@@ -116,8 +116,9 @@ function CommandDialog({
           "max-h-[calc((100%-var(--c-dialog-titlebar-inset))*2/3-var(--c-dialog-margin))]",
           // Opened from the keyboard, many times a day: the short fade, both ways.
           "motion-fade-fast",
-          // A fixed width (the size's min), so the palette doesn't resize as results change.
-          "w-[min(var(--dialog-min-width),calc(100%-2*var(--c-dialog-margin)))]",
+          // It hangs from a third of the way down, so it can't meet all four edges: it keeps its margin in
+          // a narrow window too.
+          "rounded-lg p-0 [--dialog-edge:var(--c-dialog-margin)]",
           className
         )}
         size={size}

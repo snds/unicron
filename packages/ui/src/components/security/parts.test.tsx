@@ -67,9 +67,11 @@ describe("ReviewFrame: a sheet on a phone, a dialog wider", () => {
     const dialog = screen.getByRole("dialog", { name: "Steam on a Windows PC" })
     expect(dialog).toHaveAttribute("data-size", "review")
     expect(dialog).toHaveAttribute("data-form", "dialog")
-    // The shared Dialog's own size and margin (contract 5.1c C10: the screen less 48), not a copy.
-    expect(dialog.className).toContain("data-[form=dialog]:w-[min(var(--c-dialog-review-min-width),calc(100%-2*var(--c-dialog-margin)))]")
-    expect(dialog.className).toContain("data-[form=dialog]:max-h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]")
+    // The shared Dialog's own size and margin (contract 5.1c C10), not a copy.
+    expect(dialog.className).toContain("data-[form=dialog]:[--dialog-width:var(--c-dialog-review-width)]")
+    expect(dialog.className).toContain("data-[form=dialog]:w-(--dialog-width)")
+    expect(dialog.className).toContain("[--dialog-edge:var(--c-dialog-margin)]")
+    expect(dialog.className).toContain("data-[form=dialog]:max-h-[calc(100%-2*var(--dialog-edge)-var(--c-dialog-titlebar-inset))]")
     expect(dialog.className).not.toMatch(/c-review-(question-|viewer-)?width|(^|\s)(max-)?sm:/)
     expect(dialog.className).toContain("bg-surface-raised")
     // No blur, no shadow: the scrim and a hairline set it apart.

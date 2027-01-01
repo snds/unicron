@@ -57,11 +57,11 @@ export interface ConfirmDialogProps {
    * More for the body, under the one line (contract 5.1c C11): `RadioRow`s (which events of a
    * series), a short list of consequences (`ConfirmDialogConsequences`), a `Checkbox` ("Also forget
    * the backup password"), or a Text Field that arms the yes with `confirmDisabled` and
-   * `disabledReason`. The size stays `question` (480).
+   * `disabledReason`. The size stays `question`.
    */
   children?: React.ReactNode
   presentation?: AdaptivePresentation
-  /** `question` (480) by default. */
+  /** `question` (36% of the window, 400 to 560) by default. */
   size?: DialogSize
   /** A line across the top of the question: the compact needs-you line (see `AdaptiveDialog`). */
   notice?: React.ReactNode

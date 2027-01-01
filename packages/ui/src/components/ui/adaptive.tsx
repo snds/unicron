@@ -90,7 +90,7 @@ export interface AdaptiveDialogProps {
   /** The control that opens it, if the layer owns one (`<Button>New login</Button>`). */
   trigger?: React.ReactElement<Record<string, unknown>>
   presentation?: AdaptivePresentation
-  /** The dialog's width by name: `form` (640) by default (cross-app decisions §14). */
+  /** The dialog's width by name: `form` (44% of the window) by default (cross-app decisions §14). */
   size?: DialogSize
   /** The sheet's height on a phone: `content` (the default) or `full` (a list, a long form). */
   height?: SheetHeight

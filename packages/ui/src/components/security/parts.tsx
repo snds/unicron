@@ -130,21 +130,23 @@ export function rowClasses(size: RowSize) {
 export type ReviewSize = "question" | "review" | "viewer"
 
 /**
- * The dialog form's width: the shared Dialog's own size (its `--c-dialog-<size>-min-width` knob:
- * question 480, review 560, viewer 960), never wider than the screen less --c-dialog-margin on
- * each side (48 in all, contract 5.1c C10). One set of knobs for every dialog: the review frame
- * had its own widths and a 32px cap, and had drifted from the shared Dialog.
+ * The dialog form's width: the shared Dialog's own knobs (`--c-dialog-<size>-width` between its
+ * `-min-width` and `-max-width`: a share of the window), never past the margin on a side. One set of
+ * knobs for every dialog: the review frame had its own widths and a 32px cap, and had drifted from
+ * the shared Dialog.
  */
 const WIDTH: Record<ReviewSize, string> = {
-  question: "data-[form=dialog]:w-[min(var(--c-dialog-question-min-width),calc(100%-2*var(--c-dialog-margin)))]",
-  review: "data-[form=dialog]:w-[min(var(--c-dialog-review-min-width),calc(100%-2*var(--c-dialog-margin)))]",
-  viewer: "data-[form=dialog]:w-[min(var(--c-dialog-viewer-min-width),calc(100%-2*var(--c-dialog-margin)))]",
+  question: "data-[form=dialog]:[--dialog-width:var(--c-dialog-question-width)] data-[form=dialog]:[--dialog-min-width:var(--c-dialog-question-min-width)] data-[form=dialog]:[--dialog-max-width:var(--c-dialog-question-max-width)]",
+  review: "data-[form=dialog]:[--dialog-width:var(--c-dialog-review-width)] data-[form=dialog]:[--dialog-min-width:var(--c-dialog-review-min-width)] data-[form=dialog]:[--dialog-max-width:var(--c-dialog-review-max-width)]",
+  viewer: "data-[form=dialog]:[--dialog-width:var(--c-dialog-viewer-width)] data-[form=dialog]:[--dialog-min-width:var(--c-dialog-viewer-min-width)] data-[form=dialog]:[--dialog-max-width:var(--c-dialog-viewer-max-width)]",
 }
+const FRAME_WIDTH =
+  "scroll-m-(--c-dialog-margin) [--dialog-edge:var(--c-dialog-margin)] data-[form=dialog]:w-(--dialog-width) data-[form=dialog]:min-w-[min(var(--dialog-min-width),calc(100%-2*var(--dialog-edge)))] data-[form=dialog]:max-w-[min(var(--dialog-max-width),calc(100%-2*var(--dialog-edge)))]"
 
 export interface ReviewFrameProps extends Omit<DialogPrimitive.Popup.Props, "title" | "className" | "children"> {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** Desktop width by name (decisions §14): question 480, review 560, viewer 960. A phone gets a sheet. */
+  /** Desktop width by name (decisions §14), a share of the window: question and review 36%, viewer 68%. A phone gets a sheet. */
   size?: ReviewSize
   /** A phone shows the frame full screen instead of as a sheet from the bottom (large type). */
   fullscreenOnPhone?: boolean
@@ -176,9 +178,9 @@ export interface ReviewFrameProps extends Omit<DialogPrimitive.Popup.Props, "tit
  *   36 × 4 grabber, Sheet Header's overline, `lead` title and a 48 float button to close, over
  *   the sheet scrim.
  * - Wider: a dialog of the size's width (the shared Dialog's knobs), centred, with a hairline all
- *   round and the dialog scrim, 24 clear of the screen on every side (--c-dialog-margin). Where
- *   the screen is too narrow for the size it draws `full`, the whole screen less the margin both
- *   ways, as the shared Dialog does (`data-size-asked` keeps the name it was given).
+ *   round and the dialog scrim, --c-dialog-margin clear of the screen on every side. Where the
+ *   screen is too narrow for the size's floor it goes edge to edge, as the shared Dialog does
+ *   (`data-size-asked` keeps the name it was given).
  *
  * No blur, no shadow. The form is on the frame as `data-form`, and the parts inside read it
  * (`group-data-[form=dialog]/review:`), so nothing in a review depends on a CSS breakpoint.
@@ -247,10 +249,12 @@ export function ReviewFrame({
               : "data-[form=sheet]:rule-t data-[form=sheet]:inset-x-0 data-[form=sheet]:bottom-0 data-[form=sheet]:max-h-[calc(100dvh-var(--c-review-sheet-top-gap))] data-[form=sheet]:data-ending-style:translate-y-full data-[form=sheet]:data-starting-style:translate-y-full",
             // Wider: a dialog in the middle (of the area under an app's own title bar, as the shared
             // Dialog), the one 2px corner, a hairline all round, the margin clear on every side.
-            "data-[form=dialog]:rule-box data-[form=dialog]:top-[calc(50%+var(--c-dialog-titlebar-inset)/2)] data-[form=dialog]:left-1/2 data-[form=dialog]:max-h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))] data-[form=dialog]:overlay-center-x data-[form=dialog]:-translate-y-1/2 data-[form=dialog]:rounded",
+            "data-[form=dialog]:rule-box data-[form=dialog]:top-[calc(50%+var(--c-dialog-titlebar-inset)/2)] data-[form=dialog]:left-1/2 data-[form=dialog]:max-h-[calc(100%-2*var(--dialog-edge)-var(--c-dialog-titlebar-inset))] data-[form=dialog]:overlay-center-x data-[form=dialog]:-translate-y-1/2 data-[form=dialog]:rounded",
+            FRAME_WIDTH,
             WIDTH[size],
-            // `full`: the whole screen less the margin, in height too.
-            full && "data-[form=dialog]:h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]"
+            // `full`: the whole screen, on all four edges.
+            full &&
+              "[--dialog-edge:0px] data-[form=dialog]:h-[calc(100%-var(--c-dialog-titlebar-inset))] data-[form=dialog]:min-w-full data-[form=dialog]:max-w-full data-[form=dialog]:rounded-none data-[form=dialog]:pt-[env(safe-area-inset-top)] data-[form=dialog]:pr-[env(safe-area-inset-right)] data-[form=dialog]:pb-[env(safe-area-inset-bottom)] data-[form=dialog]:pl-[env(safe-area-inset-left)]"
           )}
           {...popupProps}
         >

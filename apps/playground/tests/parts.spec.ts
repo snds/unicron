@@ -552,15 +552,18 @@ test.describe("the review frame", () => {
         expect(Math.round(box.x)).toBe(0)
         expect(Math.round(box.width)).toBe(width)
       } else {
-        // A dialog keeps --c-dialog-margin (24) clear on each side, and is 560 where that fits.
-        expect(Math.round(box.width)).toBe(Math.min(560, width - 48))
-        expect(Math.round(box.x)).toBe(Math.round((width - Math.min(560, width - 48)) / 2))
+        // 36% of these windows is under the review's floor, so it is 480, in the middle.
+        expect(Math.round(box.width)).toBe(480)
+        expect(Math.round(box.x)).toBe(Math.round((width - 480) / 2))
+        // Its facts keep the label column beside the value, as Lockdown D09 draws them.
+        const row = frame.getByText("Account", { exact: true }).locator("xpath=..")
+        expect(await row.evaluate((el) => getComputedStyle(el).flexDirection)).toBe("row")
       }
     })
   }
 
-  for (const width of [1100, 1000, 900, 700]) {
-    test(`LargeTypeView at ${width}: 960, or the screen less 24 on every side (contract 5.1c C10)`, async ({ page }) => {
+  for (const width of [1440, 1100, 848, 700]) {
+    test(`LargeTypeView at ${width}: 68% of the window and never under 800, or edge to edge (contract 5.1c C10)`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       // The view opens the viewer as it loads.
       await open(page, "large-type-view", "lockdown", "graphite")
@@ -568,15 +571,17 @@ test.describe("the review frame", () => {
       const frame = page.locator('[data-slot="large-type-view"][data-form]')
       await expect(frame).toBeVisible()
       const box = (await frame.boundingBox())!
-      const fits = width - 48 >= 960
-      expect(Math.round(box.width)).toBe(fits ? 960 : width - 48)
-      expect(Math.round(box.x)).toBe(fits ? Math.round((width - 960) / 2) : 24)
-      // Below its own width it draws `full`, as the shared Dialog does, and says which size it was asked for.
+      // The margin is 4% of the 800 (or the width) on the 4px grid.
+      const fits = width - 2 * Math.max(24, Math.round(Math.min(width, 800) / 100) * 4) >= 800
+      const drawn = fits ? Math.max(800, Math.round((width * 0.68) / 8) * 8) : width
+      expect(Math.round(box.width)).toBe(drawn)
+      expect(Math.round(box.x)).toBe(Math.round((width - drawn) / 2))
+      // Below its floor it draws `full`, as the shared Dialog does, and says which size it was asked for.
       await expect(frame).toHaveAttribute("data-size", fits ? "viewer" : "full")
       if (!fits) {
         await expect(frame).toHaveAttribute("data-size-asked", "viewer")
-        expect(Math.round(box.y)).toBe(24)
-        expect(Math.round(box.height)).toBe(800 - 48)
+        expect(Math.round(box.y)).toBe(0)
+        expect(Math.round(box.height)).toBe(800)
       }
     })
   }
@@ -593,7 +598,7 @@ test("no page gets a <style> tag from the Toaster: sonner's rules come from the 
   }
 })
 
-test("a review's note is the caption role, on one line in the 560 dialog, as Lockdown Desktop / 09 draws it", async ({ page }) => {
+test("a review's note is the caption role, on one line in the review dialog, as Lockdown Desktop / 09 draws it", async ({ page }) => {
   await open(page, "dialog", "lockdown")
   const note = page.locator('[data-slot="dialog-description"]', { hasText: "Not you?" })
   const font = await note.evaluate((el) => {
@@ -1072,3 +1077,48 @@ for (const [name, slot] of [
     expect(await page.locator(`[data-slot="${slot}"]`).count()).toBeGreaterThan(0)
   })
 }
+
+// Sean, 2026-12-31: the window sets a dialog's width, less a percentage on each side, between a floor
+// and a cap; above and below it keeps 4% of the window's shorter side, from 24 to 64. The numbers are
+// written out, so a change to a token shows here.
+test("a dialog's width and margin follow its window, and a stage that holds one counts as its window", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  for (const view of ["dialog", "confirm-dialog"]) {
+    await open(page, view, "lockdown", "graphite")
+    const stages = page.locator("[data-stage]")
+    // [window, margin, widths by the size asked for]. 0 is edge to edge.
+    for (const [w, h, margin, want] of [
+      [390, 844, 24, { question: 342, review: 0, form: 0, compose: 0, viewer: 0 }],
+      [820, 1180, 32, { question: 400, review: 480, form: 560, compose: 640, viewer: 0 }],
+      [1280, 800, 32, { question: 464, review: 480, form: 560, compose: 664, viewer: 872 }],
+      [1440, 900, 36, { question: 520, review: 520, form: 632, compose: 752, viewer: 976 }],
+      [1920, 1080, 44, { question: 560, review: 688, form: 848, compose: 1000, viewer: 1304 }],
+      [2560, 1440, 56, { question: 560, review: 720, form: 960, compose: 1120, viewer: 1744 }],
+    ] as const) {
+      const seen = await stages.evaluateAll(
+        async (all, { w, h }) => {
+          for (const stage of all as HTMLElement[]) Object.assign(stage.style, { width: `${w}px`, height: `${h}px`, maxWidth: "none" })
+          window.dispatchEvent(new Event("resize"))
+          for (let i = 0; i < 4; i++) await new Promise((done) => requestAnimationFrame(done))
+          return all.flatMap((stage) => {
+            const el = stage.querySelector<HTMLElement>('[data-slot="dialog-content"]')
+            if (!el) return []
+            const edge = el.dataset.sizeAsked !== undefined
+            const box = el.getBoundingClientRect()
+            const frame = stage.getBoundingClientRect()
+            return [{ size: el.dataset.sizeAsked ?? el.dataset.size!, width: Math.round(box.width), full: edge && Math.round(box.width) === Math.round(stage.clientWidth) && Math.round(box.height) === Math.round(frame.height), edge, margin: getComputedStyle(el).scrollMarginTop }]
+          })
+        },
+        { w, h }
+      )
+      expect(seen.length).toBeGreaterThan(0)
+      for (const dialog of seen) {
+        const expected = want[dialog.size as keyof typeof want]
+        if (expected === undefined) continue // `full`, asked for by name
+        expect(dialog.margin, `${dialog.size} at ${w}x${h}: margin`).toBe(`${margin}px`)
+        if (expected === 0) expect(dialog, `${dialog.size} at ${w}x${h}`).toMatchObject({ edge: true, full: true })
+        else expect(dialog, `${dialog.size} at ${w}x${h}`).toMatchObject({ edge: false, width: expected })
+      }
+    }
+  }
+})
