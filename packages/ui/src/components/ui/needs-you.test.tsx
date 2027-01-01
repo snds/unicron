@@ -31,17 +31,17 @@ describe("NeedsYou (Figma 15:517)", () => {
     expect(region).toHaveAccessibleDescription("Claude Code changed 6 files.")
   })
 
-  it("carries data-slot=needs-you, so every focus ring inside takes the yellow's ink", () => {
+  it("carries data-slot=needs-you, so every focus ring inside takes the message's ink", () => {
     render(<Block />)
     expect(screen.getByRole("region")).toHaveAttribute("data-slot", "needs-you")
   })
 
-  it("pins the drawn block: the yellow, 24 in, 16 between, no corner; overline title, body/strong", () => {
+  it("pins the drawn block: the soft purple, 24 in, 16 between, no corner; overline title, body/strong", () => {
     render(<Block />)
     const region = screen.getByRole("region")
-    expect(classesOf(region)).toEqual(expect.arrayContaining(["bg-needs-you-fill", "text-needs-you-on-fill", "p-6", "gap-4", "flex-col"]))
+    expect(classesOf(region)).toEqual(expect.arrayContaining(["bg-message-needs-you", "text-message-needs-you-ink", "inset-ring", "inset-ring-message-needs-you-edge", "p-6", "gap-4", "flex-col"]))
     expect(classesOf(region).some((c) => c.startsWith("rounded"))).toBe(false)
-    expect(classesOf(screen.getByText("Awaiting your review // SEA-51"))).toEqual(expect.arrayContaining(["type-overline", "text-needs-you-on-fill"]))
+    expect(classesOf(screen.getByText("Awaiting your review // SEA-51"))).toEqual(expect.arrayContaining(["type-overline", "text-message-needs-you-ink"]))
     expect(classesOf(screen.getByText("Claude Code changed 6 files."))).toContain("type-body-strong")
     const actions = region.querySelector('[data-slot="needs-you-actions"]') as HTMLElement
     expect(classesOf(actions)).toEqual(expect.arrayContaining(["flex", "gap-3"]))
@@ -119,18 +119,18 @@ describe("NeedsYou look=\"card\" (Warpcore page review, 2026-11-28)", () => {
     )
   }
 
-  it("is a quiet card on the raised surface: no yellow fill, a corner, the needs-you dot leads the title", () => {
+  it("is a quiet card on the raised surface: no purple fill, a corner, the needs-you dot leads the title", () => {
     render(<Card />)
     const region = screen.getByRole("region", { name: "Waiting for your review" })
     expect(region).toHaveAttribute("data-look", "card")
     expect(region).toHaveAccessibleDescription("6 files · Adds the retry")
     expect(classesOf(region)).toEqual(expect.arrayContaining(["bg-surface-raised", "rounded-xl", "p-4", "text-text-body"]))
-    expect(classesOf(region)).not.toContain("bg-needs-you-fill")
+    expect(classesOf(region)).not.toContain("bg-message-needs-you")
     const title = screen.getByText("Waiting for your review")
     expect(classesOf(title)).toEqual(expect.arrayContaining(["type-label", "text-text-body"]))
     const dot = title.querySelector('[data-slot="needs-you-dot"]') as HTMLElement
     expect(dot).toHaveAttribute("aria-hidden", "true")
-    expect(classesOf(dot)).toEqual(expect.arrayContaining(["bg-needs-you-fill", "rounded-full", "size-2"]))
+    expect(classesOf(dot)).toEqual(expect.arrayContaining(["bg-needs-you-text", "rounded-full", "size-2"]))
     expect(classesOf(screen.getByText("6 files · Adds the retry"))).toEqual(expect.arrayContaining(["type-body", "text-text-secondary"]))
   })
 
@@ -162,7 +162,7 @@ describe("NeedsYou size=\"compact\" (contract 5.1c C19, Lockdown LA8)", () => {
     render(<Line />)
     const line = screen.getByRole("region", { name: "Sign-in request // 01:40 left" })
     expect(line).toHaveAttribute("data-size", "compact")
-    expect(classesOf(line)).toEqual(expect.arrayContaining(["h-control", "items-center", "bg-needs-you-fill", "text-needs-you-on-fill"]))
+    expect(classesOf(line)).toEqual(expect.arrayContaining(["h-control", "items-center", "bg-message-needs-you", "text-message-needs-you-ink", "inset-ring", "inset-ring-message-needs-you-edge"]))
     const title = line.querySelector('[data-slot="needs-you-title"]') as HTMLElement
     expect(title).toHaveTextContent("Sign-in request // 01:40 left")
     expect(classesOf(title)).toEqual(expect.arrayContaining(["type-overline", "truncate", "min-w-0", "flex-1"]))
@@ -213,7 +213,7 @@ describe("NeedsYou size=\"compact\" (contract 5.1c C19, Lockdown LA8)", () => {
     expect(classesOf(title)).toEqual(expect.arrayContaining(["relative", "truncate"]))
   })
 
-  it("one yellow shape: while a compact line shows, the full block hides (and keeps its space); it comes back when the line goes", () => {
+  it("one purple shape: while a compact line shows, the full block hides (and keeps its space); it comes back when the line goes", () => {
     function Screen({ request }: { request: boolean }) {
       return (
         <>

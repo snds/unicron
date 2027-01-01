@@ -95,7 +95,7 @@ describe("NavItem (Figma 15:487)", () => {
     expect(screen.getByRole("link", { name: "Notes" })).toHaveAttribute("data-router")
   })
 
-  it("a needs-you count is the yellow, and says it waits", () => {
+  it("a needs-you count is the purple, and says it waits", () => {
     render(<NavItem href="/sharing" label="Sharing" icon="user--multiple" mark={{ count: 2, tone: "needs-you" }} />)
     const link = screen.getByRole("link", { name: "Sharing, 2 waiting on you" })
     expect(classesOf(link.querySelector('[data-slot="nav-mark"]')!)).toEqual(expect.arrayContaining(["bg-needs-you-fill", "text-needs-you-on-fill"]))
@@ -549,7 +549,7 @@ describe("NavItem 2.26: one text column and a state in the trailing slot", () =>
     expect(screen.getByRole("link", { name: "Fix Safari export, working" })).toBeInTheDocument()
     rerender(<NavItem href="#c" label="Fix Safari export" icon="chat" mark={{ state: "unread" }} />)
     expect(screen.getByRole("link", { name: "Fix Safari export, unread" })).toBeInTheDocument()
-    expect(container.querySelector('[data-slot="nav-mark"][data-state="unread"]')).toHaveClass("bg-info-fill", "rounded-full")
+    expect(container.querySelector('[data-slot="nav-mark"][data-state="unread"]')).toHaveClass("bg-secondary-live", "rounded-full")
   })
 })
 

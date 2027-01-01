@@ -54,11 +54,11 @@ describe("FloatButton (Figma 20:1690)", () => {
     }
   })
 
-  it("pressed: the neutral kind lays the state-pressed role on the raised surface; the primary fill goes to 85%, the inverted ink to 86% (Unicron 28)", () => {
+  it("pressed: the neutral kind lays the state-pressed role on the raised surface; the primary fill takes its next step, the inverted ink to 86% (Unicron 28)", () => {
     expect(classesOf({ kind: "neutral" })).toEqual(
       expect.arrayContaining(["active:bg-surface-raised", "active:bg-[image:linear-gradient(var(--state-pressed),var(--state-pressed))]"])
     )
-    expect(classesOf({ kind: "primary" })).toContain("active:bg-[color-mix(in_oklab,var(--primary)_85%,var(--background))]")
+    expect(classesOf({ kind: "primary" })).toContain("active:bg-primary-fill-hover")
     expect(classesOf({ current: true })).toContain("active:bg-[color-mix(in_oklab,var(--foreground)_86%,var(--background))]")
     for (const props of [{ kind: "neutral" }, { kind: "primary" }, { current: true }] as const) {
       expect(classesOf(props).some((c) => c.includes("80%") || c.includes("10%"))).toBe(false)
@@ -217,7 +217,7 @@ describe("FloatButton (Figma 20:1690)", () => {
     expect(square.className.split(/\s+/)).toEqual(expect.arrayContaining(["rounded-full", "ring-surface-ground"]))
     const count = screen.getByRole("button", { name: "Comments, 3" }).querySelector('[data-slot="nav-mark"]')!
     expect(count.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-background", "text-foreground"]))
-    // The yellow stays the yellow.
+    // The purple stays the purple.
     const waiting = screen.getByRole("button", { name: "Requests, 2 waiting on you" }).querySelector('[data-slot="nav-mark"]')!
     expect(waiting.className.split(/\s+/)).toContain("bg-needs-you-fill")
   })

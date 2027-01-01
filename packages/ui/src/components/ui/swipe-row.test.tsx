@@ -433,7 +433,7 @@ describe("SwipeAction (Figma 25:2042)", () => {
     expect(primary.className).toContain("bg-primary")
     expect(primary.className).toContain("text-primary-foreground")
     expect(neutral.className.split(/\s+/)).toEqual(expect.arrayContaining(["rule-l", "bg-surface-raised", "text-foreground"]))
-    expect(needsYou.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-needs-you-fill", "text-needs-you-on-fill", "on-needs-you"]))
+    expect(needsYou.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-needs-you-fill", "text-needs-you-on-fill", "[--ring:var(--needs-you-on-fill)]"]))
     expect(screen.getAllByRole("button", { name: "Archive" })).toHaveLength(3)
   })
 })

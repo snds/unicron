@@ -23,22 +23,23 @@ describe("Accessory (Figma 20:1713)", () => {
     expect(classesOf(title)).toEqual(expect.arrayContaining(["type-ui", "truncate", "text-text-body"]))
   })
 
-  it("live: the 8px round live dot first, the meta in quiet ink (one status style: a dot and a word)", () => {
+  it("live: the 8px round live dot first, on the soft blue, its words in that ink", () => {
     const { container } = render(<Accessory tone="live" meta="SEA-48 // Running 4:12" title="Add baseline drift check" />)
     const mark = container.querySelector('[data-slot="accessory-live-mark"]')!
     expect(mark).toHaveAttribute("aria-hidden", "true")
     expect(classesOf(mark)).toEqual(expect.arrayContaining(["size-2", "rounded-full", "bg-secondary-live"]))
-    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-text-secondary")
+    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-message-info-ink")
+    expect(classesOf(stripOf(container))).toEqual(expect.arrayContaining(["bg-message-info", "inset-ring-message-info-edge"]))
   })
 
-  it("needs-you: the yellow with no border, its own ink, and the solid dark action", () => {
+  it("needs-you: the soft purple with its edge and ink, and the solid purple action", () => {
     const { container } = render(
       <Accessory tone="needs-you" meta="Lockdown // Sign-in request" title="Steam on a Windows PC" action={{ label: "Review" }} />
     )
     const strip = stripOf(container)
-    expect(classesOf(strip)).toEqual(expect.arrayContaining(["bg-needs-you-fill", "on-needs-you"]))
+    expect(classesOf(strip)).toEqual(expect.arrayContaining(["bg-message-needs-you", "inset-ring-message-needs-you-edge", "on-needs-you"]))
     expect(classesOf(strip)).not.toContain("rule-box")
-    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-needs-you-on-fill")
+    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-message-needs-you-ink")
     const action = screen.getByRole("button", { name: "Review" })
     expect(action).toHaveAttribute("data-variant", "needs-you")
     expect(action).toHaveAttribute("data-size", "sm")
@@ -134,14 +135,14 @@ describe("Accessory (Figma 20:1713)", () => {
     }
   })
 
-  it("critical (deprecated): the critical Banner at strip size: soft ground, critical edge, the glyph in critical text, body title, secondary meta", () => {
+  it("critical (deprecated): the critical Banner at strip size: soft ground, critical edge, the glyph in critical text, its words in the critical ink", () => {
     const { container } = render(<Accessory tone="critical" meta="Spend // Paused" title="$10.00 of $10.00 used" />)
     const strip = stripOf(container)
-    expect(classesOf(strip)).toEqual(expect.arrayContaining(["bg-critical-soft", "inset-ring", "inset-ring-line-invalid"]))
+    expect(classesOf(strip)).toEqual(expect.arrayContaining(["bg-message-critical", "inset-ring", "inset-ring-message-critical-edge"]))
     expect(strip.querySelector('[data-slot="accessory-glyph"]')!.className).toContain("text-critical-text")
     expect(strip.querySelector('[data-slot="accessory-glyph"] [data-icon-name="warning--alt"]')).not.toBeNull()
-    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-text-secondary")
-    expect(container.querySelector('[data-slot="accessory-title"]')!.className).toContain("text-text-body")
+    expect(container.querySelector('[data-slot="accessory-meta"]')!.className).toContain("text-message-critical-ink")
+    expect(container.querySelector('[data-slot="accessory-title"]')!.className).toContain("text-message-critical-ink")
   })
 
   it("compact: an action shows only as its glyph, named by its label, or not at all", () => {

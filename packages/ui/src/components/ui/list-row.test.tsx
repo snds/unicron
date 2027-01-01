@@ -116,7 +116,7 @@ describe("ListRow (Figma 9:181)", () => {
     expect(screen.getByRole("progressbar", { name: TASK.title })).toHaveAttribute("aria-valuemax", "7")
   })
 
-  it("message: unread dot in info/fill, sender, time, subject, preview cut at one line by default", () => {
+  it("message: unread dot in the blue, sender, time, subject, preview cut at one line by default", () => {
     const { container } = render(
       <ListRow
         layout="message"
@@ -132,7 +132,7 @@ describe("ListRow (Figma 9:181)", () => {
     expect(row.className.split(/\s+/)).toEqual(expect.arrayContaining(["px-3", "py-2.5"]))
     const unread = slot(container, "list-row-unread")!
     expect(unread).toHaveAttribute("aria-hidden", "true")
-    expect(unread.className.split(/\s+/)).toEqual(expect.arrayContaining(["size-(--c-list-row-unread-size)", "bg-info-fill", "rounded-full"]))
+    expect(unread.className.split(/\s+/)).toEqual(expect.arrayContaining(["size-(--c-list-row-unread-size)", "bg-secondary-live", "rounded-full"]))
     expect(slot(container, "list-row-sender")!.className).toContain("type-ui-emphasis")
     expect(slot(container, "list-row-time")!.className).toContain("type-caption")
     expect(slot(container, "list-row-subject")!.className).toContain("type-ui")
@@ -287,7 +287,7 @@ describe("formatListCount (decisions §13)", () => {
     expect(mark.querySelector('[data-icon-name="time"]')).toHaveAttribute("aria-hidden", "true")
     expect(mark.querySelector('[data-icon-name="time"]')).toHaveAttribute("width", "16")
     expect(screen.getByText("Waiting on you")).toHaveClass("sr-only")
-    expect(mark.querySelector(".bg-needs-you-fill")).not.toBeNull()
+    expect(mark.querySelector(".text-needs-you-text")).not.toBeNull()
     // It takes the place of the status words.
     expect(slot(container, "list-row-status")).toBeNull()
   })
