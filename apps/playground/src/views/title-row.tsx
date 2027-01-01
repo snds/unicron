@@ -26,6 +26,7 @@ export default function TitleRowView() {
         <div className="flex w-180 flex-col gap-4">
           <Live />
           <TitleRow parent={{ label: "Sessions", href: "#" }} current="Sign-in helper" status={<StatusOrb state="working" />} />
+          <TitleRow back={{ label: "Back to Home", onClick: () => {} }} parent={{ label: "Lockdown", href: "#" }} current="Sign-in helper" />
           <TitleRow kind="settings" parent={{ label: "Settings" }} current="Accounts" />
         </div>
       </Specimen>
