@@ -1,5 +1,14 @@
 # @unicron/ui
 
+## 3.0.1
+
+### Patch Changes
+
+- e0e5a04: Installing Unicron no longer installs AGPL code. The contrast tool now measures APCA with `colorjs.io` (MIT) instead of `apca-w3`, which pulled in `colorparsley` (AGPL). Every result is the same, so themes and exceptions files need no change. The `@unicron/ui` package description also names its icons correctly: Material Symbols.
+- Updated dependencies [e0e5a04]
+- Updated dependencies [348dc15]
+  - @unicron/tokens@3.0.1
+
 ## 3.0.0
 
 ### Major Changes
