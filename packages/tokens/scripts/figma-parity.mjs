@@ -12,7 +12,10 @@
 //     Figma has no Default mode, so these are reported as a known gap, not failed.
 //   - the five apps' themes the playground carries as fixtures (apps/playground/src/app-themes/),
 //     laid over the build, in their 10 Figma modes: every role, and each slot's hex. Each app owns
-//     its theme; these files are the playground's copies, so they must still be exactly Figma's.
+//     its theme; these files are the playground's copies, so they must still be Figma's (or on that list).
+//   - the snapshot against itself: a role that points at another role in Figma (`alias`: status/idle
+//     at text/label) holds that role's value in every mode. A part re-read that took the new label
+//     grey and left status/idle behind passed until this was checked.
 //   - the type roles: family, weight, size, line height, letter spacing, case. A role marked
 //     `"figma": "pending"` (mono-row, 1.1) is not in Figma yet, and one marked `"figma": "retired"`
 //     is in Figma's Retired folder: both reported, not failed. One marked `"figma": "ahead"` (overline,
@@ -20,8 +23,9 @@
 //   - the size variables, and the radius scale (each step, and Tailwind's keys for it)
 //   - the spacing values, against Tailwind's 4px unit (spacing has no tokens of its own)
 //
-// It fails on any difference. A value is changed in Figma first; then a new read-out, a new
-// snapshot, and the sources follow.
+// It fails on any difference that tokens/figma/ahead-of-figma.json doesn't list. A value is normally
+// changed in Figma first; then a new read-out, a new snapshot, and the sources follow. A change made
+// in code first goes on that list until Figma has it.
 //
 // Run: pnpm --filter @unicron/tokens parity (also part of `pnpm test`).
 
@@ -40,25 +44,26 @@ const built = readJson(path.join(here, "..", "dist", "tokens.json"))
 const parsed = parseTokensCss()
 
 const differences = []
-// Code ahead of Figma: a shared value Sean changed in code first, which Figma follows. Each is
-// reported as a gap while Figma still holds the old value, and fails once Figma has the new one
-// (take it off this list then) or holds anything else.
-//   (empty: the graphite text/secondary and text/label change of 2026-11-24 is in Figma now.)
-const AHEAD_OF_FIGMA = {}
-const aheadSeen = new Set()
-const differ = (where, got, want) => {
-  for (const [key, { code, figma }] of Object.entries(AHEAD_OF_FIGMA)) {
-    const [role, ground] = key.split(" ")
-    if (!where.startsWith(`${role} `) || !where.includes(ground)) continue
-    if (got === `${code} @ 1` && want === `${figma} @ 1`) {
-      aheadSeen.add(key)
-      return
-    }
+// Code ahead of Figma: values that moved in code first, which Figma follows. They are listed in
+// tokens/figma/ahead-of-figma.json, one entry per role, ground and (for the accent) app, each with
+// the value in code and the one Figma still holds. An entry is reported while both are as listed,
+// and fails once either moves: the list can't hide a later difference, and can't go stale.
+// `--write-ahead` writes the list from what differs now; read its diff before you commit it.
+const aheadFile = path.join(tokensDir, "figma", "ahead-of-figma.json")
+const writeAhead = process.argv.includes("--write-ahead")
+const AHEAD_OF_FIGMA = fs.existsSync(aheadFile) ? readJson(aheadFile).values : {}
+const aheadSeen = new Map()
+const differ = (where, got, want, key) => {
+  if (key && (writeAhead || (AHEAD_OF_FIGMA[key]?.code === got && AHEAD_OF_FIGMA[key]?.figma === want))) {
+    const before = aheadSeen.get(key)
+    if (before && (before.code !== got || before.figma !== want)) differences.push(`${where}: Figma's modes disagree on ${key}`)
+    aheadSeen.set(key, { code: got, figma: want })
+    return
   }
   differences.push(`${where}: built ${got}, Figma ${want}`)
 }
 const same = (where, got, want) => {
-  if (got !== want) differ(where, JSON.stringify(got), JSON.stringify(want))
+  if (got !== want) differences.push(`${where}: built ${JSON.stringify(got)}, Figma ${JSON.stringify(want)}`)
 }
 
 // Which theme slot holds a role's value. The other roles are shared by every app (global.json).
@@ -75,7 +80,7 @@ const DEFAULT_MODE = "Default"
 const slotNames = built.themeSlots
 const fixtureDir = path.join(here, "..", "..", "..", "apps", "playground", "src", "app-themes")
 const fixtures = fs.existsSync(fixtureDir)
-  ? fs.readdirSync(fixtureDir).filter((f) => f.endsWith(".json") && !f.endsWith(".exceptions.json")).map((f) => {
+  ? fs.readdirSync(fixtureDir).filter((f) => f.endsWith(".json") && !f.endsWith(".exceptions.json") && readJson(path.join(fixtureDir, f)).theme).map((f) => {
       const json = readJson(path.join(fixtureDir, f))
       return { file: `apps/playground/src/app-themes/${f}`, json, ...readTheme(path.join(fixtureDir, f), slotNames) }
     })
@@ -91,12 +96,30 @@ function builtColor(name, vars) {
   return { hex: hex(toSrgb(lab).rgb).toUpperCase(), alpha: lab.alpha }
 }
 let colorsCompared = 0
-function compareRole(where, name, vars, want, onMiss = differ) {
+function compareRole(where, name, vars, want, key) {
   const got = builtColor(name, vars)
   colorsCompared++
   if (!got) return differences.push(`${where}: ${name} is not in the built CSS`)
   if (got.hex !== want.hex || Math.abs(got.alpha - want.alpha) > 0.6 / 255) {
-    onMiss(where, `${got.hex} @ ${got.alpha}`, `${want.hex} @ ${want.alpha}`)
+    differ(where, `${got.hex} @ ${+got.alpha.toFixed(4)}`, `${want.hex} @ ${want.alpha}`, key)
+  }
+}
+
+// ── Roles that point at another role in Figma ────────────────────────────────────────────────
+// Each must equal its target in the snapshot. If not, the snapshot was re-read in part and is out of
+// date: read the role again from Figma.
+let linksCompared = 0
+for (const [role, { alias, modes }] of Object.entries(snapshot.roles)) {
+  if (!alias) continue
+  const target = snapshot.roles[alias]
+  if (!target) {
+    differences.push(`${role}: points at ${alias}, which the snapshot does not hold`)
+    continue
+  }
+  linksCompared++
+  for (const mode of snapshot.modes) {
+    const show = ({ hex, alpha }) => `${hex} @ ${alpha}`
+    if (show(modes[mode]) !== show(target.modes[mode])) differences.push(`${role} (${mode}): the snapshot holds ${show(modes[mode])}, but in Figma it points at ${alias}, ${show(target.modes[mode])}. Read it again`)
   }
 }
 
@@ -107,7 +130,7 @@ for (const [role, { modes }] of Object.entries(snapshot.roles)) {
     const vars = modeVars(parsed, null, ground)
     if (!SLOT_OF[role]) {
       // Shared: the same in every Figma mode of this ground.
-      for (const mode of appModes.filter((m) => m.endsWith(`/ ${ground}`))) compareRole(`${role} with no data-theme (${ground}), against ${mode}`, cssName(role), vars, modes[mode])
+      for (const mode of appModes.filter((m) => m.endsWith(`/ ${ground}`))) compareRole(`${role} with no data-theme (${ground}), against ${mode}`, cssName(role), vars, modes[mode], `${role} ${ground}`)
     } else if (hasDefault) {
       compareRole(`${role} with no data-theme (${ground})`, cssName(role), vars, modes[`${DEFAULT_MODE} / ${ground}`])
     } else {
@@ -123,7 +146,7 @@ for (const theme of fixtures) {
     for (const ground of ["graphite", "stone"]) {
       const mode = `${theme.name} / ${ground}`
       if (!modes[mode]) continue // already reported under "the fixtures' modes"
-      compareRole(`${role} in ${mode} (${theme.file})`, cssName(role), modeVars(parsed, theme.name, ground, theme.slots), modes[mode])
+      compareRole(`${role} in ${mode} (${theme.file})`, cssName(role), modeVars(parsed, theme.name, ground, theme.slots), modes[mode], SLOT_OF[role] ? `${role} ${theme.name} ${ground}` : `${role} ${ground}`)
     }
   }
   for (const [role, slot] of Object.entries(SLOT_OF)) {
@@ -137,7 +160,8 @@ for (const theme of fixtures) {
         continue
       }
       const alpha = want.alpha === 1 ? "" : Math.round(want.alpha * 255).toString(16).padStart(2, "0").toUpperCase()
-      same(where, token.$value, `${want.hex}${alpha}`)
+      // The same value again, as the theme file writes it: listed above when the code is ahead.
+      if (token.$value !== `${want.hex}${alpha}` && !aheadSeen.has(`${role} ${theme.name} ${ground}`)) same(where, token.$value, `${want.hex}${alpha}`)
     }
   }
   const figmaModes = theme.json.$extensions?.["unicron.app"]?.figmaModes ?? {}
@@ -216,20 +240,25 @@ for (const [name, { px: value }] of Object.entries(snapshot.space)) {
   if (!Number.isInteger(units * 2)) differences.push(`${name}: ${value}px is not a whole or half multiple of Tailwind's ${TAILWIND_UNIT_PX}px unit`)
 }
 
+if (writeAhead) {
+  const values = Object.fromEntries([...aheadSeen].sort(([a], [b]) => (a < b ? -1 : 1)))
+  fs.writeFileSync(aheadFile, JSON.stringify({ $description: "Values that moved in code first and that Figma still has to take (scripts/figma-parity.mjs). Written by `parity --write-ahead`. Empty once the Figma library carries them and is read again.", values }, null, 2) + "\n")
+} else {
+  for (const key of Object.keys(AHEAD_OF_FIGMA)) {
+    if (!aheadSeen.has(key)) differences.push(`${key}: no longer as tokens/figma/ahead-of-figma.json lists it. Read Figma again if it changed there, then run parity --write-ahead`)
+  }
+}
+
 if (differences.length) {
   console.error(`✗ figma parity: ${differences.length} difference${differences.length === 1 ? "" : "s"} from tokens/figma/theme-2026-11-24.json (Figma, ${snapshot.source.extracted})`)
   for (const d of differences) console.error(`  ${d}`)
   process.exit(1)
-}
-for (const key of Object.keys(AHEAD_OF_FIGMA)) {
-  if (aheadSeen.has(key)) gaps.push(`${key} is ahead of Figma (${AHEAD_OF_FIGMA[key].code} in code, ${AHEAD_OF_FIGMA[key].figma} in Figma)`)
-  else differences.push(`${key}: Figma no longer holds ${AHEAD_OF_FIGMA[key].figma}; re-snapshot, and take it off AHEAD_OF_FIGMA once it matches`)
 }
 if (gaps.length) {
   console.log(`figma parity: known gaps, reported and not failed (Figma has no Default mode in Unicron / Theme, no style for a role added in 1.1, and a Retired folder of styles): ${gaps.join(", ")}`)
 }
 console.log(
   `✓ figma parity: the shared roles on both grounds, ${fixtures.length} app themes (playground fixtures) × ${Object.keys(snapshot.roles).length} roles in their ${appModes.length} modes (${colorsCompared} colours), ` +
-    `${slotsCompared} fixture slots, ${Object.keys(snapshot.type).length} type roles, ` +
-    `${Object.keys(snapshot.size).length} sizes, ${Object.keys(snapshot.radius).length} radii, ${Object.keys(snapshot.space).length} spacing steps on the ${TAILWIND_UNIT_PX}px unit — all equal Figma (read ${snapshot.source.extracted})`
+    `${linksCompared} links between roles, ${slotsCompared} fixture slots, ${Object.keys(snapshot.type).length} type roles, ` +
+    `${Object.keys(snapshot.size).length} sizes, ${Object.keys(snapshot.radius).length} radii, ${Object.keys(snapshot.space).length} spacing steps on the ${TAILWIND_UNIT_PX}px unit — equal to Figma (read ${snapshot.source.extracted}), but for ${aheadSeen.size} colours where the code is ahead (tokens/figma/ahead-of-figma.json)`
 )

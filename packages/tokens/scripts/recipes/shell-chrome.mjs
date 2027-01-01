@@ -21,7 +21,6 @@ const r = (role, alpha) => ({ role, alpha })
 const GROUND = [r("surface-ground")]
 const RAISED = [r("surface-ground"), r("surface-raised")]
 const SOFT = [r("surface-ground"), r("primary-soft")]
-const NEEDS_YOU = [r("surface-ground"), r("needs-you-fill")]
 
 export const recipes = [
   // ── The mark (count, square) on every navigation item ──────────────────────────────────────
@@ -30,15 +29,8 @@ export const recipes = [
   { id: "mark-square-ground", source: "nav-mark square: bg-foreground on the page", kind: "solid", paint: r("foreground"), over: GROUND },
   { id: "mark-square-raised", source: "nav-mark square: bg-foreground on the raised bar", kind: "solid", paint: r("foreground"), over: RAISED },
   { id: "mark-square-soft", source: "nav-mark square: bg-foreground on a current item's soft tile", kind: "solid", paint: r("foreground"), over: SOFT },
-  // The needs-you square is the yellow inside a hairline of its ink: the yellow is what shows on
-  // graphite, the ink edge on stone (where the yellow has no lightness against the surface).
-  { id: "mark-square-ny-fill", source: "nav-mark needs-you square: bg-needs-you-fill on graphite", kind: "solid", paint: r("needs-you-fill"), over: GROUND, modes: "graphite" },
-  { id: "mark-square-ny-edge", source: "nav-mark needs-you square: inset-ring-needs-you-on-fill on stone", kind: "solid", paint: r("needs-you-on-fill"), over: GROUND, modes: "stone" },
+  { id: "mark-square-ny-fill", source: "nav-mark needs-you dot: bg-needs-you-text", kind: "solid", paint: r("needs-you-text"), over: GROUND },
 
-  // ── Accessory on the yellow and the critical ground ────────────────────────────────────────
-  { id: "strip-ny-hover", source: "accessory needs-you open button: hover:bg-needs-you-on-fill/5", kind: "on-fill", paint: r("needs-you-on-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.05)] },
-  { id: "strip-ny-press", source: "accessory needs-you open button: active:bg-needs-you-on-fill/9", kind: "on-fill", paint: r("needs-you-on-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.09)] },
-  { id: "strip-critical-edge", source: "accessory critical: inset-ring-line-invalid on the page (the critical Banner's edge; Unicron 17 and 19)", kind: "border-rest", paint: r("line-invalid"), over: GROUND },
 
   // ── NavItem's check box (a checkable item) ──────────────────────────────────────────────────
   { id: "nav-check-on", source: "nav-item checked: the check in text-surface-ground on bg-text-body", kind: "on-fill", paint: r("surface-ground"), over: [r("surface-ground"), r("text-body")] },
@@ -49,8 +41,7 @@ export const recipes = [
   ...[["quiet", "main, branch, changed, unpushed, behind, draft, closed"], ["open", "open, ready"], ["checks", "checks"], ["failed", "failed"], ["caution", "conflict, main-direct"], ["merged", "merged"]].map(([knob, states]) => (
     { id: `branch-mark-${knob}`, source: `branch-mark ${states}: --c-branch-mark-${knob} on the page`, kind: "solid", paint: r(`c-branch-mark-${knob}`), over: GROUND }
   )),
-  { id: "stack-needs-you", source: "status-dot needs-you on graphite: the yellow fill", kind: "solid", paint: r("c-status-stack-needs-you"), over: GROUND, modes: "graphite" },
-  { id: "stack-needs-you-edge", source: "status-dot needs-you on stone: the edge in the yellow's ink", kind: "solid", paint: r("c-status-stack-needs-you-edge"), over: GROUND, modes: "stone" },
+  { id: "stack-needs-you", source: "status-dot needs-you: its fill", kind: "solid", paint: r("c-status-stack-needs-you"), over: GROUND },
   ...["failed", "working", "scheduled", "paused", "new"].map((kind) => (
     { id: `stack-${kind}`, source: `status-dot ${kind}: its edge, --c-status-stack-${kind}, on the page`, kind: "solid", paint: r(`c-status-stack-${kind}`), over: GROUND }
   )),
@@ -83,17 +74,13 @@ export const sameAsCore = [
   // Accessory (Figma 20:1713)
   { id: "strip-meta", core: "label-raised", source: "accessory neutral: the meta in text-text-label on bg-surface-raised (graphite)" },
   { id: "strip-meta-hover", core: "label-raised-hover", source: "accessory open button: hover:bg-state-hover under the meta (graphite)" },
-  { id: "strip-title", core: "body-raised", source: "accessory neutral, live: the title in text-text-body on bg-surface-raised" },
+  { id: "strip-title", core: "body-raised", source: "accessory neutral: the title in text-text-body on bg-surface-raised" },
   { id: "strip-title-hover", core: "body-raised-hover", source: "accessory open button: hover:bg-state-hover under the title" },
   { id: "strip-title-press", core: "body-raised-pressed", source: "accessory open button: active:bg-state-pressed under the title (stone)" },
-  { id: "strip-live-meta", core: "live-raised", source: "accessory live: the meta in text-secondary-live on bg-surface-raised (vale, lockdown graphite)" },
-  { id: "strip-live-mark", core: "live-mark-raised", source: "accessory live: the 8px bg-secondary-live square" },
-  { id: "strip-progress-lit", core: "live-mark-raised", source: "accessory progress: a lit live cell on the raised strip" },
-  { id: "strip-edge", core: "rule-ground", source: "accessory neutral, live: rule-box on the page" },
-  { id: "strip-ny-ink", core: "needs-you-on-fill", source: "accessory needs-you: meta and title in text-needs-you-on-fill on bg-needs-you-fill" },
-  { id: "strip-critical-title", core: "body-critical-soft", source: "accessory critical: the title in text-text-body on bg-critical-soft, as the critical Banner (stone)" },
-  { id: "strip-critical-meta", core: "secondary-critical-soft", source: "accessory critical: the meta in text-text-secondary on bg-critical-soft, as the Banner's body" },
-  { id: "strip-critical-glyph", core: "critical-text-soft", source: "accessory critical: warning--alt in text-critical-text on bg-critical-soft, as the Banner's icon (graphite)" },
+  { id: "strip-live", core: "message-info-ink, message-info-glyph", source: "accessory live: meta and title in text-message-info-ink on bg-message-info, the 8px dot and a lit progress cell in secondary-live" },
+  { id: "strip-ny", core: "message-needs-you-ink", source: "accessory needs-you: meta and title in text-message-needs-you-ink on bg-message-needs-you, and under the washes (-hover, -pressed)" },
+  { id: "strip-critical", core: "message-critical-ink, message-critical-glyph", source: "accessory critical: as the critical Banner" },
+  { id: "strip-edge", core: "rule-ground", source: "accessory neutral: rule-box on the page" },
   // NavItem and NavSection (Figma 15:487)
   { id: "nav-heading", core: "label-ground", source: "nav-section heading: type-overline text-text-label" },
   { id: "nav-label", core: "secondary-ground", source: "nav-item at rest: the label and icon in text-text-secondary" },
@@ -131,7 +118,7 @@ export const sameAsCore = [
   { id: "head-switcher-hover", core: "body-ground-hover", source: "page-head switcher: hover:bg-state-hover over the title (stone)" },
   { id: "head-switcher-hover-side", core: "label-ground-hover", source: "page-head switcher: hover:bg-state-hover over the overline and the side meta (graphite)" },
   // Focus, every part: the stylesheet's ring, measured by the core (ring-ground, ring-raised, ring-soft, ring-needs-you).
-  { id: "focus", core: "ring-ground, ring-raised, ring-soft, ring-needs-you", source: "every chrome control: :focus-visible outline in --ring; on the yellow strip, on-needs-you" },
+  { id: "focus", core: "ring-ground, ring-raised, ring-soft, ring-needs-you", source: "every chrome control: :focus-visible outline in --ring; on a needs-you strip, on-needs-you" },
 ]
 
 export const exceptions = []

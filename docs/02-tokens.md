@@ -692,13 +692,14 @@ has to match its run's misses exactly, so an exception that starts passing fails
 The core's list, in short:
 
 <!-- contrast:exceptions start · written by `node scripts/contrast.mjs --write-docs` (packages/tokens); do not edit by hand -->
-The run lists 124 measures in 94 recipes. In short:
+The run lists 60 measures in 54 recipes. In short:
 
 | What | Where | Measures | Floor |
 |---|---|---|---|
-| `critical-text` and `text-body` on the critical washes (Figma's shared critical colours) | both | up to Lc 3.3 under | Lc 90, 60 |
-| `attention` (the needs-you amber) as a mark on a wash | stone | Lc 24.6 to 29.4 | Lc 30 |
-| Unicron 2.0's shared neutrals, status and count colours under an APCA floor (solved to WCAG 2 4.5:1) | both | up to Lc 34.6 under | Lc 90, 75, 60, 30, 4.5, 3 |
+| Labels and coloured words on step 11 | both | Lc 55.0 to 59.96 | Lc 60 |
+| Body ink (step 12) under a pressed or selected wash | both | up to Lc 7.0 under | Lc 90, 75 |
+| A field's resting border (Unicron's fainter lines, kept) | both | 1.33:1 to 1.48:1 | 3:1 |
+| The warning yellow's ink, and its step 11 as small text on white | both | up to Lc 0.5 under | Lc 75, 4.5 |
 <!-- contrast:exceptions end -->
 
 The table is written from the default run (`node scripts/contrast.mjs --write-docs`), and every

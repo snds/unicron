@@ -1,4 +1,4 @@
-// Owned component (not generated): the one yellow block per screen, for the thing that waits on the person.
+// Owned component (not generated): the one purple block per screen, for the thing that waits on the person.
 // Promoted from: Seeded in snds/unicron (2026-11 design direction, Figma 15:517; no app PR, no DSA record)
 "use client"
 
@@ -18,11 +18,11 @@ function wordsOf(node: React.ReactNode): string {
   return ""
 }
 
-// ── one yellow shape: a compact line on a layer hides the block behind its scrim ──────────────────
+// ── one purple shape: a compact line on a layer hides the block behind its scrim ──────────────────
 
 /**
  * Which NeedsYou parts are on screen, per scope: while any compact line shows, every full block in
- * the same scope hides (contract 5.1c C19, Lockdown LA8: one yellow shape for one thing). A store,
+ * the same scope hides (contract 5.1c C19, Lockdown LA8: one purple shape for one thing). A store,
  * so the line in a layer and the block on the page find each other wherever React puts them.
  */
 interface NeedsYouScope {
@@ -80,8 +80,8 @@ function useNeedsYouCompactShowing(): boolean {
 export type NeedsYouSize = "default" | "compact"
 
 /**
- * `block`: the yellow block. `card`: a quiet card on the raised surface, its title led by the needs-you dot, for
- * a page that already says something waits (a task's panel, a Needs you row): amber stays the mark, never a
+ * `block`: the purple block. `card`: a quiet card on the raised surface, its title led by the needs-you dot, for
+ * a page that already says something waits (a task's panel, a Needs you row): purple stays the mark, never a
  * full-width fill (Warpcore page review, 2026-11-28: "Review is a row in Needs you, and a card in the task's panel").
  * A card's actions are ordinary Buttons: `default` for the one action, `secondary` for the rest.
  */
@@ -92,11 +92,11 @@ export type NeedsYouProps = Omit<React.ComponentProps<"section">, "title"> & {
    * `default`: the block (Figma 15:517). `compact`: one 48px line, the title and one solid action,
    * for the top of an open dialog or sheet (`notice` on DialogContent, SheetContent,
    * AdaptiveDialog), when something with a time limit arrives under a layer (Lockdown LA8). While
-   * a compact line shows, the full block on the page behind the scrim hides, so one yellow shape
+   * a compact line shows, the full block on the page behind the scrim hides, so one purple shape
    * shows. A compact line takes no body, no text actions and no children.
    */
   size?: NeedsYouSize
-  /** `block` (default) or `card`. A compact line is always yellow. */
+  /** `block` (default) or `card`. A compact line is always purple. */
   look?: NeedsYouLook
   /** What waits, in the overline ("Awaiting your review · SEA-51"). */
   title: React.ReactNode
@@ -128,18 +128,18 @@ export type NeedsYouProps = Omit<React.ComponentProps<"section">, "title"> & {
 }
 
 /**
- * NeedsYou: the yellow block. Same yellow in every app and both grounds, no corner, 24px in from
+ * NeedsYou: the purple block: a soft purple behind, its edge, and the darkest purple for the words. Same in every app, no corner, 24px in from
  * every side. One solid action, and one or two text actions; no dismiss, and it cannot be swiped
  * away. At most one per screen, with no other solid primary within 96px of it.
  *
  * It is a region named by its title and described by its body, so it can be reached from the
- * landmarks list. `data-slot="needs-you"` turns every focus ring inside it to the yellow's ink.
+ * landmarks list. `data-slot="needs-you"` turns every focus ring inside it to the message's ink.
  */
 function NeedsYou({ size = "default", ...props }: NeedsYouProps) {
   return size === "compact" ? <NeedsYouCompact {...props} /> : <NeedsYouBlock {...props} />
 }
 
-/** The yellow block. It hides (and leaves its space) while a compact line shows in its scope. */
+/** The purple block. It hides (and leaves its space) while a compact line shows in its scope. */
 function NeedsYouBlock({
   title,
   more,
@@ -183,13 +183,13 @@ function NeedsYouBlock({
       aria-hidden={covered || undefined}
       className={cn(
         "flex min-w-0 flex-col data-covered:invisible",
-        card ? "rule-box gap-3 rounded-xl bg-surface-raised p-4 text-text-body" : "gap-4 bg-needs-you-fill p-6 text-needs-you-on-fill",
+        card ? "rule-box gap-3 rounded-xl bg-surface-raised p-4 text-text-body" : "gap-4 bg-message-needs-you p-6 text-message-needs-you-ink inset-ring inset-ring-message-needs-you-edge",
         className
       )}
       {...props}
     >
-      <p id={titleId} data-slot="needs-you-title" className={card ? "type-label flex items-center gap-2 text-text-body" : "type-overline text-needs-you-on-fill"}>
-        {card ? <span aria-hidden="true" data-slot="needs-you-dot" className="size-2 shrink-0 rounded-full bg-needs-you-fill" /> : null}
+      <p id={titleId} data-slot="needs-you-title" className={card ? "type-label flex items-center gap-2 text-text-body" : "type-overline text-message-needs-you-ink"}>
+        {card ? <span aria-hidden="true" data-slot="needs-you-dot" className="size-2 shrink-0 rounded-full bg-needs-you-text" /> : null}
         {title}
         {more ? (
           <>
@@ -220,7 +220,7 @@ function NeedsYouBlock({
 }
 
 /**
- * The compact line: 48 tall, the yellow, the title (one line, cut with an ellipsis, the whole of
+ * The compact line: 48 tall, the purple, the title (one line, cut with an ellipsis, the whole of
  * it read) and one solid action, 40 high (44 on a coarse pointer: the touch floor, Unicron 88). It
  * is the layer's needs-you while it shows; it registers with its scope so the full block behind
  * the scrim hides. Like the block, it is said to a screen reader each time it appears.
@@ -252,12 +252,12 @@ function NeedsYouCompact({
       data-slot="needs-you"
       data-size="compact"
       aria-labelledby={titleId}
-      className={cn("flex h-control min-w-0 shrink-0 items-center gap-4 bg-needs-you-fill pr-2 pl-4 text-needs-you-on-fill", className)}
+      className={cn("flex h-control min-w-0 shrink-0 items-center gap-4 bg-message-needs-you pr-2 pl-4 text-message-needs-you-ink inset-ring inset-ring-message-needs-you-edge", className)}
       {...props}
     >
       {/* `relative`: the title is the box of its own hidden words (", 1 more waiting"). They sit after
           the cut text, past the title's edge; without it they would escape the cut and widen the page. */}
-      <p id={titleId} data-slot="needs-you-title" className="type-overline text-needs-you-on-fill relative min-w-0 flex-1 truncate">
+      <p id={titleId} data-slot="needs-you-title" className="type-overline text-message-needs-you-ink relative min-w-0 flex-1 truncate">
         {title}
         {more ? (
           <>

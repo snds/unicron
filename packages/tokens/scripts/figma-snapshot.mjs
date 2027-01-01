@@ -39,6 +39,8 @@ const theme = collection("Unicron / Theme")
 const space = collection("Unicron / Space")
 const primitiveId = new Map(primitives.variables.map((v) => [v.name, v.id]))
 
+const themeNames = new Set(theme.variables.map((v) => v.name))
+
 const modes = theme.modes.map((m) => m.name)
 const roles = {}
 for (const variable of theme.variables) {
@@ -51,8 +53,13 @@ for (const variable of theme.variables) {
       ...(v.alias && { primitive: v.alias, primitiveId: primitiveId.get(v.alias) }),
     }
   }
+  // A role that points at another role (status/idle at text/label) keeps the link, so the parity
+  // check can hold the two together.
+  const targets = new Set(modes.map((mode) => variable.valuesByMode[mode].alias))
+  const [target] = targets
   roles[variable.name] = {
     id: variable.id,
+    ...(targets.size === 1 && themeNames.has(target) && { alias: target }),
     ...(variable.description && { description: variable.description }),
     modes: byMode,
   }

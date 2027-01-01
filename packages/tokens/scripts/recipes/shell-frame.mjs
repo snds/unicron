@@ -39,7 +39,7 @@ export const sameAsCore = [
   // StatusItem and AppFrameStatusLine
   { id: "status-neutral", core: "label-ground", source: "status-item tone=neutral: type-overline text-text-label" },
   { id: "status-live", core: "live-ground", source: "status-item tone=live: text-secondary-live" },
-  { id: "status-warning", core: "warning-on-ground", source: "status-item tone=warning: text-warning, and the bg-warning square" },
+  { id: "status-warning", core: "warning-text-ground", source: "status-item tone=warning: text-warning-text, and the square in the same ink" },
   { id: "status-critical", core: "critical-text-ground", source: "status-item tone=critical: text-critical-text" },
   { id: "status-hover", core: "label-ground-hover *", source: "status-item as a button or link: hover:bg-state-hover under label ink (graphite)" },
   { id: "status-press", core: "label-ground-pressed *", source: "status-item as a button or link: active:bg-state-pressed under label ink (every mode)" },

@@ -62,7 +62,7 @@ Change the recipe's paint or stack to what the component really draws, or change
 A role's value is not changed to make a recipe pass.
 
 Only one kind of miss is kept in this folder: one the Unicron default theme has because of a value
-every theme shares (Figma's critical and needs-you colours), or a contract state over one. List it
+every theme shares (a Radix step that is a few Lc short, where no other step is right), or a contract state over one. List it
 by name, with the modes it misses in, and it is reported instead of gated:
 
 ```js

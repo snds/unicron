@@ -1364,8 +1364,8 @@
   },
   "attention": {
     "$type": "color",
-    "$value": "{needs-you-fill}",
-    "$description": "Waiting on the person, as a solid. An alias of needs-you-fill. It holds needs-you-on-fill text; as a mark, use needs-you-text."
+    "$value": "{needs-you-text}",
+    "$description": "Waiting on the person, as a mark with no words: an alias of needs-you-text. A fill that holds a label is needs-you-fill."
   },
   "attention-foreground": {
     "$type": "color",
@@ -1412,8 +1412,8 @@
   },
   "ring": {
     "$type": "color",
-    "$value": "{primary-fill}",
-    "$description": "The focus ring: 2px in the accent, offset 2px (Unicron 2.0; it was the ink in 1.1)."
+    "$value": "{primary-mark}",
+    "$description": "The focus ring: 2px in the accent, offset 2px. The fill (step 9) on stone, step 11 on graphite, where a fill can fall under 3:1."
   },
   "radius": {
     "$type": "dimension",

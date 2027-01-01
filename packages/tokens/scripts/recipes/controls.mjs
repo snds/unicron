@@ -10,20 +10,17 @@
 const r = (role, alpha) => ({ role, alpha })
 const mix = (a, b, k) => ({ mix: [a, b], k })
 
-const NEEDS_YOU = [r("needs-you-fill")]
+const NEEDS_YOU = [r("message-needs-you")]
 // The two surfaces a control sits on: the page, and a raised surface.
 const SURFACES = [["page", "surface-ground"], ["raised", "surface-raised"]]
 
 export const recipes = [
   // ── Button ──────────────────────────────────────────────────────────────────────────────────
-  // Solid kinds: the label on the fill at rest, at 90% (hover) and at 85% (pressed; 80% before 1.1).
+  // Solid kinds: the label on the fill at rest, and on the next step (hover and pressed: core
+  // primary-on-fill-hover, critical-on-fill-hover).
   ...SURFACES.flatMap(([on, bg]) => [
     { id: `btn-primary-${on}`, source: "button default: bg-primary text-primary-foreground", kind: "on-fill", paint: r("primary-foreground"), over: [r(bg), r("primary")] },
-    { id: `btn-primary-hover-${on}`, source: "button default: hover:bg-primary/90", kind: "on-fill", paint: r("primary-foreground"), over: [r(bg), r("primary", 0.9)] },
-    { id: `btn-primary-press-${on}`, source: "button default: active:bg-primary/85", kind: "on-fill", paint: r("primary-foreground"), over: [r(bg), r("primary", 0.85)] },
     { id: `btn-critical-${on}`, source: "button destructive: bg-critical-fill text-critical-on-fill; ghost-destructive under the pointer", kind: "on-fill", paint: r("critical-on-fill"), over: [r(bg), r("critical-fill")] },
-    { id: `btn-critical-hover-${on}`, source: "button destructive: hover:bg-critical-fill/90", kind: "on-fill", paint: r("critical-on-fill"), over: [r(bg), r("critical-fill", 0.9)] },
-    { id: `btn-critical-press-${on}`, source: "button destructive, ghost-destructive: active:bg-critical-fill/85", kind: "on-fill", paint: r("critical-on-fill"), over: [r(bg), r("critical-fill", 0.85)] },
   ]),
   // Transparent kinds (secondary, outline, ghost): the ink label, and the same label under each wash.
   ...SURFACES.flatMap(([on, bg]) => [
@@ -40,14 +37,9 @@ export const recipes = [
   // hold the pressed paint on both surfaces a link sits on.
   { id: "btn-link-press-ground", source: "button link, pressed: active:text-text-body active:underline on the ground", kind: "text-body", paint: r("text-body"), over: [r("surface-ground")] },
   { id: "btn-link-press-raised", source: "button link, pressed, on a raised surface (a dialog, a menu): active:text-text-body on bg-surface-raised", kind: "text-body", paint: r("text-body"), over: [r("surface-raised")] },
-  // The three kinds on the needs-you yellow.
-  { id: "btn-ny", source: "button needs-you: bg-needs-you-on-fill text-needs-you-fill", kind: "on-fill", paint: r("needs-you-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill")] },
-  { id: "btn-ny-hover", source: "button needs-you: hover:bg-needs-you-on-fill/90", kind: "on-fill", paint: r("needs-you-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.9)] },
-  { id: "btn-ny-press", source: "button needs-you: active:bg-needs-you-on-fill/85", kind: "on-fill", paint: r("needs-you-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.85)] },
-  { id: "btn-ny-ink", source: "button needs-you-outline, needs-you-text: text-needs-you-on-fill", kind: "on-fill", paint: r("needs-you-on-fill"), over: NEEDS_YOU },
-  { id: "btn-ny-ink-hover", source: "button needs-you-outline, needs-you-text: hover:bg-needs-you-on-fill/5", kind: "on-fill", paint: r("needs-you-on-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.05)] },
-  { id: "btn-ny-ink-press", source: "button needs-you-outline, needs-you-text: active:bg-needs-you-on-fill/9", kind: "on-fill", paint: r("needs-you-on-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.09)] },
-  { id: "btn-ny-edge", source: "button needs-you-outline: inset-ring-needs-you-on-fill, the 1px edge", kind: "border-rest", paint: r("needs-you-on-fill"), over: NEEDS_YOU },
+  // The three kinds on a needs-you message: core needs-you-on-fill, needs-you-on-fill-hover,
+  // message-needs-you-ink and its washes.
+  { id: "btn-ny-edge", source: "button needs-you-outline: inset-ring-message-needs-you-edge, the 1px edge", kind: "border-rest", paint: r("message-needs-you-edge"), over: NEEDS_YOU },
 
   // ── Shared by the controls ──────────────────────────────────────────────────────────────────
   // An invalid control's 2px inside edge: the critical fill, the same edge an invalid field has.
@@ -55,11 +47,11 @@ export const recipes = [
     id: `ctl-invalid-${on}`, source: "button, switch, checkbox: aria-invalid:inset-ring-2 inset-ring-line-invalid (Unicron 17)", kind: "border-error", paint: r("line-invalid"), over: [r(bg)],
   })),
   // Focus: the stylesheet's ring (2px solid --ring, 2px clear of the control), so it is judged
-  // against what is around the control. On the yellow, `on-needs-you` points --ring at its ink.
+  // against what is around the control. On a needs-you message, `on-needs-you` points --ring at its ink.
   ...SURFACES.map(([on, bg]) => ({
     id: `ctl-focus-${on}`, source: "button, float button, switch, checkbox, badge: :focus-visible outline in --ring", kind: "focus", paint: r("ring"), over: [r(bg)],
   })),
-  { id: "ctl-focus-needs-you", source: "button needs-you kinds, badge needs-you: on-needs-you (--ring = needs-you-on-fill)", kind: "focus", paint: r("needs-you-on-fill"), over: NEEDS_YOU },
+  { id: "ctl-focus-needs-you", source: "button needs-you kinds, badge needs-you: on-needs-you (--ring = message-needs-you-ink)", kind: "focus", paint: r("message-needs-you-ink"), over: NEEDS_YOU },
 
   // ── FloatButton: every fill is opaque, because it floats over content ───────────────────────
   { id: "float-glyph", source: "float button neutral: bg-surface-raised text-foreground", kind: "text-body", paint: r("foreground"), over: [r("surface-raised")] },
@@ -67,8 +59,7 @@ export const recipes = [
   { id: "float-glyph-press", source: "float button neutral: active:bg-[color-mix(text-body 6%, surface-raised)], the pressed wash (6% since 1.1) laid on the button", kind: "text-body", paint: r("foreground"), over: [mix("surface-raised", "text-body", 0.06)] },
   { id: "float-edge", source: "float button neutral: rule-box on the page (resting hairline)", kind: "border-rest", paint: r("line-rule"), over: [r("surface-ground")] },
   { id: "float-primary", source: "float button primary: bg-primary text-primary-foreground", kind: "on-fill", paint: r("primary-foreground"), over: [r("primary")] },
-  { id: "float-primary-hover", source: "float button primary: hover:bg-[color-mix(primary 90%, background)]", kind: "on-fill", paint: r("primary-foreground"), over: [mix("primary", "background", 0.1)] },
-  { id: "float-primary-press", source: "float button primary: active:bg-[color-mix(primary 85%, background)]", kind: "on-fill", paint: r("primary-foreground"), over: [mix("primary", "background", 0.15)] },
+  { id: "float-primary-hover", source: "float button primary: hover and pressed: bg-primary-fill-hover", kind: "on-fill", paint: r("primary-foreground"), over: [r("primary-fill-hover")] },
   { id: "float-current", source: "float button current or pressed: bg-foreground text-background", kind: "on-fill", paint: r("background"), over: [r("foreground")] },
   { id: "float-current-hover", source: "float button current: hover:bg-[color-mix(foreground 90%, background)]", kind: "on-fill", paint: r("background"), over: [mix("foreground", "background", 0.1)] },
   { id: "float-current-press", source: "float button current, an on or open filter chip, a pressed toggle: active:bg-[color-mix(foreground 86%, background)] (85% held Lc 74.8 on graphite; Unicron 28)", kind: "on-fill", paint: r("background"), over: [mix("foreground", "background", 0.14)] },
@@ -76,8 +67,7 @@ export const recipes = [
 
   // ── Switch: the knob is the state mark, a solid on its track ────────────────────────────────
   { id: "switch-on-knob", source: "switch on: bg-primary-foreground knob on bg-primary", kind: "solid", paint: r("primary-foreground"), over: [r("surface-ground"), r("primary")] },
-  { id: "switch-on-knob-hover", source: "switch on: data-checked:hover:bg-primary/90", kind: "solid", paint: r("primary-foreground"), over: [r("surface-ground"), r("primary", 0.9)] },
-  { id: "switch-on-knob-press", source: "switch on: data-checked:active:bg-primary/85", kind: "solid", paint: r("primary-foreground"), over: [r("surface-ground"), r("primary", 0.85)] },
+  { id: "switch-on-knob-hover", source: "switch on: hover and pressed: bg-primary-fill-hover", kind: "solid", paint: r("primary-foreground"), over: [r("surface-ground"), r("primary-fill-hover")] },
   { id: "switch-on-track", source: "switch on: the bg-primary track against the page; the knob, gated above, shows the state", kind: "fill", paint: r("primary"), over: [r("surface-ground")] },
   { id: "switch-off-knob", source: "switch off: bg-muted-foreground knob on bg-surface-raised", kind: "solid", paint: r("muted-foreground"), over: [r("surface-raised")] },
   { id: "switch-off-knob-hover", source: "switch off: data-unchecked:hover:bg-accent", kind: "solid", paint: r("muted-foreground"), over: [r("accent")] },
@@ -97,17 +87,10 @@ export const recipes = [
 
   // ── Badge: a mono caps word; the tone backs it up ───────────────────────────────────────────
   { id: "badge-neutral", source: "badge neutral: rule-box text-muted-foreground", kind: "text-label", paint: r("muted-foreground"), over: [r("surface-ground")] },
-  { id: "badge-live", source: "badge live: rule-box text-secondary-live", kind: "text-label", paint: r("secondary-live"), over: [r("surface-ground")] },
-  { id: "badge-needs-you", source: "badge needs-you: bg-needs-you-fill text-needs-you-on-fill", kind: "on-fill", paint: r("needs-you-on-fill"), over: NEEDS_YOU },
-  // Both soft grounds are opaque, so what the badge sits on does not change the pair.
-  { id: "badge-critical", source: "badge critical: bg-critical-soft text-foreground (the critical Banner's pair)", kind: "text-body", paint: r("foreground"), over: [r("critical-soft")] },
-  { id: "badge-success", source: "badge success: bg-success-surface text-success-foreground", kind: "text-label", paint: r("success-foreground"), over: [r("success-surface")] },
-  ...SURFACES.map(([on, bg]) => ({
-    id: `badge-warning-${on}`, source: "badge warning: text-foreground inside inset-ring-warning, on no ground of its own", kind: "text-body", paint: r("foreground"), over: [r(bg)],
-  })),
-  { id: "badge-edge", source: "badge neutral, live: rule-box on the page (decorative: the word carries it)", kind: "border-decorative", paint: r("line-rule"), over: [r("surface-ground")] },
-  { id: "badge-critical-edge", source: "badge critical: inset-ring-critical-fill on bg-critical-soft (decorative)", kind: "border-decorative", paint: r("critical-fill"), over: [r("critical-soft")] },
-  { id: "badge-warning-edge", source: "badge warning: inset-ring-warning on the page (decorative)", kind: "border-decorative", paint: r("warning"), over: [r("surface-ground")] },
+  // The coloured tones are messages: core message-<tone>-ink. Their grounds are opaque, so what the
+  // badge sits on does not change the pair.
+  { id: "chip-critical", source: "a critical Chip: bg-critical-soft text-foreground", kind: "text-body", paint: r("foreground"), over: [r("critical-soft")] },
+  { id: "badge-edge", source: "badge neutral: rule-box on the page (decorative: the word carries it)", kind: "border-decorative", paint: r("line-rule"), over: [r("surface-ground")] },
 
   // ── Kbd, Skeleton ───────────────────────────────────────────────────────────────────────────
   { id: "kbd", source: "kbd: bg-surface-raised text-support-foreground", kind: "text-secondary", paint: r("support-foreground"), over: [r("surface-raised")] },
@@ -128,9 +111,6 @@ export default recipes
 // The list has to match the misses exactly (`node scripts/contrast.mjs --print-exceptions` prints
 // them). Each row is a value that is Figma's, or a contract state laid over one; none is a paint
 // this file's components chose for themselves.
-const SHARED_CRITICAL = "Figma's critical-soft, which every theme shares: black ink tops out at Lc 88.6 on it on stone (the critical Banner's own pair); flagged for Sean"
+const SHARED_CRITICAL = "Figma's critical-soft, which every theme shares: black ink tops out at Lc 88.6 on it on stone (the critical Chip's own pair); flagged for Sean"
 
-export const exceptions = [
-  // Body ink on the soft critical ground: the critical Banner's own pair.
-  { id: "badge-critical", modes: "stone", reason: SHARED_CRITICAL },
-]
+export const exceptions = []

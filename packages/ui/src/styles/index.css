@@ -352,13 +352,12 @@ html:has([data-slot="app-frame"]) body {
     outline-offset: var(--stroke-emphasis);
   }
   /*
-   * On the needs-you yellow the ring takes the ink that sits on that fill: the page's ink is
-   * near-white on graphite and would not show. Re-pointing --ring covers every way a control
+   * On a needs-you message the ring takes that message's ink. Re-pointing --ring covers every way a control
    * draws its ring (this rule, `outline-ring`, `ring-ring`). `on-needs-you` does the same for a
-   * yellow fill that is not the Needs You block (a needs-you strip).
+   * needs-you surface that is not the Needs You block (a needs-you strip).
    */
   [data-slot="needs-you"]:not([data-look="card"]) {
-    --ring: var(--needs-you-on-fill);
+    --ring: var(--message-needs-you-ink);
   }
 }
 
@@ -1038,9 +1037,9 @@ html:has([data-slot="app-frame"]) body {
   }
 }
 
-/* A needs-you yellow fill that is not the Needs You block: controls inside take that fill's ink for their focus ring. */
+/* A needs-you message that is not the Needs You block: controls inside take its ink for their focus ring. */
 @utility on-needs-you {
-  --ring: var(--needs-you-on-fill);
+  --ring: var(--message-needs-you-ink);
 }
 
 /*
@@ -1415,9 +1414,9 @@ html:has([data-slot="app-frame"]) body {
   [data-slot="indicator"][data-shape="badge"][data-kind="attention"] {
     background: var(--c-indicator-attention-badge-bg);
     color: var(--c-indicator-attention-badge-ink);
-    box-shadow: inset 0 0 0 var(--stroke-rule) var(--c-indicator-attention);
   }
-  /* The worst new item's severity, on Count Badge's fills: a bell over a mixed list. */
+  /* The worst new item's severity: a bell over a mixed list. A count sits on Count Badge's fills; a dot has no
+     label, so it takes the palette's step for a small mark. */
   [data-slot="indicator"][data-severity="concerning"] {
     background: var(--severity-concerning-fill);
     color: var(--severity-concerning-on-fill);
@@ -1425,6 +1424,12 @@ html:has([data-slot="app-frame"]) body {
   [data-slot="indicator"][data-severity="urgent"] {
     background: var(--severity-urgent-fill);
     color: var(--severity-urgent-on-fill);
+  }
+  [data-slot="indicator"][data-shape="dot"][data-severity="concerning"] {
+    background: var(--warning-text);
+  }
+  [data-slot="indicator"][data-shape="dot"][data-severity="urgent"] {
+    background: var(--critical-text);
   }
 }
 @keyframes status-orb-breathe {
@@ -1461,8 +1466,8 @@ html:has([data-slot="app-frame"]) body {
   }
   [data-slot="status-dot"] > [data-part="core"] { fill: color-mix(in oklab, currentColor 18%, var(--stack-ground, var(--surface-ground))); }
   [data-slot="status-dot"] > [data-part="edge"] { stroke: currentColor; }
-  [data-slot="status-dot"][data-kind="needs-you"] { color: var(--c-status-stack-needs-you-edge); }
-  [data-slot="status-dot"][data-kind="needs-you"] > [data-part="core"] { fill: var(--c-status-stack-needs-you); }
+  [data-slot="status-dot"][data-kind="needs-you"] { color: var(--c-status-stack-needs-you); }
+  [data-slot="status-dot"][data-kind="needs-you"] > [data-part="core"] { fill: currentColor; }
   [data-slot="status-dot"][data-kind="failed"] { color: var(--c-status-stack-failed); }
   [data-slot="status-dot"][data-kind="failed"] > [data-part="core"] { fill: currentColor; }
   [data-slot="status-dot"][data-kind="working"] { color: var(--c-status-stack-working); }
@@ -1526,7 +1531,7 @@ html:has([data-slot="app-frame"]) body {
  * and on a dark theme the description takes sonner's own grey. sonner's rules are unlayered, so
  * they beat every utility. These selectors are more specific than sonner's, in this file and in
  * the tag sonner injects, and hand the properties back to the layers below: the rule utilities
- * (the toast keeps its 1px rule), the one :focus-visible ring of the base layer (2px, ink, 2px
+ * (the toast keeps its 1px edge), the one :focus-visible ring of the base layer (2px, ink, 2px
  * clear), and the description's own ink class.
  */
 [data-sonner-toaster] [data-sonner-toast][data-styled="false"]:focus-visible {

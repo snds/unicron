@@ -44,7 +44,7 @@ const variants = cva(
           "rule-box bg-surface-raised text-foreground hover:bg-accent active:bg-surface-raised active:bg-[image:linear-gradient(var(--state-pressed),var(--state-pressed))] aria-expanded:bg-accent",
         // The create action, bottom right: the identity fill.
         primary:
-          "bg-primary text-primary-foreground hover:bg-[color-mix(in_oklab,var(--primary)_90%,var(--background))] active:bg-[color-mix(in_oklab,var(--primary)_85%,var(--background))]",
+          "bg-primary text-primary-foreground hover:bg-primary-fill-hover active:bg-primary-fill-hover",
         // Current or pressed: inverted ink, as the active Filter Chip is. Never a second primary fill.
         // Held down it goes to 86% of the ink (Unicron 28). 80% put the ground-coloured glyph at
         // Lc 68.2 to 68.4 on graphite and 85% still at 74.8 to 74.9; 86% holds 75.9 to 76.1.

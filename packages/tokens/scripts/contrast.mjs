@@ -12,13 +12,13 @@
 //       unicron-contrast src/theme.css
 //       unicron-contrast src/themes/          every <app>.json in it, with <app>.exceptions.json
 //
-//     A theme is the 10 accent slots (--g-theme-*), as a JSON file shaped like global.json's `theme`
+//     A theme is the 14 accent slots (--g-theme-*), as a JSON file shaped like global.json's `theme`
 //     group, or as CSS (`[data-theme="acme"] { --g-theme-graphite-ground: #…; … }`). The tool lays
 //     the slots over the core's built roles and knobs, so it measures what the app's pages draw.
 //
 // The method is Emphasis Engine's (snds/emphasis-engine, docs/architecture.md): measure outcomes,
 // not variables. A recipe is a pair as a component paints it, through its own opacity modifiers
-// and mixes (a hover wash, a solid at 90%), over the stack it sits on. Its element kind sets its
+// and mixes (a hover wash, a surface mix), over the stack it sits on. Its element kind sets its
 // floor.
 //
 // What it reads: dist/tokens.css (run scripts/build.mjs first; `pnpm test` does). For each mode
@@ -106,7 +106,7 @@ const KINDS = {
 const KIND_ALIASES = { "text-primary": "text-body", "text-on-tint": "text-label", "on-solid": "on-fill" }
 
 // ── Recipes ──────────────────────────────────────────────────────────────────────────────────
-// A paint is a role, a role at an opacity (Tailwind's `/90` is color-mix towards transparent), or
+// A paint is a role, a role at an opacity (Tailwind's `/40` is color-mix towards transparent), or
 // a two-role mix. The opacity is a number, or the name of a number knob (`r("surface-scrim",
 // "c-scrim-dialog")`), read per mode, for a layer whose strength differs by ground. `over` is the stack it sits on, bottom first. Measured as a browser draws it:
 // each layer composited over the one below, then the paint over the top.
@@ -126,7 +126,7 @@ const CORE = [
   { id: "raised", source: "bg-surface-raised on the ground: a field, a card, a menu", kind: "surface", paint: r("surface-raised"), over: GROUND },
   { id: "primary-soft", source: "bg-primary-soft on the ground: a selected row, the current nav item", kind: "surface", paint: r("primary-soft"), over: GROUND },
   { id: "primary-soft-raised", source: "bg-primary-soft on a raised surface", kind: "surface", paint: r("primary-soft"), over: RAISED },
-  { id: "critical-soft", source: "bg-critical-soft on the ground: a critical banner", kind: "surface", paint: r("critical-soft"), over: GROUND },
+  { id: "critical-soft", source: "bg-critical-soft on the ground: a critical Chip, a removed line", kind: "surface", paint: r("critical-soft"), over: GROUND },
 
   // The three neutral text levels on every surface they share
   ...LEVELS.flatMap(([level, kind]) => [
@@ -134,8 +134,7 @@ const CORE = [
     { id: `${level}-raised`, source: `text-text-${level} on bg-surface-raised`, kind, paint: r(`text-${level}`), over: RAISED },
     { id: `${level}-soft`, source: `text-text-${level} in a selected row (bg-primary-soft)`, kind, paint: r(`text-${level}`), over: SOFT },
   ]),
-  { id: "body-critical-soft", source: "a critical banner's title: text-text-body on bg-critical-soft", kind: "text-body", paint: r("text-body"), over: [r("critical-soft")] },
-  { id: "secondary-critical-soft", source: "a critical banner's body: text-text-secondary on bg-critical-soft", kind: "text-secondary", paint: r("text-secondary"), over: [r("critical-soft")] },
+  { id: "body-critical-soft", source: "a critical Chip: text-text-body on bg-critical-soft", kind: "text-body", paint: r("text-body"), over: [r("critical-soft")] },
   // The faintest ink (reported: no target)
   { id: "faint-ground", source: "text-text-faint on the ground: an index number", kind: "text-faint", paint: r("text-faint"), over: GROUND },
   { id: "faint-raised", source: "text-text-faint on bg-surface-raised", kind: "text-faint", paint: r("text-faint"), over: RAISED },
@@ -172,16 +171,31 @@ const CORE = [
   { id: "live-progress", source: "progress: bg-secondary-live, the filled part, against bg-line-rule, the empty part", kind: "solid", paint: r("secondary-live"), over: [r("line-rule")] },
 
   // Needs you
-  { id: "needs-you-on-fill", source: "the needs-you block: bg-needs-you-fill text-needs-you-on-fill", kind: "on-fill", paint: r("needs-you-on-fill"), over: [r("needs-you-fill")] },
-  { id: "needs-you-button", source: "the solid needs-you button: bg-needs-you-on-fill text-needs-you-fill", kind: "on-fill", paint: r("needs-you-fill"), over: [r("needs-you-on-fill")] },
-  { id: "needs-you-fill-ground", source: "bg-needs-you-fill on the ground: the block, a strip, a mark", kind: "solid", paint: r("needs-you-fill"), over: GROUND },
-  { id: "needs-you-fill-raised", source: "bg-needs-you-fill on bg-surface-raised", kind: "solid", paint: r("needs-you-fill"), over: RAISED },
+  { id: "needs-you-on-fill", source: "the solid needs-you button, a count, a swipe tile: bg-needs-you-fill text-needs-you-on-fill", kind: "on-fill", paint: r("needs-you-on-fill"), over: [r("needs-you-fill")] },
+  { id: "needs-you-on-fill-hover", source: "the solid needs-you button, hover and pressed: bg-needs-you-fill-hover", kind: "on-fill", paint: r("needs-you-on-fill"), over: [r("needs-you-fill-hover")] },
+  { id: "needs-you-fill-ground", source: "bg-needs-you-fill on the ground: a count, a swipe tile (a fill that holds a label)", kind: "fill", paint: r("needs-you-fill"), over: GROUND },
+  ...[...BASES, ["soft", SOFT]].map(([base, stack]) => ({
+    id: `needs-you-mark-${base}`, source: `text-needs-you-text, bg-needs-you-text: the dot, the glyph, on ${base === "ground" ? "the ground" : base === "raised" ? "bg-surface-raised" : "bg-primary-soft"}`, kind: "solid", paint: r("needs-you-text"), over: stack,
+  })),
+
+  // ── Messages: a toast, a banner, a strip, a badge, the needs-you block ──
+  // Radix's own steps for a message: 3 behind, 6 for the edge, 11 for the glyph, 12 for the words.
+  ...[["needs-you", "needs-you-text"], ["critical", "critical-text"], ["warning", "warning-text"], ["info", "secondary-live"], ["success", "success-foreground"]].flatMap(([tone, mark]) => [
+    { id: `message-${tone}-ink`, source: `a ${tone} message: text-message-${tone}-ink on bg-message-${tone}`, kind: "on-fill", paint: r(`message-${tone}-ink`), over: [r(`message-${tone}`)] },
+    ...[["hover", "state-hover"], ["pressed", "state-pressed"]].map(([state, wash]) => ({
+      id: `message-${tone}-ink-${state}`, source: `a text button or the open area in a ${tone} message, ${state}: bg-${wash} over bg-message-${tone}`, kind: "on-fill", paint: r(`message-${tone}-ink`), over: [r(`message-${tone}`), r(wash)],
+    })),
+    { id: `message-${tone}-body`, source: `an ordinary Button in a ${tone} message: text-text-body on bg-message-${tone}`, kind: "on-fill", paint: r("text-body"), over: [r(`message-${tone}`)] },
+    { id: `message-${tone}-glyph`, source: `a ${tone} message's glyph: text-${mark} on bg-message-${tone}`, kind: "solid", paint: r(mark), over: [r(`message-${tone}`)] },
+    { id: `message-${tone}-edge`, source: `a ${tone} message's 1px edge on the ground (the background and the words carry it)`, kind: "border-rest", paint: r(`message-${tone}-edge`), over: GROUND },
+    { id: `message-${tone}-surface`, source: `bg-message-${tone} on the ground`, kind: "surface", paint: r(`message-${tone}`), over: GROUND },
+  ]),
 
   // Critical
   { id: "critical-on-fill", source: "the destructive button: bg-critical-fill text-critical-on-fill", kind: "on-fill", paint: r("critical-on-fill"), over: [r("critical-fill")] },
   { id: "critical-text-ground", source: "text-critical-text on the ground: a field's error line", kind: "text-label", paint: r("critical-text"), over: GROUND },
   { id: "critical-text-raised", source: "text-critical-text on bg-surface-raised", kind: "text-label", paint: r("critical-text"), over: RAISED },
-  { id: "critical-text-soft", source: "a critical banner's icon: text-critical-text on bg-critical-soft", kind: "text-label", paint: r("critical-text"), over: [r("critical-soft")] },
+  { id: "critical-text-soft", source: "a critical Chip's icon, a removed line's mark: text-critical-text on bg-critical-soft", kind: "text-label", paint: r("critical-text"), over: [r("critical-soft")] },
   { id: "critical-fill-ground", source: "bg-critical-fill on the ground: the destructive button (a fill that holds a label)", kind: "fill", paint: r("critical-fill"), over: GROUND },
   { id: "critical-fill-raised", source: "bg-critical-fill on bg-surface-raised: the destructive button in a dialog", kind: "fill", paint: r("critical-fill"), over: RAISED },
   // A critical edge with no words of its own (a Banner's, a Badge's, an Accessory's, a File Chip's)
@@ -200,7 +214,7 @@ const CORE = [
   { id: "ring-ground", source: "focus-visible: a solid 2px outline in --ring, on the ground", kind: "focus", paint: r("ring"), over: GROUND },
   { id: "ring-raised", source: "focus-visible outline on bg-surface-raised", kind: "focus", paint: r("ring"), over: RAISED },
   { id: "ring-soft", source: "focus-visible outline beside a selected row (bg-primary-soft)", kind: "focus", paint: r("ring"), over: SOFT },
-  { id: "ring-needs-you", source: "focus-visible inside a needs-you block: needs-you-on-fill on bg-needs-you-fill", kind: "focus", paint: r("needs-you-on-fill"), over: [r("needs-you-fill")] },
+  { id: "ring-needs-you", source: "focus-visible inside a needs-you message: message-needs-you-ink on bg-message-needs-you", kind: "focus", paint: r("message-needs-you-ink"), over: [r("message-needs-you")] },
 
   // Separators (reported)
   { id: "rule-ground", source: "border-line-rule on the ground", kind: "border-decorative", paint: r("line-rule"), over: GROUND },
@@ -225,17 +239,10 @@ const CORE = [
     id: `${level}-accent`, source: `text-text-${level} on a highlighted menu or list item (bg-accent)`, kind, paint: r(`text-${level}`), over: [r("accent")],
   })),
   { id: "critical-text-accent", source: "text-destructive on a highlighted menu item (bg-accent)", kind: "text-label", paint: r("critical-text"), over: [r("accent")] },
-  // A solid shows hover as itself at 90% over what is behind it, and pressed at 85% (80% before
-  // 1.1; Unicron 28).
-  ...BASES.flatMap(([base, stack]) =>
-    [["hover", 0.9], ["pressed", 0.85]].flatMap(([state, alpha]) => [
-      { id: `primary-on-fill-${state}-${base}`, source: `the primary button, ${state}: bg-primary-fill/${Math.round(alpha * 100)} over ${base === "ground" ? "the ground" : "bg-surface-raised"}`, kind: "on-fill", paint: r("primary-on-fill"), over: [...stack, r("primary-fill", alpha)] },
-      { id: `critical-on-fill-${state}-${base}`, source: `the destructive button, ${state}: bg-critical-fill/${Math.round(alpha * 100)} over ${base === "ground" ? "the ground" : "bg-surface-raised"}`, kind: "on-fill", paint: r("critical-on-fill"), over: [...stack, r("critical-fill", alpha)] },
-    ])
-  ),
-  ...[["hover", 0.9], ["pressed", 0.85]].map(([state, alpha]) => ({
-    id: `needs-you-button-${state}`, source: `the solid needs-you button, ${state}: bg-needs-you-on-fill/${Math.round(alpha * 100)} over the yellow block`, kind: "on-fill", paint: r("needs-you-fill"), over: [r("needs-you-fill"), r("needs-you-on-fill", alpha)],
-  })),
+  // A solid's hover and pressed are the palette's next step (10), opaque, so what is behind it
+  // doesn't matter.
+  { id: "primary-on-fill-hover", source: "the primary button, hover and pressed: bg-primary-fill-hover", kind: "on-fill", paint: r("primary-on-fill"), over: [r("primary-fill-hover")] },
+  { id: "critical-on-fill-hover", source: "the destructive button, hover and pressed: bg-critical-fill-hover", kind: "on-fill", paint: r("critical-on-fill"), over: [r("critical-fill-hover")] },
   // Diffs (contract §1.4; cross-app decisions §11): a line's text, with its + or − mark, on the
   // added wash (neutral, 8% of the ink in the ground) and the removed wash (critical-soft).
   ...[["added", "+"], ["removed", "−"]].flatMap(([line, sign]) => [
@@ -247,7 +254,7 @@ const CORE = [
   { id: "hover-raised", source: "bg-state-hover against bg-surface-raised at rest", kind: "state", paint: r("state-hover"), over: RAISED },
   { id: "pressed-vs-hover", source: "bg-state-pressed against bg-state-hover, on bg-surface-raised", kind: "state", paint: r("state-pressed"), over: [...RAISED, r("state-hover")] },
   { id: "accent-raised", source: "bg-accent against bg-surface-raised: a highlighted item in a menu", kind: "state", paint: r("accent"), over: RAISED },
-  { id: "primary-hover", source: "bg-primary-fill/90 against the fill at rest", kind: "state", paint: r("surface-ground", 0.1), over: [r("primary-fill")] },
+  { id: "primary-hover", source: "bg-primary-fill-hover against the fill at rest", kind: "state", paint: r("primary-fill-hover"), over: [r("primary-fill")] },
 
   // ── Roles the tokens package solves (not Figma's, not plain aliases) ──
   // A plain alias (background, foreground, muted-foreground, primary, running, attention …) is
@@ -262,8 +269,7 @@ const CORE = [
     })),
     { id: `${role}-text-soft`, source: `text-${role}-foreground in a selected row (bg-primary-soft)`, kind: "text-label", paint: r(`${role}-foreground`), over: SOFT },
     { id: `${role}-text-surface`, source: `bg-${role}-surface text-${role}-foreground`, kind: "text-label", paint: r(`${role}-foreground`), over: [r(`${role}-surface`)] },
-    // `attention` on the ground and on a raised surface is needs-you-fill-ground and -raised, above.
-    ...(role === "attention" ? [] : BASES).map(([base, stack]) => ({
+    ...BASES.map(([base, stack]) => ({
       id: `${role}-on-${base}`, source: `bg-${role} (a mark, an orb, a bar) on ${base === "ground" ? "the ground" : "bg-surface-raised"}`, kind: "solid", paint: r(role), over: stack,
     })),
     { id: `${role}-on-soft`, source: `bg-${role} (a mark, an orb, a bar) in a selected row (bg-primary-soft)`, kind: "solid", paint: r(role), over: SOFT },
@@ -275,23 +281,21 @@ const CORE = [
   { id: "running-text-surface", source: "bg-running-surface text-running-foreground", kind: "text-label", paint: r("running-foreground"), over: [r("running-surface")] },
   { id: "running-on-surface", source: "bg-running on bg-running-surface", kind: "solid", paint: r("running"), over: [r("running-surface")] },
   { id: "running-surface", source: "bg-running-surface on the ground", kind: "surface", paint: r("running-surface"), over: GROUND },
-  // Warning and info are fills that hold a label, and inks for a glyph or a digit on a surface.
-  ...["warning", "info"].flatMap((fill) => [
-    { id: `${fill}-fg`, source: `bg-${fill} text-${fill}-foreground`, kind: "on-fill", paint: r(`${fill}-foreground`), over: [r(fill)] },
-    ...BASES.map(([base, stack]) => ({
-      id: `${fill}-on-${base}`, source: `bg-${fill}, or text-${fill}, on ${base === "ground" ? "the ground" : "bg-surface-raised"}`, kind: "text-label", paint: r(fill), over: stack,
-    })),
-    { id: `${fill}-on-soft`, source: `bg-${fill} in a selected row (bg-primary-soft)`, kind: "solid", paint: r(fill), over: SOFT },
-  ]),
+  // Warning and info are fills that hold a label. Their inks, for a glyph or a word on a surface,
+  // are warning-text (step 11: the warning fill is too light to be an ink) and secondary-live.
+  ...["warning", "info"].map((fill) => ({ id: `${fill}-fg`, source: `bg-${fill} text-${fill}-foreground`, kind: "on-fill", paint: r(`${fill}-foreground`), over: [r(fill)] })),
+  ...[...BASES, ["soft", SOFT]].map(([base, stack]) => ({
+    id: `warning-text-${base}`, source: `text-warning-text on ${base === "ground" ? "the ground" : base === "raised" ? "bg-surface-raised" : "bg-primary-soft"}`, kind: base === "soft" ? "solid" : "text-label", paint: r("warning-text"), over: stack,
+  })),
   // The warning ink as small text on stone (a status line's warning word, a budget's mark): WCAG
   // 1.4.3's 4.5:1, which apps hold small text to (Warpcore 2).
   ...BASES.map(([base, stack]) => ({
-    id: `warning-ink-${base}`, source: `text-warning, small, on ${base === "ground" ? "the ground" : "bg-surface-raised"} (stone)`, kind: "text-aa", modes: ["stone"], paint: r("warning"), over: stack,
+    id: `warning-ink-${base}`, source: `text-warning-text, small, on ${base === "ground" ? "the ground" : "bg-surface-raised"} (stone)`, kind: "text-aa", modes: ["stone"], paint: r("warning-text"), over: stack,
   })),
   // The inverted surface (CrownJewel): the ground's colour as ink on the ink's colour.
   { id: "protected-fg", source: "bg-protected text-protected-foreground", kind: "on-fill", paint: r("protected-foreground"), over: [r("protected")] },
   // Progress fills that are not the live one (live-progress, above), on the empty part of the bar.
-  ...["success", "warning", "destructive"].map((role) => ({
+  ...["success", "warning-text", "destructive"].map((role) => ({
     id: `progress-${role}`, source: `progress: bg-(--c-progress-*) = ${role}, against bg-line-rule, the empty part`, kind: "solid", paint: r(role), over: [r("line-rule")],
   })),
 
@@ -305,16 +309,21 @@ const CORE = [
   { id: "count-concerning", source: "Count Badge Concerning: text-severity-concerning-on-fill on its fill", kind: "on-fill", paint: r("severity-concerning-on-fill"), over: [...GROUND, r("severity-concerning-fill")] },
   { id: "count-urgent", source: "Count Badge Urgent: text-severity-urgent-on-fill on its fill", kind: "on-fill", paint: r("severity-urgent-on-fill"), over: [...GROUND, r("severity-urgent-fill")] },
   ...["info-fill", "severity-concerning-fill", "severity-urgent-fill"].map((fill) => ({
-    id: `${fill}-mark-ground`, source: `bg-${fill} as a dot or badge on the ground`, kind: "solid", paint: r(fill), over: GROUND,
+    id: `${fill}-mark-ground`, source: `bg-${fill} as a count badge on the ground (a fill that holds a label)`, kind: "fill", paint: r(fill), over: GROUND,
   })),
+  // The same severities as a dot, with no label: step 11. The blue one is live-mark-*.
+  ...["warning-text", "critical-text"].flatMap((ink) => BASES.map(([base, stack]) => ({
+    id: `dot-${ink}-${base}`, source: `bg-${ink} as an unread dot on ${base === "ground" ? "the ground" : "bg-surface-raised"}`, kind: "solid", paint: r(ink), over: stack,
+  }))),
 ]
 
 // ── Emphasis levels ──────────────────────────────────────────────────────────────────────────
-// A floor only says how faint a role may get. The three neutral text levels also have to read
-// apart, or a screen's hierarchy flattens: each at least Lc 10 from the next on every surface
-// they share. The coded gap stands in for the drawn one; apps check the levels as drawn.
+// A floor only says how faint a role may get. Label ink also has to read apart from
+// the two levels above it, or a screen's hierarchy flattens: at least Lc 10 on every surface they
+// share. Body and secondary are one Radix step (12, the only one that holds Lc 75), so those two are
+// told apart by size and weight. The coded gap stands in for the drawn one; apps check the levels as drawn.
 const LEVEL_GAP = 10
-const LEVEL_PAIRS = ["ground", "raised", "soft"].flatMap((s) => [[`body-${s}`, `secondary-${s}`], [`secondary-${s}`, `label-${s}`]])
+const LEVEL_PAIRS = ["ground", "raised", "soft"].map((s) => [`secondary-${s}`, `label-${s}`])
 // The small label ink stays under secondary on the ground and a raised surface (Synapse 1): its
 // gap may be nothing (on stone the apps leave it no room: see small-label), never below zero.
 const ORDER_PAIRS = ["ground", "raised"].map((s) => [`secondary-${s}`, `small-label-${s}`])
@@ -344,108 +353,68 @@ const CLOSE = 0.15
 // them. `modes` is "all", a ground ("graphite", "stone"), or mode names. The list must match the
 // default run's misses exactly: an entry that no longer misses fails the run. An app's theme
 // lists its own misses in the exceptions file it passes.
-const SHARED_CRITICAL = "Figma's critical colours, which every theme shares: critical-text was solved to Lc 60 on the graphite ground with no room, and black ink tops out at Lc 88.6 on the stone critical-soft; flagged for Sean"
-const SHARED_YELLOW = "Figma's needs-you yellow, which every theme shares: on stone it is as light as the surfaces and differs from them by hue alone, so it always pairs with a shape or its ink edge; flagged for Sean"
-// Unicron 2.0's shared neutrals, status and count colours are Figma's (published 2026-11-24). They
-// were solved to WCAG 2 (4.5:1 for text, 3:1 for marks; the 2026-11-22 proposal), not to the APCA
-// floors this gate holds, so secondary and label ink on graphite, washes stacked on a selected row
-// and the amber needs-you label read under their Lc floors. Reported, not gated; flagged for Sean.
-const FIGMA_2 = "Unicron 2.0's shared Figma value (published 2026-11-24), solved to WCAG 2 4.5:1 rather than this gate's APCA floor"
+// Every value here is an original Radix step (Sean, 2026-12-31: "stick with original radix colors
+// across the board"), so a miss is met by choosing another step, never by editing a colour. These
+// are the ones where no other step is right.
+const STEP_11 = "Radix step 11, its step for a label and a coloured word, is a few Lc short on this ground; the next step up, 12, is the one for reading text and would no longer read as a label or as its colour"
+const WASH = "Radix step 12 at its strongest, under a pressed or selected wash: no step is darker"
+const LINES = "Unicron's fainter borders, kept on purpose (Sean, 2026-12-31): Radix steps 6 to 8 are not the edge that shows a field; its raised box, label and focus ring are"
+const YELLOW = "Radix yellow: its step 9 under its own ink, and step 11 as small text on white, land a rounding step under the floor"
 const EXCEPTIONS = [
-  { id: "body-critical-soft", modes: ["stone"], reason: SHARED_CRITICAL },
-  { id: "secondary-critical-soft", modes: ["stone"], reason: FIGMA_2 },
-  { id: "small-label-critical-soft", modes: ["stone"], reason: FIGMA_2 },
-  { id: "small-critical-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "small-critical-critical-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "small-live-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "small-live-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "small-live-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "small-live-critical-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "live-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "live-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "live-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "needs-you-on-fill", modes: "all", reason: FIGMA_2 },
-  { id: "needs-you-button", modes: "all", reason: FIGMA_2 },
-  { id: "critical-text-raised", modes: ["graphite"], reason: SHARED_CRITICAL },
-  { id: "critical-text-soft", modes: ["graphite"], reason: SHARED_CRITICAL },
-  { id: "field-rest-raised", modes: "all", reason: FIGMA_2 },
-  { id: "field-rest-ground", modes: "all", reason: FIGMA_2 },
-  { id: "body-soft-hover", modes: ["stone"], reason: FIGMA_2 },
-  { id: "secondary-soft-hover", modes: "all", reason: FIGMA_2 },
-  { id: "label-soft-hover", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "critical-text-accent", modes: ["graphite"], reason: SHARED_CRITICAL },
-  { id: "needs-you-button-hover", modes: "all", reason: FIGMA_2 },
-  { id: "needs-you-button-pressed", modes: "all", reason: FIGMA_2 },
-  { id: "body-diff-removed", modes: ["stone"], reason: SHARED_CRITICAL },
-  { id: "success-text-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "success-text-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "success-text-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "success-text-surface", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "attention-on-soft", modes: ["stone"], reason: SHARED_YELLOW },
-  { id: "attention-on-surface", modes: ["stone"], reason: SHARED_YELLOW },
-  { id: "running-text-surface", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "warning-fg", modes: "all", reason: FIGMA_2 },
-  { id: "warning-on-ground", modes: ["stone"], reason: FIGMA_2 },
-  { id: "warning-on-raised", modes: ["stone"], reason: FIGMA_2 },
-  { id: "warning-on-soft", modes: ["stone"], reason: FIGMA_2 },
-  { id: "info-on-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "info-on-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "info-on-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "warning-ink-ground", modes: ["stone"], reason: FIGMA_2 },
-  { id: "warning-ink-raised", modes: ["stone"], reason: FIGMA_2 },
-  { id: "progress-warning", modes: ["stone"], reason: FIGMA_2 },
-  { id: "status-failed-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "status-failed-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "count-concerning", modes: "all", reason: FIGMA_2 },
-  { id: "count-urgent", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "info-fill-mark-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "severity-concerning-fill-mark-ground", modes: ["stone"], reason: FIGMA_2 },
-  { id: "chat:message-agent-meta", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:summary-overline", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:orb-failed-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:orb-failed-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:indicator-attention-count", modes: "all", reason: FIGMA_2 },
-  { id: "chat:indicator-unread-ground", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:indicator-unread-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:indicator-unread-soft", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:trace-running", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "chat:prompt-ink", modes: "all", reason: FIGMA_2 },
-  { id: "chat:prompt-row-solid", modes: "all", reason: FIGMA_2 },
-  { id: "chat:prompt-row-solid-hover", modes: "all", reason: FIGMA_2 },
-  { id: "chat:prompt-row-hover", modes: "all", reason: FIGMA_2 },
-  { id: "chat:prompt-row-press", modes: "all", reason: FIGMA_2 },
-  { id: "chat:prompt-kbd", modes: "all", reason: FIGMA_2 },
-  { id: "controls:btn-ny", modes: "all", reason: FIGMA_2 },
-  { id: "controls:btn-ny-hover", modes: "all", reason: FIGMA_2 },
-  { id: "controls:btn-ny-press", modes: "all", reason: FIGMA_2 },
-  { id: "controls:btn-ny-ink", modes: "all", reason: FIGMA_2 },
-  { id: "controls:btn-ny-ink-hover", modes: "all", reason: FIGMA_2 },
-  { id: "controls:btn-ny-ink-press", modes: "all", reason: FIGMA_2 },
-  { id: "controls:float-current-press", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "controls:badge-live", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "controls:badge-needs-you", modes: "all", reason: FIGMA_2 },
-  { id: "controls:badge-critical", modes: ["stone"], reason: FIGMA_2 },
-  { id: "controls:badge-success", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:success-glyph-raised", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:live-ground-hover", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:live-raised-hover", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:critical-text-ground-hover", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:body-critical-soft-hover", modes: ["stone"], reason: FIGMA_2 },
-  { id: "data-b:live-ground-pressed", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:live-raised-pressed", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:critical-text-ground-pressed", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "data-b:body-critical-soft-pressed", modes: "all", reason: FIGMA_2 },
-  { id: "data-b:body-soft-pressed", modes: "all", reason: FIGMA_2 },
-  { id: "data-b:secondary-soft-pressed", modes: "all", reason: FIGMA_2 },
-  { id: "data-b:label-soft-pressed", modes: "all", reason: FIGMA_2 },
-  { id: "primitives:progress-warning-ground", modes: ["stone"], reason: FIGMA_2 },
-  { id: "primitives:progress-warning-raised", modes: ["stone"], reason: FIGMA_2 },
-  { id: "primitives:progress-warning-track", modes: ["stone"], reason: FIGMA_2 },
-  { id: "security:secret-meter-fair", modes: ["stone"], reason: FIGMA_2 },
-  { id: "security:jewel-ink-pressed", modes: ["graphite"], reason: FIGMA_2 },
-  { id: "security:tier-on-needs-you", modes: "all", reason: FIGMA_2 },
-  { id: "shell-chrome:strip-ny-hover", modes: "all", reason: FIGMA_2 },
-  { id: "shell-chrome:strip-ny-press", modes: "all", reason: FIGMA_2 },
+  { id: "label-soft", modes: ["graphite"], reason: STEP_11 },
+  { id: "live-ground", modes: ["graphite"], reason: STEP_11 },
+  { id: "live-raised", modes: ["graphite"], reason: STEP_11 },
+  { id: "live-soft", modes: ["graphite"], reason: STEP_11 },
+  { id: "critical-text-ground", modes: ["graphite"], reason: STEP_11 },
+  { id: "critical-text-raised", modes: ["graphite"], reason: STEP_11 },
+  { id: "critical-text-soft", modes: ["graphite"], reason: STEP_11 },
+  { id: "field-rest-raised", modes: "all", reason: LINES },
+  { id: "field-rest-ground", modes: "all", reason: LINES },
+  { id: "label-ground-hover", modes: ["graphite"], reason: STEP_11 },
+  { id: "body-ground-pressed", modes: ["stone"], reason: WASH },
+  { id: "label-ground-pressed", modes: ["graphite"], reason: STEP_11 },
+  { id: "label-raised-hover", modes: ["graphite"], reason: STEP_11 },
+  { id: "body-raised-pressed", modes: ["stone"], reason: WASH },
+  { id: "label-raised-pressed", modes: ["graphite"], reason: STEP_11 },
+  { id: "body-soft-hover", modes: ["stone"], reason: WASH },
+  { id: "label-soft-hover", modes: ["graphite"], reason: STEP_11 },
+  { id: "label-accent", modes: ["graphite"], reason: STEP_11 },
+  { id: "critical-text-accent", modes: ["graphite"], reason: STEP_11 },
+  { id: "attention-text-ground", modes: ["graphite"], reason: STEP_11 },
+  { id: "attention-text-raised", modes: ["graphite"], reason: STEP_11 },
+  { id: "attention-text-soft", modes: ["graphite"], reason: STEP_11 },
+  { id: "attention-text-surface", modes: ["graphite"], reason: STEP_11 },
+  { id: "running-text-surface", modes: ["graphite"], reason: STEP_11 },
+  { id: "warning-fg", modes: ["graphite"], reason: YELLOW },
+  { id: "warning-ink-ground", modes: ["stone"], reason: YELLOW },
+  { id: "warning-ink-raised", modes: ["stone"], reason: YELLOW },
+  { id: "count-concerning", modes: ["graphite"], reason: YELLOW },
+  { id: "chat:message-bubble", modes: ["stone"], reason: WASH },
+  { id: "chat:message-bubble-raised", modes: ["stone"], reason: WASH },
+  { id: "chat:message-agent-meta", modes: ["graphite"], reason: STEP_11 },
+  { id: "chat:message-error", modes: ["graphite"], reason: STEP_11 },
+  { id: "chat:summary-overline", modes: ["graphite"], reason: STEP_11 },
+  { id: "chat:summary-error", modes: ["graphite"], reason: STEP_11 },
+  { id: "chat:trace-running", modes: ["graphite"], reason: STEP_11 },
+  { id: "chat:trace-failed", modes: ["graphite"], reason: STEP_11 },
+  { id: "controls:btn-ink-press-page", modes: ["stone"], reason: WASH },
+  { id: "controls:btn-ink-press-raised", modes: ["stone"], reason: WASH },
+  { id: "controls:btn-ghost-critical", modes: ["graphite"], reason: STEP_11 },
+  { id: "controls:float-current-press", modes: ["graphite"], reason: WASH },
+  { id: "data-b:live-ground-hover", modes: ["graphite"], reason: STEP_11 },
+  { id: "data-b:live-raised-hover", modes: ["graphite"], reason: STEP_11 },
+  { id: "data-b:critical-text-ground-hover", modes: ["graphite"], reason: STEP_11 },
+  { id: "data-b:live-ground-pressed", modes: "all", reason: STEP_11 },
+  { id: "data-b:live-raised-pressed", modes: "all", reason: STEP_11 },
+  { id: "data-b:critical-text-ground-pressed", modes: ["graphite"], reason: STEP_11 },
+  { id: "data-b:body-soft-pressed", modes: "all", reason: WASH },
+  { id: "data-b:label-soft-pressed", modes: "all", reason: STEP_11 },
+  { id: "primitives:field-label-critical", modes: ["graphite"], reason: STEP_11 },
+  { id: "primitives:field-error-text", modes: ["graphite"], reason: STEP_11 },
+  { id: "primitives:empty-overline-critical", modes: ["graphite"], reason: STEP_11 },
+  { id: "primitives:filter-token-field-ground", modes: ["graphite"], reason: STEP_11 },
+  { id: "primitives:filter-token-field-raised", modes: ["graphite"], reason: STEP_11 },
+  { id: "security:jewel-ink-pressed", modes: ["graphite"], reason: WASH },
 ]
 
 // ── Recipe files, one per component area ─────────────────────────────────────────────────────
@@ -468,7 +437,7 @@ for (const file of recipeFiles) {
 // ── Modes: the default theme, or the themes given ────────────────────────────────────────────
 const parsed = parseTokensCss()
 const slotNames = [...parsed.root.keys()].filter((n) => n.startsWith("--g-theme-"))
-if (slotNames.length !== 10) throw new Error(`expected the 10 theme slots on :root in dist/tokens.css, found ${slotNames.length}`)
+if (slotNames.length !== 14) throw new Error(`expected the 14 theme slots on :root in dist/tokens.css, found ${slotNames.length}`)
 const themes = []
 for (const arg of themeArgs) {
   if (fs.statSync(arg).isDirectory()) {
@@ -756,9 +725,10 @@ if (excepted.length) {
 // recipes all pass again has to go.
 // One docs row per reason: the core list's entries grouped by why they miss (Unicron 2.0).
 const SUMMARY = [
-  { what: "`critical-text` and `text-body` on the critical washes (Figma's shared critical colours)", ids: EXCEPTIONS.filter((e) => e.reason === SHARED_CRITICAL).map((e) => e.id) },
-  { what: "`attention` (the needs-you amber) as a mark on a wash", ids: EXCEPTIONS.filter((e) => e.reason === SHARED_YELLOW).map((e) => e.id) },
-  { what: "Unicron 2.0's shared neutrals, status and count colours under an APCA floor (solved to WCAG 2 4.5:1)", ids: EXCEPTIONS.filter((e) => e.reason === FIGMA_2).map((e) => e.id) },
+  { what: "Labels and coloured words on step 11", ids: EXCEPTIONS.filter((e) => e.reason === STEP_11).map((e) => e.id) },
+  { what: "Body ink (step 12) under a pressed or selected wash", ids: EXCEPTIONS.filter((e) => e.reason === WASH).map((e) => e.id) },
+  { what: "A field's resting border (Unicron's fainter lines, kept)", ids: EXCEPTIONS.filter((e) => e.reason === LINES).map((e) => e.id) },
+  { what: "The warning yellow's ink, and its step 11 as small text on white", ids: EXCEPTIONS.filter((e) => e.reason === YELLOW).map((e) => e.id) },
 ].filter((row) => row.ids.length)
 const DOCS = path.join(here, "..", "..", "..", "docs", "02-tokens.md")
 const DOCS_START = "<!-- contrast:exceptions start · written by `node scripts/contrast.mjs --write-docs` (packages/tokens); do not edit by hand -->"

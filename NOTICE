@@ -17,6 +17,10 @@ licensed under the MIT License. It is the published module less the <style> tag 
 to the page as it loads. packages/ui/scripts/build-sonner.mjs makes it, and the full
 licence text is at the top of the file.
 
+The palettes in packages/tokens/tokens/palettes/, and in the published @unicron/tokens, are Radix Colors
+3.0.0 (https://github.com/radix-ui/colors), licensed under the MIT License, unedited, and palettes made
+with Radix's generator. The full licence text is in packages/tokens/NOTICE.
+
 The typefaces are Geist and Geist Mono (https://github.com/vercel/geist-font),
 Copyright 2024 The Geist Project Authors, licensed under the SIL Open Font License,
 Version 1.1. They are installed as the packages @fontsource-variable/geist and

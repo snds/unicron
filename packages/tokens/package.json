@@ -40,7 +40,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs",
-    "test": "node scripts/build.mjs && node scripts/palettes.mjs --check && node scripts/check.mjs && node scripts/figma-parity.mjs && node scripts/contrast.mjs && node scripts/contrast.mjs examples/app-extension.css && node scripts/contrast.mjs ../../apps/playground/src/app-themes",
+    "test": "node scripts/build.mjs && node scripts/palettes.mjs --check && node scripts/check.mjs && node scripts/figma-parity.mjs && node scripts/contrast.mjs && node scripts/contrast.mjs examples/app-extension.css --exceptions examples/app-extension.exceptions.json && node scripts/contrast.mjs ../../apps/playground/src/app-themes",
     "contrast": "node scripts/contrast.mjs",
     "palettes": "node scripts/palettes.mjs",
     "parity": "node scripts/figma-parity.mjs",

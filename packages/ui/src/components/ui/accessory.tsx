@@ -53,11 +53,11 @@ const strip = cva(
     variants: {
       tone: {
         neutral: "rule-box bg-surface-raised",
-        live: "rule-box bg-surface-raised",
-        // No border on the yellow. `on-needs-you`: rings inside take the yellow's ink.
-        "needs-you": "on-needs-you bg-needs-you-fill",
+        live: "bg-message-info inset-ring inset-ring-message-info-edge",
+        // A message in a tone: step 3 behind, 6 for the edge, 12 for the words. `on-needs-you`: rings inside take that ink.
+        "needs-you": "on-needs-you bg-message-needs-you inset-ring inset-ring-message-needs-you-edge",
         // Deprecated (Unicron 67): the critical Banner's look at strip size. Use a critical Banner.
-        critical: "bg-critical-soft inset-ring inset-ring-line-invalid",
+        critical: "bg-message-critical inset-ring inset-ring-message-critical-edge",
       },
     },
     defaultVariants: { tone: "neutral" },
@@ -67,16 +67,15 @@ const strip = cva(
 /** Meta ink, title ink and the wash under the text area, per tone (Figma: Meta, Title). */
 const INK: Record<AccessoryTone, { meta: string; title: string; wash: string }> = {
   neutral: { meta: "text-text-label", title: "text-text-body", wash: "hover:bg-state-hover active:bg-state-pressed" },
-  // One status style everywhere (Warpcore page review, shared fix 8): the dot carries the live colour, the words stay quiet.
-  live: { meta: "text-text-secondary", title: "text-text-body", wash: "hover:bg-state-hover active:bg-state-pressed" },
-  // The yellow's own ink, and the 5% and 9% washes Button uses on it.
+  // One status style everywhere (Warpcore page review, shared fix 8): the dot carries the live colour, the words are the tone's ink.
+  live: { meta: "text-message-info-ink", title: "text-message-info-ink", wash: "hover:bg-state-hover active:bg-state-pressed" },
   "needs-you": {
-    meta: "text-needs-you-on-fill",
-    title: "text-needs-you-on-fill",
-    wash: "hover:bg-needs-you-on-fill/5 active:bg-needs-you-on-fill/9",
+    meta: "text-message-needs-you-ink",
+    title: "text-message-needs-you-ink",
+    wash: "hover:bg-state-hover active:bg-state-pressed",
   },
-  // As the critical Banner draws its text: body ink for the title, secondary for the line with it.
-  critical: { meta: "text-text-secondary", title: "text-text-body", wash: "hover:bg-state-hover active:bg-state-pressed" },
+  // As the critical Banner draws its text.
+  critical: { meta: "text-message-critical-ink", title: "text-message-critical-ink", wash: "hover:bg-state-hover active:bg-state-pressed" },
 }
 
 const SWIPE_FALLBACK = 24
@@ -130,7 +129,7 @@ export type AccessoryProps = Omit<React.ComponentProps<"div">, "title"> & {
   countdown?: number
   /** What it is about ("Add baseline drift check"). One line, cut with an ellipsis. */
   title: React.ReactNode
-  /** One action at the end: a secondary Button, or the solid dark one on the yellow. */
+  /** One action at the end: a secondary Button, or the solid purple one on `needs-you`. */
   action?: AccessoryAction
   /**
    * The form inside the phone's bottom row, once the page has scrolled: the text is cut to fit,
@@ -177,7 +176,7 @@ let warnedOfCriticalStrip = false
 /**
  * Accessory: the status strip (Figma 20:1713), 48 high, above the phone's bottom row. A live mark
  * (an 8px square) in the live tone, a meta overline and a title, an optional action. Tones as
- * drawn: neutral and live on the raised surface with a hairline; needs-you on the yellow.
+ * drawn: neutral on the raised surface with a hairline; live, needs-you and critical on their soft background.
  */
 function Accessory({
   tone = "neutral",

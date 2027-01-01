@@ -1,0 +1,7 @@
+{
+  "$description": "Contrast exceptions for the example theme: the pairs under their floor, each with why. Reported, not gated. The list must match the misses exactly.",
+  "app": "acme",
+  "exceptions": [
+    {"id": "primary-text-soft", "modes": ["graphite"], "reason": "Radix violet 11, its step for coloured words, is Lc 58.5 on violet 3 on graphite; step 12 is the next, and no longer reads as the accent. Original steps are kept."}
+  ]
+}

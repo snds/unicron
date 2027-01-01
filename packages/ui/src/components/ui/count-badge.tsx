@@ -8,7 +8,7 @@ import { cn } from "../../lib/utils"
  * How much the count matters. The badge takes the worst item's severity (the shared rule):
  * - `minor`: a ghost outline (line/strong) in secondary ink, for a count that is only information.
  * - `default`: the shared count blue (info/fill), for unread or new.
- * - `concerning`: the amber, for something going wrong.
+ * - `concerning`: the yellow, for something going wrong.
  * - `urgent`: the red, for something that is broken now.
  */
 export type CountBadgeSeverity = "minor" | "default" | "concerning" | "urgent"

@@ -26,16 +26,15 @@
 //   the Artifact Card's hover and pressed (state-hover, state-pressed over the card's fill):
 //     body and label ink ...... body-raised-pressed, label-raised-hover, label-raised-pressed,
 //                               body-soft-hover, label-soft-hover
-//   the needs-you yellow on stone as a mark ......................... needs-you-fill-ground, -raised
-//     (the StatusOrb and the IndicatorMark outline it in the yellow's ink; that outline is measured
-//     below, on stone, where it carries the shape)
+//   an asking AgentPrompt: its words, its text options and their washes ... message-needs-you-ink*
+//     its safe option, at rest and under the pointer ............ needs-you-on-fill, -on-fill-hover
 
 const r = (role, alpha) => ({ role, alpha })
 
 const GROUND = [r("surface-ground")]
 const RAISED = [r("surface-raised")]
 const SOFT = [r("surface-raised"), r("primary-soft")]
-const NEEDS_YOU = [r("needs-you-fill")]
+const NEEDS_YOU = [r("message-needs-you")]
 
 export const recipes = [
   // ── Composer (Figma 32:91) ───────────────────────────────────────────────────────────────────
@@ -80,10 +79,7 @@ export const recipes = [
     { id: `orb-idle-${on}`, source: "status mark idle, offline, and the queued, paused and stopped glyphs: --c-status-orb-idle (status/idle)", kind: "solid", paint: r("c-status-orb-idle"), over: stack },
     { id: `orb-done-${on}`, source: "status mark done: the disc in --c-status-orb-done (status/done)", kind: "solid", paint: r("c-status-orb-done"), over: stack },
     { id: `orb-failed-${on}`, source: "status mark failed: the disc in --c-status-orb-failed (status/failed)", kind: "solid", paint: r("c-status-orb-failed"), over: stack },
-    // The needs-you dot reads by its yellow on graphite and by its ink outline on stone; each
-    // part is measured on the ground where it carries the shape.
-    { id: `orb-needs-you-${on}`, modes: "graphite", source: "status mark needs-you on graphite: the dot in --c-status-orb-needs-you (the yellow)", kind: "solid", paint: r("c-status-orb-needs-you"), over: stack },
-    { id: `orb-needs-you-edge-${on}`, modes: "stone", source: "status mark needs-you on stone: the 1px outline in --c-status-orb-needs-you-edge (the yellow's ink)", kind: "solid", paint: r("c-status-orb-needs-you-edge"), over: stack },
+    { id: `orb-needs-you-${on}`, source: "status mark needs-you: the dot in --c-status-orb-needs-you", kind: "solid", paint: r("c-status-orb-needs-you"), over: stack },
   ]),
   { id: "orb-done-check", source: "status mark done: the check in --c-status-orb-done-ink on its disc", kind: "solid", paint: r("c-status-orb-done-ink"), over: [...GROUND, r("c-status-orb-done")] },
   { id: "orb-failed-cross", source: "status mark failed: the cross in --c-status-orb-failed-ink on its disc", kind: "solid", paint: r("c-status-orb-failed-ink"), over: [...GROUND, r("c-status-orb-failed")] },
@@ -91,8 +87,7 @@ export const recipes = [
   // ── IndicatorMark (component knobs, chat.json) ──────────────────────────────────────────────
   ...[["ground", GROUND], ["raised", RAISED], ["soft", SOFT]].flatMap(([on, stack]) => [
     { id: `indicator-unread-${on}`, source: "indicator unread: the 6px square in --c-indicator-unread (text-body)", kind: "solid", paint: r("c-indicator-unread"), over: stack },
-    { id: `indicator-attention-${on}`, modes: "graphite", source: "indicator attention on graphite: the square in --c-indicator-attention (the yellow)", kind: "solid", paint: r("c-indicator-attention"), over: stack },
-    { id: `indicator-attention-edge-${on}`, modes: "stone", source: "indicator attention on stone: the 1px ring in --c-indicator-attention-edge (the yellow's ink)", kind: "solid", paint: r("c-indicator-attention-edge"), over: stack },
+    { id: `indicator-attention-${on}`, source: "indicator attention: the dot in --c-indicator-attention", kind: "solid", paint: r("c-indicator-attention"), over: stack },
   ]),
   { id: "indicator-unread-count", source: "indicator badge unread: the count in --c-indicator-unread-badge-ink on --c-indicator-unread-badge-bg", kind: "on-fill", paint: r("c-indicator-unread-badge-ink"), over: [...GROUND, r("c-indicator-unread-badge-bg")] },
   { id: "indicator-attention-count", source: "indicator badge attention: the count in --c-indicator-attention-badge-ink on --c-indicator-attention-badge-bg", kind: "on-fill", paint: r("c-indicator-attention-badge-ink"), over: [...GROUND, r("c-indicator-attention-badge-bg")] },
@@ -104,13 +99,7 @@ export const recipes = [
   { id: "trace-failed", source: "run trace: the failed count, text-critical-text, on the ground", kind: "text-label", paint: r("critical-text"), over: GROUND },
 
   // ── AgentPrompt (the needs-you look, Figma 15:517) ──────────────────────────────────────────
-  { id: "prompt-ink", source: "agent prompt waiting: overline, body, timer and text options in text-needs-you-on-fill on bg-needs-you-fill", kind: "on-fill", paint: r("needs-you-on-fill"), over: NEEDS_YOU },
-  { id: "prompt-row-solid", source: "agent prompt row, the safe one: text-needs-you-fill on bg-needs-you-on-fill", kind: "on-fill", paint: r("needs-you-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill")] },
-  { id: "prompt-row-solid-hover", source: "agent prompt row, the safe one: hover:bg-needs-you-on-fill/90", kind: "on-fill", paint: r("needs-you-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.9)] },
-  { id: "prompt-row-hover", source: "agent prompt row: text-needs-you-on-fill under hover:bg-needs-you-on-fill/5", kind: "on-fill", paint: r("needs-you-on-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.05)] },
-  { id: "prompt-row-press", source: "agent prompt row: text-needs-you-on-fill under active:bg-needs-you-on-fill/9", kind: "on-fill", paint: r("needs-you-on-fill"), over: [...NEEDS_YOU, r("needs-you-on-fill", 0.09)] },
-  { id: "prompt-row-edge", source: "agent prompt row: inset-ring-needs-you-on-fill, the 1px edge of a row that is not the safe one", kind: "border-rest", paint: r("needs-you-on-fill"), over: NEEDS_YOU },
-  { id: "prompt-kbd", source: "agent prompt key hint on the yellow: text-inherit (the yellow's ink) on bg-transparent", kind: "on-fill", paint: r("needs-you-on-fill"), over: NEEDS_YOU },
+  { id: "prompt-row-edge", source: "agent prompt row: inset-ring-message-needs-you-edge, the 1px edge of a row that is not the safe one", kind: "border-rest", paint: r("message-needs-you-edge"), over: NEEDS_YOU },
   { id: "prompt-answered-body", source: "agent prompt answered: text-text-body on bg-surface-raised", kind: "text-body", paint: r("text-body"), over: RAISED },
 ]
 

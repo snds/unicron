@@ -2,17 +2,10 @@
   "$description": "Contrast exceptions for Synapse's theme (synapse.json): the pairs under their floor in this theme, each with why. Reported by `unicron-contrast`, not gated. The list must match the misses exactly: one that starts passing fails the run. The misses every theme shares (the critical and needs-you colours) are in the core's own list, not here.",
   "app": "synapse",
   "exceptions": [
-    {"id": "primary-text-ground", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "primary-text-raised", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "primary-text-soft", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "small-primary-soft", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "small-primary-critical-soft", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "ring-raised", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "ring-soft", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "chat:prose-link", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "controls:btn-link", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "controls:ctl-focus-raised", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "overlays:toast-focus-raised", "modes": ["graphite"], "reason": "Figma value: Synapse's accent (published 2026-11-24) under this gate's floor on one of the shared 2.0 surfaces or washes. Flagged for Sean."},
-    {"id": "label-soft-hover", "modes": ["stone"], "reason": "Synapse's accent wash (primary-soft) under a hover, with stone text/label on it: Lc 59.5 against Lc 60. The core clears it in stone since 2.0.2's darker label; Synapse's soft tint is a shade deeper."}
+    {"id": "primary-text-ground", "modes": ["graphite"], "reason": "Synapse's accent at Radix step 11, its step for coloured words, is a few Lc under 60 on this ground; step 12 is the next, and no longer reads as the accent. Original Radix steps are kept as they are (Sean, 2026-12-31)."},
+    {"id": "primary-text-raised", "modes": ["graphite"], "reason": "Synapse's accent at Radix step 11, its step for coloured words, is a few Lc under 60 on this ground; step 12 is the next, and no longer reads as the accent. Original Radix steps are kept as they are (Sean, 2026-12-31)."},
+    {"id": "primary-text-soft", "modes": ["graphite"], "reason": "Synapse's accent at Radix step 11, its step for coloured words, is a few Lc under 60 on this ground; step 12 is the next, and no longer reads as the accent. Original Radix steps are kept as they are (Sean, 2026-12-31)."},
+    {"id": "chat:prose-link", "modes": ["graphite"], "reason": "Synapse's accent at Radix step 11, its step for coloured words, is a few Lc under 60 on this ground; step 12 is the next, and no longer reads as the accent. Original Radix steps are kept as they are (Sean, 2026-12-31)."},
+    {"id": "controls:btn-link", "modes": ["graphite"], "reason": "Synapse's accent at Radix step 11, its step for coloured words, is a few Lc under 60 on this ground; step 12 is the next, and no longer reads as the accent. Original Radix steps are kept as they are (Sean, 2026-12-31)."}
   ]
 }

@@ -32,8 +32,8 @@ export interface ListRowStatusMark {
   /** The status word ("Waiting on you", "Running"): what a screen reader says, never drawn. */
   label: string
   /**
-   * `neutral` label ink, `live` the live ink, `critical` the critical text, `needs-you` the glyph on
-   * a yellow tile in its own ink (the yellow alone barely shows on stone, so it is a shape too).
+   * `neutral` label ink, `live` the live ink, `critical` the critical text, `needs-you` the
+   * purple.
    */
   tone?: ListRowStatusMarkTone
 }
@@ -42,7 +42,7 @@ const STATUS_MARK_TONE: Record<ListRowStatusMarkTone, string> = {
   neutral: "text-muted-foreground",
   live: "text-secondary-live",
   critical: "text-critical-text",
-  "needs-you": "on-needs-you rounded-sm bg-needs-you-fill px-0.5 text-needs-you-on-fill",
+  "needs-you": "text-needs-you-text",
 }
 
 /** A row's progress: a share from 0 to 1, or a value between `min` and `max` (a count of 32, steps of 7). */
@@ -192,7 +192,7 @@ export type ListRowProps = Omit<React.HTMLAttributes<HTMLElement>, "title" | "on
   time?: React.ReactNode
   subject?: React.ReactNode
   preview?: React.ReactNode
-  /** The 6 px unread dot (info/fill) before the sender; "Unread" is read with the row's name. */
+  /** The 6 px unread dot (step 11, the step for a small mark) before the sender; "Unread" is read with the row's name. */
   unread?: boolean
   /** How many messages the thread holds, after the sender. */
   count?: number
@@ -436,7 +436,7 @@ function ListRow({
       <div data-slot="list-row-header" className="flex h-5 min-w-0 items-baseline gap-2">
         {unread ? (
           <>
-            <span data-slot="list-row-unread" aria-hidden="true" className="size-(--c-list-row-unread-size) shrink-0 rounded-full bg-info-fill" />
+            <span data-slot="list-row-unread" aria-hidden="true" className="size-(--c-list-row-unread-size) shrink-0 rounded-full bg-secondary-live" />
             <span id={ids.unread} className="sr-only">
               Unread
             </span>

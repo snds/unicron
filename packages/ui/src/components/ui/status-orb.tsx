@@ -78,7 +78,7 @@ function Disc({ state }: { state: StatusOrbState }) {
  * | thinking | dot in a soft halo | the halo breathes | status/working |
  * | working | faint track with a quarter arc | the arc turns | status/working |
  * | paused | disc with a pause cut out | none | status/idle |
- * | needs-you | dot with an ink outline in a ring | the ring pulses out | the yellow |
+ * | needs-you | dot in a ring | the ring pulses out | status/needs-you |
  * | done | filled circle with a check | none | status/done |
  * | stopped | disc with a stop cut out | none | status/idle |
  * | failed | filled circle with a cross | none | status/failed |
@@ -91,10 +91,7 @@ function Disc({ state }: { state: StatusOrbState }) {
  *
  * Every state is drawn as in the 2.0 Figma Status Mark (143:540): round marks in the shared status
  * roles, the same in every app. Only thinking's breathing halo is code's own: Figma draws it still.
- * The yellow has no lightness contrast with the stone surfaces,
- * so the needs-you square carries a 1px outline in the yellow's own ink
- * (`--c-status-orb-needs-you-edge`): on stone the outline draws the shape, on graphite the yellow
- * does. The turning ring is the one motion reserved for agent work; generic loading uses Spinner.
+ * Needs-you is the purple at step 11, which shows on both grounds without an outline. The turning ring is the one motion reserved for agent work; generic loading uses Spinner.
  */
 export function StatusOrb({ state, size = "sm", tooltip = true, label, className, ...props }: StatusOrbProps) {
   const words = label ?? statusOrbCopy[state]
@@ -114,11 +111,7 @@ export function StatusOrb({ state, size = "sm", tooltip = true, label, className
       ) : (
         <>
           <span data-slot="status-orb-halo" aria-hidden />
-          <span
-            data-slot="status-orb-dot"
-            aria-hidden
-            className={state === "needs-you" ? "ring-(length:--stroke-rule) ring-(--c-status-orb-needs-you-edge)" : undefined}
-          />
+          <span data-slot="status-orb-dot" aria-hidden />
         </>
       )}
     </span>
