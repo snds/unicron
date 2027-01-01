@@ -29,7 +29,8 @@ const GROUPS: Array<{ id: "figma" | "ui" | "apps"; title: string; note: string }
 const total = GROUPS.reduce((sum, group) => sum + names[group.id].length, 0)
 const count = (n: number) => String(n).padStart(3, "0")
 
-function IconTile({ name }: { name: IconName }) {
+/** One icon at both sizes, then its name. Not the system's IconTile, so it doesn't borrow the name. */
+function IconSpecimen({ name }: { name: IconName }) {
   return (
     <li data-specimen="icon" data-icon={name} className="flex min-w-0 items-center gap-3 py-2">
       <span className="flex w-12 shrink-0 items-center justify-between">
@@ -99,7 +100,7 @@ export default function IconsView() {
           </div>
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-x-6" aria-label={`${group.title} icons`}>
             {names[group.id].map((name) => (
-              <IconTile key={name} name={name as IconName} />
+              <IconSpecimen key={name} name={name as IconName} />
             ))}
           </ul>
         </section>
@@ -115,8 +116,8 @@ export default function IconsView() {
           </p>
         </div>
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-x-6" aria-label="Registered icons">
-          <IconTile name="reply" />
-          <IconTile name="vale--forward" />
+          <IconSpecimen name="reply" />
+          <IconSpecimen name="vale--forward" />
         </ul>
       </section>
     </div>
