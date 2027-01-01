@@ -18,24 +18,24 @@ const GROUNDS = ["graphite", "stone"] as const
  * prove both axes switch. Since 2.0 a theme is the accent only, so the ground, the ink and the live
  * blue are the same in every app. */
 const MODES: Record<string, Record<string, string>> = {
-  "warpcore/graphite": { "surface-ground": "#171717", "primary-fill": "#5B54E8", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
-  "warpcore/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#4F46E5", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
-  "vale/graphite": { "surface-ground": "#171717", "primary-fill": "#27728F", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
-  "vale/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#186683", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
-  "lockdown/graphite": { "surface-ground": "#171717", "primary-fill": "#8A6A5E", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
-  "lockdown/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#7D5E54", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
-  "synapse/graphite": { "surface-ground": "#171717", "primary-fill": "#B42A72", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
-  "synapse/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#A8226A", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
+  "warpcore/graphite": { "surface-ground": "#191919", "primary-fill": "#5B54E8", "secondary-live": "#73B7FF", "text-body": "#EEEEEE" },
+  "warpcore/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#4F46E5", "secondary-live": "#0E75CF", "text-body": "#1F2024" },
+  "vale/graphite": { "surface-ground": "#191919", "primary-fill": "#27728F", "secondary-live": "#73B7FF", "text-body": "#EEEEEE" },
+  "vale/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#186683", "secondary-live": "#0E75CF", "text-body": "#1F2024" },
+  "lockdown/graphite": { "surface-ground": "#191919", "primary-fill": "#8A6A5E", "secondary-live": "#73B7FF", "text-body": "#EEEEEE" },
+  "lockdown/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#7D5E54", "secondary-live": "#0E75CF", "text-body": "#1F2024" },
+  "synapse/graphite": { "surface-ground": "#191919", "primary-fill": "#B42A72", "secondary-live": "#73B7FF", "text-body": "#EEEEEE" },
+  "synapse/stone": { "surface-ground": "#FFFFFF", "primary-fill": "#A8226A", "secondary-live": "#0E75CF", "text-body": "#1F2024" },
 }
 /** Unicron's own default theme, no data-theme (Unicron 1). */
 const DEFAULT: Record<(typeof GROUNDS)[number], Record<string, string>> = {
-  graphite: { "surface-ground": "#171717", "primary-fill": "#4778B5", "secondary-live": "#6CA8F5", "text-body": "#EDEDED" },
-  stone: { "surface-ground": "#FFFFFF", "primary-fill": "#255B9C", "secondary-live": "#1F64C8", "text-body": "#1A1B1E" },
+  graphite: { "surface-ground": "#191919", "primary-fill": "#4778B5", "secondary-live": "#73B7FF", "text-body": "#EEEEEE" },
+  stone: { "surface-ground": "#FFFFFF", "primary-fill": "#255B9C", "secondary-live": "#0E75CF", "text-body": "#1F2024" },
 }
-/** The same in every app: one set per ground, and the amber that never changes. */
+/** The same in every app: one set per ground, and the purple that means "this needs you". */
 const SHARED: Record<(typeof GROUNDS)[number], Record<string, string>> = {
-  graphite: { "needs-you-fill": "#F0B429", "needs-you-on-fill": "#1A1B1E", "critical-fill": "#BE2323", "critical-text": "#FF978A", "critical-soft": "#3E1F1B", "surface-scrim": "#000000" },
-  stone: { "needs-you-fill": "#F0B429", "needs-you-on-fill": "#1A1B1E", "critical-fill": "#B7191C", "critical-text": "#B6322D", "critical-soft": "#FFD9D3", "surface-scrim": "#141618 @ 64%" },
+  graphite: { "needs-you-fill": "#8E4EC6", "needs-you-on-fill": "#FFFFFF", "critical-fill": "#BE2323", "critical-text": "#FF9083", "critical-soft": "#410A09", "surface-scrim": "#000000" },
+  stone: { "needs-you-fill": "#8E4EC6", "needs-you-on-fill": "#FFFFFF", "critical-fill": "#B7191C", "critical-text": "#CB322E", "critical-soft": "#FEECE9", "surface-scrim": "#141618 @ 64%" },
 }
 
 /** `Unicron Type/`: family, weight, size, line height (px) and letter spacing (share of the size). */
@@ -543,14 +543,14 @@ for (const ground of GROUNDS) {
     await open(page, "synapse", ground)
     const seen = await ring(page, page.locator('[data-focus="ground"]'))
     expect(seen.visible).toBe(true)
-    // 2.0: the ring is the app's accent (Figma focus ring: primary/fill, 2px, 2px clear).
-    expect(seen).toMatchObject({ style: "solid", width: "2px", offset: "2px", color: await roleColor(page, "primary-fill") })
+    // 3.0: the ring is the accent as a mark: step 9 on stone, step 11 on graphite, so it holds 3:1 on both.
+    expect(seen).toMatchObject({ style: "solid", width: "2px", offset: "2px", color: await roleColor(page, "primary-mark") })
     expect(seen.color).toBe(await roleColor(page, "ring"))
 
-    // Inside a needs-you block the ring takes the ink that sits on the yellow.
-    const onYellow = await ring(page, page.locator('[data-focus="needs-you"]'))
-    expect(onYellow.visible).toBe(true)
-    expect(onYellow).toMatchObject({ style: "solid", width: "2px", offset: "2px", color: await roleColor(page, "needs-you-on-fill") })
+    // Inside a needs-you block the ring takes the message's ink.
+    const onMessage = await ring(page, page.locator('[data-focus="needs-you"]'))
+    expect(onMessage.visible).toBe(true)
+    expect(onMessage).toMatchObject({ style: "solid", width: "2px", offset: "2px", color: await roleColor(page, "message-needs-you-ink") })
   })
 }
 

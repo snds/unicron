@@ -47,7 +47,7 @@ describe("AgentPrompt", () => {
     expect(screen.getByText("Run pnpm install in the sandbox")).toBeInTheDocument()
   })
 
-  it("draws two or three short options as buttons: the safe one solid in the yellow's ink, the rest text", () => {
+  it("draws two or three short options as buttons: the safe one solid in the purple, the rest text", () => {
     const onAnswer = vi.fn()
     const { container } = render(<AgentPrompt kind="permission" onAnswer={onAnswer} />)
     expect(container.querySelector('[data-layout="buttons"]')).toBeInTheDocument()
@@ -55,11 +55,11 @@ describe("AgentPrompt", () => {
     const deny = screen.getByRole("button", { name: /Deny/ })
     expect(deny).toHaveAttribute("data-variant", "needs-you")
     expect(deny).toHaveAttribute("data-safe")
-    expect(deny.className).toContain("bg-needs-you-on-fill")
-    // The other option is a text button on the yellow: no fill, no edge.
+    expect(deny.className).toContain("bg-needs-you-fill")
+    // The other option is a text button on the message: no fill, no edge.
     const allow = screen.getByRole("button", { name: /Allow once/ })
     expect(allow).toHaveAttribute("data-variant", "needs-you-text")
-    expect(allow.className).not.toMatch(/(^| )bg-needs-you-on-fill( |$)/)
+    expect(allow.className).not.toMatch(/(^| )bg-needs-you-fill( |$)/)
     expect(deny.compareDocumentPosition(allow) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     fireEvent.click(allow)
     expect(onAnswer).toHaveBeenCalledWith("allow")
@@ -183,12 +183,12 @@ describe("AgentPrompt", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Waiting for you")
   })
 
-  it("shows its risk tier, in the yellow's ink while it asks", () => {
+  it("shows its risk tier, in the message's ink while it asks", () => {
     render(<AgentPrompt kind="permission" tier="tolerated" verified onAnswer={() => {}} />)
     expect(screen.getByText("Use with care")).toBeInTheDocument()
     const badge = document.querySelector('[data-slot="risk-tier-badge"]')!
     expect(badge).toHaveAttribute("data-surface", "needs-you")
-    expect(badge.querySelector('[data-slot="risk-tier-badge-pill"]')!.className).toContain("text-needs-you-on-fill")
+    expect(badge.querySelector('[data-slot="risk-tier-badge-pill"]')!.className).toContain("text-message-needs-you-ink")
   })
 
   it("shows key hints only with a fine pointer, each the key of its meaning", () => {
@@ -346,18 +346,17 @@ describe("AgentPrompt", () => {
 })
 
 describe("AgentPrompt in the needs-you look (2026-11)", () => {
-  it("is the yellow field while it waits, with the yellow's ink and its focus ring", () => {
+  it("is the soft purple field while it waits, with its edge, its ink and its focus ring", () => {
     render(<AgentPrompt kind="permission" onAnswer={() => {}}>Run pnpm install in the sandbox</AgentPrompt>)
     const region = screen.getByRole("region", { name: "Allow?" })
-    expect(region.className).toContain("bg-needs-you-fill")
-    expect(region.className).toContain("text-needs-you-on-fill")
-    // Controls inside draw their focus ring in the yellow's ink.
+    for (const c of ["bg-message-needs-you", "text-message-needs-you-ink", "inset-ring", "inset-ring-message-needs-you-edge"]) expect(region.className.split(/\s+/)).toContain(c)
+    // Controls inside draw their focus ring in the message's ink.
     expect(region.className).toContain("on-needs-you")
     // The title is a mono caps overline.
     expect(region.querySelector("h3")!.className).toContain("type-overline")
   })
 
-  it("turns quiet once answered: the raised surface, a hairline, no yellow", () => {
+  it("turns quiet once answered: the raised surface, a hairline, no purple", () => {
     render(<AgentPrompt kind="permission" answer="deny" onAnswer={() => {}} />)
     const region = screen.getByRole("region")
     expect(region.className).not.toContain("bg-needs-you-fill")
@@ -443,10 +442,10 @@ describe("AgentPrompt in the needs-you look (2026-11)", () => {
     expect(body.className).toContain("overflow-y-auto")
   })
 
-  it("says a failed send in the yellow's ink, with a warning glyph", () => {
+  it("says a failed send in the message's ink, with a warning glyph", () => {
     render(<AgentPrompt kind="permission" error="That call is no longer waiting." onAnswer={() => {}} />)
     const alert = screen.getByRole("alert")
-    expect(alert.className).toContain("text-needs-you-on-fill")
+    expect(alert.className).toContain("text-message-needs-you-ink")
     expect(alert.querySelector('[data-icon-name="warning--alt"]')).toBeInTheDocument()
   })
 })
@@ -678,7 +677,7 @@ describe("AgentPrompt layout=\"inline\" (contract 5.1c C15)", () => {
     expect(screen.getByRole("region")).toHaveAttribute("data-layout", "inline")
     expect(screen.queryByRole("button", { name: "Answer" })).toBeNull()
     expect(document.querySelector('[data-slot="agent-prompt-sheet"]')).toBeNull()
-    // In place, on the yellow: the safe answer solid, the rest text.
+    // In place, on the purple: the safe answer solid, the rest text.
     expect(screen.getByRole("button", { name: /^Deny/ })).toHaveAttribute("data-variant", "needs-you")
     expect(screen.getByRole("button", { name: /Allow once/ })).toHaveAttribute("data-variant", "needs-you-text")
     fireEvent.click(screen.getByRole("button", { name: /Always for Lockdown/ }))

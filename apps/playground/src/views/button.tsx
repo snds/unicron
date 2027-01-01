@@ -119,25 +119,25 @@ export default function ButtonView() {
         </Button>
       </Specimen>
 
-      <Specimen label="On needs-you · one solid action, the second is text">
-        <div className="on-needs-you bg-needs-you-fill text-needs-you-on-fill flex w-full max-w-md flex-col gap-3 p-4">
-          <p className="type-overline text-needs-you-on-fill">Awaiting your review · SEA-51</p>
+      <Specimen label="On needs-you · one solid action on the soft message, the second is text">
+        <div className="on-needs-you bg-message-needs-you text-message-needs-you-ink flex w-full max-w-md flex-col gap-3 p-4">
+          <p className="type-overline text-message-needs-you-ink">Awaiting your review · SEA-51</p>
           <p className="type-ui">Claude Code changed 6 files.</p>
           <div className="flex items-center gap-2">
             <Button variant="needs-you">Review diff</Button>
             <Button variant="needs-you-text">Open task</Button>
           </div>
         </div>
-        <div className="on-needs-you bg-needs-you-fill text-needs-you-on-fill flex h-12 w-full max-w-md items-center gap-3 px-4">
+        <div className="on-needs-you bg-message-needs-you text-message-needs-you-ink flex h-12 w-full max-w-md items-center gap-3 px-4">
           <div className="min-w-0 flex-1">
-            <p className="type-overline text-needs-you-on-fill truncate">SEA-48 · Running 04:12</p>
+            <p className="type-overline text-message-needs-you-ink truncate">SEA-48 · Running 04:12</p>
             <p className="type-ui truncate">Add baseline drift check</p>
           </div>
           <Button size="sm" variant="needs-you">
             Review diff
           </Button>
         </div>
-        <div className="on-needs-you bg-needs-you-fill text-needs-you-on-fill flex w-full max-w-md items-center gap-2 p-4">
+        <div className="on-needs-you bg-message-needs-you text-message-needs-you-ink flex w-full max-w-md items-center gap-2 p-4">
           <Button variant="needs-you-outline">Review diff</Button>
           <Button variant="needs-you-outline" disabled>
             Review diff

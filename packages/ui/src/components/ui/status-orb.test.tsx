@@ -105,14 +105,14 @@ describe("StatusOrb", () => {
 describe("StatusOrb as the 2.0 Status Mark", () => {
   const knobs = JSON.parse(readFileSync(resolve(__dirname, "../../../../tokens/tokens/component/chat.json"), "utf8"))["status-orb"]
 
-  it("takes each state from the shared status colours, and needs-you from the yellow", () => {
+  it("takes each state from the shared status colours, needs-you among them", () => {
     expect(knobs.thinking.$value).toBe("{status-working}")
     expect(knobs.working.$value).toBe("{status-working}")
-    expect(knobs["needs-you"].$value).toBe("{needs-you-fill}")
+    expect(knobs["needs-you"].$value).toBe("{status-needs-you}")
     expect(knobs.done.$value).toBe("{status-done}")
-    expect(knobs["done-ink"].$value).toBe("{primary-on-fill}")
+    expect(knobs["done-ink"].$value).toBe("{surface-ground}")
     expect(knobs.failed.$value).toBe("{status-failed}")
-    expect(knobs["failed-ink"].$value).toBe("{critical-on-fill}")
+    expect(knobs["failed-ink"].$value).toBe("{surface-ground}")
     for (const state of ["idle", "queued", "paused", "stopped", "offline"]) expect(knobs[state].$value).toBe("{status-idle}")
   })
 
@@ -127,13 +127,9 @@ describe("StatusOrb as the 2.0 Status Mark", () => {
     }
   })
 
-  it("outlines the needs-you dot in the yellow's ink, so it reads on stone", () => {
-    expect(knobs["needs-you-edge"].$value).toBe("{needs-you-on-fill}")
-    const { container, rerender } = render(<StatusOrb state="needs-you" tooltip={false} />)
-    const dot = container.querySelector('[data-slot="status-orb-dot"]')!
-    expect(dot.className).toContain("ring-(length:--stroke-rule)")
-    expect(dot.className).toContain("ring-(--c-status-orb-needs-you-edge)")
-    rerender(<StatusOrb state="working" tooltip={false} />)
+  it("draws the needs-you dot with no outline: step 11 reads on both grounds", () => {
+    expect(knobs["needs-you-edge"]).toBeUndefined()
+    const { container } = render(<StatusOrb state="needs-you" tooltip={false} />)
     expect(container.querySelector('[data-slot="status-orb-dot"]')!.className).not.toContain("ring-")
   })
 

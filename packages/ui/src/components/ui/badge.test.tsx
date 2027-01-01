@@ -29,25 +29,18 @@ describe("Badge", () => {
     for (const tone of TONES) expect(classesOf({ tone }).filter((c) => c.startsWith("text-"))).toHaveLength(1)
   })
 
-  it("neutral and live are a word in a hairline box, on no ground of their own", () => {
+  it("neutral is a word in a hairline box, on no ground of its own", () => {
     expect(classesOf()).toEqual(expect.arrayContaining(["rule-box", "text-muted-foreground"]))
-    expect(classesOf({ tone: "live" })).toEqual(expect.arrayContaining(["rule-box", "text-secondary-live"]))
-    for (const tone of ["neutral", "live"] as const) expect(classesOf({ tone }).some((c) => c.startsWith("bg-"))).toBe(false)
+    expect(classesOf().some((c) => c.startsWith("bg-"))).toBe(false)
   })
 
-  it("needs-you is the one solid tone: the yellow with its ink, and its ring in that ink", () => {
-    expect(classesOf({ tone: "needs-you" })).toEqual(expect.arrayContaining(["bg-needs-you-fill", "text-needs-you-on-fill", "on-needs-you"]))
-    for (const tone of TONES.filter((t) => t !== "needs-you")) {
-      expect(classesOf({ tone }).some((c) => /^bg-(primary|needs-you-fill|critical-fill|foreground)$/.test(c))).toBe(false)
+  it("every coloured tone is soft: its own background, edge and ink, never the full solid", () => {
+    for (const [tone, message] of [["live", "info"], ["needs-you", "needs-you"], ["critical", "critical"], ["warning", "warning"], ["success", "success"]] as const) {
+      const classes = classesOf({ tone })
+      expect(classes).toEqual(expect.arrayContaining([`bg-message-${message}`, `text-message-${message}-ink`, "inset-ring", `inset-ring-message-${message}-edge`]))
+      expect(classes.some((c) => /^bg-.*-fill$/.test(c))).toBe(false)
     }
-  })
-
-  it("critical and success sit on a soft ground; warning is ink inside a warning edge", () => {
-    expect(classesOf({ tone: "critical" })).toEqual(expect.arrayContaining(["bg-critical-soft", "text-foreground", "inset-ring", "inset-ring-critical-fill"]))
-    expect(classesOf({ tone: "success" })).toEqual(expect.arrayContaining(["bg-success-surface", "text-success-foreground"]))
-    const warning = classesOf({ tone: "warning" })
-    expect(warning).toEqual(expect.arrayContaining(["text-foreground", "inset-ring", "inset-ring-warning"]))
-    expect(warning.some((c) => c.startsWith("bg-"))).toBe(false)
+    expect(classesOf({ tone: "needs-you" })).toContain("on-needs-you")
   })
 
   it("the names from before 1.0 still draw, each as a tone", () => {
@@ -74,7 +67,7 @@ describe("Badge", () => {
     )
     const badge = screen.getByText("Passing")
     expect(badge).toHaveAttribute("data-tone", "success")
-    expect(badge.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-success-surface", "ml-2"]))
+    expect(badge.className.split(/\s+/)).toEqual(expect.arrayContaining(["bg-message-success", "ml-2"]))
   })
 
   it("renders as a link when asked, and keeps the badge's classes", () => {
@@ -86,7 +79,7 @@ describe("Badge", () => {
     const link = screen.getByRole("link", { name: "Failing" })
     expect(link).toHaveAttribute("data-slot", "badge")
     const classes = link.className.split(/\s+/)
-    expect(classes).toEqual(expect.arrayContaining(["type-overline", "bg-critical-soft", "[a]:hover:underline"]))
+    expect(classes).toEqual(expect.arrayContaining(["type-overline", "bg-message-critical", "[a]:hover:underline"]))
     // As a link it takes the stylesheet's focus ring: nothing here resets it.
     expect(classes.some((c) => /(^|:)outline-(none|hidden)$/.test(c))).toBe(false)
   })

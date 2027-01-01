@@ -169,6 +169,7 @@ const COLOR_GROUPS: { title: string; roles: [role: string, paint: string][] }[] 
     title: "Primary · the app's identity",
     roles: [
       ["primary-fill", "bg-primary-fill"],
+      ["primary-fill-hover", "bg-primary-fill-hover"],
       ["primary-on-fill", "bg-primary-on-fill"],
       ["primary-text", "bg-primary-text"],
       ["primary-soft", "bg-primary-soft"],
@@ -184,13 +185,36 @@ const COLOR_GROUPS: { title: string; roles: [role: string, paint: string][] }[] 
     title: "Needs you · the same in every app",
     roles: [
       ["needs-you-fill", "bg-needs-you-fill"],
+      ["needs-you-fill-hover", "bg-needs-you-fill-hover"],
       ["needs-you-on-fill", "bg-needs-you-on-fill"],
+      ["needs-you-text", "bg-needs-you-text"],
+    ],
+  },
+  {
+    title: "Messages · a soft surface, its edge, and its ink",
+    roles: [
+      ["message-needs-you", "bg-message-needs-you"],
+      ["message-needs-you-edge", "bg-message-needs-you-edge"],
+      ["message-needs-you-ink", "bg-message-needs-you-ink"],
+      ["message-critical", "bg-message-critical"],
+      ["message-critical-edge", "bg-message-critical-edge"],
+      ["message-critical-ink", "bg-message-critical-ink"],
+      ["message-warning", "bg-message-warning"],
+      ["message-warning-edge", "bg-message-warning-edge"],
+      ["message-warning-ink", "bg-message-warning-ink"],
+      ["message-info", "bg-message-info"],
+      ["message-info-edge", "bg-message-info-edge"],
+      ["message-info-ink", "bg-message-info-ink"],
+      ["message-success", "bg-message-success"],
+      ["message-success-edge", "bg-message-success-edge"],
+      ["message-success-ink", "bg-message-success-ink"],
     ],
   },
   {
     title: "Critical",
     roles: [
       ["critical-fill", "bg-critical-fill"],
+      ["critical-fill-hover", "bg-critical-fill-hover"],
       ["critical-on-fill", "bg-critical-on-fill"],
       ["critical-text", "bg-critical-text"],
       ["critical-soft", "bg-critical-soft"],
@@ -213,6 +237,7 @@ const COLOR_GROUPS: { title: string; roles: [role: string, paint: string][] }[] 
       ["success-surface", "bg-success-surface"],
       ["warning", "bg-warning"],
       ["warning-foreground", "bg-warning-foreground"],
+      ["warning-text", "bg-warning-text"],
       ["info", "bg-info"],
       ["info-foreground", "bg-info-foreground"],
       ["attention", "bg-attention"],
@@ -645,12 +670,12 @@ function Layers() {
             <Caption name=":focus-visible" note="press Tab" />
           </figure>
           <figure>
-            <div data-slot="needs-you" className="bg-needs-you-fill text-needs-you-on-fill flex h-16 items-center px-4">
+            <div data-slot="needs-you" className="bg-message-needs-you text-message-needs-you-ink flex h-16 items-center px-4">
               <div role="button" tabIndex={0} data-focus="needs-you" className="type-ui flex h-10 items-center px-4">
                 Review diff
               </div>
             </div>
-            <Caption name="in a needs-you block" note="the ring takes needs-you-on-fill" />
+            <Caption name="in a needs-you block" note="the ring takes message-needs-you-ink" />
           </figure>
           <Touch />
         </div>

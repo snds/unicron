@@ -318,6 +318,6 @@ describe("the command", () => {
     assert.equal(cli("--help").status, 0)
     assert.match(cli("--help").stdout, /unicron-codemod icons <dir>/)
     assert.equal(cli("icons", path.join(temp, "nowhere")).status, 1)
-    assert.equal(cli("colors", temp).status, 1)
+    assert.equal(cli("paint", temp).status, 1)
   })
 })

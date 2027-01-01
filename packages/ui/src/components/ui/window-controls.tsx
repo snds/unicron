@@ -31,7 +31,7 @@ function WindowControls({ maximized = false, onMinimize, onToggleMaximize, onClo
       onClick={onClick}
       className={cn(
         "flex h-full w-11.5 items-center justify-center text-text-secondary transition-[background-color] duration-(--motion-fast) ease-(--motion-ease)",
-        closes ? "hover:bg-critical-fill hover:text-critical-on-fill active:bg-critical-fill/85" : "hover:bg-state-hover hover:text-text-body active:bg-state-pressed"
+        closes ? "hover:bg-critical-fill hover:text-critical-on-fill active:bg-critical-fill-hover" : "hover:bg-state-hover hover:text-text-body active:bg-state-pressed"
       )}
     >
       <Icon name={icon} size="sm" />

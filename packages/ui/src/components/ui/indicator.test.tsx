@@ -183,19 +183,19 @@ describe("severity", () => {
 describe("IndicatorMark in the 2026-11 look", () => {
   const knobs = JSON.parse(readFileSync(resolve(__dirname, "../../../../tokens/tokens/component/chat.json"), "utf8")).indicator
 
-  it("is the count blue for unread (2.0) and the yellow square for attention, with an ink outline", () => {
-    expect(knobs.unread.$value).toBe("{info-fill}")
-    expect(knobs.attention.$value).toBe("{needs-you-fill}")
-    expect(knobs["attention-edge"].$value).toBe("{needs-you-on-fill}")
+  it("is the blue dot for unread and the purple one for attention, each at step 11 with no outline", () => {
+    expect(knobs.unread.$value).toBe("{secondary-live}")
+    expect(knobs.attention.$value).toBe("{needs-you-text}")
+    expect(knobs["attention-edge"]).toBeUndefined()
     expect(knobs["dot-size"].$value).toBe("0.375rem")
     const { container, rerender } = render(<IndicatorMark indicator={{ kind: "attention" }} />)
     const dot = container.querySelector('[data-slot="indicator"]')!
-    expect(dot.className).toContain("ring-(--c-indicator-attention-edge)")
+    expect(dot.className).not.toContain("ring-")
     rerender(<IndicatorMark indicator={{ kind: "unread" }} />)
     expect(container.querySelector('[data-slot="indicator"]')!.className).not.toContain("ring-")
   })
 
-  it("counts on the same fills (the Count Badge's), the attention badge outlined inside in ink", () => {
+  it("counts on the same fills (the Count Badge's)", () => {
     expect(knobs["unread-badge-bg"].$value).toBe("{info-fill}")
     expect(knobs["unread-badge-ink"].$value).toBe("{info-on-fill}")
     expect(knobs["attention-badge-bg"].$value).toBe("{needs-you-fill}")
@@ -203,7 +203,6 @@ describe("IndicatorMark in the 2026-11 look", () => {
     const { container } = render(<IndicatorMark indicator={{ kind: "attention", count: 3 }} shape="badge" />)
     const badge = container.querySelector('[data-slot="indicator"]')!
     expect(badge.textContent).toBe("3")
-    expect(badge.className).toContain("inset-ring-(--c-indicator-attention-edge)")
     expect(badge.className).toContain("[font-family:var(--type-overline-family)]")
   })
 })

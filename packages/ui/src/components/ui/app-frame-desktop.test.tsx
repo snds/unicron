@@ -486,7 +486,7 @@ describe("StatusItem (contract 5.1b #4)", () => {
 
   it.each([
     ["neutral", "text-text-label"],
-    ["warning", "text-warning"],
+    ["warning", "text-warning-text"],
     ["critical", "text-critical-text"],
   ] as const)("%s ink is %s", (tone, ink) => {
     render(<StatusItem tone={tone} text="Spend // $8.20 of $10.00" />)

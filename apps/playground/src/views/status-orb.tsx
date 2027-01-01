@@ -1,5 +1,5 @@
 // Status Orb: one glanceable state per shape, motion and colour. Live is the app's secondary
-// colour; needs-you is the yellow with an ink outline, so it reads on stone. View: ?view=status-orb
+// colour; needs-you is the purple. View: ?view=status-orb
 import type { ReactNode } from "react"
 import { StatusOrb, statusOrbCopy, statusOrbStates } from "@unicron/ui"
 

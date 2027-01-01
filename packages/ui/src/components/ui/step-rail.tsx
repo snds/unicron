@@ -22,7 +22,7 @@ const MARK: Record<StepStatus, { icon: IconName; ink: string }> = {
   done: { icon: "checkmark--filled", ink: "text-success-foreground" },
   current: { icon: "radio-button--checked", ink: "text-primary" },
   upcoming: { icon: "radio-button", ink: "text-muted-foreground" },
-  failed: { icon: "warning--filled", ink: "text-warning" },
+  failed: { icon: "warning--filled", ink: "text-warning-text" },
 }
 
 export type StepRailProps = Omit<React.ComponentProps<"nav">, "aria-label"> & {

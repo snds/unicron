@@ -53,7 +53,7 @@ export default function AccessoryView() {
         />
       </Specimen>
 
-      <Specimen label="Needs you · the yellow, one solid action, never dismissed">
+      <Specimen label="Needs you · the soft purple, one solid action, never dismissed">
         <Accessory
           tone="needs-you"
           meta="SEA-48 · Running 04:12"

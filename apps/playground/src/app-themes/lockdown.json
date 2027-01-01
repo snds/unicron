@@ -1,5 +1,5 @@
 {
-  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Lockdown. The 10 theme slots, 5 per ground: the accent, all an app sets since Unicron 2.0 (every other role is shared). Figma's `lockdown / graphite` and `lockdown / stone` modes of `Unicron / Theme`, read 2026-11-24 from the published library. This file and lockdown.css beside it are the playground's copy of the theme Lockdown declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: lockdown.exceptions.json). Raw hex only; a change is a change in Figma first (scripts/figma-parity.mjs holds this file to the read-out).",
+  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Lockdown. The 14 theme slots, 7 per ground: the accent, all an app sets. Each is an original step of Lockdown's palette in palettes.json beside this file, and scripts/palettes.mjs in @unicron/tokens holds it to that. This file and lockdown.css are the playground's copy of the theme Lockdown declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: lockdown.exceptions.json).",
   "$extensions": {
     "unicron.app": {
       "name": "lockdown",
@@ -15,54 +15,74 @@
       "primary-fill": {
         "$type": "color",
         "$value": "#8A6A5E",
-        "$description": "Figma primary/fill in lockdown / graphite."
+        "$description": "lockdown on graphite: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#765F57",
+        "$description": "lockdown on graphite: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in lockdown / graphite."
+        "$description": "lockdown on graphite: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#D4B3A5",
-        "$description": "Figma primary/text in lockdown / graphite."
+        "$value": "#CCB0A5",
+        "$description": "lockdown on graphite: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#F6E7E1",
+        "$description": "lockdown on graphite: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#A180722E",
-        "$description": "Figma primary/soft in lockdown / graphite."
+        "$value": "#26211F",
+        "$description": "lockdown on graphite: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#D4B3A5",
-        "$description": "Figma primary/display in lockdown / graphite."
+        "$value": "#CCB0A5",
+        "$description": "lockdown on graphite: step 11 of its palette."
       }
     },
     "stone": {
       "primary-fill": {
         "$type": "color",
         "$value": "#7D5E54",
-        "$description": "Figma primary/fill in lockdown / stone."
+        "$description": "lockdown on stone: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#6E5047",
+        "$description": "lockdown on stone: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in lockdown / stone."
+        "$description": "lockdown on stone: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
         "$value": "#7D5E54",
-        "$description": "Figma primary/text in lockdown / stone."
+        "$description": "lockdown on stone: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#382F2D",
+        "$description": "lockdown on stone: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#7D5E541A",
-        "$description": "Figma primary/soft in lockdown / stone."
+        "$value": "#F6EEEB",
+        "$description": "lockdown on stone: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
         "$value": "#7D5E54",
-        "$description": "Figma primary/display in lockdown / stone."
+        "$description": "lockdown on stone: step 11 of its palette."
       }
     }
   }

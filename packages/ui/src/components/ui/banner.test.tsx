@@ -20,13 +20,10 @@ describe("Banner (Figma 32:89)", () => {
     }
   })
 
-  it("pins the drawn tones: critical-soft in a critical edge; info raised in a hairline", () => {
-    expect(bannerVariants({ tone: "critical" }).split(/\s+/)).toEqual(expect.arrayContaining(["bg-critical-soft", "inset-ring", "inset-ring-line-invalid"]))
-    expect(bannerVariants({ tone: "info" }).split(/\s+/)).toEqual(expect.arrayContaining(["bg-surface-raised", "rule-box"]))
-    expect(bannerVariants({ tone: "warning" }).split(/\s+/)).toEqual(expect.arrayContaining(["bg-surface-raised", "inset-ring-warning"]))
-    expect(bannerVariants({ tone: "success" }).split(/\s+/)).toEqual(expect.arrayContaining(["bg-surface-raised", "inset-ring-success"]))
+  it("each tone is soft: its own background, edge and ink", () => {
     for (const tone of TONES) {
       const classes = bannerVariants({ tone }).split(/\s+/)
+      expect(classes).toEqual(expect.arrayContaining([`bg-message-${tone}`, `text-message-${tone}-ink`, "inset-ring", `inset-ring-message-${tone}-edge`]))
       expect(classes).toEqual(expect.arrayContaining(["rounded-lg", "items-center"]))
       // Edges are inset: a border would add to the height.
       expect(classes.some((c) => c === "border" || c.startsWith("border-"))).toBe(false)
@@ -42,8 +39,8 @@ describe("Banner (Figma 32:89)", () => {
     expect(bannerIcons).toEqual({ critical: "warning--alt", info: "information", warning: "warning", success: "checkmark--outline" })
     const inks: Record<BannerTone, string> = {
       critical: "text-critical-text",
-      info: "text-foreground",
-      warning: "text-warning",
+      info: "text-secondary-live",
+      warning: "text-warning-text",
       success: "text-success-foreground",
     }
     for (const tone of TONES) {
@@ -65,8 +62,8 @@ describe("Banner (Figma 32:89)", () => {
 
   it("default: title in ui/emphasis, body in caption, a 20px glyph", () => {
     render(<Banner title="Sync failed" body="Fastmail refused the password. Mail from 09:16 on is not here yet." />)
-    expect(classesOf(screen.getByText("Sync failed"))).toEqual(expect.arrayContaining(["type-ui-emphasis", "text-foreground"]))
-    expect(classesOf(screen.getByText(/Fastmail refused/))).toEqual(expect.arrayContaining(["type-caption", "text-support-foreground"]))
+    expect(classesOf(screen.getByText("Sync failed"))).toEqual(expect.arrayContaining(["type-ui-emphasis", "text-inherit"]))
+    expect(classesOf(screen.getByText(/Fastmail refused/))).toEqual(expect.arrayContaining(["type-caption", "text-inherit"]))
     expect(part("banner-icon").querySelector("svg")).toHaveAttribute("width", "20")
   })
 

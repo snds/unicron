@@ -52,7 +52,7 @@ describe("Toaster", () => {
     expect(document.querySelector("section[aria-live='polite']")).toContainElement(screen.getByText("Archived Budget for audits"))
   })
 
-  it("each toast is solid and square: the raised surface, a 1px rule, the 2px corner; title ui-emphasis, body caption", async () => {
+  it("a neutral toast is solid and square: the raised surface, a 1px rule, the 2px corner; title ui-emphasis, body caption", async () => {
     render(<Toaster />)
     act(() => {
       toast("Copied the password for Steam", { description: "Clears in 30 s" })
@@ -60,13 +60,13 @@ describe("Toaster", () => {
     await settle()
     const el = toasts()[0]!
     expect(el).toHaveAttribute("data-styled", "false")
-    expect(el.className.split(" ")).toEqual(expect.arrayContaining(["bg-surface-raised", "rule-box", "rounded", "text-text-body"]))
+    expect(el.className.split(" ")).toEqual(expect.arrayContaining(["bg-surface-raised", "rule-box", "rounded", "text-text-body", "[&_[data-description]]:text-text-secondary"]))
     expect(el.className).not.toMatch(/shadow|blur|rounded-2xl/)
     // A toast is a tab stop: it must keep the stylesheet's focus ring (the browser check
     // "a focused toast" in tests/foundations.spec.ts holds the drawn ring).
     expect(el.className.split(" ")).not.toContain("outline-none")
     expect(screen.getByText("Copied the password for Steam").className.split(" ")).toContain("type-ui-emphasis")
-    expect(screen.getByText("Clears in 30 s").className.split(" ")).toEqual(expect.arrayContaining(["type-caption", "text-text-secondary"]))
+    expect(screen.getByText("Clears in 30 s").className.split(" ")).toEqual(expect.arrayContaining(["type-caption", "text-inherit"]))
   })
 
   it("shows three at most", async () => {
@@ -83,17 +83,36 @@ describe("Toaster", () => {
     expect(shown).toHaveLength(3)
   })
 
-  it("only an error carries colour: its glyph in the critical ink", async () => {
+  it("each kind is soft: its tone's background, edge, glyph and ink, never the full solid", async () => {
     render(<Toaster />)
     act(() => {
       toast.error("Couldn't move Steam")
       toast.success("Saved Steam")
+      toast("Review the diff", { tone: "needs-you" })
     })
     await settle()
-    const [error, success] = ["Couldn't move Steam", "Saved Steam"].map((t) => screen.getByText(t).closest("[data-sonner-toast]") as HTMLElement)
-    expect(error!.className).toContain("[&_[data-icon]]:text-critical-text")
-    expect(success!.className).not.toContain("critical")
-    expect(error!.querySelector('[data-icon-name="misuse--outline"]')).not.toBeNull()
+    const el = (t: string) => screen.getByText(t).closest("[data-sonner-toast]") as HTMLElement
+    for (const [title, tone, glyph] of [["Couldn't move Steam", "critical", "critical-text"], ["Saved Steam", "success", "success-foreground"], ["Review the diff", "needs-you", "needs-you-text"]]) {
+      const classes = el(title!).className.split(" ")
+      expect(classes).toEqual(expect.arrayContaining([`bg-message-${tone}`, `text-message-${tone}-ink`, "inset-ring", `inset-ring-message-${tone}-edge`, `[&_[data-icon]]:text-${glyph}`]))
+      expect(classes).not.toContain("rule-box")
+      expect(classes.some((c) => /^bg-.*-fill$/.test(c))).toBe(false)
+    }
+    expect(el("Couldn't move Steam").querySelector('[data-icon-name="misuse--outline"]')).not.toBeNull()
+  })
+
+  it("info and warning have their own tones, and a toast's own tone wins over its kind's", async () => {
+    render(<Toaster />)
+    act(() => {
+      toast.info("Syncing Steam")
+      toast.warning("Steam is nearly full")
+      toast.info("Saved", { tone: "neutral" })
+    })
+    await settle()
+    const el = (t: string) => screen.getByText(t).closest("[data-sonner-toast]") as HTMLElement
+    expect(el("Syncing Steam").className).toContain("bg-message-info")
+    expect(el("Steam is nearly full").className).toContain("bg-message-warning")
+    expect(el("Saved").className).toContain("bg-surface-raised")
   })
 })
 

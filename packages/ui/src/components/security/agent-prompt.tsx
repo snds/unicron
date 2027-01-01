@@ -270,8 +270,8 @@ export interface AgentPromptProps extends Omit<React.ComponentProps<"section">, 
 export type AgentPromptPlacement = "adaptive" | "inline"
 
 /**
- * An agent's question, in the needs-you look (Figma "8. Needs You": the yellow field, 24 padding,
- * 16 gap, an overline in its ink). While it waits, it is the screen's one yellow shape. The overline
+ * An agent's question, in the needs-you look (Figma "8. Needs You": the soft purple field, 24 padding,
+ * 16 gap, an overline in its ink). While it waits, it is the screen's one purple shape. The overline
  * names it, with the countdown and `// +1` after it; the question is in the body role; then the
  * options. The safe answer (Deny, Stop) is the one solid button and takes focus on arrival; the
  * rest are text buttons (cross-app decisions §2). An open question keeps its send button solid.
@@ -322,7 +322,7 @@ export function AgentPrompt({
   const answer = answerProp ?? (expired ? safeAnswer : undefined)
   const waiting = answer === undefined
   const sending = pending && !waiting
-  // Yellow while it waits on the person, and while their answer is on its way.
+  // Purple while it waits on the person, and while their answer is on its way.
   const asking = waiting || sending
   const titleId = React.useId()
   const { widthClass } = useViewport()
@@ -427,7 +427,7 @@ export function AgentPrompt({
     agentPromptStateCopy.timeLeft(safeLabel ?? "", s)
   )
   const framed = useFrameAnnouncement(warning, false)
-  const ink = asking ? "text-needs-you-on-fill" : "text-text-label"
+  const ink = asking ? "text-message-needs-you-ink" : "text-text-label"
   // What happens at zero, then the time: `Denies in 28:14` (Unicron 92).
   const timerWords = expired ? agentPromptStateCopy.timedOut : safeLabel ? agentPromptStateCopy.safeIn(safeLabel, formatPromptCountdown(left ?? 0)) : ""
   const timer =
@@ -437,39 +437,39 @@ export function AgentPrompt({
         {timerWords}
       </span>
     ) : null
-  const optionsFor = (onYellow: boolean, inline: boolean) =>
+  const optionsFor = (onMessage: boolean, inline: boolean) =>
     options.length ? (
       <AgentPromptOptions
         options={options}
         keys={keys}
         solidId={solidId}
-        solidRef={onYellow ? solidRef : undefined}
+        solidRef={onMessage ? solidRef : undefined}
         answer={answer}
         sending={sending}
-        onYellow={onYellow}
+        onMessage={onMessage}
         inline={inline}
         onAnswer={answerWith}
       />
     ) : null
   // A reply's short ways out (Deny) sit in one row after its send button; long ones stay rows below.
   const replyInline = agentPromptLayout(options) === "buttons"
-  const choices = (onYellow: boolean) => (
+  const choices = (onMessage: boolean) => (
     <>
       {kind === "reply" ? (
         <AgentPromptReply
-          ref={onYellow ? replyRef : undefined}
+          ref={onMessage ? replyRef : undefined}
           answer={answer}
           sending={sending}
-          onYellow={onYellow}
+          onMessage={onMessage}
           sendLabel={sendLabel}
           onSend={(text) => answerWith(AGENT_PROMPT_REPLY, text)}
         >
-          {replyInline ? optionsFor(onYellow, true) : null}
+          {replyInline ? optionsFor(onMessage, true) : null}
         </AgentPromptReply>
       ) : null}
-      {kind !== "reply" || !replyInline ? optionsFor(onYellow, false) : null}
+      {kind !== "reply" || !replyInline ? optionsFor(onMessage, false) : null}
       {error && waiting ? (
-        <p role="alert" data-slot="agent-prompt-error" className={cn("type-caption flex items-center gap-1.5", onYellow ? "text-needs-you-on-fill" : "text-critical-text")}>
+        <p role="alert" data-slot="agent-prompt-error" className={cn("type-caption flex items-center gap-1.5", onMessage ? "text-message-needs-you-ink" : "text-critical-text")}>
           <Icon name="warning--alt" />
           {error}
         </p>
@@ -490,7 +490,7 @@ export function AgentPrompt({
       aria-labelledby={titleId}
       className={cn(
         "flex min-w-0 flex-col gap-4 p-6",
-        asking ? "on-needs-you bg-needs-you-fill text-needs-you-on-fill" : "bg-surface-raised rule-box text-text-body rounded-lg",
+        asking ? "on-needs-you bg-message-needs-you text-message-needs-you-ink inset-ring inset-ring-message-needs-you-edge" : "bg-surface-raised rule-box text-text-body rounded-lg",
         className
       )}
       {...props}
@@ -503,7 +503,7 @@ export function AgentPrompt({
         {more ? <span className={cn("type-overline", ink)}>{`· +${more}`}</span> : null}
         {tier ? (
           <span className="ml-auto flex items-center">
-            {/* On the yellow the badge takes the yellow's ink: the page's ink is near-white on graphite (1.15:1 there). */}
+            {/* On the purple the badge takes the message's ink, so no second tint sits on it. */}
             <RiskTierBadge tier={tier} verified={verified} surface={asking ? "needs-you" : "page"} />
           </span>
         ) : null}
@@ -570,7 +570,7 @@ function useTimeLeft(deadline: number | undefined, on: boolean) {
 function AgentPromptReply({
   answer,
   sending,
-  onYellow,
+  onMessage,
   sendLabel,
   onSend,
   ref,
@@ -578,7 +578,7 @@ function AgentPromptReply({
 }: {
   answer?: string
   sending: boolean
-  onYellow: boolean
+  onMessage: boolean
   sendLabel: string
   onSend: (text: string) => void
   ref?: React.Ref<HTMLTextAreaElement>
@@ -611,7 +611,7 @@ function AgentPromptReply({
       />
       <div className="flex flex-wrap items-center gap-3">
         <Button
-          variant={done && !sending ? (answer === AGENT_PROMPT_REPLY ? "secondary" : "ghost") : onYellow ? "needs-you" : "default"}
+          variant={done && !sending ? (answer === AGENT_PROMPT_REPLY ? "secondary" : "ghost") : onMessage ? "needs-you" : "default"}
           disabled={done || !text.trim()}
           aria-pressed={done ? answer === AGENT_PROMPT_REPLY : undefined}
           onClick={send}
@@ -636,7 +636,7 @@ function AgentPromptOptions({
   solidRef,
   answer,
   sending,
-  onYellow,
+  onMessage,
   inline = false,
   onAnswer,
 }: {
@@ -646,7 +646,7 @@ function AgentPromptOptions({
   solidRef?: React.Ref<HTMLButtonElement>
   answer?: string
   sending: boolean
-  onYellow: boolean
+  onMessage: boolean
   /** Buttons that join a row the caller draws (a reply's send row). */
   inline?: boolean
   onAnswer: (id: string) => void
@@ -660,16 +660,16 @@ function AgentPromptOptions({
   const hint = (i: number) => {
     const k = keyFor(i)
     return k && !done ? (
-      <Kbd aria-hidden className={cn("hidden pointer-fine:inline-flex", onYellow && "bg-transparent text-inherit inset-ring inset-ring-current/40")}>
+      <Kbd aria-hidden className={cn("hidden pointer-fine:inline-flex", onMessage && "bg-transparent text-inherit inset-ring inset-ring-current/40")}>
         {k}
       </Kbd>
     ) : null
   }
-  // Waiting: the solid option is the yellow's ink (or the primary fill off the yellow, in a phone
+  // Waiting: the solid option is the purple fill (or the primary fill off the message, in a phone
   // sheet), the rest are text. Answered: quiet, the chosen one outlined.
   const variantFor = (id: string) => {
     if (done && !sending) return answer === id ? "secondary" : "ghost"
-    if (onYellow) return id === solidId ? "needs-you" : "needs-you-text"
+    if (onMessage) return id === solidId ? "needs-you" : "needs-you-text"
     return id === solidId ? "default" : "ghost"
   }
 
@@ -696,7 +696,7 @@ function AgentPromptOptions({
     )
   }
   // Rows: each option a full-width button with its number, its label and its detail, wrapping,
-  // never cut. On the yellow an ink edge marks each one; the solid one is filled in that ink.
+  // never cut. On the message a purple edge marks each one; the solid one is the purple fill.
   return (
     <ol data-slot="agent-prompt-options" data-layout="rows" className="flex flex-col gap-2">
       {options.map((o, i) => {
@@ -715,12 +715,12 @@ function AgentPromptOptions({
               onClick={() => onAnswer(o.id)}
               className={cn(
                 "hit-area flex w-full min-w-0 cursor-pointer items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-(--motion-fast) ease-(--motion-ease) disabled:pointer-events-none disabled:opacity-50 aria-pressed:opacity-100",
-                onYellow && !done
+                onMessage && !done
                   ? solid
-                    ? "bg-needs-you-on-fill text-needs-you-fill hover:bg-needs-you-on-fill/90 active:bg-needs-you-on-fill/80"
-                    : "inset-ring-needs-you-on-fill text-needs-you-on-fill inset-ring hover:bg-needs-you-on-fill/5 active:bg-needs-you-on-fill/9"
+                    ? "bg-needs-you-fill text-needs-you-on-fill hover:bg-needs-you-fill-hover active:bg-needs-you-fill-hover"
+                    : "inset-ring-message-needs-you-edge text-message-needs-you-ink inset-ring hover:bg-state-hover active:bg-state-pressed"
                   : solid
-                    ? "bg-primary-fill text-primary-on-fill hover:bg-primary-fill/90 active:bg-primary-fill/80"
+                    ? "bg-primary-fill text-primary-on-fill hover:bg-primary-fill-hover active:bg-primary-fill-hover"
                     : "rule-box text-text-body hover:bg-state-hover active:bg-state-pressed data-selected:bg-primary-soft"
               )}
             >

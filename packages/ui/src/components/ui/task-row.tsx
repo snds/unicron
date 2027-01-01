@@ -114,7 +114,7 @@ function TaskRow({
             <span data-slot="task-row-unread" className="flex h-5 w-3 shrink-0 items-center justify-center">
               {unread ? (
                 <>
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-info-fill" />
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-secondary-live" />
                   <span id={ids.unread} className="sr-only">{unreadLabel}</span>
                 </>
               ) : null}

@@ -49,7 +49,8 @@ export const recipes = [
   { id: "tooltip", source: "TooltipContent, TruncatedText's full text: bg-text-body text-surface-ground", kind: "text-body", paint: r("surface-ground"), over: [r("text-body")] },
 
   // ── Toast ───────────────────────────────────────────────────────────────────────────────────
-  { id: "toast-title", source: "a toast's title: type-ui-emphasis text-text-body on bg-surface-raised", kind: "text-body", paint: r("text-body"), over: RAISED },
+  // A toast in a tone is a message: core message-<tone>-ink, -glyph and -edge.
+  { id: "toast-title", source: "a neutral toast's title: type-ui-emphasis text-text-body on bg-surface-raised", kind: "text-body", paint: r("text-body"), over: RAISED },
   { id: "toast-edge", source: "a toast: rule-box (line-rule) against the page (decorative)", kind: "border-decorative", paint: r("line-rule"), over: [r("surface-ground")] },
   { id: "toast-focus", source: "a focused toast (each is a tab stop): the stylesheet's :focus-visible outline in --ring, 2px clear of the toast, against the page it floats over", kind: "focus", paint: r("ring"), over: [r("surface-ground")] },
   { id: "toast-focus-raised", source: "a focused toast's outline beside the next toast in the column (bg-surface-raised)", kind: "focus", paint: r("ring"), over: RAISED },

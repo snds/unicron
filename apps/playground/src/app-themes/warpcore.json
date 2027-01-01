@@ -1,5 +1,5 @@
 {
-  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Warpcore. The 10 theme slots, 5 per ground: the accent, all an app sets since Unicron 2.0 (every other role is shared). Figma's `warpcore / graphite` and `warpcore / stone` modes of `Unicron / Theme`, read 2026-11-24 from the published library. This file and warpcore.css beside it are the playground's copy of the theme Warpcore declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: warpcore.exceptions.json). Raw hex only; a change is a change in Figma first (scripts/figma-parity.mjs holds this file to the read-out).",
+  "$description": "App theme (an example app layer, a fixture of the playground and the contrast tool): Warpcore. The 14 theme slots, 7 per ground: the accent, all an app sets. Each is an original step of Warpcore's palette in palettes.json beside this file, and scripts/palettes.mjs in @unicron/tokens holds it to that. This file and warpcore.css are the playground's copy of the theme Warpcore declares, so the theme switcher can show it and `unicron-contrast` measures it (its exceptions: warpcore.exceptions.json).",
   "$extensions": {
     "unicron.app": {
       "name": "warpcore",
@@ -15,54 +15,74 @@
       "primary-fill": {
         "$type": "color",
         "$value": "#5B54E8",
-        "$description": "Figma primary/fill in warpcore / graphite."
+        "$description": "warpcore on graphite: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#5152BB",
+        "$description": "warpcore on graphite: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in warpcore / graphite."
+        "$description": "warpcore on graphite: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#A3A8FF",
-        "$description": "Figma primary/text in warpcore / graphite."
+        "$value": "#A3ACFF",
+        "$description": "warpcore on graphite: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#DBE0FF",
+        "$description": "warpcore on graphite: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#5B54E82E",
-        "$description": "Figma primary/soft in warpcore / graphite."
+        "$value": "#1F204D",
+        "$description": "warpcore on graphite: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#A3A8FF",
-        "$description": "Figma primary/display in warpcore / graphite."
+        "$value": "#A3ACFF",
+        "$description": "warpcore on graphite: step 11 of its palette."
       }
     },
     "stone": {
       "primary-fill": {
         "$type": "color",
         "$value": "#4F46E5",
-        "$description": "Figma primary/fill in warpcore / stone."
+        "$description": "warpcore on stone: step 9 of its palette."
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#443ACB",
+        "$description": "warpcore on stone: step 10 of its palette."
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma primary/on-fill in warpcore / stone."
+        "$description": "warpcore on stone: the generator's text colour for step 9."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#4B44D6",
-        "$description": "Figma primary/text in warpcore / stone."
+        "$value": "#4F4BDC",
+        "$description": "warpcore on stone: step 11 of its palette."
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#25256C",
+        "$description": "warpcore on stone: step 12 of its palette."
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#4F46E51A",
-        "$description": "Figma primary/soft in warpcore / stone."
+        "$value": "#EEF1FF",
+        "$description": "warpcore on stone: step 3 of its palette."
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#4B44D6",
-        "$description": "Figma primary/display in warpcore / stone."
+        "$value": "#4F4BDC",
+        "$description": "warpcore on stone: step 11 of its palette."
       }
     }
   }

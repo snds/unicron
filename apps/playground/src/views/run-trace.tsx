@@ -44,7 +44,7 @@ export default function RunTraceView() {
         <RunTrace live steps={live} reasoning={"The suite is long, so I started it in the sandbox.\nWhile it runs I'll read the auth service's handshake.\nThe server side keeps both flows until Dec 12."} />
       </Specimen>
 
-      <Specimen label="Live, waiting on you · the yellow square with its ink outline">
+      <Specimen label="Live, waiting on you · the purple square">
         <RunTrace live steps={waiting} marks={[{ id: "m", after: "a", label: "Asked to run pnpm install", icon: "user--feedback" }]} />
       </Specimen>
 

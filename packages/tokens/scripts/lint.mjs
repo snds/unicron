@@ -24,9 +24,9 @@
 //       A component knob for a corner (a dimension whose last name part is `radius`: `x-radius`
 //       or `x.radius`) is the one 2px corner: it must be the bare reference `{radius}`, so no
 //       component draws a rounder part.
-//   (t) The theme slots in global.json (Unicron's default accent, 10 of them): a raw six-digit hex
+//   (t) The theme slots in global.json (Unicron's default accent, 14 of them): a raw six-digit hex
 //       each, with where it came from in `$description`: the Figma variable id, or, until Figma
-//       has a Default mode, the words "Not in Figma yet" and the OKLCH it was solved as. No app's
+//       has a Default mode, the words "Not in Figma yet" and the palette step it is. No app's
 //       theme lives in the core (Unicron 1): tokens/themes/ must not exist.
 //   (y) Type roles (tokens/type.json) are typography composites: the family is a `{font.*}`
 //       reference; size and line height are px, the line height a multiple of 4; letter spacing
@@ -56,6 +56,10 @@
 //         … `shadow-2xl`, `drop-shadow-*`, `text-shadow-*`, a coloured shadow. `shadow-none` is
 //         fine, and so is an inset shadow built from tokens (`shadow-[inset_…var(--…)]`): that is
 //         how a stroke is drawn without adding height.
+//
+//   (p) Primitives never draw with a palette step (packages/ui/src, tests excluded): not Radix's
+//       named palettes and not Unicron's own (`--blue-9`, `bg-blue-a3`, `--needs-you-9`). They read
+//       a role. The palettes in @unicron/tokens/palettes/ are for an app's own categories and charts.
 //
 // Run: pnpm lint:tokens (root) · exit 1 with every violation listed, 0 when clean.
 
@@ -178,7 +182,7 @@ for (const tier of tiers) {
 
 // ── (t) theme slots ───────────────────────────────────────────────────────────────────────────
 // The theme axis is tier 1: raw values, one per Figma primitive. A slot is a six-digit hex, written
-// as Figma writes it (eight digits for primary-soft, a wash with its alpha), and says where it came from.
+// as Figma writes it, and says where it came from.
 const HEX = /^#[0-9A-F]{6}([0-9A-F]{2})?$/
 function checkSlot(file, dotted, token) {
   if (token.$type !== "color") fail(`${file} ${dotted}`, `a theme slot is a colour, got $type ${JSON.stringify(token.$type)}`)
@@ -186,15 +190,15 @@ function checkSlot(file, dotted, token) {
     fail(`${file} ${dotted}`, `a theme slot is a raw six- or eight-digit hex in capitals, as Figma writes it; got ${JSON.stringify(token.$value)}`)
   }
   const said = token.$description ?? ""
-  if (!/VariableID:\d+:\d+/.test(said) && !(/Not in Figma yet/.test(said) && /oklch\(/.test(said))) {
-    fail(`${file} ${dotted}`, "$description must name the Figma variable the value came from (VariableID:…), or say \"Not in Figma yet\" with the oklch() it was solved as")
+  if (!/VariableID:\d+:\d+/.test(said) && !(/Not in Figma yet/.test(said) && /step \d+/.test(said))) {
+    fail(`${file} ${dotted}`, "$description must name the Figma variable the value came from (VariableID:…), or say \"Not in Figma yet\" with the palette step it is")
   }
 }
 const defaultSlots = tiers[0].tokens.filter((t) => t.path[0] === "theme")
 const slotPaths = defaultSlots.map((t) => t.path.join("."))
-if (slotPaths.length !== 10) fail("global.json theme", `expected the 10 theme slots (the accent, Unicron 2.0), found ${slotPaths.length}`)
+if (slotPaths.length !== 14) fail("global.json theme", `expected the 14 theme slots (the accent), found ${slotPaths.length}`)
 for (const { path: p, token } of defaultSlots) checkSlot("global.json", p.join("."), token)
-if (fs.existsSync(path.join(tokensRoot, "tokens", "themes"))) fail("tokens/themes", "no app's theme lives in the core (Unicron 1): an app declares its 10 slots in its own layer")
+if (fs.existsSync(path.join(tokensRoot, "tokens", "themes"))) fail("tokens/themes", "no app's theme lives in the core (Unicron 1): an app declares its 14 slots in its own layer")
 
 // ── (y) type roles ────────────────────────────────────────────────────────────────────────────
 const TYPE_KEYS = ["fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"]
@@ -272,6 +276,16 @@ for (const file of files) {
   })
 }
 
+// ── (p) no palette step in primitives ─────────────────────────────────────────────────────────
+const FAMILIES = ["named", "unicron"].flatMap((f) => Object.keys(readTokens(path.join("palettes", `${f}.json`))).filter((n) => !n.startsWith("$")))
+const STEP = new RegExp(`(?:--|(?:bg|text|border|ring|inset-ring|outline|fill|stroke|from|via|to)-)(?:${FAMILIES.sort((a, b) => b.length - a.length).join("|")})-a?(?:1[0-2]|[1-9])(?![\\w-])`, "g")
+for (const file of files) {
+  if (/\.test\.tsx?$/.test(file)) continue
+  fs.readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+    for (const hit of line.match(STEP) ?? []) fail(`${path.relative(repoRoot, file)}:${i + 1}`, `a palette step ${hit}; read the role that holds it (docs/02-tokens.md → Palettes)`)
+  })
+}
+
 // ── (d) no raw values in the primitives' classes ───────────────────────────────────────────────
 // Read from the source as text. A comment may name a class it rules out, so comment lines, a
 // trailing `// …` and a `{/* … */}` are left out.
@@ -319,7 +333,7 @@ const ROUND_ALLOWED = [
   {
     file: "packages/ui/src/components/ui/needs-you.tsx",
     count: 1,
-    why: "the card look's needs-you dot: a round 8px status mark in the yellow, like the unread dot (Warpcore page review, 2026-11-28)",
+    why: "the card look's needs-you dot: a round 8px status mark in the purple, like the unread dot (Warpcore page review, 2026-11-28)",
   },
   {
     file: "packages/ui/src/components/ui/radio-group.tsx",
@@ -334,7 +348,7 @@ const ROUND_ALLOWED = [
   {
     file: "packages/ui/src/components/ui/filter-chip.tsx",
     count: 2,
-    why: "the 2.0 Filter Chip is a pill in the published Figma library (Components page, Filter Chip), so a filter never reads as a button; and Chip Overflow's 6px dot when a folded chip is on, the round info/fill unread mark",
+    why: "the 2.0 Filter Chip is a pill in the published Figma library (Components page, Filter Chip), so a filter never reads as a button; and Chip Overflow's 6px dot when a folded chip is on, the round blue unread mark",
   },
   {
     file: "packages/ui/src/components/ui/chat-message.tsx",
@@ -349,12 +363,12 @@ const ROUND_ALLOWED = [
   {
     file: "packages/ui/src/components/ui/task-row.tsx",
     count: 1,
-    why: "the unread dot: the library's round Status Mark Unread (Figma 143:540), 6px in info/fill",
+    why: "the unread dot: the library's round Status Mark Unread (Figma 143:540), 6px in the count blue",
   },
   {
     file: "packages/ui/src/components/ui/list-row.tsx",
     count: 1,
-    why: "the message layout's unread dot, the same round 6px info/fill mark as the Task Row's (Figma List Row 9:181)",
+    why: "the message layout's unread dot, the same round 6px blue mark as the Task Row's (Figma List Row 9:181)",
   },
   {
     file: "packages/ui/src/components/ui/composer.tsx",
@@ -461,5 +475,5 @@ if (errors.length) {
 console.log(
   `✓ token lint: ${checked} tier-2/3 tokens alias lower tiers (${TIERS[2].files.length} component file${TIERS[2].files.length === 1 ? "" : "s"}); ` +
     `the default theme holds the ${slotPaths.length} slots, and no app's theme is in the core; ${typeTokens.length} type roles; ` +
-    `${files.length} files in packages/ui/src carry no colour literals, ${motionFiles} carry no motion literals, ${classFiles} carry no raw values in their classes`
+    `${files.length} files in packages/ui/src carry no colour literals and no palette step, ${motionFiles} carry no motion literals, ${classFiles} carry no raw values in their classes`
 )

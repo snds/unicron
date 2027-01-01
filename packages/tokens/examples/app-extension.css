@@ -2,7 +2,7 @@
  * App extension layer — EXAMPLE.
  *
  * The core carries Figma's roles, the shadcn contract and one generic default theme. An app's
- * own theme (its accent, the 10 theme slots), and the roles that only one
+ * own theme (its accent, the 14 theme slots), and the roles that only one
  * product understands (what colour "unread" is, one hue per app area, a note's tint), are
  * declared by that product, in its own stylesheet, after the core:
  *
@@ -39,23 +39,28 @@
  */
 
 /*
- * The app's theme: the 10 accent slots, 5 per ground, as raw values (Unicron 2.0: an app sets its
- * accent and nothing else; surfaces, inks, lines and status are shared). The names are listed in
- * @unicron/tokens' dist/tokens.json (`themeSlots`). primary-text is solved to 4.5:1 on the ground,
- * primary-on-fill on primary-fill to 4.5:1, primary-soft is the fill at 18% (graphite) or 10%
- * (stone). This one is a violet identity (hue 300).
+ * The app's theme: the 14 accent slots, 7 per ground, as raw values (an app sets its accent and
+ * nothing else; surfaces, inks, lines and status are shared). The names are listed in
+ * @unicron/tokens' dist/tokens.json (`themeSlots`). Each is an original step of one Radix palette,
+ * never edited: fill 9, fill-hover 10, text and display 11, strong (small text) 12, soft 3, and the
+ * label on the fill. This one is Radix's violet. A custom accent comes from
+ * radix-ui.com/colors/custom, the same steps.
  */
 [data-theme="acme"] {
-  --g-theme-graphite-primary-fill: #8263B5;
+  --g-theme-graphite-primary-fill: #6E56CF;
+  --g-theme-graphite-primary-fill-hover: #7D66D9;
   --g-theme-graphite-primary-on-fill: #FFFFFF;
-  --g-theme-graphite-primary-text: #CDB7F7;
-  --g-theme-graphite-primary-soft: #8263B52E;
-  --g-theme-graphite-primary-display: #B9A0EB;
-  --g-theme-stone-primary-fill: #6A4C9C;
+  --g-theme-graphite-primary-text: #BAA7FF;
+  --g-theme-graphite-primary-strong: #E2DDFE;
+  --g-theme-graphite-primary-soft: #291F43;
+  --g-theme-graphite-primary-display: #BAA7FF;
+  --g-theme-stone-primary-fill: #6E56CF;
+  --g-theme-stone-primary-fill-hover: #654DC4;
   --g-theme-stone-primary-on-fill: #FFFFFF;
-  --g-theme-stone-primary-text: #6A4C9C;
-  --g-theme-stone-primary-soft: #6A4C9C1A;
-  --g-theme-stone-primary-display: #6A4C9C;
+  --g-theme-stone-primary-text: #6550B9;
+  --g-theme-stone-primary-strong: #2F265F;
+  --g-theme-stone-primary-soft: #F4F0FE;
+  --g-theme-stone-primary-display: #6550B9;
 }
 
 /* The same on both grounds: the roles these point at already carry the ground and the app. */
@@ -70,21 +75,24 @@
   --c-recipient-chip: var(--surface-raised);
   --c-recipient-chip-border: var(--line-rule);
 
+  /* One hue per calendar, from Radix's named palettes. Load the ones you draw with, a small file each:
+       @import "@unicron/tokens/palettes/blue.css";
+     A palette carries its own ground, so blue-11 is text on both. Never use one for a status. */
+  --calendar-work: var(--blue-11);
+  --calendar-home: var(--green-11);
+  --calendar-travel: var(--tomato-11);
+
   /* A note's tint: a hue angle from tier 1, with lightness and chroma set per ground below. */
   --c-note-card-blue: oklch(var(--tint-l) var(--tint-c) var(--g-hue-blue));
   --c-note-card-green: oklch(var(--tint-l) var(--tint-c) var(--g-hue-green));
 }
 
 /*
- * Differs by ground. One hue per calendar, from the accent ramps: 600 is the text step in light,
- * 300 in dark (each held to APCA Lc 75 on the legacy neutrals; check them on your own surfaces).
+ * Differs by ground: how light and how strong a note's tint is.
  * The two selectors are the core's ground blocks, copied as they are (docs/02-tokens.md → How
  * the two axes resolve), so these roles turn with the core roles at any nesting the core reaches.
  */
 :root, .light, [data-theme] {
-  --calendar-work: var(--g-blue-600);
-  --calendar-home: var(--g-green-600);
-  --calendar-travel: var(--g-coral-600);
   /* A light, soft wash behind dark text. */
   --tint-l: 0.95;
   --tint-c: 0.045;
@@ -93,9 +101,6 @@
 .dark [data-theme]:not(.light):not(.dark .light *),
 .dark .light .dark [data-theme]:not(.light):not(.dark .light .dark .light *),
 .dark .light .dark .light .dark [data-theme]:not(.light):not(.dark .light .dark .light .dark .light *) {
-  --calendar-work: var(--g-blue-300);
-  --calendar-home: var(--g-green-300);
-  --calendar-travel: var(--g-coral-300);
   /* Deep and quiet, so light text keeps its contrast. */
   --tint-l: 0.3;
   --tint-c: 0.05;

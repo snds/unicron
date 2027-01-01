@@ -1,5 +1,5 @@
 {
-  "$description": "Tier 1 · Global primitives. Raw values only. Emitted as --g-*. Never referenced by components directly; semantic tokens alias these. Deprecated since 1.1 (Unicron 7): the neutral ramp (--g-neutral-*), the accent ramps (--g-blue-*, --g-coral-*, --g-green-*, --g-amber-*, --g-red-*) and white-alpha. They stay, unchanged, for all of 1.x, because app layers alias them; 2.0 removes them, once no app reads them (docs/02-tokens.md → Deprecated). No core role points at the neutral ramp; success, warning and info still read their accent steps, which 2.0 moves to status-named tokens. The hue angles stay.",
+  "$description": "Tier 1 · Global primitives. Raw values only. Emitted as --g-*. Never referenced by components directly; semantic tokens alias these. Every colour is an original step of a Radix palette (palettes/unicron.json) and says which one in `unicron.step`; scripts/palettes.mjs fails when a value is not that step. The few that have no step (the fainter borders, white on stone, codes, the dim layer) are listed there. No colour is edited to reach a contrast target: another step is picked.",
   "hue": {
     "$description": "Bare hue angles for tinted surfaces. Lightness and chroma are semantic, so one hue gives a pastel wash in light mode and a deep one in dark.",
     "red": {
@@ -44,59 +44,115 @@
     }
   },
   "theme": {
-    "$description": "Theme slots: the 10 values a theme sets, the accent only (Unicron 2.0): primary fill, the label on it, primary as text, the soft wash and primary as large type, per ground (graphite = dark, stone = light). Everything else (surfaces, inks, lines, status, counts, labels, charts) is shared by every app and lives in `base` below, because the apps look the same and only their accent differs (Sean, 2026-11-23). These hold Unicron's own default accent, a quiet slate blue. No app's theme lives in the core (Unicron 1): an app declares these 10 in its own layer, `[data-theme=\"<app>\"] { --g-theme-…: …; }`, and measures them with `unicron-contrast`. Figma has no Default mode: the Warpcore, Vale, Lockdown, Synapse and Fontface modes of Unicron / Theme differ only in these five roles.",
+    "$description": "Theme slots: the 14 values a theme sets, the accent only: the fill and its hover, the label on it, the accent as text, as small text, as a soft surface and as large type, per ground (graphite = dark, stone = light). Everything else (surfaces, inks, lines, status, counts, labels, charts) is shared by every app and lives in `base` below, because the apps look the same and only their accent differs (Sean, 2026-11-23). These hold Unicron's own default accent, a quiet slate blue, as steps of the accent palette in palettes/unicron.json. No app's theme lives in the core (Unicron 1): an app declares these 14 in its own layer, `[data-theme=\"<app>\"] { --g-theme-…: …; }`, and measures them with `unicron-contrast`. Figma has no Default mode: the Warpcore, Vale, Lockdown, Synapse and Fontface modes of Unicron / Theme differ only in the accent.",
     "graphite": {
       "primary-fill": {
         "$type": "color",
         "$value": "#4778B5",
-        "$description": "Unicron default, primary/fill in Default / graphite: oklch(0.565 0.11 255). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$description": "Unicron default, primary-fill on graphite: step 9 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-9"
+        }
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#3A6BA7",
+        "$description": "Unicron default, primary-fill-hover on graphite: step 10 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-10"
+        }
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Unicron default, primary/on-fill in Default / graphite: oklch(1 0 0). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$description": "Unicron default, primary-on-fill on graphite: the generator's text colour for step 9. Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#A1C7F8",
-        "$description": "Unicron default, primary/text in Default / graphite: oklch(0.82 0.08 255). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$value": "#8DBCF7",
+        "$description": "Unicron default, primary-text on graphite: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-11"
+        }
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#D2E8FF",
+        "$description": "Unicron default, primary-strong on graphite: step 12 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-12"
+        }
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#4778B52E",
-        "$description": "Unicron default, primary/soft in Default / graphite: the primary fill, oklch(0.565 0.11 255), at 18% alpha, as every app's mode in Figma holds it (a wash, not a solid). Not in Figma yet (Figma has no Default mode)."
+        "$value": "#142740",
+        "$description": "Unicron default, primary-soft on graphite: step 3 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-3"
+        }
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#7AAEEF",
-        "$description": "Unicron default, primary/display in Default / graphite: oklch(0.74 0.11 255). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$value": "#8DBCF7",
+        "$description": "Unicron default, primary-display on graphite: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-11"
+        }
       }
     },
     "stone": {
       "primary-fill": {
         "$type": "color",
         "$value": "#255B9C",
-        "$description": "Unicron default, primary/fill in Default / stone: oklch(0.47 0.12 255). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$description": "Unicron default, primary-fill on stone: step 9 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-9"
+        }
+      },
+      "primary-fill-hover": {
+        "$type": "color",
+        "$value": "#144C8B",
+        "$description": "Unicron default, primary-fill-hover on stone: step 10 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-10"
+        }
       },
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Unicron default, primary/on-fill in Default / stone: oklch(1 0 0). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$description": "Unicron default, primary-on-fill on stone: the generator's text colour for step 9. Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
       },
       "primary-text": {
         "$type": "color",
-        "$value": "#225899",
-        "$description": "Unicron default, primary/text in Default / stone: oklch(0.46 0.12 255). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$value": "#3369AB",
+        "$description": "Unicron default, primary-text on stone: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-11"
+        }
+      },
+      "primary-strong": {
+        "$type": "color",
+        "$value": "#1F3755",
+        "$description": "Unicron default, primary-strong on stone: step 12 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-12"
+        }
       },
       "primary-soft": {
         "$type": "color",
-        "$value": "#255B9C1A",
-        "$description": "Unicron default, primary/soft in Default / stone: the primary fill, oklch(0.47 0.12 255), at 10% alpha, as every app's mode in Figma holds it (a wash, not a solid). Not in Figma yet (Figma has no Default mode)."
+        "$value": "#EBF3FE",
+        "$description": "Unicron default, primary-soft on stone: step 3 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-3"
+        }
       },
       "primary-display": {
         "$type": "color",
-        "$value": "#255B9C",
-        "$description": "Unicron default, primary/display in Default / stone: oklch(0.47 0.12 255). Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$value": "#3369AB",
+        "$description": "Unicron default, primary-display on stone: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$extensions": {
+          "unicron.step": "accent-11"
+        }
       }
     }
   },
@@ -106,13 +162,16 @@
       "$description": "Figma surface/ground. The page: the main content and the chat.",
       "graphite": {
         "$type": "color",
-        "$value": "#171717",
-        "$description": "Figma surface/ground, every graphite mode."
+        "$value": "#191919",
+        "$description": "Radix step neutral-2.",
+        "$extensions": {
+          "unicron.step": "neutral-2"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma surface/ground, every stone mode."
+        "$description": "White: stone's page, the lightest background Radix allows."
       }
     },
     "surface-sunken": {
@@ -120,77 +179,101 @@
       "graphite": {
         "$type": "color",
         "$value": "#101010",
-        "$description": "Figma surface/sunken, every graphite mode."
+        "$description": "Radix step neutral-1.",
+        "$extensions": {
+          "unicron.step": "neutral-1"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#F6F6F7",
-        "$description": "Figma surface/sunken, every stone mode."
+        "$value": "#F9F9FB",
+        "$description": "Radix step neutral-2.",
+        "$extensions": {
+          "unicron.step": "neutral-2"
+        }
       }
     },
     "surface-raised": {
-      "$description": "Figma surface/raised. Cards, the right panel, the composer. On stone it equals the ground; a hairline separates them.",
+      "$description": "Figma surface/raised. Cards, the right panel, the composer. It equals the ground on both grounds; a hairline separates them.",
       "graphite": {
         "$type": "color",
-        "$value": "#1D1D1D",
-        "$description": "Figma surface/raised, every graphite mode."
+        "$value": "#191919",
+        "$description": "Radix step neutral-2.",
+        "$extensions": {
+          "unicron.step": "neutral-2"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma surface/raised, every stone mode."
+        "$description": "White: stone's page, the lightest background Radix allows."
       }
     },
     "surface-popover": {
       "$description": "Figma surface/popover. Menus, popovers, dialogs: the only layer with a shadow.",
       "graphite": {
         "$type": "color",
-        "$value": "#242424",
-        "$description": "Figma surface/popover, every graphite mode."
+        "$value": "#222222",
+        "$description": "Radix step neutral-3.",
+        "$extensions": {
+          "unicron.step": "neutral-3"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Figma surface/popover, every stone mode."
+        "$description": "White: stone's page, the lightest background Radix allows."
       }
     },
     "surface-popover-frost": {
       "$description": "Figma surface/popover-frost. Frosted menus and floating bars (Sean, 2026-11-23: frosted glass is the default for menus): the popover at 72%, under a 24px backdrop blur.",
       "graphite": {
         "$type": "color",
-        "$value": "#242424B8",
-        "$description": "Figma surface/popover-frost, every graphite mode."
+        "$value": "#222222B8",
+        "$description": "surface-popover at 72%, graphite."
       },
       "stone": {
         "$type": "color",
         "$value": "#FFFFFFB8",
-        "$description": "Figma surface/popover-frost, every stone mode."
+        "$description": "surface-popover at 72%, stone."
       }
     },
     "surface-hover": {
-      "$description": "Figma surface/hover. A row or quiet button under the pointer: the body ink at 5%.",
+      "$description": "Figma surface/hover. A row or quiet button under the pointer: a neutral alpha step that lands on step 3 of the page it sits on.",
       "graphite": {
         "$type": "color",
-        "$value": "#EDEDED0D",
-        "$description": "Figma surface/hover, every graphite mode."
+        "$value": "#F6F6F60A",
+        "$description": "Radix step neutral-a2.",
+        "$extensions": {
+          "unicron.step": "neutral-a2"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#1A1B1E0D",
-        "$description": "Figma surface/hover, every stone mode."
+        "$value": "#00104010",
+        "$description": "Radix step neutral-a3.",
+        "$extensions": {
+          "unicron.step": "neutral-a3"
+        }
       }
     },
     "surface-selected": {
-      "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the body ink at 8%.",
+      "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the neutral alpha step after surface-hover.",
       "graphite": {
         "$type": "color",
-        "$value": "#EDEDED14",
-        "$description": "Figma surface/selected, every graphite mode."
+        "$value": "#F6F6F614",
+        "$description": "Radix step neutral-a3.",
+        "$extensions": {
+          "unicron.step": "neutral-a3"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#1A1B1E14",
-        "$description": "Figma surface/selected, every stone mode."
+        "$value": "#000B3618",
+        "$description": "Radix step neutral-a4.",
+        "$extensions": {
+          "unicron.step": "neutral-a4"
+        }
       }
     },
     "line-rule": {
@@ -198,12 +281,12 @@
       "graphite": {
         "$type": "color",
         "$value": "#EDEDED14",
-        "$description": "Figma line/rule, every graphite mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       },
       "stone": {
         "$type": "color",
         "$value": "#1A1B1E14",
-        "$description": "Figma line/rule, every stone mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       }
     },
     "line-strong": {
@@ -211,12 +294,12 @@
       "graphite": {
         "$type": "color",
         "$value": "#EDEDED24",
-        "$description": "Figma line/strong, every graphite mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       },
       "stone": {
         "$type": "color",
         "$value": "#1A1B1E24",
-        "$description": "Figma line/strong, every stone mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       }
     },
     "line-field": {
@@ -224,12 +307,12 @@
       "graphite": {
         "$type": "color",
         "$value": "#EDEDED24",
-        "$description": "Figma line/field, every graphite mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       },
       "stone": {
         "$type": "color",
         "$value": "#1A1B1E24",
-        "$description": "Figma line/field, every stone mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       }
     },
     "line-grid-dot": {
@@ -237,142 +320,202 @@
       "graphite": {
         "$type": "color",
         "$value": "#EDEDED24",
-        "$description": "Figma line/grid-dot, every graphite mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       },
       "stone": {
         "$type": "color",
         "$value": "#1A1B1E24",
-        "$description": "Figma line/grid-dot, every stone mode."
+        "$description": "Unicron's own fainter border, kept instead of Radix's steps 6 and 7 (Sean, 2026-12-31)."
       }
     },
     "text-body": {
       "$description": "Figma text/body. Body ink.",
       "graphite": {
         "$type": "color",
-        "$value": "#EDEDED",
-        "$description": "Figma text/body, every graphite mode."
+        "$value": "#EEEEEE",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#1A1B1E",
-        "$description": "Figma text/body, every stone mode."
+        "$value": "#1F2024",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       }
     },
     "text-secondary": {
-      "$description": "Figma text/secondary. Secondary ink: support text.",
+      "$description": "Figma text/secondary. Support text. Radix has two text steps and Unicron three levels: step 11 is under the Lc 75 this text is held to, so it shares step 12 with the body and type sets it apart.",
       "graphite": {
         "$type": "color",
-        "$value": "#D4D4D4",
-        "$description": "Lightened from Figma's first 2.0 value so it holds the APCA floor (Sean, 2026-11-24): Lc 75 on every everyday surface, in Figma since its republish the same day."
+        "$value": "#EEEEEE",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#4F5157",
-        "$description": "Figma text/secondary, every stone mode."
+        "$value": "#1F2024",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       }
     },
     "text-label": {
       "$description": "Figma text/label. Muted ink: labels, meta, icons at rest. 4.5:1 on every layer.",
       "graphite": {
         "$type": "color",
-        "$value": "#BABABA",
-        "$description": "Lightened from Figma's first 2.0 value so it holds the APCA floor (Sean, 2026-11-24): Lc 60 on every everyday surface, in Figma since its republish the same day."
+        "$value": "#B4B4B4",
+        "$description": "Radix step neutral-11.",
+        "$extensions": {
+          "unicron.step": "neutral-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#686A70",
-        "$description": "Figma text/label, every stone mode. One step darker in 2.0.2 (Sean, 2026-11-24): #6A6C72 measured 4.48:1 on a selected row (8% over the ground, #EDEDED), under WCAG AA; this is 4.62:1."
+        "$value": "#62646A",
+        "$description": "Radix step neutral-11.",
+        "$extensions": {
+          "unicron.step": "neutral-11"
+        }
       }
     },
     "text-faint": {
-      "$description": "Figma text/faint. Disabled and placeholder ink.",
+      "$description": "Figma text/faint. Disabled and placeholder ink. Radix names no step for it.",
       "graphite": {
         "$type": "color",
-        "$value": "#606060",
-        "$description": "Figma text/faint, every graphite mode."
+        "$value": "#6E6E6E",
+        "$description": "Radix step neutral-9.",
+        "$extensions": {
+          "unicron.step": "neutral-9"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#9A9CA1",
-        "$description": "Figma text/faint, every stone mode."
+        "$value": "#8B8E95",
+        "$description": "Radix step neutral-9.",
+        "$extensions": {
+          "unicron.step": "neutral-9"
+        }
       }
     },
     "secondary-live": {
       "$description": "Figma secondary/live. Live: the shared Working blue.",
       "graphite": {
         "$type": "color",
-        "$value": "#6CA8F5",
-        "$description": "Figma secondary/live, every graphite mode."
+        "$value": "#73B7FF",
+        "$description": "Radix step info-11.",
+        "$extensions": {
+          "unicron.step": "info-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#1F64C8",
-        "$description": "Figma secondary/live, every stone mode."
+        "$value": "#0E75CF",
+        "$description": "Radix step info-11.",
+        "$extensions": {
+          "unicron.step": "info-11"
+        }
       }
     },
     "secondary-soft": {
       "$description": "Figma secondary/soft. The live hue's soft wash: diff additions and live highlights.",
       "graphite": {
         "$type": "color",
-        "$value": "#19353D",
-        "$description": "Figma secondary/soft, every graphite mode."
+        "$value": "#0B2847",
+        "$description": "Radix step info-3.",
+        "$extensions": {
+          "unicron.step": "info-3"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#C9DCE5",
-        "$description": "Figma secondary/soft, every stone mode."
+        "$value": "#EAF3FD",
+        "$description": "Radix step info-3.",
+        "$extensions": {
+          "unicron.step": "info-3"
+        }
       }
     },
     "status-done": {
       "$description": "Figma status/done. Done: the check mark and its word.",
       "graphite": {
         "$type": "color",
-        "$value": "#4CC38A",
-        "$description": "Figma status/done, every graphite mode."
+        "$value": "#5CD298",
+        "$description": "Radix step success-11.",
+        "$extensions": {
+          "unicron.step": "success-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#1C7C4D",
-        "$description": "Figma status/done, every stone mode."
+        "$value": "#207E4F",
+        "$description": "Radix step success-11.",
+        "$extensions": {
+          "unicron.step": "success-11"
+        }
       }
     },
     "status-working": {
       "$description": "Figma status/working. Working: the moving arc and its word.",
       "graphite": {
         "$type": "color",
-        "$value": "#6CA8F5",
-        "$description": "Figma status/working, every graphite mode."
+        "$value": "#73B7FF",
+        "$description": "Radix step info-11.",
+        "$extensions": {
+          "unicron.step": "info-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#1F64C8",
-        "$description": "Figma status/working, every stone mode."
+        "$value": "#0E75CF",
+        "$description": "Radix step info-11.",
+        "$extensions": {
+          "unicron.step": "info-11"
+        }
       }
     },
     "status-failed": {
       "$description": "Figma status/failed. Failed: the cross and its word.",
       "graphite": {
         "$type": "color",
-        "$value": "#BE2323",
-        "$description": "Figma status/failed, every graphite mode."
+        "$value": "#FF9083",
+        "$description": "Radix step critical-11.",
+        "$extensions": {
+          "unicron.step": "critical-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#B7191C",
-        "$description": "Figma status/failed, every stone mode."
+        "$value": "#CB322E",
+        "$description": "Radix step critical-11.",
+        "$extensions": {
+          "unicron.step": "critical-11"
+        }
       }
     },
     "status-idle": {
       "$description": "Figma status/idle. Idle or paused: the hollow ring and its word.",
       "graphite": {
         "$type": "color",
-        "$value": "#8A8C92",
-        "$description": "Figma status/idle, every graphite mode."
+        "$value": "#B4B4B4",
+        "$description": "Radix step neutral-11.",
+        "$extensions": {
+          "unicron.step": "neutral-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#6A6C72",
-        "$description": "Figma status/idle, every stone mode."
+        "$value": "#62646A",
+        "$description": "Radix step neutral-11.",
+        "$extensions": {
+          "unicron.step": "neutral-11"
+        }
       }
     },
     "info-fill": {
@@ -380,12 +523,18 @@
       "graphite": {
         "$type": "color",
         "$value": "#2870BD",
-        "$description": "Figma info/fill, every graphite mode."
+        "$description": "Radix step info-9.",
+        "$extensions": {
+          "unicron.step": "info-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#0D74CE",
-        "$description": "Figma info/fill, every stone mode."
+        "$description": "Radix step info-9.",
+        "$extensions": {
+          "unicron.step": "info-9"
+        }
       }
     },
     "info-on-fill": {
@@ -406,38 +555,50 @@
       "graphite": {
         "$type": "color",
         "$value": "#FFC53D",
-        "$description": "Figma severity/concerning/fill, every graphite mode."
+        "$description": "Radix step warning-9.",
+        "$extensions": {
+          "unicron.step": "warning-9"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#FFC53D",
-        "$description": "Figma severity/concerning/fill, every stone mode."
+        "$value": "#FFCA2F",
+        "$description": "Radix step warning-9.",
+        "$extensions": {
+          "unicron.step": "warning-9"
+        }
       }
     },
     "severity-concerning-on-fill": {
       "$description": "Figma severity/concerning/on-fill. The label on the concerning fill.",
       "graphite": {
         "$type": "color",
-        "$value": "#4F3422",
-        "$description": "Figma severity/concerning/on-fill, every graphite mode."
+        "$value": "#2B2009",
+        "$description": "The generator's text colour for warning-9."
       },
       "stone": {
         "$type": "color",
-        "$value": "#4F3422",
-        "$description": "Figma severity/concerning/on-fill, every stone mode."
+        "$value": "#2B2009",
+        "$description": "The generator's text colour for warning-9."
       }
     },
     "severity-urgent-fill": {
       "$description": "Figma severity/urgent/fill. A count badge whose worst item is urgent.",
       "graphite": {
         "$type": "color",
-        "$value": "#DC3E42",
-        "$description": "Figma severity/urgent/fill, every graphite mode."
+        "$value": "#BE2323",
+        "$description": "Radix step critical-9.",
+        "$extensions": {
+          "unicron.step": "critical-9"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#CE2C31",
-        "$description": "Figma severity/urgent/fill, every stone mode."
+        "$value": "#B7191C",
+        "$description": "Radix step critical-9.",
+        "$extensions": {
+          "unicron.step": "critical-9"
+        }
       }
     },
     "severity-urgent-on-fill": {
@@ -478,6 +639,63 @@
         "$value": "#0A0A0D",
         "$description": "Figma qr/module, every stone mode."
       }
+    },
+    "warning-text": {
+      "$description": "A warning as text or a mark: its glyph, and its word.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#FFCC4C",
+        "$description": "Radix step warning-11.",
+        "$extensions": {
+          "unicron.step": "warning-11"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#9B6F00",
+        "$description": "Radix step warning-11.",
+        "$extensions": {
+          "unicron.step": "warning-11"
+        }
+      }
+    },
+    "small-critical": {
+      "$description": "Error text under 16px, and the words in a critical message.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#FFCEC6",
+        "$description": "Radix step critical-12.",
+        "$extensions": {
+          "unicron.step": "critical-12"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#631B17",
+        "$description": "Radix step critical-12.",
+        "$extensions": {
+          "unicron.step": "critical-12"
+        }
+      }
+    },
+    "small-live": {
+      "$description": "Live text under 16px, and the words in a live or info message.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#C9E3FF",
+        "$description": "Radix step info-12.",
+        "$extensions": {
+          "unicron.step": "info-12"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#0D355C",
+        "$description": "Radix step info-12.",
+        "$extensions": {
+          "unicron.step": "info-12"
+        }
+      }
     }
   },
   "label": {
@@ -486,144 +704,216 @@
       "graphite": {
         "$type": "color",
         "$value": "#E5484D",
-        "$description": "Figma label/red, graphite."
+        "$description": "Radix step label-red-9.",
+        "$extensions": {
+          "unicron.step": "label-red-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#CE2C31",
-        "$description": "Figma label/red, stone."
+        "$description": "Radix step label-red-9.",
+        "$extensions": {
+          "unicron.step": "label-red-9"
+        }
       }
     },
     "orange": {
       "graphite": {
         "$type": "color",
         "$value": "#F76B15",
-        "$description": "Figma label/orange, graphite."
+        "$description": "Radix step label-orange-9.",
+        "$extensions": {
+          "unicron.step": "label-orange-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#CC4E00",
-        "$description": "Figma label/orange, stone."
+        "$description": "Radix step label-orange-9.",
+        "$extensions": {
+          "unicron.step": "label-orange-9"
+        }
       }
     },
     "amber": {
       "graphite": {
         "$type": "color",
         "$value": "#E8A33D",
-        "$description": "Figma label/amber, graphite."
+        "$description": "Radix step label-amber-9.",
+        "$extensions": {
+          "unicron.step": "label-amber-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#9A6700",
-        "$description": "Figma label/amber, stone."
+        "$description": "Radix step label-amber-9.",
+        "$extensions": {
+          "unicron.step": "label-amber-9"
+        }
       }
     },
     "green": {
       "graphite": {
         "$type": "color",
         "$value": "#4CC38A",
-        "$description": "Figma label/green, graphite."
+        "$description": "Radix step label-green-9.",
+        "$extensions": {
+          "unicron.step": "label-green-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#1C7C4D",
-        "$description": "Figma label/green, stone."
+        "$description": "Radix step label-green-9.",
+        "$extensions": {
+          "unicron.step": "label-green-9"
+        }
       }
     },
     "teal": {
       "graphite": {
         "$type": "color",
         "$value": "#12A594",
-        "$description": "Figma label/teal, graphite."
+        "$description": "Radix step label-teal-9.",
+        "$extensions": {
+          "unicron.step": "label-teal-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#0D7D70",
-        "$description": "Figma label/teal, stone."
+        "$description": "Radix step label-teal-9.",
+        "$extensions": {
+          "unicron.step": "label-teal-9"
+        }
       }
     },
     "sky": {
       "graphite": {
         "$type": "color",
         "$value": "#2EAAD8",
-        "$description": "Figma label/sky, graphite."
+        "$description": "Radix step label-sky-9.",
+        "$extensions": {
+          "unicron.step": "label-sky-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#0A7AA6",
-        "$description": "Figma label/sky, stone."
+        "$description": "Radix step label-sky-9.",
+        "$extensions": {
+          "unicron.step": "label-sky-9"
+        }
       }
     },
     "blue": {
       "graphite": {
         "$type": "color",
         "$value": "#6CA8F5",
-        "$description": "Figma label/blue, graphite."
+        "$description": "Radix step label-blue-9.",
+        "$extensions": {
+          "unicron.step": "label-blue-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#1F64C8",
-        "$description": "Figma label/blue, stone."
+        "$description": "Radix step label-blue-9.",
+        "$extensions": {
+          "unicron.step": "label-blue-9"
+        }
       }
     },
     "indigo": {
       "graphite": {
         "$type": "color",
         "$value": "#3E63DD",
-        "$description": "Figma label/indigo, graphite."
+        "$description": "Radix step label-indigo-9.",
+        "$extensions": {
+          "unicron.step": "label-indigo-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#3451B2",
-        "$description": "Figma label/indigo, stone."
+        "$description": "Radix step label-indigo-9.",
+        "$extensions": {
+          "unicron.step": "label-indigo-9"
+        }
       }
     },
     "purple": {
       "graphite": {
         "$type": "color",
         "$value": "#8E4EC6",
-        "$description": "Figma label/purple, graphite."
+        "$description": "Radix step label-purple-9.",
+        "$extensions": {
+          "unicron.step": "label-purple-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#7340A8",
-        "$description": "Figma label/purple, stone."
+        "$description": "Radix step label-purple-9.",
+        "$extensions": {
+          "unicron.step": "label-purple-9"
+        }
       }
     },
     "pink": {
       "graphite": {
         "$type": "color",
         "$value": "#E98AA8",
-        "$description": "Figma label/pink, graphite."
+        "$description": "Radix step label-pink-9.",
+        "$extensions": {
+          "unicron.step": "label-pink-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#B4366A",
-        "$description": "Figma label/pink, stone."
+        "$description": "Radix step label-pink-9.",
+        "$extensions": {
+          "unicron.step": "label-pink-9"
+        }
       }
     },
     "brown": {
       "graphite": {
         "$type": "color",
         "$value": "#AD7F58",
-        "$description": "Figma label/brown, graphite."
+        "$description": "Radix step label-brown-9.",
+        "$extensions": {
+          "unicron.step": "label-brown-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#8A6142",
-        "$description": "Figma label/brown, stone."
+        "$description": "Radix step label-brown-9.",
+        "$extensions": {
+          "unicron.step": "label-brown-9"
+        }
       }
     },
     "gray": {
       "graphite": {
         "$type": "color",
-        "$value": "#8B8D98",
-        "$description": "Figma label/gray, graphite."
+        "$value": "#6E6E6E",
+        "$description": "Radix step neutral-9.",
+        "$extensions": {
+          "unicron.step": "neutral-9"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#6A6C72",
-        "$description": "Figma label/gray, stone."
+        "$value": "#8B8E95",
+        "$description": "Radix step neutral-9.",
+        "$extensions": {
+          "unicron.step": "neutral-9"
+        }
       }
     }
   },
@@ -633,352 +923,582 @@
       "graphite": {
         "$type": "color",
         "$value": "#4066C2",
-        "$description": "Figma viz/series-1, graphite."
+        "$description": "Radix step viz-blue-9.",
+        "$extensions": {
+          "unicron.step": "viz-blue-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#355BBD",
-        "$description": "Figma viz/series-1, stone."
+        "$description": "Radix step viz-blue-9.",
+        "$extensions": {
+          "unicron.step": "viz-blue-9"
+        }
       }
     },
     "series-2": {
       "graphite": {
         "$type": "color",
         "$value": "#D67523",
-        "$description": "Figma viz/series-2, graphite."
+        "$description": "Radix step viz-orange-9.",
+        "$extensions": {
+          "unicron.step": "viz-orange-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#D16E0D",
-        "$description": "Figma viz/series-2, stone."
+        "$description": "Radix step viz-orange-9.",
+        "$extensions": {
+          "unicron.step": "viz-orange-9"
+        }
       }
     },
     "series-3": {
       "graphite": {
         "$type": "color",
         "$value": "#13A5B2",
-        "$description": "Figma viz/series-3, graphite."
+        "$description": "Radix step viz-teal-9.",
+        "$extensions": {
+          "unicron.step": "viz-teal-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#199EAA",
-        "$description": "Figma viz/series-3, stone."
+        "$description": "Radix step viz-teal-9.",
+        "$extensions": {
+          "unicron.step": "viz-teal-9"
+        }
       }
     },
     "series-4": {
       "graphite": {
         "$type": "color",
         "$value": "#1F812D",
-        "$description": "Figma viz/series-4, graphite."
+        "$description": "Radix step viz-green-9.",
+        "$extensions": {
+          "unicron.step": "viz-green-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#06791F",
-        "$description": "Figma viz/series-4, stone."
+        "$description": "Radix step viz-green-9.",
+        "$extensions": {
+          "unicron.step": "viz-green-9"
+        }
       }
     },
     "series-5": {
       "graphite": {
         "$type": "color",
         "$value": "#D76797",
-        "$description": "Figma viz/series-5, graphite."
+        "$description": "Radix step viz-pink-9.",
+        "$extensions": {
+          "unicron.step": "viz-pink-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#D45C91",
-        "$description": "Figma viz/series-5, stone."
+        "$description": "Radix step viz-pink-9.",
+        "$extensions": {
+          "unicron.step": "viz-pink-9"
+        }
       }
     },
     "series-6": {
       "graphite": {
         "$type": "color",
         "$value": "#87660C",
-        "$description": "Figma viz/series-6, graphite."
+        "$description": "Radix step viz-ochre-9.",
+        "$extensions": {
+          "unicron.step": "viz-ochre-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#CB9903",
-        "$description": "Figma viz/series-6, stone."
+        "$description": "Radix step viz-ochre-9.",
+        "$extensions": {
+          "unicron.step": "viz-ochre-9"
+        }
       }
     },
     "series-7": {
       "graphite": {
         "$type": "color",
         "$value": "#886ACF",
-        "$description": "Figma viz/series-7, graphite."
+        "$description": "Radix step viz-violet-9.",
+        "$extensions": {
+          "unicron.step": "viz-violet-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#6C4AB3",
-        "$description": "Figma viz/series-7, stone."
+        "$description": "Radix step viz-violet-9.",
+        "$extensions": {
+          "unicron.step": "viz-violet-9"
+        }
       }
     },
     "series-8": {
       "graphite": {
         "$type": "color",
         "$value": "#CA5551",
-        "$description": "Figma viz/series-8, graphite."
+        "$description": "Radix step viz-red-9.",
+        "$extensions": {
+          "unicron.step": "viz-red-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#AC3031",
-        "$description": "Figma viz/series-8, stone."
+        "$description": "Radix step viz-red-9.",
+        "$extensions": {
+          "unicron.step": "viz-red-9"
+        }
       }
     },
     "other": {
       "graphite": {
         "$type": "color",
-        "$value": "#6B6D74",
-        "$description": "Figma viz/other, graphite."
+        "$value": "#6E6E6E",
+        "$description": "Radix step neutral-9.",
+        "$extensions": {
+          "unicron.step": "neutral-9"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#A1A1AA",
-        "$description": "Figma viz/other, stone."
+        "$value": "#8B8E95",
+        "$description": "Radix step neutral-9.",
+        "$extensions": {
+          "unicron.step": "neutral-9"
+        }
       }
     },
     "seq-1": {
       "graphite": {
         "$type": "color",
-        "$value": "#29427C",
-        "$description": "Figma viz/seq-1, graphite."
+        "$value": "#14244B",
+        "$description": "Radix step viz-blue-3.",
+        "$extensions": {
+          "unicron.step": "viz-blue-3"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#D8E5FF",
-        "$description": "Figma viz/seq-1, stone."
+        "$value": "#DFEAFF",
+        "$description": "Radix step viz-blue-4.",
+        "$extensions": {
+          "unicron.step": "viz-blue-4"
+        }
       }
     },
     "seq-2": {
       "graphite": {
         "$type": "color",
-        "$value": "#3959A6",
-        "$description": "Figma viz/seq-2, graphite."
+        "$value": "#172D66",
+        "$description": "Radix step viz-blue-4.",
+        "$extensions": {
+          "unicron.step": "viz-blue-4"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#B2CAFE",
-        "$description": "Figma viz/seq-2, stone."
+        "$value": "#BDD2FF",
+        "$description": "Radix step viz-blue-6.",
+        "$extensions": {
+          "unicron.step": "viz-blue-6"
+        }
       }
     },
     "seq-3": {
       "graphite": {
         "$type": "color",
-        "$value": "#4971D3",
-        "$description": "Figma viz/seq-3, graphite."
+        "$value": "#1F3979",
+        "$description": "Radix step viz-blue-5.",
+        "$extensions": {
+          "unicron.step": "viz-blue-5"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#8CADF3",
-        "$description": "Figma viz/seq-3, stone."
+        "$value": "#A7C0F5",
+        "$description": "Radix step viz-blue-7.",
+        "$extensions": {
+          "unicron.step": "viz-blue-7"
+        }
       }
     },
     "seq-4": {
       "graphite": {
         "$type": "color",
-        "$value": "#698FE5",
-        "$description": "Figma viz/seq-4, graphite."
+        "$value": "#29458B",
+        "$description": "Radix step viz-blue-6.",
+        "$extensions": {
+          "unicron.step": "viz-blue-6"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#698FE5",
-        "$description": "Figma viz/seq-4, stone."
+        "$value": "#87A6EA",
+        "$description": "Radix step viz-blue-8.",
+        "$extensions": {
+          "unicron.step": "viz-blue-8"
+        }
       }
     },
     "seq-5": {
       "graphite": {
         "$type": "color",
-        "$value": "#8CADF3",
-        "$description": "Figma viz/seq-5, graphite."
+        "$value": "#3453A1",
+        "$description": "Radix step viz-blue-7.",
+        "$extensions": {
+          "unicron.step": "viz-blue-7"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#4971D3",
-        "$description": "Figma viz/seq-5, stone."
+        "$value": "#385EC0",
+        "$description": "Radix step viz-blue-11.",
+        "$extensions": {
+          "unicron.step": "viz-blue-11"
+        }
       }
     },
     "seq-6": {
       "graphite": {
         "$type": "color",
-        "$value": "#B2CAFE",
-        "$description": "Figma viz/seq-6, graphite."
+        "$value": "#3D63BF",
+        "$description": "Radix step viz-blue-8.",
+        "$extensions": {
+          "unicron.step": "viz-blue-8"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#3959A6",
-        "$description": "Figma viz/seq-6, stone."
+        "$value": "#284CAC",
+        "$description": "Radix step viz-blue-10.",
+        "$extensions": {
+          "unicron.step": "viz-blue-10"
+        }
       }
     },
     "seq-7": {
       "graphite": {
         "$type": "color",
-        "$value": "#D8E5FF",
-        "$description": "Figma viz/seq-7, graphite."
+        "$value": "#8AB2FF",
+        "$description": "Radix step viz-blue-11.",
+        "$extensions": {
+          "unicron.step": "viz-blue-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#29427C",
-        "$description": "Figma viz/seq-7, stone."
+        "$value": "#1D2F59",
+        "$description": "Radix step viz-blue-12.",
+        "$extensions": {
+          "unicron.step": "viz-blue-12"
+        }
       }
     },
     "div-neg-3": {
       "graphite": {
         "$type": "color",
-        "$value": "#80A3EF",
-        "$description": "Figma viz/div-neg-3, graphite."
+        "$value": "#8AB2FF",
+        "$description": "Radix step viz-blue-11.",
+        "$extensions": {
+          "unicron.step": "viz-blue-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#335198",
-        "$description": "Figma viz/div-neg-3, stone."
+        "$value": "#385EC0",
+        "$description": "Radix step viz-blue-11.",
+        "$extensions": {
+          "unicron.step": "viz-blue-11"
+        }
       }
     },
     "div-neg-2": {
       "graphite": {
         "$type": "color",
-        "$value": "#4B74D8",
-        "$description": "Figma viz/div-neg-2, graphite."
+        "$value": "#4066C2",
+        "$description": "Radix step viz-blue-9.",
+        "$extensions": {
+          "unicron.step": "viz-blue-9"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#527BDB",
-        "$description": "Figma viz/div-neg-2, stone."
+        "$value": "#87A6EA",
+        "$description": "Radix step viz-blue-8.",
+        "$extensions": {
+          "unicron.step": "viz-blue-8"
+        }
       }
     },
     "div-neg-1": {
       "graphite": {
         "$type": "color",
-        "$value": "#2E498A",
-        "$description": "Figma viz/div-neg-1, graphite."
+        "$value": "#172D66",
+        "$description": "Radix step viz-blue-4.",
+        "$extensions": {
+          "unicron.step": "viz-blue-4"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#98B7F8",
-        "$description": "Figma viz/div-neg-1, stone."
+        "$value": "#DFEAFF",
+        "$description": "Radix step viz-blue-4.",
+        "$extensions": {
+          "unicron.step": "viz-blue-4"
+        }
       }
     },
     "div-mid": {
       "graphite": {
         "$type": "color",
-        "$value": "#3A3B40",
-        "$description": "Figma viz/div-mid, graphite."
+        "$value": "#3A3A3A",
+        "$description": "Radix step neutral-6.",
+        "$extensions": {
+          "unicron.step": "neutral-6"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#E4E4E7",
-        "$description": "Figma viz/div-mid, stone."
+        "$value": "#DFE1E5",
+        "$description": "Radix step neutral-5.",
+        "$extensions": {
+          "unicron.step": "neutral-5"
+        }
       }
     },
     "div-pos-1": {
       "graphite": {
         "$type": "color",
-        "$value": "#763B03",
-        "$description": "Figma viz/div-pos-1, graphite."
+        "$value": "#432209",
+        "$description": "Radix step viz-orange-4.",
+        "$extensions": {
+          "unicron.step": "viz-orange-4"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#E9A679",
-        "$description": "Figma viz/div-pos-1, stone."
+        "$value": "#FFDCBF",
+        "$description": "Radix step viz-orange-4.",
+        "$extensions": {
+          "unicron.step": "viz-orange-4"
+        }
       }
     },
     "div-pos-2": {
       "graphite": {
         "$type": "color",
-        "$value": "#C16300",
-        "$description": "Figma viz/div-pos-2, graphite."
+        "$value": "#D67523",
+        "$description": "Radix step viz-orange-9.",
+        "$extensions": {
+          "unicron.step": "viz-orange-9"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#D17935",
-        "$description": "Figma viz/div-pos-2, stone."
+        "$value": "#E39965",
+        "$description": "Radix step viz-orange-8.",
+        "$extensions": {
+          "unicron.step": "viz-orange-8"
+        }
       }
     },
     "div-pos-3": {
       "graphite": {
         "$type": "color",
-        "$value": "#E19763",
-        "$description": "Figma viz/div-pos-3, graphite."
+        "$value": "#FBA569",
+        "$description": "Radix step viz-orange-11.",
+        "$extensions": {
+          "unicron.step": "viz-orange-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#9F5104",
-        "$description": "Figma viz/div-pos-3, stone."
+        "$value": "#B55800",
+        "$description": "Radix step viz-orange-11.",
+        "$extensions": {
+          "unicron.step": "viz-orange-11"
+        }
       }
     },
     "grid": {
       "graphite": {
         "$type": "color",
         "$value": "#EDEDED14",
-        "$description": "Figma viz/grid, graphite."
+        "$description": "Unicron's own fainter line, as line-rule and line-strong."
       },
       "stone": {
         "$type": "color",
         "$value": "#1A1B1E14",
-        "$description": "Figma viz/grid, stone."
+        "$description": "Unicron's own fainter line, as line-rule and line-strong."
       }
     },
     "axis": {
       "graphite": {
         "$type": "color",
         "$value": "#EDEDED24",
-        "$description": "Figma viz/axis, graphite."
+        "$description": "Unicron's own fainter line, as line-rule and line-strong."
       },
       "stone": {
         "$type": "color",
         "$value": "#1A1B1E24",
-        "$description": "Figma viz/axis, stone."
+        "$description": "Unicron's own fainter line, as line-rule and line-strong."
       }
     },
     "ink": {
       "graphite": {
         "$type": "color",
-        "$value": "#B3B5BA",
-        "$description": "Figma viz/ink, graphite."
+        "$value": "#EEEEEE",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#4F5157",
-        "$description": "Figma viz/ink, stone."
+        "$value": "#1F2024",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       }
     },
     "focus": {
       "graphite": {
         "$type": "color",
-        "$value": "#EDEDED",
-        "$description": "Figma viz/focus, graphite."
+        "$value": "#EEEEEE",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#1A1B1E",
-        "$description": "Figma viz/focus, stone."
+        "$value": "#1F2024",
+        "$description": "Radix step neutral-12.",
+        "$extensions": {
+          "unicron.step": "neutral-12"
+        }
       }
     }
   },
   "needs-you": {
-    "$description": "Waiting on the person: one amber and one near-black, the same in every app and both grounds (Figma needs-you/*, all 10 modes; Sean 2026-11-24: it stays amber).",
+    "$description": "Waiting on the person: Radix's purple, the same family in every app (Sean, 2026-12-31: amber read as a warning).",
     "fill": {
-      "$type": "color",
-      "$value": "#F0B429",
-      "$description": "Figma needs-you/fill (VariableID:5:137); the <app>/<ground>/yel primitives all hold this value."
+      "graphite": {
+        "$type": "color",
+        "$value": "#8E4EC6",
+        "$description": "Radix step needs-you-9.",
+        "$extensions": {
+          "unicron.step": "needs-you-9"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#8E4EC6",
+        "$description": "Radix step needs-you-9.",
+        "$extensions": {
+          "unicron.step": "needs-you-9"
+        }
+      }
+    },
+    "fill-hover": {
+      "graphite": {
+        "$type": "color",
+        "$value": "#9A5CD0",
+        "$description": "Radix step needs-you-10.",
+        "$extensions": {
+          "unicron.step": "needs-you-10"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#8347B9",
+        "$description": "Radix step needs-you-10.",
+        "$extensions": {
+          "unicron.step": "needs-you-10"
+        }
+      }
     },
     "on-fill": {
-      "$type": "color",
-      "$value": "#1A1B1E",
-      "$description": "Figma needs-you/on-fill (VariableID:5:138); the <app>/<ground>/onYel primitives all hold this value."
+      "graphite": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "White on needs-you-9."
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$description": "White on needs-you-9."
+      }
+    },
+    "text": {
+      "graphite": {
+        "$type": "color",
+        "$value": "#D19DFF",
+        "$description": "Radix step needs-you-11.",
+        "$extensions": {
+          "unicron.step": "needs-you-11"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#8145B5",
+        "$description": "Radix step needs-you-11.",
+        "$extensions": {
+          "unicron.step": "needs-you-11"
+        }
+      }
     }
   },
   "critical": {
-    "$description": "Errors. One set per ground, the same for every app (Figma critical/*, typed into the Theme collection with no primitive behind it).",
+    "$description": "Errors. One set per ground, the same for every app (Figma critical/*).",
     "fill": {
       "graphite": {
         "$type": "color",
         "$value": "#BE2323",
-        "$description": "Figma critical/fill (VariableID:30:2325) in every graphite mode."
+        "$description": "Radix step critical-9.",
+        "$extensions": {
+          "unicron.step": "critical-9"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#B7191C",
-        "$description": "Figma critical/fill (VariableID:30:2325) in every stone mode."
+        "$description": "Radix step critical-9.",
+        "$extensions": {
+          "unicron.step": "critical-9"
+        }
+      }
+    },
+    "fill-hover": {
+      "graphite": {
+        "$type": "color",
+        "$value": "#A12925",
+        "$description": "Radix step critical-10.",
+        "$extensions": {
+          "unicron.step": "critical-10"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#A50008",
+        "$description": "Radix step critical-10.",
+        "$extensions": {
+          "unicron.step": "critical-10"
+        }
       }
     },
     "on-fill": {
@@ -996,172 +1516,539 @@
     "text": {
       "graphite": {
         "$type": "color",
-        "$value": "#FF978A",
-        "$description": "Figma critical/text (VariableID:30:2327) in every graphite mode."
+        "$value": "#FF9083",
+        "$description": "Radix step critical-11.",
+        "$extensions": {
+          "unicron.step": "critical-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#B6322D",
-        "$description": "Figma critical/text (VariableID:30:2327) in every stone mode."
+        "$value": "#CB322E",
+        "$description": "Radix step critical-11.",
+        "$extensions": {
+          "unicron.step": "critical-11"
+        }
       }
     },
     "soft": {
       "graphite": {
         "$type": "color",
-        "$value": "#3E1F1B",
-        "$description": "Figma critical/soft (VariableID:30:2328) in every graphite mode."
+        "$value": "#410A09",
+        "$description": "Radix step critical-3.",
+        "$extensions": {
+          "unicron.step": "critical-3"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#FFD9D3",
-        "$description": "Figma critical/soft (VariableID:30:2328) in every stone mode."
+        "$value": "#FEECE9",
+        "$description": "Radix step critical-3.",
+        "$extensions": {
+          "unicron.step": "critical-3"
+        }
+      }
+    }
+  },
+  "message": {
+    "$description": "Messages (a banner, a toast, a strip, a callout) in a tone: Radix's step 3 behind, step 6 for the edge, step 12 for the words. Never the solid (Sean, 2026-12-31). The mark in one takes step 11.",
+    "needs-you": {
+      "surface": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#301C3B",
+          "$description": "Radix step needs-you-3.",
+          "$extensions": {
+            "unicron.step": "needs-you-3"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#F7EDFE",
+          "$description": "Radix step needs-you-3.",
+          "$extensions": {
+            "unicron.step": "needs-you-3"
+          }
+        }
+      },
+      "edge": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#54346B",
+          "$description": "Radix step needs-you-6.",
+          "$extensions": {
+            "unicron.step": "needs-you-6"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#E0C4F4",
+          "$description": "Radix step needs-you-6.",
+          "$extensions": {
+            "unicron.step": "needs-you-6"
+          }
+        }
+      },
+      "ink": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#ECD9FA",
+          "$description": "Radix step needs-you-12.",
+          "$extensions": {
+            "unicron.step": "needs-you-12"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#402060",
+          "$description": "Radix step needs-you-12.",
+          "$extensions": {
+            "unicron.step": "needs-you-12"
+          }
+        }
+      }
+    },
+    "critical": {
+      "surface": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#410A09",
+          "$description": "Radix step critical-3.",
+          "$extensions": {
+            "unicron.step": "critical-3"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#FEECE9",
+          "$description": "Radix step critical-3.",
+          "$extensions": {
+            "unicron.step": "critical-3"
+          }
+        }
+      },
+      "edge": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#7F0F11",
+          "$description": "Radix step critical-6.",
+          "$extensions": {
+            "unicron.step": "critical-6"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#FBBFB7",
+          "$description": "Radix step critical-6.",
+          "$extensions": {
+            "unicron.step": "critical-6"
+          }
+        }
+      },
+      "ink": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#FFCEC6",
+          "$description": "Radix step critical-12.",
+          "$extensions": {
+            "unicron.step": "critical-12"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#631B17",
+          "$description": "Radix step critical-12.",
+          "$extensions": {
+            "unicron.step": "critical-12"
+          }
+        }
+      }
+    },
+    "warning": {
+      "surface": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#2C220C",
+          "$description": "Radix step warning-3.",
+          "$extensions": {
+            "unicron.step": "warning-3"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#FFF2C3",
+          "$description": "Radix step warning-3.",
+          "$extensions": {
+            "unicron.step": "warning-3"
+          }
+        }
+      },
+      "edge": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#554112",
+          "$description": "Radix step warning-6.",
+          "$extensions": {
+            "unicron.step": "warning-6"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#FCD27A",
+          "$description": "Radix step warning-6.",
+          "$extensions": {
+            "unicron.step": "warning-6"
+          }
+        }
+      },
+      "ink": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#FEE7BA",
+          "$description": "Radix step warning-12.",
+          "$extensions": {
+            "unicron.step": "warning-12"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#463A20",
+          "$description": "Radix step warning-12.",
+          "$extensions": {
+            "unicron.step": "warning-12"
+          }
+        }
+      }
+    },
+    "info": {
+      "surface": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#0B2847",
+          "$description": "Radix step info-3.",
+          "$extensions": {
+            "unicron.step": "info-3"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#EAF3FD",
+          "$description": "Radix step info-3.",
+          "$extensions": {
+            "unicron.step": "info-3"
+          }
+        }
+      },
+      "edge": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#154D87",
+          "$description": "Radix step info-6.",
+          "$extensions": {
+            "unicron.step": "info-6"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#B7D5F9",
+          "$description": "Radix step info-6.",
+          "$extensions": {
+            "unicron.step": "info-6"
+          }
+        }
+      },
+      "ink": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#C9E3FF",
+          "$description": "Radix step info-12.",
+          "$extensions": {
+            "unicron.step": "info-12"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#0D355C",
+          "$description": "Radix step info-12.",
+          "$extensions": {
+            "unicron.step": "info-12"
+          }
+        }
+      }
+    },
+    "success": {
+      "surface": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#192A21",
+          "$description": "Radix step success-3.",
+          "$extensions": {
+            "unicron.step": "success-3"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#E7F6EC",
+          "$description": "Radix step success-3.",
+          "$extensions": {
+            "unicron.step": "success-3"
+          }
+        }
+      },
+      "edge": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#28573F",
+          "$description": "Radix step success-6.",
+          "$extensions": {
+            "unicron.step": "success-6"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#B2DCC1",
+          "$description": "Radix step success-6.",
+          "$extensions": {
+            "unicron.step": "success-6"
+          }
+        }
+      },
+      "ink": {
+        "graphite": {
+          "$type": "color",
+          "$value": "#B8F0D0",
+          "$description": "Radix step success-12.",
+          "$extensions": {
+            "unicron.step": "success-12"
+          }
+        },
+        "stone": {
+          "$type": "color",
+          "$value": "#213A2B",
+          "$description": "Radix step success-12.",
+          "$extensions": {
+            "unicron.step": "success-12"
+          }
+        }
       }
     }
   },
   "swatch": {
-    "$description": "Twelve colours for things a person colours: calendars, notes, labels, personas, graph kinds (contract 5.1b #55). Evenly spaced OKLCH hues 30° apart, starting at the system's red hue angle (hue.red, 25). Each is solved per ground, the same for every app: the lightness that holds APCA Lc 62 (60, the floor for coloured text, plus 2) against the lowest-contrast of the eight surfaces it can sit on (surface-ground and surface-raised in all four apps), at a chroma of 0.14 on stone and 0.13 on graphite, or less where sRGB has no room at that lightness. So a swatch holds as text, and as a 2px bar, edge or mark (Lc 30) with room to spare. A swatch is a colour for data, never a status; it is never a fill behind text. Not in Figma.",
+    "$description": "Twelve colours for things a person colours: calendars, notes, labels, personas, graph kinds (contract 5.1b #55), 30° apart from the system's red hue (hue.red, 25). Each is step 11 of its own Radix-generated family, so it holds as text, and as a 2px bar, edge or mark. A swatch is a colour for data, never a status; it is never a fill behind text. Not in Figma.",
     "red": {
       "graphite": {
         "$type": "color",
-        "$value": "#FF9F97",
-        "$description": "swatch-01 (red) on graphite: oklch(0.798 0.116 25.1), hue 25. Lc 62.2 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#FA9B93",
+        "$description": "Radix step swatch-red-11.",
+        "$extensions": {
+          "unicron.step": "swatch-red-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#BF534F",
-        "$description": "swatch-01 (red) on stone: oklch(0.579 0.140 24.6), hue 25. Lc 62.1 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#B84D49",
+        "$description": "Radix step swatch-red-11.",
+        "$extensions": {
+          "unicron.step": "swatch-red-11"
+        }
       }
     },
     "orange": {
       "graphite": {
         "$type": "color",
-        "$value": "#FCA466",
-        "$description": "swatch-02 (orange) on graphite: oklch(0.794 0.130 54.8), hue 55. Lc 62.2 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#FEA668",
+        "$description": "Radix step swatch-orange-11.",
+        "$extensions": {
+          "unicron.step": "swatch-orange-11"
+        }
       },
       "stone": {
         "$type": "color",
         "$value": "#B55E07",
-        "$description": "swatch-02 (orange) on stone: oklch(0.574 0.139 55.3), hue 55. Lc 62.1 on the lowest of the eight stone surfaces (synapse ground)."
+        "$description": "Radix step swatch-orange-11.",
+        "$extensions": {
+          "unicron.step": "swatch-orange-11"
+        }
       }
     },
     "ochre": {
       "graphite": {
         "$type": "color",
-        "$value": "#E0B24B",
-        "$description": "swatch-03 (ochre) on graphite: oklch(0.786 0.130 84.6), hue 85. Lc 62.0 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#E9C16E",
+        "$description": "Radix step swatch-ochre-11.",
+        "$extensions": {
+          "unicron.step": "swatch-ochre-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#967000",
-        "$description": "swatch-03 (ochre) on stone: oklch(0.568 0.116 84.9), hue 85. Lc 62.1 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#987205",
+        "$description": "Radix step swatch-ochre-11.",
+        "$extensions": {
+          "unicron.step": "swatch-ochre-11"
+        }
       }
     },
     "olive": {
       "graphite": {
         "$type": "color",
-        "$value": "#B4C158",
-        "$description": "swatch-04 (olive) on graphite: oklch(0.779 0.131 115.4), hue 115. Lc 62.3 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#BDC968",
+        "$description": "Radix step swatch-olive-11.",
+        "$extensions": {
+          "unicron.step": "swatch-olive-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#737C00",
-        "$description": "swatch-04 (olive) on stone: oklch(0.560 0.127 114.7), hue 115. Lc 62.2 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#707900",
+        "$description": "Radix step swatch-olive-11.",
+        "$extensions": {
+          "unicron.step": "swatch-olive-11"
+        }
       }
     },
     "green": {
       "graphite": {
         "$type": "color",
-        "$value": "#7DCB80",
-        "$description": "swatch-05 (green) on graphite: oklch(0.773 0.131 145.0), hue 145. Lc 62.5 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#7FCD82",
+        "$description": "Radix step swatch-green-11.",
+        "$extensions": {
+          "unicron.step": "swatch-green-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#318639",
-        "$description": "swatch-05 (green) on stone: oklch(0.550 0.139 145.0), hue 145. Lc 62.1 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#297F32",
+        "$description": "Radix step swatch-green-11.",
+        "$extensions": {
+          "unicron.step": "swatch-green-11"
+        }
       }
     },
     "jade": {
       "graphite": {
         "$type": "color",
-        "$value": "#3ACEAE",
-        "$description": "swatch-06 (jade) on graphite: oklch(0.767 0.131 174.7), hue 175. Lc 62.2 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#45D6B5",
+        "$description": "Radix step swatch-jade-11.",
+        "$extensions": {
+          "unicron.step": "swatch-jade-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#00856E",
-        "$description": "swatch-06 (jade) on stone: oklch(0.551 0.104 174.8), hue 175. Lc 62.0 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#007F68",
+        "$description": "Radix step swatch-jade-11.",
+        "$extensions": {
+          "unicron.step": "swatch-jade-11"
+        }
       }
     },
     "teal": {
       "graphite": {
         "$type": "color",
-        "$value": "#0BCBDB",
-        "$description": "swatch-07 (teal) on graphite: oklch(0.769 0.130 205.0), hue 205. Lc 62.3 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#1ED1E1",
+        "$description": "Radix step swatch-teal-11.",
+        "$extensions": {
+          "unicron.step": "swatch-teal-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#00828D",
-        "$description": "swatch-07 (teal) on stone: oklch(0.554 0.095 205.2), hue 205. Lc 62.0 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#007E89",
+        "$description": "Radix step swatch-teal-11.",
+        "$extensions": {
+          "unicron.step": "swatch-teal-11"
+        }
       }
     },
     "azure": {
       "graphite": {
         "$type": "color",
-        "$value": "#54C3FD",
-        "$description": "swatch-08 (azure) on graphite: oklch(0.777 0.130 234.8), hue 235. Lc 62.0 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#55C4FE",
+        "$description": "Radix step swatch-azure-11.",
+        "$extensions": {
+          "unicron.step": "swatch-azure-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#007DAF",
-        "$description": "swatch-08 (azure) on stone: oklch(0.557 0.119 235.4), hue 235. Lc 62.2 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#0076A8",
+        "$description": "Radix step swatch-azure-11.",
+        "$extensions": {
+          "unicron.step": "swatch-azure-11"
+        }
       }
     },
     "blue": {
       "graphite": {
         "$type": "color",
-        "$value": "#98B9FF",
-        "$description": "swatch-09 (blue) on graphite: oklch(0.788 0.107 264.7), hue 265. Lc 62.3 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#94B5FB",
+        "$description": "Radix step swatch-blue-11.",
+        "$extensions": {
+          "unicron.step": "swatch-blue-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#4E73CA",
-        "$description": "swatch-09 (blue) on stone: oklch(0.571 0.141 264.9), hue 265. Lc 62.0 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#4567B7",
+        "$description": "Radix step swatch-blue-11.",
+        "$extensions": {
+          "unicron.step": "swatch-blue-11"
+        }
       }
     },
     "violet": {
       "graphite": {
         "$type": "color",
-        "$value": "#C1ADFF",
-        "$description": "swatch-10 (violet) on graphite: oklch(0.795 0.116 294.8), hue 295. Lc 62.2 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#BCA8F9",
+        "$description": "Radix step swatch-violet-11.",
+        "$extensions": {
+          "unicron.step": "swatch-violet-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#8166C4",
-        "$description": "swatch-10 (violet) on stone: oklch(0.579 0.141 294.8), hue 295. Lc 62.1 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#6D54A8",
+        "$description": "Radix step swatch-violet-11.",
+        "$extensions": {
+          "unicron.step": "swatch-violet-11"
+        }
       }
     },
     "plum": {
       "graphite": {
         "$type": "color",
-        "$value": "#E8A0EB",
-        "$description": "swatch-11 (plum) on graphite: oklch(0.800 0.129 325.3), hue 325. Lc 62.1 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#E39CE6",
+        "$description": "Radix step swatch-plum-11.",
+        "$extensions": {
+          "unicron.step": "swatch-plum-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#A45AA8",
-        "$description": "swatch-11 (plum) on stone: oklch(0.582 0.141 325.3), hue 325. Lc 62.1 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#8E4B92",
+        "$description": "Radix step swatch-plum-11.",
+        "$extensions": {
+          "unicron.step": "swatch-plum-11"
+        }
       }
     },
     "rose": {
       "graphite": {
         "$type": "color",
-        "$value": "#FF9AC2",
-        "$description": "swatch-12 (rose) on graphite: oklch(0.801 0.129 355.1), hue 355. Lc 62.2 on the lowest of the eight graphite surfaces (lockdown raised)."
+        "$value": "#FA96BE",
+        "$description": "Radix step swatch-rose-11.",
+        "$extensions": {
+          "unicron.step": "swatch-rose-11"
+        }
       },
       "stone": {
         "$type": "color",
-        "$value": "#B8537F",
-        "$description": "swatch-12 (rose) on stone: oklch(0.582 0.139 355.0), hue 355. Lc 62.1 on the lowest of the eight stone surfaces (synapse ground)."
+        "$value": "#AE4B77",
+        "$description": "Radix step swatch-rose-11.",
+        "$extensions": {
+          "unicron.step": "swatch-rose-11"
+        }
       }
     }
   },

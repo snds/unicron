@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils"
 import { StatusOrb, type StatusOrbState } from "./status-orb"
 
 export type StatusLabelProps = Omit<React.ComponentProps<"span">, "children"> & {
-  /** The mark's state, from the Status Mark's set. Amber (`needs-you`) only when something waits on the person. */
+  /** The mark's state, from the Status Mark's set. Purple (`needs-you`) only when something waits on the person. */
   state: StatusOrbState
   /** The word ("Connected", "Paused"). It is what a screen reader says; the mark is not said again. */
   children: React.ReactNode

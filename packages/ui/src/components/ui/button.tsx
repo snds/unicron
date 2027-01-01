@@ -19,11 +19,9 @@ const LABEL_L = "type-control-strong"
 
 // Transparent kinds: an ink wash on hover and a stronger one while pressed or while their menu is open.
 const WASH = "hover:bg-state-hover active:bg-state-pressed aria-expanded:bg-state-pressed"
-// Two washes on the needs-you yellow too, in the ink that sits on it (the page's ink is near-white
-// on graphite, and would lighten the yellow instead of marking it). 5% and 9%: at 10% the label
-// on the pressed wash measures Lc 74.8, just under the Lc 75 that text on a fill is held to.
-// `on-needs-you` points the focus ring at that ink as well.
-const WASH_ON_NEEDS_YOU = "on-needs-you hover:bg-needs-you-on-fill/5 active:bg-needs-you-on-fill/9 aria-expanded:bg-needs-you-on-fill/9"
+// On a needs-you message the washes are the page's own; only the words and the focus ring
+// (`on-needs-you`) take the message's ink.
+const ON_NEEDS_YOU = cn("on-needs-you text-message-needs-you-ink", WASH)
 // A 1px edge drawn inside the box, so an outlined button is exactly as wide as a solid one.
 // Secondary: a 1px line/field edge and body ink (2.0).
 const OUTLINE = "inset-ring inset-ring-line-field text-text-body"
@@ -37,7 +35,7 @@ const variants = cva(
     variants: {
       variant: {
         // Primary: the app's identity. One per screen.
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/85",
+        default: "bg-primary text-primary-foreground hover:bg-primary-fill-hover active:bg-primary-fill-hover",
         // Secondary: transparent, a 1px ink edge, an ink label.
         secondary: cn(OUTLINE, WASH),
         // The same button under its older name.
@@ -46,7 +44,7 @@ const variants = cva(
         ghost: cn("text-foreground", WASH),
         // Quiet (2.0): a resting hover wash in body ink; the selected wash when pressed.
         quiet: "bg-surface-hover text-text-body hover:bg-surface-selected active:bg-surface-selected aria-expanded:bg-surface-selected",
-        destructive: "bg-critical-fill text-critical-on-fill hover:bg-critical-fill/90 active:bg-critical-fill/85",
+        destructive: "bg-critical-fill text-critical-on-fill hover:bg-critical-fill-hover active:bg-critical-fill-hover",
         // Pressed, the label takes the body ink, underlined: a press that differs from the hover and
         // reads on every ground. It used to dim to 80%, which fell under the label floor on every
         // graphite ground (Lc 43 to 45) and which no contrast recipe measured.
@@ -57,13 +55,13 @@ const variants = cva(
         // ink. Under the pointer it becomes the critical fill: a wash under critical ink falls
         // below the label floor on graphite (Lc 58.6), and the fill shows on any surface.
         "ghost-destructive":
-          "text-destructive hover:bg-critical-fill hover:text-critical-on-fill active:bg-critical-fill/85 active:text-critical-on-fill aria-expanded:bg-critical-fill aria-expanded:text-critical-on-fill",
-        // The three kinds for the needs-you yellow, and only there. One solid action per block;
+          "text-destructive hover:bg-critical-fill hover:text-critical-on-fill active:bg-critical-fill-hover active:text-critical-on-fill aria-expanded:bg-critical-fill aria-expanded:text-critical-on-fill",
+        // The three kinds for a needs-you message, and only there. One solid action per block;
         // the second action is `needs-you-text`.
         "needs-you":
-          "on-needs-you bg-needs-you-on-fill text-needs-you-fill hover:bg-needs-you-on-fill/90 active:bg-needs-you-on-fill/85",
-        "needs-you-outline": cn("inset-ring inset-ring-needs-you-on-fill text-needs-you-on-fill", WASH_ON_NEEDS_YOU),
-        "needs-you-text": cn("text-needs-you-on-fill", WASH_ON_NEEDS_YOU),
+          "on-needs-you bg-needs-you-fill text-needs-you-on-fill hover:bg-needs-you-fill-hover active:bg-needs-you-fill-hover",
+        "needs-you-outline": cn("inset-ring inset-ring-message-needs-you-edge", ON_NEEDS_YOU),
+        "needs-you-text": ON_NEEDS_YOU,
       },
       size: {
         // M: 32 tall, 12 in (Figma Button Size=M). The default.
@@ -147,7 +145,7 @@ type ButtonProps = ButtonPrimitive.Props &
 /**
  * Button: a mono caps label on a 2px corner. `default` is the screen's one primary action;
  * `secondary` (and `outline`) the ink outline; `ghost` text only; `destructive` the critical fill;
- * the `needs-you*` kinds belong on the yellow and nowhere else. Sizes `default` (40), `sm` (32,
+ * the `needs-you*` kinds belong on a needs-you message and nowhere else. Sizes `default` (40), `sm` (32,
  * rows and toolbars) and `lg` (48); `icon*` are squares of those heights and need an `aria-label`.
  * An icon is a child (`<Icon name="add" />`) and draws at 16px. `block` stretches it to its
  * container; `wrap` lets a long label take a second line there instead of leaving the box.

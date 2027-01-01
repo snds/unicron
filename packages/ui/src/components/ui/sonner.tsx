@@ -55,8 +55,25 @@ export interface ToastOptions
   takeFocus?: boolean
   /** Where focus goes when a toast that took it leaves: an element, or a function that finds one then. */
   returnFocus?: HTMLElement | null | (() => HTMLElement | null | undefined)
-  /** `critical` draws the glyph in the critical ink: the only colour a toast carries. `toast.error` sets it. */
-  tone?: "neutral" | "critical"
+  /**
+   * The toast's color: a soft background with its own edge and ink, never a solid fill. Each kind
+   * sets its own (`toast.success` success, `toast.info` info, `toast.warning` warning, `toast.error`
+   * critical; `toast()` neutral). `needs-you` only for something that waits on the person.
+   */
+  tone?: ToastTone
+}
+
+export type ToastTone = "neutral" | "info" | "success" | "warning" | "critical" | "needs-you"
+
+// Radix's own steps for a message: 3 behind, 6 for the edge, 11 for the glyph, 12 for the words.
+// The tones set every colour, so the Toaster's own classes carry none.
+const TOAST_TONE: Record<ToastTone, string> = {
+  neutral: "bg-surface-raised rule-box text-text-body [&_[data-description]]:text-text-secondary",
+  info: "bg-message-info inset-ring inset-ring-message-info-edge text-message-info-ink [&_[data-icon]]:text-secondary-live",
+  success: "bg-message-success inset-ring inset-ring-message-success-edge text-message-success-ink [&_[data-icon]]:text-success-foreground",
+  warning: "bg-message-warning inset-ring inset-ring-message-warning-edge text-message-warning-ink [&_[data-icon]]:text-warning-text",
+  critical: "bg-message-critical inset-ring inset-ring-message-critical-edge text-message-critical-ink [&_[data-icon]]:text-critical-text",
+  "needs-you": "on-needs-you bg-message-needs-you inset-ring inset-ring-message-needs-you-edge text-message-needs-you-ink [&_[data-icon]]:text-needs-you-text",
 }
 
 let nextId = 0
@@ -115,6 +132,8 @@ function ToastActionButton({
 
 type ToastKind = "default" | "success" | "info" | "warning" | "error"
 
+const TONE_OF_KIND: Record<ToastKind, ToastTone> = { default: "neutral", success: "success", info: "info", warning: "warning", error: "critical" }
+
 /**
  * Toasts that wait their turn, per Toaster (`id`), so two frames on one page keep their own. Two
  * things make a toast wait (contract 5.1c C6):
@@ -171,14 +190,14 @@ export function waitingToasts(toasterId?: string): number {
 }
 
 function show(kind: ToastKind, title: React.ReactNode, options: ToastOptions = {}) {
-  const { action, takeFocus = false, returnFocus, tone = kind === "error" ? "critical" : "neutral", duration, id: given, className, ...rest } = options
+  const { action, takeFocus = false, returnFocus, tone = TONE_OF_KIND[kind], duration, id: given, className, ...rest } = options
   const id = given ?? `unicron-toast-${++nextId}`
   const data: ExternalToast = {
     ...rest,
     id,
     duration: duration ?? (action ? toastDurations.action : toastDurations.plain),
     action: action ? <ToastActionButton id={id} action={action} takeFocus={takeFocus} returnFocus={returnFocus} /> : undefined,
-    className: cn(tone === "critical" && "[&_[data-icon]]:text-critical-text", className),
+    className: cn(TOAST_TONE[tone], className),
   }
   const fire = () => (kind === "default" ? sonnerToast(title, data) : sonnerToast[kind](title, data))
   const hold = holdOf(rest.toasterId)
@@ -208,10 +227,10 @@ function toast(title: React.ReactNode, options?: ToastOptions) {
 toast.success = (title: React.ReactNode, options?: ToastOptions) => show("success", title, options)
 /** News, with an i. */
 toast.info = (title: React.ReactNode, options?: ToastOptions) => show("info", title, options)
-/** Something to watch, with a warning glyph in the body ink. */
+/** Something to watch, in the warning tone. */
 toast.warning = (title: React.ReactNode, options?: ToastOptions) => show("warning", title, options)
 /**
- * Something failed: the one toast with colour, its glyph in the critical ink. A broken thing the
+ * Something failed, in the critical tone. A broken thing the
  * person can fix is a critical Banner, not a toast (decisions §1).
  */
 toast.error = (title: React.ReactNode, options?: ToastOptions) => show("error", title, options)
@@ -261,9 +280,9 @@ function warnOfSecondCopy() {
  * Outside a frame toasts sit --c-toaster-offset from the window's corner (--c-toaster-offset-compact
  * on a phone).
  *
- * Each toast is solid: the raised surface, a 1px rule, the 2px corner, no shadow. The title is in
- * the ui-emphasis role, the description in the caption role, the glyph in the body ink, and in the
- * critical ink only for an error. Use this module's `toast()`: it sets the default times, the one
+ * Each toast is opaque, with a 1px edge and no shadow: the raised surface, or its tone's soft
+ * background with that tone's edge and ink (never the full solid color). The title is in the
+ * ui-emphasis role, the description in the caption role. Use this module's `toast()`: it sets the default times, the one
  * action and the phone's queue. A toast raised with sonner's own `toast` (`import { toast } from
  * "sonner"`) does not reach this Toaster: it listens to the copy of sonner described next.
  *
@@ -274,9 +293,8 @@ function warnOfSecondCopy() {
  * the rules as a file (`@import "sonner/dist/styles.css"` in styles/index.css). No page gets a tag
  * from this package. The toasts' look comes from these classes (`unstyled`). Two of sonner's rules
  * still reached an unstyled toast, its focus shadow and its dark description grey; the stylesheet
- * hands both back to the system (styles/index.css → Toasts), so a focused toast keeps its 1px rule
- * and shows the one 2px ink ring (contract 6.2), and the description is `text-secondary` on every
- * ground. That is why the toast's class has no `outline-none`.
+ * hands both back to the system (styles/index.css → Toasts), so a focused toast keeps its 1px edge
+ * and shows the one 2px ink ring (contract 6.2), and the description keeps its tone's ink. That is why the toast's class has no `outline-none`.
  */
 const Toaster = ({ className, style, toastOptions, id, ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
@@ -374,15 +392,15 @@ const Toaster = ({ className, style, toastOptions, id, ...props }: ToasterProps)
         unstyled: true,
         classNames: {
           toast: cn(
-            "group/toast bg-surface-raised text-text-body rule-box flex w-(--width) items-center gap-3 rounded px-4 py-3",
+            "group/toast flex w-(--width) items-center gap-3 rounded px-4 py-3",
             // A desktop frame in a window under 600 (a pinned preview): sonner's phone rule would size
             // the toast from the content's left offset; the frame's width is the one that holds.
             frame && !frame.phone && "w-(--width)!"
           ),
           content: "flex min-w-0 flex-1 flex-col",
-          title: "type-ui-emphasis text-text-body",
-          description: "type-caption text-text-secondary",
-          icon: "flex shrink-0 self-start text-text-body [&_[data-slot=spinner]]:size-5",
+          title: "type-ui-emphasis text-inherit",
+          description: "type-caption text-inherit",
+          icon: "flex shrink-0 self-start [&_[data-slot=spinner]]:size-5",
           ...toastOptions?.classNames,
         },
       }}

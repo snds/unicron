@@ -32,7 +32,7 @@ describe("the nav mark (contract 5.1b #7)", () => {
     expect(nameWithMark("Work", null, "error")).toBe("Work, error")
   })
 
-  it("is hidden from assistive tech, and a needs-you count is the yellow with its own ink", () => {
+  it("is hidden from assistive tech, and a needs-you count is the purple with its own ink", () => {
     const { container } = render(<NavMark mark={resolveNavMark({ count: 2, tone: "needs-you" })} placement="inline" className="text-text-label" />)
     const mark = container.querySelector('[data-slot="nav-mark"]')!
     expect(mark).toHaveAttribute("aria-hidden", "true")
@@ -45,14 +45,14 @@ describe("the nav mark (contract 5.1b #7)", () => {
     const { container } = render(<NavMark mark={resolveNavMark({ square: true, severity: "urgent", label: "1 new" })} placement="corner" />)
     const mark = container.querySelector('[data-slot="nav-mark"]')!
     expect(mark).toHaveAttribute("data-severity", "urgent")
-    expect(mark.className.split(/\s+/)).toContain("bg-(--severity-urgent-fill)")
+    expect(mark.className.split(/\s+/)).toContain("bg-critical-text")
     expect(mark.className).not.toContain("bg-foreground")
   })
 
-  it("the mark is a dot: a fixed knob size, round, ringed in the ground at a corner; the needs-you dot keeps an ink edge for stone", () => {
+  it("the mark is a dot: a fixed knob size, round, ringed in the ground at a corner; the needs-you dot is the purple at step 11", () => {
     const { container } = render(<NavMark mark={resolveNavMark({ square: true, tone: "needs-you", label: "Waiting" })} placement="corner" />)
     const mark = container.querySelector('[data-slot="nav-mark"]')!
-    expect(mark.className.split(/\s+/)).toEqual(expect.arrayContaining(["size-(--c-nav-mark-square)", "bg-needs-you-fill", "inset-ring-needs-you-on-fill"]))
+    expect(mark.className.split(/\s+/)).toEqual(expect.arrayContaining(["size-(--c-nav-mark-square)", "bg-needs-you-text"]))
     expect(mark.className.split(/\s+/)).toEqual(expect.arrayContaining(["rounded-full", "ring-surface-ground"]))
   })
 

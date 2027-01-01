@@ -10,11 +10,13 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { sharedTypeAliases, transformIcons } from "./icons.mjs"
+import { missingJsonSlots, transformColors } from "./colors.mjs"
 import { transformThemeCss, transformThemeJson } from "./theme.mjs"
 import { LexError } from "./lex.mjs"
 
 const USAGE = `unicron-codemod icons <dir> [options]
 unicron-codemod theme <dir> [--dry] [--json]
+unicron-codemod colors <dir> [--dry] [--json] [--ext tsx,ts,jsx,js]
 
 Renames Material Symbols icon names to Carbon names (@unicron/ui 1.0) in every source file under <dir>.
 It rewrites string literals in icon positions only, keeps the formatting, and never guesses.
@@ -40,7 +42,13 @@ The full map, and the names with no Carbon match, are in MAPPING.md beside this 
 theme (@unicron/tokens 2.0): in every .css and .json file under <dir>, removes the nine theme
 slots per ground that 2.0 shares (ground, raised, rule, grid-dot, faint, label, secondary, body,
 live), leaving the 10 accent slots. It lists every read of a removed slot or ramp and never
-rewrites one: pick the 2.0 role by what it draws (docs/10-migrating-to-2.0.md).`
+rewrites one: pick the 2.0 role by what it draws (docs/10-migrating-to-2.0.md).
+
+colors (3.0): in every source, .css and .json file under <dir>, turns a faded solid fill
+(bg-primary/90) into the fill's hover step (bg-primary-fill-hover), and a read of
+--g-needs-you-fill into the role --needs-you-fill. It lists, and never rewrites, removed knobs,
+the old amber, solid needs-you fills, and themes that lack the four new slots
+(docs/11-migrating-to-3.0.md).`
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const SKIP = new Set(["node_modules", "dist", "build", "target", "coverage", "out"])
@@ -105,6 +113,35 @@ function printTheme(report) {
   for (const f of report.files) {
     out.push(`  ${f.file}: ${f.removed} slot${f.removed === 1 ? "" : "s"} removed`)
     for (const r of f.reads) out.push(`    line ${r.line}: reads ${r.text}, gone in 2.0. Pick a role.`)
+  }
+  if (!report.files.length) out.push("  Nothing to change.")
+  out.push(report.dry ? "Dry run. Run again without --dry to write." : `Wrote ${report.written} file${report.written === 1 ? "" : "s"}.`)
+  console.log(out.join("\n"))
+}
+
+/** Run the colors codemod over a folder. Returns the report; writes files unless `dry`. */
+export function runColors(dir, { dry = false, ext = ["tsx", "ts", "jsx", "js"] } = {}) {
+  const files = []
+  let written = 0
+  for (const file of walk(dir, new Set([...ext, "css", "json"]))) {
+    if (path.basename(file) === "package.json" || file.endsWith("-lock.json")) continue
+    const source = fs.readFileSync(file, "utf8")
+    const result = file.endsWith(".json") ? { output: source, rewrites: 0, notes: missingJsonSlots(source) } : transformColors(source)
+    if (!result.rewrites && !result.notes.length) continue
+    files.push({ file: path.relative(dir, file), rewrites: result.rewrites, notes: result.notes })
+    if (result.rewrites && !dry) {
+      fs.writeFileSync(file, result.output)
+      written++
+    }
+  }
+  return { dir, dry, files, written }
+}
+
+function printColors(report) {
+  const out = [`unicron-codemod colors: ${report.dir}${report.dry ? "  (dry run: nothing written)" : ""}`]
+  for (const f of report.files) {
+    out.push(`  ${f.file}: ${f.rewrites} rewrite${f.rewrites === 1 ? "" : "s"}`)
+    for (const n of f.notes) out.push(`    line ${n.line}: ${n.text}: ${n.why}.`)
   }
   if (!report.files.length) out.push("  Nothing to change.")
   out.push(report.dry ? "Dry run. Run again without --dry to write." : `Wrote ${report.written} file${report.written === 1 ? "" : "s"}.`)
@@ -237,7 +274,15 @@ function main() {
     else printTheme(report)
     process.exit(0)
   }
-  if (command !== "icons") fail(`unknown command "${command}". The commands are: icons, theme\n\n${USAGE}`)
+  if (command === "colors") {
+    if (!dir || rest.length) fail(`colors takes one folder\n\n${USAGE}`)
+    if (!fs.existsSync(dir)) fail(`${dir} does not exist`)
+    const report = runColors(dir, options)
+    if (options.json) console.log(JSON.stringify(report, null, 2))
+    else printColors(report)
+    process.exit(0)
+  }
+  if (command !== "icons") fail(`unknown command "${command}". The commands are: icons, theme, colors\n\n${USAGE}`)
   if (!dir || rest.length) fail(`icons takes one folder\n\n${USAGE}`)
   if (!fs.existsSync(dir)) fail(`${dir} does not exist`)
   const report = runIcons(dir, options)

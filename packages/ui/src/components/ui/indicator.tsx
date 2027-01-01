@@ -1,5 +1,5 @@
 // Promoted from: hand-raised from the Mercury review (none)
-// Promoted from: Seeded in snds/unicron (2026-11 design direction: square marks, unread in ink, attention in the yellow with an ink outline, counts as decisions §13 writes them; contract 5.1; no app PR, no DSA record)
+// Promoted from: Seeded in snds/unicron (2026-11 design direction: square marks, unread in ink, attention in the purple, counts as decisions §13 writes them; contract 5.1; no app PR, no DSA record)
 import * as React from "react"
 
 import { cn } from "../../lib/utils"
@@ -17,7 +17,7 @@ export interface Indicator {
   said?: string
   /**
    * How serious the new thing is, for a mark that stands for a mixed list (a notifications bell).
-   * It colours an `unread` mark: `default` the count blue, `concerning` the amber, `urgent` the red
+   * It colours an `unread` mark: `default` the count blue, `concerning` the yellow, `urgent` the red
    * (Count Badge's names). Colour is never the only sign: put what it means in the words.
    */
   severity?: IndicatorSeverity
@@ -76,8 +76,7 @@ export function indicatorOnControl(indicator: IndicatorProp | undefined, ariaLab
 /**
  * The mark itself, drawn from @unicron/ui's styles by `data-kind` and `data-shape`. `dot` is a
  * round dot at the top right of what it marks: unread is 6px in the count blue, attention the
- * yellow with a 1px outline in the yellow's ink, so it reads on stone where
- * the yellow has no lightness contrast. `badge` is the count on the same two fills, in
+ * needs-you purple. `badge` is the count on the same two fills, in
  * mono (a dot when there's no count). Its words are said by the host (`indicatorLabel`), so the
  * mark is hidden from screen readers.
  */
@@ -98,9 +97,6 @@ export function IndicatorMark({
       data-severity={top.kind === "unread" && top.severity && top.severity !== "default" ? top.severity : undefined}
       aria-hidden
       className={cn(
-        // The outline in the yellow's ink: a ring outside a dot (it keeps its 6px), an inset ring
-        // inside a badge (it keeps its size). Over the stylesheet's own edge, which is the yellow.
-        top.kind === "attention" && (badge ? "inset-ring inset-ring-(--c-indicator-attention-edge)" : "ring-(length:--stroke-rule) ring-(--c-indicator-attention-edge)"),
         badge && "[font-family:var(--type-overline-family)]",
         className
       )}

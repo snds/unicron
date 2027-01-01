@@ -14,7 +14,10 @@ package ships. Built to:
   map, no nesting and nothing to fetch, for a page with no Tailwind (an extension's in-page
   frame). With no class its root follows the browser's light or dark setting; `class="stone"` or
   `class="graphite"` forces one.
-- `dist/tokens.json` — the same tokens, flat, for tooling. `themeSlots` lists the 10 accent slots a
+- `dist/palettes/<name>.css` (`@unicron/tokens/palettes/<name>.css`) — one palette, 12 steps, solid and
+  alpha, light and dark: Radix's 31 named ones (`blue`, `plum`, …) and Unicron's own, by job
+  (`needs-you`, `label-teal`, …). `var(--blue-9)`, `bg-blue-a3`. For an app's own categories.
+- `dist/tokens.json` — the same tokens, flat, for tooling. `themeSlots` lists the 14 accent slots a
   theme declares, and `type` the 24 type roles.
 - `unicron-contrast` (bin) — the contrast gate, for your own theme:
   `unicron-contrast src/app-extension.css --exceptions src/contrast-exceptions.json`.
@@ -37,7 +40,7 @@ Most apps do not import this directly: `@unicron/ui/styles` already does.
 
 ## Set the theme
 
-Declare your app's 10 accent slots in your own layer (`examples/app-extension.css` shows a whole
+Declare your app's 14 accent slots in your own layer (`examples/app-extension.css` shows a whole
 one), then switch it on in the app's HTML, not in CSS:
 
 ```html
@@ -61,7 +64,8 @@ file does not name (`--print-exceptions` writes the first list for you). See
 
 | File | Holds |
 |---|---|
-| `tokens/global.json` | tier 1: raw values: the 10 accent slots with Unicron's default accent, and the shared 2.0 neutrals, status, labels and charts |
+| `tokens/palettes/*.json` | Radix's 31 named palettes, and the palettes Radix's generator made from Unicron's own seeds: 12 steps, light and dark, solid and alpha. Built to `dist/palettes/<name>.css` |
+| `tokens/global.json` | tier 1: raw values: the 14 accent slots with Unicron's default accent, and the shared 2.0 neutrals, status, labels and charts |
 | `tokens/semantic.json` | tier 2: Figma's roles, and the shadcn contract as aliases of them |
 | `tokens/type.json` | the 24 type roles |
 | `tokens/component.json`, `tokens/component/<area>.json` | tier 3: component knobs |
@@ -81,7 +85,7 @@ file does not name (`--print-exceptions` writes the first list for you). See
 Component areas add their contrast recipes in `scripts/recipes/<area>.mjs`
 ([format](./scripts/recipes/README.md)).
 
-**Coming from 1.0?** The four app themes left this package: declare your app's 10 accent slots in your
+**Coming from 1.0?** The four app themes left this package: declare your app's 14 accent slots in your
 own layer (the playground has them, with their Figma ids, in `apps/playground/src/app-themes/`).
 With no `data-theme` the values are now Unicron's default, not Warpcore's. `plain.css` with no
 class now follows the browser. The changelog has the rest.

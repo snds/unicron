@@ -33,10 +33,10 @@ const banner = cva(
   {
     variants: {
       tone: {
-        critical: "bg-critical-soft inset-ring inset-ring-line-invalid",
-        info: "bg-surface-raised rule-box",
-        warning: "bg-surface-raised inset-ring inset-ring-warning",
-        success: "bg-surface-raised inset-ring inset-ring-success",
+        critical: "bg-message-critical text-message-critical-ink inset-ring inset-ring-message-critical-edge",
+        info: "bg-message-info text-message-info-ink inset-ring inset-ring-message-info-edge",
+        warning: "bg-message-warning text-message-warning-ink inset-ring inset-ring-message-warning-edge",
+        success: "bg-message-success text-message-success-ink inset-ring inset-ring-message-success-edge",
       },
       size: {
         // As drawn: 12 / 16 padding, 12 gap, a 20px icon.
@@ -51,8 +51,8 @@ const banner = cva(
 
 const ICON_INK: Record<BannerTone, string> = {
   critical: "text-critical-text",
-  info: "text-foreground",
-  warning: "text-warning",
+  info: "text-secondary-live",
+  warning: "text-warning-text",
   success: "text-success-foreground",
 }
 
@@ -133,13 +133,13 @@ function Banner({
         </span>
       ) : null}
       {compact ? (
-        // One paragraph: the title starts the sentence in body ink, so the size stays 13/20. It wraps
+        // One paragraph: the title starts the sentence, so the size stays 13/20. It wraps
         // when it must and is never cut (Vale NA7, contract 5.1c C12): no clamp, no ellipsis, and a
         // server's long unbroken token (an address, an error code) breaks inside itself rather than
         // running out of the box.
-        <p data-slot="banner-text" className="type-caption text-support-foreground min-w-0 flex-1 wrap-break-word">
+        <p data-slot="banner-text" className="type-caption text-inherit min-w-0 flex-1 wrap-break-word">
           {title ? (
-            <span data-slot="banner-title" className="text-foreground">
+            <span data-slot="banner-title">
               {title}{" "}
             </span>
           ) : null}
@@ -148,12 +148,12 @@ function Banner({
       ) : (
         <div data-slot="banner-text" className="flex min-w-0 flex-1 flex-col">
           {title ? (
-            <p data-slot="banner-title" className="type-ui-emphasis text-foreground">
+            <p data-slot="banner-title" className="type-ui-emphasis text-inherit">
               {title}
             </p>
           ) : null}
           {text ? (
-            <p data-slot="banner-body" className="type-caption text-support-foreground wrap-break-word">
+            <p data-slot="banner-body" className="type-caption text-inherit wrap-break-word">
               {text}
             </p>
           ) : null}

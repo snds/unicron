@@ -349,7 +349,7 @@ function FilterChipGroup(props: FilterChipGroupProps) {
                 <FilterChip kind="trigger" keepCase aria-label={`${folds.hidden.length} more${folds.hidden.some((c) => selected.includes(c.value)) ? ", one on" : ""}`}>
                   <span data-slot="filter-chip-overflow" className="inline-flex items-center gap-1">
                     {`+${folds.hidden.length}`}
-                    {folds.hidden.some((c) => selected.includes(c.value)) ? <span aria-hidden data-slot="filter-chip-overflow-dot" className="bg-info-fill size-1.5 rounded-full" /> : null}
+                    {folds.hidden.some((c) => selected.includes(c.value)) ? <span aria-hidden data-slot="filter-chip-overflow-dot" className="bg-secondary-live size-1.5 rounded-full" /> : null}
                   </span>
                 </FilterChip>
               }

@@ -59,13 +59,13 @@ describe("Button kinds (2026-11 direction, Figma 15:478)", () => {
     expect(classesOf({ variant: "destructive" })).toEqual(expect.arrayContaining(["bg-critical-fill", "text-critical-on-fill"]))
   })
 
-  it("the needs-you kinds swap the yellow's two colours and never use the page's ink", () => {
-    expect(classesOf({ variant: "needs-you" })).toEqual(expect.arrayContaining(["bg-needs-you-on-fill", "text-needs-you-fill"]))
+  it("the needs-you kinds: one solid purple, and two in the message's ink", () => {
+    expect(classesOf({ variant: "needs-you" })).toEqual(expect.arrayContaining(["bg-needs-you-fill", "text-needs-you-on-fill"]))
     expect(classesOf({ variant: "needs-you-outline" })).toEqual(
-      expect.arrayContaining(["inset-ring", "inset-ring-needs-you-on-fill", "text-needs-you-on-fill"])
+      expect.arrayContaining(["inset-ring", "inset-ring-message-needs-you-edge", "text-message-needs-you-ink"])
     )
     const text = classesOf({ variant: "needs-you-text" })
-    expect(text).toContain("text-needs-you-on-fill")
+    expect(text).toContain("text-message-needs-you-ink")
     expect(text.some((c) => c.startsWith("bg-") || c.startsWith("inset-ring"))).toBe(false)
     // The same padding as the solid one, so the two line up side by side.
     for (const size of ["default", "sm"] as const) {
@@ -74,7 +74,7 @@ describe("Button kinds (2026-11 direction, Figma 15:478)", () => {
     }
     for (const variant of NEEDS_YOU) {
       const classes = classesOf({ variant })
-      expect(classes.some((c) => /(^|:)(bg|text|inset-ring)-(foreground|state-)/.test(c))).toBe(false)
+      expect(classes.some((c) => /(^|:)(text|inset-ring)-foreground/.test(c))).toBe(false)
     }
   })
 
@@ -163,7 +163,7 @@ describe("Button focus and invalid edges", () => {
     }
   })
 
-  it("on the yellow the ring takes the ink that sits on the yellow", () => {
+  it("on a needs-you message the ring takes its ink", () => {
     for (const variant of NEEDS_YOU) expect(classesOf({ variant })).toContain("on-needs-you")
     for (const variant of VARIANTS.filter((v) => !v.startsWith("needs-you"))) expect(classesOf({ variant })).not.toContain("on-needs-you")
   })
@@ -186,7 +186,9 @@ describe("Button focus and invalid edges", () => {
 })
 
 describe("Button states", () => {
-  it.each(VARIANTS)("%s has a pressed fill or ink that differs from its hover", (variant) => {
+  const SOLID = ["default", "destructive", "needs-you"] as const
+
+  it.each(VARIANTS.filter((v) => !(SOLID as readonly string[]).includes(v)))("%s has a pressed fill or ink that differs from its hover", (variant) => {
     const classes = classesOf({ variant })
     const hover = classes.filter((c) => /^hover:(bg|text)-/.test(c)).map((c) => c.slice("hover:".length))
     const active = classes.filter((c) => /^active:(bg|text)-/.test(c)).map((c) => c.slice("active:".length))
@@ -194,14 +196,13 @@ describe("Button states", () => {
     expect(active.some((a) => !hover.includes(a))).toBe(true)
   })
 
-  it("solid kinds go to 90% under the pointer and 85% when pressed (Unicron 28: 80% put the label under Lc 75 on Vale and Lockdown stone)", () => {
-    expect(classesOf({})).toEqual(expect.arrayContaining(["hover:bg-primary/90", "active:bg-primary/85"]))
-    expect(classesOf({ variant: "destructive" })).toEqual(expect.arrayContaining(["hover:bg-critical-fill/90", "active:bg-critical-fill/85"]))
-    expect(classesOf({ variant: "ghost-destructive" })).toContain("active:bg-critical-fill/85")
-    expect(classesOf({ variant: "needs-you" })).toEqual(expect.arrayContaining(["hover:bg-needs-you-on-fill/90", "active:bg-needs-you-on-fill/85"]))
-    for (const variant of ["default", "destructive", "ghost-destructive", "needs-you"] as const) {
-      expect(classesOf({ variant }).some((c) => c.endsWith("/80"))).toBe(false)
+  it("solid kinds take the palette's next step, hovered and pressed; the press itself is the push", () => {
+    // Radix gives a solid two steps, 9 and 10. An opacity or a mix would draw a colour that is in no palette.
+    for (const [variant, fill] of [["default", "primary"], ["destructive", "critical"], ["needs-you", "needs-you"]] as const) {
+      expect(classesOf({ variant })).toEqual(expect.arrayContaining([`hover:bg-${fill}-fill-hover`, `active:bg-${fill}-fill-hover`, "motion-push"]))
     }
+    expect(classesOf({ variant: "ghost-destructive" })).toContain("active:bg-critical-fill-hover")
+    for (const variant of VARIANTS) expect(classesOf({ variant }).some((c) => /bg-.*\/\d+$/.test(c))).toBe(false)
   })
 
   it("transparent kinds take the hover and pressed washes", () => {

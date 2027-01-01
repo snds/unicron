@@ -30,18 +30,16 @@ const tones = cva(
       tone: {
         // A plain fact ("Stale", "No triggers"): label ink in a hairline box.
         neutral: "rule-box text-muted-foreground",
-        // Live or agent activity ("Running"): the app's live ink in a hairline box.
-        live: "rule-box text-secondary-live",
-        // Waits on the person: the one solid tone, the yellow.
-        "needs-you": "on-needs-you bg-needs-you-fill text-needs-you-on-fill",
-        // An error ("Failed", "Clash"): the critical banner at badge size. Ink on the soft critical
-        // ground inside a critical edge; critical ink on that ground falls under the label floor.
-        critical: "bg-critical-soft text-foreground inset-ring inset-ring-critical-fill",
-        // Worth a look, not an error: ink inside a warning edge. No wash: any tint under body ink
-        // takes it below its floor on stone.
-        warning: "text-foreground inset-ring inset-ring-warning",
+        // Live or agent activity ("Running"): the blue.
+        live: "bg-message-info text-message-info-ink inset-ring inset-ring-message-info-edge",
+        // Waits on the person: the purple. Every colored tone is soft: step 3 behind, 6 for the edge, 12 for the word.
+        "needs-you": "on-needs-you bg-message-needs-you text-message-needs-you-ink inset-ring inset-ring-message-needs-you-edge",
+        // An error ("Failed", "Clash"): the critical banner at badge size.
+        critical: "bg-message-critical text-message-critical-ink inset-ring inset-ring-message-critical-edge",
+        // Worth a look, not an error.
+        warning: "bg-message-warning text-message-warning-ink inset-ring inset-ring-message-warning-edge",
         // Finished well ("Passing").
-        success: "bg-success-surface text-success-foreground",
+        success: "bg-message-success text-message-success-ink inset-ring inset-ring-message-success-edge",
       },
     },
     defaultVariants: {
@@ -69,7 +67,7 @@ function badgeVariants(props?: BadgeVariantProps & { className?: string }): stri
 /**
  * Badge: one or two status words with a tone, in the overline ("Running", "Stale", "Clash"). Type the
  * word in sentence case; the type role sets the capitals. The tone never carries the meaning by
- * itself: the word does. Only `needs-you` is solid, and a screen has at most one needs-you mark.
+ * itself: the word does. A screen has at most one needs-you mark.
  */
 function Badge({
   className,

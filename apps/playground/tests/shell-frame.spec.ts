@@ -580,12 +580,12 @@ test.describe("the phone's bottom row", () => {
 
   test("the active tab's icon is primary-text, as Figma's Dock Tab and the phone frames draw it", async ({ page }) => {
     for (const [name, theme, ink] of [
-      ["shell-warpcore", "warpcore", "rgb(163, 168, 255)"],
-      ["shell-lockdown", "lockdown", "rgb(212, 179, 165)"],
+      ["shell-warpcore", "warpcore", "rgb(163, 172, 255)"],
+      ["shell-lockdown", "lockdown", "rgb(204, 176, 165)"],
     ] as const) {
       await open(page, name, theme)
       const active = page.locator('[data-slot="tab-bar"] [data-active]')
-      // primary/text in the 2.0 library: Warpcore graphite #A3A8FF, Lockdown graphite #D4B3A5.
+      // Step 11 of each accent's palette on graphite.
       expect(await active.evaluate((el) => getComputedStyle(el).color)).toBe(ink)
     }
   })
@@ -781,7 +781,7 @@ test.describe("the desktop demos against their Figma frames (1440 wide)", () => 
     const head = await box(detail.locator('[data-slot="page-head"]'))
     const request = await box(detail.locator('[data-slot="needs-you"]'))
     const field = await box(detail.locator('[data-slot="field-row"]').first())
-    // Figma (1.x frame) drew the yellow block from y 216 to 376 and the first field's rule at y 400.
+    // Figma (1.x frame) drew the needs-you block from y 216 to 376 and the first field's rule at y 400.
     // 2.0 type moves the head 4 up; the 16 under it, the block and the 24 after it are unchanged.
     // 2.26: the head's title is lead (24/32), not the 72px display role: 36 up.
     expect([head.bottom, request.y, request.bottom, field.y]).toEqual([160, 176, 328, 352]) // 2.0: the request's buttons are 32, not 40

@@ -676,20 +676,20 @@ function AppFrameSwitcher({
 
 /* ── Status items ────────────────────────────────────────────────────────────────────────────── */
 
-/** `neutral` a fact, `live` running now, `warning`, `critical`. Never needs-you: a status line is never yellow (decisions §1). */
+/** `neutral` a fact, `live` running now, `warning`, `critical`. Never needs-you: a status line is never purple (decisions §1). */
 export type StatusItemTone = "neutral" | "live" | "warning" | "critical"
 
 const STATUS_INK: Record<StatusItemTone, string> = {
   neutral: "text-text-label",
   live: "text-secondary-live",
-  warning: "text-warning",
+  warning: "text-warning-text",
   critical: "text-critical-text",
 }
 
 const STATUS_MARK: Record<StatusItemTone, string> = {
   neutral: "bg-text-label",
   live: "bg-secondary-live",
-  warning: "bg-warning",
+  warning: "bg-warning-text",
   critical: "bg-critical-text",
 }
 

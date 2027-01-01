@@ -26,7 +26,7 @@
     },
     "meter-fair": {
       "$type": "color",
-      "$value": "{warning}",
+      "$value": "{warning-text}",
       "$description": "The strength rule's cells for Fair."
     },
     "meter-strong": {

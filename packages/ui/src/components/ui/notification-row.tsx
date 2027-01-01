@@ -34,7 +34,7 @@ export type NotificationRowProps = Omit<useRender.ComponentProps<"li">, "title" 
   unread?: boolean
   /** The mark is a button that flips read and unread. Leave it out where that means nothing (a snoozed one). */
   onUnreadChange?: (unread: boolean) => void
-  /** The unread mark's colour: `default` the count blue, `concerning` the amber, `urgent` the red. */
+  /** The unread mark's colour: `default` the count blue, `concerning` the yellow, `urgent` the red. */
   severity?: IndicatorSeverity
   /** The title is a button that opens what it's about. */
   onOpen?: () => void

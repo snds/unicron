@@ -17,11 +17,9 @@
 //                down: body-ground (+ washes) · live delta: live-ground (washes below) · hero in
 //                primary/display: primary-display-ground (washes below) · unit: label-ground ·
 //                the 2px ink rule: below
-//   NeedsYou     title and body: needs-you-on-fill · its buttons: controls:btn-ny*
-//   Banner       critical: body-critical-soft, secondary-critical-soft, critical-text-soft, the
-//                edge critical-edge-ground (line-invalid) · info,
-//                warning, success: body-raised, secondary-raised, rule-ground, warning-on-raised
-//                · its buttons: controls:btn-* (their washes over critical-soft: below)
+//   NeedsYou     title and body: message-needs-you-ink · its buttons: needs-you-on-fill, needs-you-on-fill-hover
+//   Banner       each tone: message-<tone>-ink, -glyph, -edge · its buttons: message-<tone>-body,
+//                and the washes, message-<tone>-ink-hover, -pressed
 //   MetaList     label-ground, label-raised · body-ground, body-raised
 //   Steps        title, current index: body-ground (+ washes) · index, detail, status:
 //                label-ground (+ washes) · content: secondary-ground (+ washes) · live and failed
@@ -40,7 +38,6 @@ const WASHES = [["hover", r("state-hover")], ["pressed", r("state-pressed")]]
 export const recipes = [
   // ── New pairs at rest ───────────────────────────────────────────────────────────────────────
   { id: "ink-rule-ground", source: "Metric: the 2px text-body rule on top (an inset shadow) groups metrics without boxes", kind: "solid", paint: r("text-body"), over: [r("surface-ground")] },
-  { id: "success-glyph-raised", source: "Banner success: the checkmark--outline glyph in text-success-foreground on bg-surface-raised", kind: "text-label", paint: r("success-foreground"), over: [r("surface-ground"), r("surface-raised")] },
 
   // ── Coloured ink under the contract's washes ────────────────────────────────────────────────
   ...WASHES.flatMap(([state, wash]) => [
@@ -52,8 +49,6 @@ export const recipes = [
     { id: `critical-text-ground-${state}`, source: `Step status=failed, pressable: text-destructive under the ${state} wash`, kind: "text-label", paint: r("critical-text"), over: [r("surface-ground"), wash] },
     // The hero number of a metric that is a link.
     { id: `primary-display-ground-${state}`, source: `Metric size=hero valueTone=primary as a link: text-primary-display under the ${state} wash`, kind: "text-display", paint: r("primary-display"), over: [r("surface-ground"), wash] },
-    // The label of a Button (secondary, ghost) in a critical Banner, under that button's wash.
-    { id: `body-critical-soft-${state}`, source: `Banner critical: its action or close Button (text-foreground) under the button's ${state} wash on bg-critical-soft`, kind: "text-body", paint: r("foreground"), over: [r("surface-ground"), r("critical-soft"), wash] },
   ]),
   // A selected row pressed: the pressed wash laid over primary-soft (a selected ListRow, an Item).
   // The core table measures the hover wash on primary-soft (body-soft-hover and the rest), not this.
@@ -66,13 +61,5 @@ export const recipes = [
 // --print-exceptions` prints them). Each is a contract state (§6.1: the hover or pressed wash) laid
 // over a colour every theme shares, or over a selection tint on stone, where no ink is dark enough.
 // An app's theme lists its own misses in its exceptions file.
-const SHARED_CRITICAL = "a hover or pressed wash over Figma's critical colours, which every theme shares (critical-text solved to Lc 60 on the graphite ground with no room; black ink at Lc 88.6 on the stone critical-soft); flagged for Sean"
-const SELECTED_PRESSED = "the pressed wash on a selected row: on stone no ink is dark enough to hold Lc 90 over a selection tint that still shows; flagged for Sean"
 
-export const exceptions = [
-  { id: "critical-text-ground-hover", modes: "graphite", reason: SHARED_CRITICAL },
-  { id: "critical-text-ground-pressed", modes: "graphite", reason: SHARED_CRITICAL },
-  { id: "body-critical-soft-hover", modes: "stone", reason: SHARED_CRITICAL },
-  { id: "body-critical-soft-pressed", modes: "stone", reason: SHARED_CRITICAL },
-  { id: "body-soft-pressed", modes: "stone", reason: SELECTED_PRESSED },
-]
+export const exceptions = []

@@ -82,7 +82,7 @@ for (const [theme, ground] of [
     expect((await ringOf(first)).style).toBe("solid")
   })
 
-  test(`a focused toast keeps its 1px rule and shows the ink ring; its description is text-secondary (${theme} / ${ground})`, async ({ page }) => {
+  test(`a focused toast keeps its 1px rule and shows the ink ring; its description takes the message's ink (${theme} / ${ground})`, async ({ page }) => {
     await open(page, "toaster", theme, ground)
     const toast = page.locator("[data-sonner-toast]").filter({ hasText: "Couldn't move Steam" }).first()
     await expect(toast).toBeVisible()
@@ -102,7 +102,7 @@ for (const [theme, ground] of [
     expect(ring.shadow).toBe(atRest.shadow)
     expect(ring.shadow).not.toMatch(/12px/)
     // On a dark theme sonner's own grey (#E8E8E8) reached the description of an unstyled toast.
-    expect(await colorOf(toast.locator("[data-description]"))).toBe(await role(page, "--text-secondary"))
+    expect(await colorOf(toast.locator("[data-description]"))).toBe(await role(page, "--message-critical-ink"))
   })
 }
 
@@ -514,21 +514,21 @@ test("Composer: Stop does not send the draft, and cancelling a wait does not sen
   await expect(log).toHaveText("send: first · stop · send: a draft typed while the reply streams · stop · cancel waiting")
 })
 
-// ── ink on the needs-you yellow ────────────────────────────────────────────────────────────────
+// ── ink on the needs-you message ────────────────────────────────────────────────────────────────
 
 for (const theme of ["warpcore", "lockdown"] as const) {
-  test(`AgentPrompt: the tier badge on the yellow is drawn in the yellow's own ink (${theme} / graphite)`, async ({ page }) => {
+  test(`AgentPrompt: the tier badge on the needs-you message is drawn in the message's own ink (${theme} / graphite)`, async ({ page }) => {
     await open(page, "agent-prompt", theme, "graphite")
     const prompt = page.locator('[data-slot="agent-prompt"]').filter({ has: page.locator('[data-slot="risk-tier-badge"]') }).first()
     await expect(prompt).toBeVisible()
-    const yellow = await role(page, "--needs-you-fill")
-    const onYellow = await role(page, "--needs-you-on-fill")
-    expect(await colorOf(prompt, "background-color")).toBe(yellow)
+    const surface = await role(page, "--message-needs-you")
+    const ink = await role(page, "--message-needs-you-ink")
+    expect(await colorOf(prompt, "background-color")).toBe(surface)
     const pill = prompt.locator('[data-slot="risk-tier-badge-pill"]')
-    // It was the page's ink: near-white on the yellow, 1.15:1.
-    expect(await colorOf(pill)).toBe(onYellow)
-    expect(await colorOf(pill.locator('[data-slot="icon"]'))).toBe(onYellow)
-    expect(await colorOf(pill.locator('[data-slot="risk-tier-badge-label"]'))).toBe(onYellow)
+    // Not the page's ink: the message sets its own.
+    expect(await colorOf(pill)).toBe(ink)
+    expect(await colorOf(pill.locator('[data-slot="icon"]'))).toBe(ink)
+    expect(await colorOf(pill.locator('[data-slot="risk-tier-badge-label"]'))).toBe(ink)
   })
 }
 
@@ -930,10 +930,10 @@ test("a trigger FilterChip takes the on look while its picker is open, and says 
   await open(page, "filter-chip")
   const open_ = page.locator('[data-slot="filter-chip"][data-kind="trigger"][aria-expanded="true"]').first()
   const shut = page.locator('[data-slot="filter-chip"][data-kind="trigger"][aria-expanded="false"]').first()
-  // Fill-only (2.26): shut rests on the 5% wash; open takes the on chip's deeper 12% wash under body ink.
+  // Fill-only (2.26): shut rests on the hover wash (neutral alpha 2, 4%); open takes the on chip's deeper 12% wash under body ink.
   const alpha = (el: Locator) => el.evaluate((n) => Number(/rgba?\([^)]*,\s*([\d.]+)\)/.exec(getComputedStyle(n).backgroundColor)?.[1] ?? 1))
   expect(await colorOf(open_)).toBe(await role(page, "--text-body"))
-  expect(await alpha(shut)).toBeCloseTo(0.05, 2)
+  expect(await alpha(shut)).toBeCloseTo(0.04, 2)
   expect(await alpha(open_)).toBeGreaterThan(await alpha(shut))
 })
 

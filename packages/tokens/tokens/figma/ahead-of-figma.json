@@ -1,0 +1,429 @@
+{
+  "$description": "Values that moved in code first and that Figma still has to take (scripts/figma-parity.mjs). Written by `parity --write-ahead`. Empty once the Figma library carries them and is read again.",
+  "values": {
+    "critical/soft graphite": {
+      "code": "#410A09 @ 1",
+      "figma": "#3E1F1B @ 1"
+    },
+    "critical/soft stone": {
+      "code": "#FEECE9 @ 1",
+      "figma": "#FFD9D3 @ 1"
+    },
+    "critical/text graphite": {
+      "code": "#FF9083 @ 1",
+      "figma": "#FF978A @ 1"
+    },
+    "critical/text stone": {
+      "code": "#CB322E @ 1",
+      "figma": "#B6322D @ 1"
+    },
+    "label/gray graphite": {
+      "code": "#6E6E6E @ 1",
+      "figma": "#8B8D98 @ 1"
+    },
+    "label/gray stone": {
+      "code": "#8B8E95 @ 1",
+      "figma": "#6A6C72 @ 1"
+    },
+    "needs-you/fill graphite": {
+      "code": "#8E4EC6 @ 1",
+      "figma": "#F0B429 @ 1"
+    },
+    "needs-you/fill stone": {
+      "code": "#8E4EC6 @ 1",
+      "figma": "#F0B429 @ 1"
+    },
+    "needs-you/on-fill graphite": {
+      "code": "#FFFFFF @ 1",
+      "figma": "#1A1B1E @ 1"
+    },
+    "needs-you/on-fill stone": {
+      "code": "#FFFFFF @ 1",
+      "figma": "#1A1B1E @ 1"
+    },
+    "primary/display fontface graphite": {
+      "code": "#75CCC3 @ 1",
+      "figma": "#5EC4B6 @ 1"
+    },
+    "primary/display fontface stone": {
+      "code": "#10766E @ 1",
+      "figma": "#0F766E @ 1"
+    },
+    "primary/display lockdown graphite": {
+      "code": "#CCB0A5 @ 1",
+      "figma": "#D4B3A5 @ 1"
+    },
+    "primary/display synapse graphite": {
+      "code": "#FF87C2 @ 1",
+      "figma": "#F28FC4 @ 1"
+    },
+    "primary/display synapse stone": {
+      "code": "#BC387B @ 1",
+      "figma": "#A3195F @ 1"
+    },
+    "primary/display vale graphite": {
+      "code": "#6FC7ED @ 1",
+      "figma": "#58A0BE @ 1"
+    },
+    "primary/display vale stone": {
+      "code": "#2A7491 @ 1",
+      "figma": "#186683 @ 1"
+    },
+    "primary/display warpcore graphite": {
+      "code": "#A3ACFF @ 1",
+      "figma": "#A3A8FF @ 1"
+    },
+    "primary/display warpcore stone": {
+      "code": "#4F4BDC @ 1",
+      "figma": "#4B44D6 @ 1"
+    },
+    "primary/soft fontface graphite": {
+      "code": "#0D2D2A @ 1",
+      "figma": "#0F766E @ 0.18"
+    },
+    "primary/soft fontface stone": {
+      "code": "#DEF8F4 @ 1",
+      "figma": "#0F766E @ 0.102"
+    },
+    "primary/soft lockdown graphite": {
+      "code": "#26211F @ 1",
+      "figma": "#A18072 @ 0.18"
+    },
+    "primary/soft lockdown stone": {
+      "code": "#F6EEEB @ 1",
+      "figma": "#7D5E54 @ 0.102"
+    },
+    "primary/soft synapse graphite": {
+      "code": "#3C1025 @ 1",
+      "figma": "#B42A72 @ 0.18"
+    },
+    "primary/soft synapse stone": {
+      "code": "#FEEAF1 @ 1",
+      "figma": "#A8226A @ 0.102"
+    },
+    "primary/soft vale graphite": {
+      "code": "#082B38 @ 1",
+      "figma": "#27728F @ 0.22"
+    },
+    "primary/soft vale stone": {
+      "code": "#E6F5FC @ 1",
+      "figma": "#186683 @ 0.102"
+    },
+    "primary/soft warpcore graphite": {
+      "code": "#1F204D @ 1",
+      "figma": "#5B54E8 @ 0.18"
+    },
+    "primary/soft warpcore stone": {
+      "code": "#EEF1FF @ 1",
+      "figma": "#4F46E5 @ 0.102"
+    },
+    "primary/text fontface graphite": {
+      "code": "#75CCC3 @ 1",
+      "figma": "#5EC4B6 @ 1"
+    },
+    "primary/text fontface stone": {
+      "code": "#10766E @ 1",
+      "figma": "#0F766E @ 1"
+    },
+    "primary/text lockdown graphite": {
+      "code": "#CCB0A5 @ 1",
+      "figma": "#D4B3A5 @ 1"
+    },
+    "primary/text synapse graphite": {
+      "code": "#FF87C2 @ 1",
+      "figma": "#F28FC4 @ 1"
+    },
+    "primary/text synapse stone": {
+      "code": "#BC387B @ 1",
+      "figma": "#A3195F @ 1"
+    },
+    "primary/text vale graphite": {
+      "code": "#6FC7ED @ 1",
+      "figma": "#86BDD7 @ 1"
+    },
+    "primary/text vale stone": {
+      "code": "#2A7491 @ 1",
+      "figma": "#186683 @ 1"
+    },
+    "primary/text warpcore graphite": {
+      "code": "#A3ACFF @ 1",
+      "figma": "#A3A8FF @ 1"
+    },
+    "primary/text warpcore stone": {
+      "code": "#4F4BDC @ 1",
+      "figma": "#4B44D6 @ 1"
+    },
+    "secondary/live graphite": {
+      "code": "#73B7FF @ 1",
+      "figma": "#6CA8F5 @ 1"
+    },
+    "secondary/live stone": {
+      "code": "#0E75CF @ 1",
+      "figma": "#1F64C8 @ 1"
+    },
+    "secondary/soft graphite": {
+      "code": "#0B2847 @ 1",
+      "figma": "#19353D @ 1"
+    },
+    "secondary/soft stone": {
+      "code": "#EAF3FD @ 1",
+      "figma": "#C9DCE5 @ 1"
+    },
+    "severity/concerning/fill stone": {
+      "code": "#FFCA2F @ 1",
+      "figma": "#FFC53D @ 1"
+    },
+    "severity/concerning/on-fill graphite": {
+      "code": "#2B2009 @ 1",
+      "figma": "#4F3422 @ 1"
+    },
+    "severity/concerning/on-fill stone": {
+      "code": "#2B2009 @ 1",
+      "figma": "#4F3422 @ 1"
+    },
+    "severity/urgent/fill graphite": {
+      "code": "#BE2323 @ 1",
+      "figma": "#DC3E42 @ 1"
+    },
+    "severity/urgent/fill stone": {
+      "code": "#B7191C @ 1",
+      "figma": "#CE2C31 @ 1"
+    },
+    "status/done graphite": {
+      "code": "#5CD298 @ 1",
+      "figma": "#4CC38A @ 1"
+    },
+    "status/done stone": {
+      "code": "#207E4F @ 1",
+      "figma": "#1C7C4D @ 1"
+    },
+    "status/failed graphite": {
+      "code": "#FF9083 @ 1",
+      "figma": "#BE2323 @ 1"
+    },
+    "status/failed stone": {
+      "code": "#CB322E @ 1",
+      "figma": "#B7191C @ 1"
+    },
+    "status/idle graphite": {
+      "code": "#B4B4B4 @ 1",
+      "figma": "#BABABA @ 1"
+    },
+    "status/idle stone": {
+      "code": "#62646A @ 1",
+      "figma": "#686A70 @ 1"
+    },
+    "status/working graphite": {
+      "code": "#73B7FF @ 1",
+      "figma": "#6CA8F5 @ 1"
+    },
+    "status/working stone": {
+      "code": "#0E75CF @ 1",
+      "figma": "#1F64C8 @ 1"
+    },
+    "surface/ground graphite": {
+      "code": "#191919 @ 1",
+      "figma": "#171717 @ 1"
+    },
+    "surface/hover graphite": {
+      "code": "#F6F6F6 @ 0.0392",
+      "figma": "#EDEDED @ 0.051"
+    },
+    "surface/hover stone": {
+      "code": "#001040 @ 0.0627",
+      "figma": "#1A1B1E @ 0.051"
+    },
+    "surface/popover graphite": {
+      "code": "#222222 @ 1",
+      "figma": "#242424 @ 1"
+    },
+    "surface/popover-frost graphite": {
+      "code": "#222222 @ 0.7216",
+      "figma": "#242424 @ 0.722"
+    },
+    "surface/raised graphite": {
+      "code": "#191919 @ 1",
+      "figma": "#1D1D1D @ 1"
+    },
+    "surface/selected graphite": {
+      "code": "#F6F6F6 @ 0.0784",
+      "figma": "#EDEDED @ 0.078"
+    },
+    "surface/selected stone": {
+      "code": "#000B36 @ 0.0941",
+      "figma": "#1A1B1E @ 0.078"
+    },
+    "surface/sunken stone": {
+      "code": "#F9F9FB @ 1",
+      "figma": "#F6F6F7 @ 1"
+    },
+    "text/body graphite": {
+      "code": "#EEEEEE @ 1",
+      "figma": "#EDEDED @ 1"
+    },
+    "text/body stone": {
+      "code": "#1F2024 @ 1",
+      "figma": "#1A1B1E @ 1"
+    },
+    "text/faint graphite": {
+      "code": "#6E6E6E @ 1",
+      "figma": "#606060 @ 1"
+    },
+    "text/faint stone": {
+      "code": "#8B8E95 @ 1",
+      "figma": "#9A9CA1 @ 1"
+    },
+    "text/label graphite": {
+      "code": "#B4B4B4 @ 1",
+      "figma": "#BABABA @ 1"
+    },
+    "text/label stone": {
+      "code": "#62646A @ 1",
+      "figma": "#686A70 @ 1"
+    },
+    "text/secondary graphite": {
+      "code": "#EEEEEE @ 1",
+      "figma": "#D4D4D4 @ 1"
+    },
+    "text/secondary stone": {
+      "code": "#1F2024 @ 1",
+      "figma": "#4F5157 @ 1"
+    },
+    "viz/div-mid graphite": {
+      "code": "#3A3A3A @ 1",
+      "figma": "#3A3B40 @ 1"
+    },
+    "viz/div-mid stone": {
+      "code": "#DFE1E5 @ 1",
+      "figma": "#E4E4E7 @ 1"
+    },
+    "viz/div-neg-1 graphite": {
+      "code": "#172D66 @ 1",
+      "figma": "#2E498A @ 1"
+    },
+    "viz/div-neg-1 stone": {
+      "code": "#DFEAFF @ 1",
+      "figma": "#98B7F8 @ 1"
+    },
+    "viz/div-neg-2 graphite": {
+      "code": "#4066C2 @ 1",
+      "figma": "#4B74D8 @ 1"
+    },
+    "viz/div-neg-2 stone": {
+      "code": "#87A6EA @ 1",
+      "figma": "#527BDB @ 1"
+    },
+    "viz/div-neg-3 graphite": {
+      "code": "#8AB2FF @ 1",
+      "figma": "#80A3EF @ 1"
+    },
+    "viz/div-neg-3 stone": {
+      "code": "#385EC0 @ 1",
+      "figma": "#335198 @ 1"
+    },
+    "viz/div-pos-1 graphite": {
+      "code": "#432209 @ 1",
+      "figma": "#763B03 @ 1"
+    },
+    "viz/div-pos-1 stone": {
+      "code": "#FFDCBF @ 1",
+      "figma": "#E9A679 @ 1"
+    },
+    "viz/div-pos-2 graphite": {
+      "code": "#D67523 @ 1",
+      "figma": "#C16300 @ 1"
+    },
+    "viz/div-pos-2 stone": {
+      "code": "#E39965 @ 1",
+      "figma": "#D17935 @ 1"
+    },
+    "viz/div-pos-3 graphite": {
+      "code": "#FBA569 @ 1",
+      "figma": "#E19763 @ 1"
+    },
+    "viz/div-pos-3 stone": {
+      "code": "#B55800 @ 1",
+      "figma": "#9F5104 @ 1"
+    },
+    "viz/focus graphite": {
+      "code": "#EEEEEE @ 1",
+      "figma": "#EDEDED @ 1"
+    },
+    "viz/focus stone": {
+      "code": "#1F2024 @ 1",
+      "figma": "#1A1B1E @ 1"
+    },
+    "viz/ink graphite": {
+      "code": "#EEEEEE @ 1",
+      "figma": "#D4D4D4 @ 1"
+    },
+    "viz/ink stone": {
+      "code": "#1F2024 @ 1",
+      "figma": "#4F5157 @ 1"
+    },
+    "viz/other graphite": {
+      "code": "#6E6E6E @ 1",
+      "figma": "#6B6D74 @ 1"
+    },
+    "viz/other stone": {
+      "code": "#8B8E95 @ 1",
+      "figma": "#A1A1AA @ 1"
+    },
+    "viz/seq-1 graphite": {
+      "code": "#14244B @ 1",
+      "figma": "#29427C @ 1"
+    },
+    "viz/seq-1 stone": {
+      "code": "#DFEAFF @ 1",
+      "figma": "#D8E5FF @ 1"
+    },
+    "viz/seq-2 graphite": {
+      "code": "#172D66 @ 1",
+      "figma": "#3959A6 @ 1"
+    },
+    "viz/seq-2 stone": {
+      "code": "#BDD2FF @ 1",
+      "figma": "#B2CAFE @ 1"
+    },
+    "viz/seq-3 graphite": {
+      "code": "#1F3979 @ 1",
+      "figma": "#4971D3 @ 1"
+    },
+    "viz/seq-3 stone": {
+      "code": "#A7C0F5 @ 1",
+      "figma": "#8CADF3 @ 1"
+    },
+    "viz/seq-4 graphite": {
+      "code": "#29458B @ 1",
+      "figma": "#698FE5 @ 1"
+    },
+    "viz/seq-4 stone": {
+      "code": "#87A6EA @ 1",
+      "figma": "#698FE5 @ 1"
+    },
+    "viz/seq-5 graphite": {
+      "code": "#3453A1 @ 1",
+      "figma": "#8CADF3 @ 1"
+    },
+    "viz/seq-5 stone": {
+      "code": "#385EC0 @ 1",
+      "figma": "#4971D3 @ 1"
+    },
+    "viz/seq-6 graphite": {
+      "code": "#3D63BF @ 1",
+      "figma": "#B2CAFE @ 1"
+    },
+    "viz/seq-6 stone": {
+      "code": "#284CAC @ 1",
+      "figma": "#3959A6 @ 1"
+    },
+    "viz/seq-7 graphite": {
+      "code": "#8AB2FF @ 1",
+      "figma": "#D8E5FF @ 1"
+    },
+    "viz/seq-7 stone": {
+      "code": "#1D2F59 @ 1",
+      "figma": "#29427C @ 1"
+    }
+  }
+}

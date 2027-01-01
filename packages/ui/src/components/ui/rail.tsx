@@ -16,10 +16,10 @@ import { Tooltip, TooltipContent } from "./tooltip"
 
 /* ── The mark ────────────────────────────────────────────────────────────────────────────────── */
 
-/** `neutral`: a plain fact. `needs-you`: something there waits on the person (the yellow). */
+/** `neutral`: a plain fact. `needs-you`: something there waits on the person (the purple). */
 export type NavMarkTone = "neutral" | "needs-you"
 
-/** How serious the newest things behind a square mark are, on Count Badge's fills: blue, amber, red. */
+/** How serious the newest things behind a square mark are, in Count Badge's colours: blue, yellow, red. */
 export type NavMarkSeverity = "default" | "concerning" | "urgent"
 
 /**
@@ -130,15 +130,14 @@ export type NavMarkPlacement = "inline" | "corner" | "below"
 const SQUARE = {
   // An ink square: the strongest neutral there is, so a quiet "something new" still shows.
   neutral: "bg-foreground",
-  // The yellow, inside a hairline of the ink that sits on it: on stone the yellow alone has no
-  // lightness against the surface (tokens hand-off §8.4), so the edge is what shows there.
-  "needs-you": "on-needs-you bg-needs-you-fill inset-ring inset-ring-needs-you-on-fill",
+  // The purple at step 11, the step for a small mark: it shows on both grounds without an edge.
+  "needs-you": "bg-needs-you-text",
 } as const
 
 const SEVERITY = {
-  default: "bg-info-fill",
-  concerning: "bg-(--severity-concerning-fill)",
-  urgent: "bg-(--severity-urgent-fill)",
+  default: "bg-secondary-live",
+  concerning: "bg-warning-text",
+  urgent: "bg-critical-text",
 } as const
 
 /**
@@ -179,12 +178,12 @@ export function NavMark({
   if (mark.kind === "state") {
     const where = placement === "corner" ? "absolute top-0 right-0" : undefined
     if (mark.state === "unread") {
-      // Unread: the blue dot every app's list uses (info/fill), 8 across.
-      return <span data-slot="nav-mark" data-kind="state" data-state="unread" aria-hidden="true" className={cn("inline-block size-2 shrink-0 rounded-full bg-info-fill", where)} />
+      // Unread: the blue dot every app's list uses (step 11, the step for a small mark), 8 across.
+      return <span data-slot="nav-mark" data-kind="state" data-state="unread" aria-hidden="true" className={cn("inline-block size-2 shrink-0 rounded-full bg-secondary-live", where)} />
     }
     // The Status Mark itself, 12 across, so a sidebar row and a list row show a state the same way.
     return (
-      // The host's ink (a count's) is not passed: the mark keeps its own colours (the yellow for needs you).
+      // The host's ink (a count's) is not passed: the mark keeps its own colours (the purple for needs you).
       <StatusOrb data-kind="state" aria-hidden="true" state={mark.state ?? "idle"} size="xs" tooltip={false} className={where} />
     )
   }
@@ -224,8 +223,8 @@ export function NavMark({
             : // Placed from the item's centre, where the icon is; 18 across, so two digits still sit in a
               // circle. Its ring is the ground the sidebar says it has, or the page's.
               cn("start-[calc(50%+--spacing(0.5))] top-[calc(50%-(--spacing(4.75)))] h-4.5 min-w-4.5 ring-[var(--nav-ground,var(--surface-ground))]", text.length > 2 && "px-1"),
-          // Inverted ink, as a current float button is; the yellow when it waits on the person.
-          needsYou ? "on-needs-you bg-needs-you-fill text-needs-you-on-fill" : "bg-foreground text-background",
+          // Inverted ink, as a current float button is; the purple when it waits on the person.
+          needsYou ? "bg-needs-you-fill text-needs-you-on-fill" : "bg-foreground text-background",
           // A rail item's own ink is for a mark with no fill, so only a corner takes the host's.
           placement === "corner" && className
         )}
@@ -243,8 +242,8 @@ export function NavMark({
       className={cn(
         COUNT_TYPE[type ?? "folio"],
         "shrink-0",
-        // Waiting on the person: the yellow behind the number, its own ink on it (any ink the host passed gives way).
-        needsYou ? "on-needs-you rounded-full bg-needs-you-fill px-1.5 text-needs-you-on-fill" : className
+        // Waiting on the person: the purple behind the number, its own ink on it (any ink the host passed gives way).
+        needsYou ? "rounded-full bg-needs-you-fill px-1.5 text-needs-you-on-fill" : className
       )}
     >
       {text}
