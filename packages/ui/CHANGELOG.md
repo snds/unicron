@@ -1,5 +1,18 @@
 # @unicron/ui
 
+## 2.36.0
+
+### Minor Changes
+
+- 645ef0b: Checkbox is a square with a 4px corner again (it had been drawing as a circle), and takes `shape="round"` for picking cards or photos.
+- 45e4dc4: In a collapsed sidebar or a `Rail`, a count is now a circle on the icon's top right, not an oval under it. It stops at 99+; the item's name keeps the whole number. Remove any local rule that moved it.
+
+### Patch Changes
+
+- 0891ac1: The READMEs describe the current look, and NOTICE credits the icon drawings to Google's Material Symbols.
+- Updated dependencies [0891ac1]
+  - @unicron/tokens@2.7.1
+
 ## 2.35.0
 
 ### Minor Changes
