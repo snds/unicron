@@ -488,6 +488,25 @@ focus and error borders and the bar on a selected row.
   `space/012`. Layout spacing is a multiple of 4. The half steps 2, 6, 10 and 14 (`0.5`, `1.5`,
   `2.5`, `3.5`) are for inside a component only.
 
+### Percentages
+
+For space that should follow the window, or a container, and not be one pixel size.
+
+| Role | Share | For |
+|---|---|---|
+| `--inset-fluid-s`, `-m`, `-l` | 2, 4, 8% | space around a part. A dialog keeps `m` above and below |
+| `--inset-side-s`, `-m`, `-l`, `-xl` | 16, 24, 28, 32% | space on each side that sets a part's width. A larger inset is a narrower part |
+
+- They are plain numbers (`0.04`), in `percent.*` in tier 1. DTCG gives a dimension only `px` and
+  `rem`, so `4%` is not a valid value there.
+- **A component knob says what the share is of, and its limits.** `{inset-fluid-m} * 100cqmin` is 4%
+  of the shorter side of the window; `{inset-side-l} * 100%` is 28% of the box the part sits in. Put
+  it in a `clamp()` with a floor and a cap in `rem`, and `round()` it to the 4px grid.
+- `cqmin` and `cqi` read the nearest size container, and the window when there is none. An app that
+  opens dialogs in a frame of its own gives that frame `container-type: size`
+  ([05 · Consuming](05-consuming.md#dialogs-in-a-frame-of-your-own)).
+- Figma variables have no percentage, so these are not in Figma.
+
 ## Elevation and frost
 
 Only things that float over the page cast a shadow. Cards and panels keep a hairline.

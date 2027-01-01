@@ -1,4 +1,4 @@
-// LargeTypeView as a viewer (full screen on a phone, 960 on the desktop): digits, letters and
+// LargeTypeView as a viewer (full screen on a phone, 68% of the window on the desktop): digits, letters and
 // symbols in their own inks, ambiguous glyphs named. Under it, the print form: the same layout
 // drawn in the page, for a recovery kit. View: ?view=large-type-view
 import { useState } from "react"

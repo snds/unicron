@@ -12,33 +12,45 @@ import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { readLength } from "../../lib/length"
 
 /**
- * Sizes by name (cross-app decisions §14; contract §5.1b row 15). Each is a range between two
- * knobs, `--c-dialog-<size>-min-width` and `-max-width`; both are the drawn width by default, so a
- * question is 480 whatever it holds. Raise a size's max to let wide content (a table, a long path)
- * widen it. Every size is capped at the screen less --c-dialog-margin on each side (48px in all);
- * below a size's own width the dialog uses `full` (`useFittedSize`, Synapse SNA5), and
- * `data-size-asked` keeps the name it was given.
+ * Sizes by name (cross-app decisions §14; contract §5.1b row 15). The window sets the width (Sean,
+ * 2026-12-31): each size is a share of it, `--c-dialog-<size>-width`, between a floor and a cap,
+ * `-min-width` and `-max-width`, and never past --c-dialog-margin on a side. What a dialog holds
+ * does not change its width. Where the floor no longer fits it goes edge to edge (`useFittedSize`),
+ * and `data-size-asked` keeps the name it was given; a `question` keeps its margin instead.
  *
- * | size       | width | job                                                          |
- * |------------|-------|--------------------------------------------------------------|
- * | `question` | 480   | a confirmation, a one-field layer, the gate                  |
- * | `review`   | 560   | read one thing and answer it                                 |
- * | `form`     | 640   | a form (the default)                                         |
- * | `compose`  | 720   | writing at length                                            |
- * | `viewer`   | 960   | a diff review, a merge, a page to read large                 |
- * | `full`     | all   | the whole window less the margin, in both directions         |
+ * | size       | each side | of the window | floor | cap  | job                                  |
+ * |------------|-----------|---------------|-------|------|--------------------------------------|
+ * | `question` | 32%       | 36%           | 400   | 560  | a confirmation, one field, the gate  |
+ * | `review`   | 32%       | 36%           | 480   | 720  | read one thing and answer it         |
+ * | `form`     | 28%       | 44%           | 560   | 960  | a form (the default)                 |
+ * | `compose`  | 24%       | 52%           | 640   | 1120 | writing at length                    |
+ * | `viewer`   | 16%       | 68%           | 800   | none | a diff, a merge, a page to read large |
+ * | `full`     |           | all           |       |      | the window less the margin, both ways |
  *
  * The names before 1.0 still work and take the nearest new one: `xs` and `sm` → question,
  * `md` → review, `lg` → form, `xl` → compose, `2xl` → viewer.
  */
 export const DIALOG_SIZES = {
-  question: "[--dialog-min-width:var(--c-dialog-question-min-width)] [--dialog-max-width:var(--c-dialog-question-max-width)]",
-  review: "[--dialog-min-width:var(--c-dialog-review-min-width)] [--dialog-max-width:var(--c-dialog-review-max-width)]",
-  form: "[--dialog-min-width:var(--c-dialog-form-min-width)] [--dialog-max-width:var(--c-dialog-form-max-width)]",
-  compose: "[--dialog-min-width:var(--c-dialog-compose-min-width)] [--dialog-max-width:var(--c-dialog-compose-max-width)]",
-  viewer: "[--dialog-min-width:var(--c-dialog-viewer-min-width)] [--dialog-max-width:var(--c-dialog-viewer-max-width)]",
-  full: "[--dialog-min-width:100%] [--dialog-max-width:100%] h-[calc(100%-2*var(--c-dialog-margin)-var(--c-dialog-titlebar-inset))]",
+  question: "[--dialog-width:var(--c-dialog-question-width)] [--dialog-min-width:var(--c-dialog-question-min-width)] [--dialog-max-width:var(--c-dialog-question-max-width)]",
+  review: "[--dialog-width:var(--c-dialog-review-width)] [--dialog-min-width:var(--c-dialog-review-min-width)] [--dialog-max-width:var(--c-dialog-review-max-width)]",
+  form: "[--dialog-width:var(--c-dialog-form-width)] [--dialog-min-width:var(--c-dialog-form-min-width)] [--dialog-max-width:var(--c-dialog-form-max-width)]",
+  compose: "[--dialog-width:var(--c-dialog-compose-width)] [--dialog-min-width:var(--c-dialog-compose-min-width)] [--dialog-max-width:var(--c-dialog-compose-max-width)]",
+  viewer: "[--dialog-width:var(--c-dialog-viewer-width)] [--dialog-min-width:var(--c-dialog-viewer-min-width)] [--dialog-max-width:var(--c-dialog-viewer-max-width)]",
+  full: "[--dialog-width:100%] [--dialog-min-width:100%] [--dialog-max-width:100%] h-[calc(100%-2*var(--dialog-edge)-var(--c-dialog-titlebar-inset))]",
 } as const
+
+/**
+ * The width every dialog takes from its size's three knobs, clear of its window by `--dialog-edge`
+ * on each side. `--dialog-edge` is --c-dialog-margin, or 0 when the dialog is edge to edge. The
+ * scroll margin has no effect on a fixed box: it is there so script can read the margin in pixels
+ * (`marginPx`), as the knob is a formula.
+ */
+export const DIALOG_WIDTH =
+  "scroll-m-(--c-dialog-margin) [--dialog-edge:var(--c-dialog-margin)] w-(--dialog-width) min-w-[min(var(--dialog-min-width),calc(100%-2*var(--dialog-edge)))] max-w-[min(var(--dialog-max-width),calc(100%-2*var(--dialog-edge)))]"
+
+/** A dialog in a window too narrow for its floor: on all four edges, square, its content clear of a phone's notch and home bar. */
+export const DIALOG_EDGE_TO_EDGE =
+  "[--dialog-edge:0px] rounded-none pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]"
 
 export type DialogSizeName = keyof typeof DIALOG_SIZES
 /** @deprecated The names before 1.0. Each takes the nearest named size (see `dialogSizeName`). */
@@ -78,23 +90,30 @@ function availableWidth(box: HTMLElement | null, view: Window): number {
   return view.document.documentElement.clientWidth || view.innerWidth
 }
 
+/** --c-dialog-margin in pixels: the knob itself when an app set a plain length, else what the formula comes to on this popup. */
+function marginPx(popup: HTMLElement): number {
+  const plain = readLength(popup, "--c-dialog-margin", Number.NaN)
+  return Number.isFinite(plain) ? plain : Number.parseFloat(getComputedStyle(popup).scrollMarginTop)
+}
+
 /**
- * Below a size's own width, a dialog uses `full` (Synapse SNA5, contract 5.1c C10): when the space
- * it opens in, less --c-dialog-margin on each side, is narrower than the size's
- * `--c-dialog-<size>-min-width`, it takes the whole space less the margin, both ways, instead of a
- * squeezed copy of its size. Read again when the window or the container changes width. Without
- * the knobs (no stylesheet) it keeps the size it was given.
+ * Below a size's floor, a dialog uses `full` (Synapse SNA5, contract 5.1c C10): when the space it
+ * opens in, less --c-dialog-margin on each side, is narrower than the size's
+ * `--c-dialog-<size>-min-width`, it takes the whole space, edge to edge (Sean, 2026-12-31), instead
+ * of a squeezed copy of its size. A `question` never does: it narrows and keeps its margin. Read
+ * again when the window or the container changes size. Without the knobs (no stylesheet) it keeps
+ * the size it was given.
  */
 export function useFittedSize(name: DialogSizeName, popup: HTMLElement | null, container: PortalContainer): DialogSizeName {
   const [fits, setFits] = React.useState(true)
   React.useLayoutEffect(() => {
-    if (!popup || name === "full") return
+    if (!popup || name === "full" || name === "question") return setFits(true)
     const view = popup.ownerDocument.defaultView
     if (!view) return
     const box = containerElement(container)
     const measure = () => {
       const width = readLength(popup, `--c-dialog-${name}-min-width`, Number.NaN)
-      const margin = readLength(popup, "--c-dialog-margin", Number.NaN)
+      const margin = marginPx(popup)
       if (!Number.isFinite(width) || !Number.isFinite(margin)) return setFits(true)
       setFits(availableWidth(box, view) - 2 * margin >= width)
     }
