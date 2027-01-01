@@ -57,7 +57,7 @@ Consuming either way: [docs/05-consuming.md](docs/05-consuming.md).
 
 ### Design-system analytics (dsa)
 
-`@snds/dsa` is wired in as a git dev-dependency and configured by `dsa.config.json`
+`@snds-design/dsa` is a dev dependency from npm, pinned to an exact version and configured by `dsa.config.json`
 (`system.packages: ["@unicron/ui"]`, `localAliases: ["@/components/ui"]`).
 
 ```bash
