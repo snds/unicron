@@ -1,5 +1,11 @@
 # @unicron/ui
 
+## 2.37.0
+
+### Minor Changes
+
+- 2004391: Title Row: `back` puts a Back arrow right before the breadcrumb, named for the place it returns to.
+
 ## 2.36.0
 
 ### Minor Changes
