@@ -1,5 +1,5 @@
 // Owned component (not generated): the collapsed rail (an icon over a count), and the one mark every navigation item carries.
-// Promoted from: Seeded in snds/unicron (2026-11 design direction, Figma 44:106; no app PR, no DSA record)
+// Promoted from: Seeded in snds/unicron (2026-11 design direction, Figma 259:32500; no app PR, no DSA record)
 "use client"
 
 import * as React from "react"
