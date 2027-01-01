@@ -982,3 +982,93 @@ test("CodeDisplay with copy off draws its digits and no copy control (Lockdown 2
   await expect(code.locator('[data-slot="code-display-copy"]')).toHaveCount(0)
   await expect(code).not.toHaveAttribute("tabindex")
 })
+
+for (const ground of ["graphite", "stone"] as const) {
+  test(`a dialog taller than its window scrolls its body between a fixed header and fixed actions, and no fade crosses them (${ground})`, async ({ page }) => {
+    await open(page, "adaptive", "vale", ground)
+    const dialog = page.locator('[data-slot="dialog-content"]', { hasText: "Cabin trip, in full" })
+    const body = dialog.locator('[data-slot="dialog-body"]')
+    expect(await body.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(100)
+    for (const at of [0, 0.5, 1]) {
+      const seen = await body.evaluate((el, share) => {
+        el.scrollTop = share * (el.scrollHeight - el.clientHeight)
+        const popup = el.closest('[data-slot="dialog-content"]')!
+        const box = (slot: string) => popup.querySelector(`[data-slot="${slot}"]`)!.getBoundingClientRect()
+        const edge = popup.getBoundingClientRect()
+        const outer = popup.querySelector('[data-slot="dialog-scroll"]')!
+        return {
+          // The header's box starts under the dialog's own 20 of padding.
+          header: Math.round(box("dialog-header").top - edge.top),
+          footer: Math.round(edge.bottom - box("dialog-footer").bottom),
+          overlap: Math.round(el.getBoundingClientRect().bottom - box("dialog-footer").top),
+          outerFade: getComputedStyle(outer).getPropertyValue("--fade-bottom"),
+        }
+      }, at)
+      expect(seen, `scrolled ${at * 100}%`).toEqual({ header: 20, footer: 0, overlap: 0, outerFade: "0px" })
+    }
+    // Tab to each field: none ends up behind the actions.
+    const fields = body.locator("input")
+    await fields.first().focus()
+    for (let i = 0; i < (await fields.count()); i++) {
+      await expect(fields.nth(i)).toBeFocused()
+      const under = await fields.nth(i).evaluate((el) => el.getBoundingClientRect().bottom - el.closest('[data-slot="dialog-scroll"]')!.querySelector('[data-slot="dialog-footer"]')!.getBoundingClientRect().top)
+      expect(under, `field ${i + 1}`).toBeLessThanOrEqual(1)
+      await page.keyboard.press("Tab")
+    }
+  })
+}
+
+// Sean, 2026-12-31: a dialog never leaves its window, and never touches it on one axis alone. It is
+// --c-dialog-margin clear on all four sides, or full-screen on all four (LargeTypeView on a phone).
+// A bottom sheet is not a dialog here: it meets three edges by design.
+for (const [name, slot] of [
+  ["dialog", "dialog-content"],
+  ["confirm-dialog", "dialog-content"],
+  ["adaptive", "dialog-content"],
+  ["needs-you", "dialog-content"],
+  ["command", "dialog-content"],
+  ["approval-sheet", "review-frame"],
+] as const) {
+  test(`every dialog in ${name} keeps its margin on all four sides: short, narrow, at twice the text size, and beside a sidebar`, async ({ page }) => {
+    // Still, so a box is measured where it ends up, not on its way there.
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await open(page, name, "vale", "stone")
+    for (const [width, height] of [[1280, 800], [1280, 400], [700, 500], [1280, 240], [390, 700], [320, 256]]) {
+      await page.setViewportSize({ width, height })
+      for (const text of [16, 32]) {
+        for (const shift of [0, 140]) {
+          const off = await page.evaluate(
+            async ({ width, height, text, shift, slot }) => {
+              const root = document.documentElement
+              root.style.fontSize = `${text}px`
+              // What an AppFrame with a sidebar sets, to centre a dialog on the content.
+              root.style.setProperty("--overlay-shift", `${shift}px`)
+              // A stage is the window its dialog opens in: give it the window's size.
+              for (const stage of document.querySelectorAll<HTMLElement>("[data-stage]")) Object.assign(stage.style, { width: `${width}px`, height: `${height}px`, maxWidth: "none" })
+              window.dispatchEvent(new Event("resize"))
+              for (let i = 0; i < 4; i++) await new Promise((done) => requestAnimationFrame(done))
+              const popups = [...document.querySelectorAll<HTMLElement>(`[data-slot="${slot}"]:not([data-form="sheet"])`)]
+              return popups.flatMap((el) => {
+                const stage = el.closest("[data-stage]")?.getBoundingClientRect() ?? new DOMRect(0, 0, innerWidth, innerHeight)
+                const box = el.getBoundingClientRect()
+                const probe = document.createElement("div")
+                probe.style.width = "var(--c-dialog-margin)"
+                el.append(probe)
+                const margin = parseFloat(getComputedStyle(probe).width)
+                probe.remove()
+                const clear = [box.top - stage.top, stage.right - box.right, stage.bottom - box.bottom, box.left - stage.left].map(Math.round)
+                const fullScreen = clear.every((side) => side === 0)
+                return fullScreen || (margin > 0 && clear.every((side) => side >= margin - 1)) ? [] : [`${el.textContent?.slice(0, 30)}: ${clear.join(" ")}`]
+              })
+            },
+            { width, height, text, shift, slot }
+          )
+          expect(off, `${width}x${height}, text ${text}, shift ${shift}: top right bottom left`).toEqual([])
+        }
+      }
+    }
+    // Back to a plain window: the view did hold a dialog to measure.
+    await page.setViewportSize({ width: 1280, height: 800 })
+    expect(await page.locator(`[data-slot="${slot}"]`).count()).toBeGreaterThan(0)
+  })
+}

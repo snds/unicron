@@ -100,7 +100,7 @@ export interface AdaptiveDialogProps {
   title: React.ReactNode
   /** One sentence under the header. It describes the layer for assistive tech. */
   description?: React.ReactNode
-  /** The actions: one primary at most, last. Right-aligned in a dialog; sharing the width on a phone. */
+  /** The actions: one primary at most, last. Right-aligned in a dialog; sharing the width on a phone. They stay in view while the content scrolls. */
   footer?: React.ReactNode
   /** What the layer holds. */
   children?: React.ReactNode

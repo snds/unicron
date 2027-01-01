@@ -552,8 +552,16 @@ square, with a hairline. The dim behind a layer is `scrim-dialog`,
   48, the dialog draws `full` (and `data-size-asked` keeps the name it was given).
 - These older names still work and take the nearest size: `xs` and `sm` → question, `md` →
   review, `lg` → form, `xl` → compose, `2xl` → viewer.
-- Every dialog scrolls inside itself when it is taller than the window. No dialog sets its own
-  width or scrolling.
+- **A dialog never leaves its window, and never touches it on one axis alone.** It keeps
+  `--c-dialog-margin` (24, six steps of the spacing scale) clear on all four sides at every window
+  size and text size. The one exception is a full-screen dialog in a narrow window, which meets all
+  four edges. A bottom sheet is a different layer: it meets the sides and the bottom by design.
+- When it runs out of height, `DialogBody` scrolls between a header and a footer that stay put. In
+  a window too short for those and one line of the body, the whole content scrolls instead. Put
+  `DialogHeader`, `DialogBody` and `DialogFooter` right inside `DialogContent`; in a wrapper of the
+  app's own (a `<form>`) everything scrolls together. No dialog sets its own width or scrolling.
+- The command menu hangs a third of the way down, so it has the two thirds below that, less the
+  margin. Past that its results scroll and its search field stays.
 - **Header.** `DialogOverline` over `DialogTitle` (`type-title`), with a hairline below. The footer has one above. `DialogTitle` lays a leading Back
   button out inline with the text, for a dialog with steps. `DialogDescription` is the caption
   note under a review's rows by default; `size="body"` is for a question whose sentence is its
@@ -578,7 +586,8 @@ square, with a hairline. The dim behind a layer is `scrim-dialog`,
   own `disablePointerDismissal` wins if both are passed.
 - **Sticky footers** (`sticky` on `DialogFooter`, `DialogActions` and `SheetFooter`). The footer
   stays at the bottom of what scrolls around it and is opaque, so content scrolls under it. In a
-  dialog the popup scrolls, so `<DialogFooter sticky>` is all it takes. In a sheet, `SheetBody`
+  dialog a footer beside a `DialogBody` already stays put; `sticky` is for a dialog with no body, or
+  one in a wrapper of the app's own. In a sheet, `SheetBody`
   scrolls and a `SheetFooter` after it already stays put; `sticky` is for a footer inside
   something that scrolls.
 - **`beforeContent`** on `DialogContent`, `SheetContent`, `AdaptiveSheetContent` and

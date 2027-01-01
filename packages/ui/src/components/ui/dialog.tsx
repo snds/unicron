@@ -159,7 +159,10 @@ function DialogContent({
             data-slot="dialog-scroll"
             // 24 at the sides, 20 above, below and between the parts. The header and footer reach
             // out to the edges to draw their rules (Figma: header, body and footer bands).
-            className="flex min-h-0 flex-1 flex-col gap-(--c-dialog-padding-top) overflow-y-auto overscroll-contain fade-y has-[>[data-sticky]]:[--fade-y-end:0px] px-(--c-dialog-padding) py-(--c-dialog-padding-top)"
+            // With a DialogBody, the body is what scrolls and this box only takes over when the
+            // window is too short for the header, the footer and a line of the body. Either way
+            // its bottom fade stays off a footer.
+            className="flex min-h-0 flex-1 flex-col gap-(--c-dialog-padding-top) overflow-y-auto overscroll-contain fade-y has-[>[data-slot=dialog-footer]]:[--fade-y-end:0px] has-[>[data-sticky]]:[--fade-y-end:0px] px-(--c-dialog-padding) py-(--c-dialog-padding-top)"
           >
             {children}
           </div>
@@ -199,7 +202,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="dialog-header"
       data-close={showCloseButton ? "" : undefined}
       // A band of its own: 20 over the title and 20 under it, then a rule edge to edge.
-      className={cn("rule-b -mx-(--c-dialog-padding) flex min-w-0 flex-col gap-1 px-(--c-dialog-padding) pb-5", showCloseButton && "pr-[calc(var(--c-dialog-padding)+--spacing(12))]", className)}
+      className={cn("rule-b -mx-(--c-dialog-padding) flex min-w-0 shrink-0 flex-col gap-1 px-(--c-dialog-padding) pb-5", showCloseButton && "pr-[calc(var(--c-dialog-padding)+--spacing(12))]", className)}
       {...props}
     />
   )
@@ -210,9 +213,28 @@ function DialogOverline({ className, ...props }: React.ComponentProps<"p">) {
   return <p data-slot="dialog-overline" className={cn("type-overline text-text-label", className)} {...props} />
 }
 
-/** What the dialog holds, between its header and its footer: fields, rows, a sentence. */
+/**
+ * What the dialog holds, between its header and its footer: fields, rows, a sentence. A dialog never
+ * leaves its window (Sean, 2026-12-31): when it runs out of height the body scrolls, and the header
+ * and the footer stay put. That needs the body right inside DialogContent; inside a wrapper of the
+ * app's own (a `<form>`) the whole content scrolls instead.
+ */
 function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="dialog-body" className={cn("flex min-w-0 flex-col gap-4", className)} {...props} />
+  return (
+    <div
+      data-slot="dialog-body"
+      className={cn(
+        "flex min-w-0 flex-col gap-4",
+        // The scroller, as SheetBody is. It reaches out over the padding and the gaps to the edges
+        // and the two rules, so nothing is cut short of them and a field's focus ring is not
+        // clipped. At least one 24px line stays in view between the paddings.
+        "[[data-slot=dialog-scroll]>&]:-mx-(--c-dialog-padding) [[data-slot=dialog-scroll]>&]:-my-(--c-dialog-padding-top) [[data-slot=dialog-scroll]>&]:px-(--c-dialog-padding) [[data-slot=dialog-scroll]>&]:py-(--c-dialog-padding-top)",
+        "[[data-slot=dialog-scroll]>&]:min-h-[calc(2*var(--c-dialog-padding-top)+--spacing(6))] [[data-slot=dialog-scroll]>&]:flex-auto [[data-slot=dialog-scroll]>&]:overflow-y-auto [[data-slot=dialog-scroll]>&]:overscroll-contain [[data-slot=dialog-scroll]>&]:fade-y",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 function DialogFooter({
@@ -225,7 +247,8 @@ function DialogFooter({
   showCloseButton?: boolean
   /**
    * Keep the footer pinned to the bottom of the dialog while its content scrolls, so the actions
-   * never scroll out of view. Off by default. The footer is then opaque, reaches the dialog's
+   * never scroll out of view. A footer beside a `DialogBody` stays put without it; this is for a
+   * dialog with no body, or one in a wrapper of the app's own. Off by default. The footer is then opaque, reaches the dialog's
    * edges, and a hairline above it shows that the content runs on under it.
    */
   sticky?: boolean
@@ -237,7 +260,7 @@ function DialogFooter({
       className={cn(
         // A band of its own (Figma 76:139): a rule edge to edge, then the actions at the right, the
         // one primary last, 12 apart, 16 above and below. It takes the dialog's bottom padding.
-        "rule-t -mx-(--c-dialog-padding) -mb-(--c-dialog-padding-top) flex flex-wrap items-start justify-end gap-3 px-(--c-dialog-padding) py-4",
+        "rule-t -mx-(--c-dialog-padding) -mb-(--c-dialog-padding-top) flex shrink-0 flex-wrap items-start justify-end gap-3 px-(--c-dialog-padding) py-4",
         // Pinned to the bottom while the content scrolls under it.
         sticky && "bg-surface-popover sticky -bottom-(--c-dialog-padding-top) z-10",
         className

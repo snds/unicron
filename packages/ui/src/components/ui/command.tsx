@@ -111,6 +111,9 @@ function CommandDialog({
           // A third of the way down the area below --c-dialog-titlebar-inset (0px by default). The
           // palette pads itself, so the dialog does not.
           "top-[calc(var(--c-dialog-titlebar-inset)+(100%-var(--c-dialog-titlebar-inset))/3)] translate-y-0 [--c-dialog-padding:0px] [--c-dialog-padding-top:0px]",
+          // It hangs from that third, so it has the two thirds below it less the margin, not the whole
+          // window: past that the results scroll and the field stays.
+          "max-h-[calc((100%-var(--c-dialog-titlebar-inset))*2/3-var(--c-dialog-margin))]",
           // Opened from the keyboard, many times a day: the short fade, both ways.
           "motion-fade-fast",
           // A fixed width (the size's min), so the palette doesn't resize as results change.
