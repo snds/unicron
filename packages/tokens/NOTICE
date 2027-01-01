@@ -7,8 +7,9 @@ accent, destructive, border, input, ring, radius and the sidebar roles) that the
 semantic tier keeps as aliases, and the token set Mailbird started from.
 
 The contrast tool (scripts/contrast.mjs, the bin unicron-contrast) measures APCA
-contrast with apca-w3 (https://github.com/Myndex/apca-w3), which is installed as a
-package and is not redistributed here.
+contrast with Color.js (https://github.com/color-js/color.js, the package colorjs.io),
+Copyright (c) 2021 Lea Verou, Chris Lilley, MIT, which is installed as a package and is not
+redistributed here.
 
 The palettes in tokens/palettes/named.json, and in dist/palettes/, are Radix Colors 3.0.0
 (https://github.com/radix-ui/colors), unedited. The palettes in tokens/palettes/unicron.json were
