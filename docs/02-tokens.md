@@ -505,7 +505,8 @@ For space that should follow the window, or a container, and not be one pixel si
 - `cqmin` and `cqi` read the nearest size container, and the window when there is none. An app that
   opens dialogs in a frame of its own gives that frame `container-type: size`
   ([05 · Consuming](05-consuming.md#dialogs-in-a-frame-of-your-own)).
-- Figma variables have no percentage, so these are not in Figma.
+- Figma variables have no percentage. Figma holds the result in pixels, in `Unicron / Window`, with one
+  mode per window size.
 
 ## Elevation and frost
 
@@ -839,13 +840,14 @@ The colour ramps (`--g-neutral-*`, `--g-blue-*` and the rest) are gone:
 
 ## Figma variables
 
-Figma holds the system in three collections. The code mirrors them, under its own names:
+Figma holds the system in four collections. The code mirrors them, under its own names:
 
 | Figma collection | Holds | In code |
 |---|---|---|
 | `Unicron / Primitives` | the raw colours, by app and ground | the shared colours are in `global.json`, with the Unicron default accent (not in Figma yet); each app's accent is in the app's own layer (the playground's copies: `apps/playground/src/app-themes/`) |
 | `Unicron / Theme` | 80 roles, two modes per app | the Figma roles in `semantic.json` |
 | `Unicron / Space` | 19 spacing steps, 7 radii, 9 sizes | Tailwind's 4px unit, `radius.*`, `size.*` |
+| `Unicron / Window` | the percentage insets, and the dialog's margin and widths, in pixels at six window sizes | `inset-fluid-*`, `inset-side-*`, `dialog.*`: the code computes them for any window. Change a share, a floor or a cap in both places |
 
 The 22 text styles of `Unicron Type/`, and the eight in its `Retired` folder, are in `type.json`. Figma
 has no variable for a stroke width, `success`, `warning`, or the edge, mark and small-text roles: those
