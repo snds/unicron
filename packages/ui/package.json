@@ -1,7 +1,7 @@
 {
   "name": "@unicron/ui",
   "version": "3.0.0",
-  "description": "unicron React primitives: shadcn/ui (base-nova style) on Base UI, IBM Carbon icons, styled with Tailwind v4 against @unicron/tokens.",
+  "description": "unicron React primitives: shadcn/ui (base-nova style) on Base UI, Material Symbols icons, styled with Tailwind v4 against @unicron/tokens.",
   "license": "Apache-2.0",
   "author": "Sean Sands",
   "homepage": "https://github.com/snds/unicron/tree/main/packages/ui#readme",
@@ -16,7 +16,7 @@
     "shadcn",
     "base-ui",
     "tailwindcss",
-    "carbon-icons",
+    "material-symbols",
     "design-system"
   ],
   "type": "module",

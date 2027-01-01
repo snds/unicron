@@ -34,8 +34,9 @@
 // Recipes: the core table below, plus every file in scripts/recipes/*.mjs (one per component
 // area; see scripts/recipes/README.md).
 //
-// Colour math is in scripts/lib/color.mjs. APCA Lc comes from the reference `apca-w3` package
-// (licensed for checking web content). Nothing from it is copied here.
+// Colour math is in scripts/lib/color.mjs. APCA Lc comes from `colorjs.io` (MIT), whose
+// numbers match the reference `apca-w3` package. That one isn't used because it installs
+// `colorparsley`, which is AGPL. Nothing from either is copied here.
 //
 // Run: pnpm --filter @unicron/tokens contrast · exit 1 on any miss that is not a named exception.
 //   <theme.json|theme.css|dir> …   measure these themes instead of the default
@@ -51,10 +52,15 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { APCAcontrast, sRGBtoY } from "apca-w3"
+import { ColorSpace, contrastAPCA, sRGB } from "colorjs.io/fn"
 
 import { composite, difference, hex, oklabL, parseColor, to8, toSrgb, wcagRatio } from "./lib/color.mjs"
 import { allModes, parseTokensCss, readTheme, resolveValue } from "./lib/css.mjs"
+
+// colorjs.io/fn registers no color spaces by itself.
+ColorSpace.register(sRGB)
+/** 8-bit sRGB channels → the color object colorjs.io reads. */
+const srgb8 = (rgb) => ({ space: sRGB, coords: rgb.map((c) => c / 255), alpha: 1 })
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
@@ -577,7 +583,7 @@ for (const rec of RECIPES) {
     }
     const drawn = to8(composite(p.rgb, p.alpha, under.rgb))
     const bg = to8(under.rgb)
-    const lc = Math.abs(APCAcontrast(sRGBtoY(drawn), sRGBtoY(bg)))
+    const lc = Math.abs(contrastAPCA(srgb8(bg), srgb8(drawn)))
     const ratio = wcagRatio(drawn, bg)
     const dL = Math.abs(oklabL(drawn) - oklabL(bg))
     const floor = kind.min ?? null
