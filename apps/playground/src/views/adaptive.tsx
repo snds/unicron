@@ -41,6 +41,34 @@ function NewEvent({ presentation, container }: { presentation: AdaptivePresentat
   )
 }
 
+/** A form taller than its window: the body scrolls, and the actions stay put in both forms. */
+function LongEvent({ presentation, container }: { presentation: AdaptivePresentation; container: HTMLElement }) {
+  return (
+    <AdaptiveDialog
+      open
+      presentation={presentation}
+      container={container}
+      overline="New event · personal"
+      title="Cabin trip, in full"
+      footer={
+        <>
+          <Button variant="secondary">Cancel</Button>
+          <Button>Save event</Button>
+        </>
+      }
+    >
+      <TextField label="Title" defaultValue="Cabin trip" />
+      <TextField label="Location" defaultValue="Pine Hollow Lodge, Truckee" />
+      <TextField label="Starts" defaultValue="Sat Nov 20, 15:00" />
+      <TextField label="Ends" defaultValue="Mon Nov 22, 11:00" />
+      <TextField label="Guests" defaultValue="Mira Chen, Theo Park" />
+      <TextField label="Calendar" defaultValue="Personal" />
+      <TextField label="Reminder" defaultValue="1 day before" />
+      <TextField label="Door code" defaultValue="Sent the morning of arrival" />
+    </AdaptiveDialog>
+  )
+}
+
 function Folders({ presentation, container }: { presentation: AdaptivePresentation; container: HTMLElement }) {
   return (
     <AdaptiveMenu
@@ -137,6 +165,15 @@ export default function AdaptiveView() {
         </Stage>
         <Stage label="AdaptiveDialog · phone: a sheet" width={390} height={844} app="vale">
           {(container) => <NewEvent presentation="sheet" container={container} />}
+        </Stage>
+      </div>
+
+      <div className="flex flex-wrap gap-6">
+        <Stage label="AdaptiveDialog · desktop, taller than its window: the body scrolls between the header and the actions" width={960} height={400} app="vale">
+          {(container) => <LongEvent presentation="desktop" container={container} />}
+        </Stage>
+        <Stage label="AdaptiveDialog · phone, taller than its screen" width={390} height={560} app="vale">
+          {(container) => <LongEvent presentation="sheet" container={container} />}
         </Stage>
       </div>
 

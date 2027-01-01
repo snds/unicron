@@ -89,6 +89,19 @@ describe("AdaptiveDialog", () => {
     expect(sheet.querySelector('[data-slot="sheet-grabber"]')).toBeNull()
   })
 
+  it("scrolls its body between a header and actions that stay put, in both forms", () => {
+    for (const [presentation, form] of [["desktop", "dialog"], ["sheet", "sheet"]] as const) {
+      const { unmount } = render(<NewEvent presentation={presentation} />)
+      const body = document.querySelector(`[data-slot="${form}-body"]`) as HTMLElement
+      for (const part of ["header", "footer"]) {
+        const el = document.querySelector(`[data-slot="${form}-${part}"]`) as HTMLElement
+        expect(body).not.toContainElement(el)
+        expect(el.parentElement).toBe(body.parentElement)
+      }
+      unmount()
+    }
+  })
+
   it("presentation fixes the form whatever the screen", () => {
     restore = screenWidth(1440)
     render(<NewEvent presentation="sheet" />)
