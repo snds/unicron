@@ -24,8 +24,26 @@ describe("colors codemod", () => {
   })
 
   it("points a read of the split global at its role", () => {
-    const { output } = transformColors("a { color: var(--g-needs-you-fill); background: var( --g-needs-you-on-fill, #000); b: var(--g-needs-you-fill-stone) }")
-    assert.equal(output, "a { color: var(--needs-you-fill); background: var(--needs-you-on-fill, #000); b: var(--g-needs-you-fill-stone) }")
+    const { output } = transformColors("a { border-color: var(--g-needs-you-fill); background: var( --g-needs-you-on-fill, #000); b: var(--g-needs-you-fill-stone) }")
+    assert.equal(output, "a { border-color: var(--needs-you-fill); background: var(--needs-you-on-fill, #000); b: var(--g-needs-you-fill-stone) }")
+  })
+
+  it("gives words and icons the needs-you text colour, not the solid", () => {
+    const source = `<Icon className="text-needs-you-fill dark:hover:text-needs-you-fill/80 text-(--needs-you-fill) text-[var(--g-needs-you-fill)]" style={{ color: "var(--needs-you-fill)" }} />
+.a { color: var( --g-needs-you-fill, #000) }`
+    const { output, rewrites } = transformColors(source)
+    assert.equal(output, `<Icon className="text-needs-you-text dark:hover:text-needs-you-text/80 text-needs-you-text text-needs-you-text" style={{ color: "var(--needs-you-text)" }} />
+.a { color: var(--needs-you-text, #000) }`)
+    assert.equal(rewrites, 6)
+    assert.equal(transformColors(output).rewrites, 0, "a second pass changes nothing")
+  })
+
+  it("leaves the needs-you solid alone where it is a surface, an edge, or a drawing", () => {
+    const source = `<p className="text-needs-you-on-fill border-needs-you-fill fill-needs-you-fill" style={{ backgroundColor: "var(--needs-you-fill)" }} />
+.a { background-color: var(--needs-you-fill); border-color: var(--needs-you-fill) }`
+    const { output, notes } = transformColors(source)
+    assert.equal(output, source)
+    assert.deepEqual(notes.map((n) => n.text), ["fill-needs-you-fill"])
   })
 
   it("lists what needs a person, with its line", () => {

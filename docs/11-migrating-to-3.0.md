@@ -24,6 +24,7 @@ It rewrites what has one right answer:
 | `bg-critical-fill/90`, `/85` | `bg-critical-fill-hover` |
 | `bg-needs-you-fill/90`, `/85` | `bg-needs-you-fill-hover` |
 | `var(--g-needs-you-fill)`, `var(--g-needs-you-on-fill)` | `var(--needs-you-fill)`, `var(--needs-you-on-fill)` |
+| `text-needs-you-fill`, `color: var(--needs-you-fill)` | `text-needs-you-text`, `color: var(--needs-you-text)` |
 
 It lists, with the line, what a person has to decide:
 

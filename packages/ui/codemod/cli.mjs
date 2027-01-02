@@ -46,7 +46,8 @@ rewrites one: pick the 2.0 role by what it draws (docs/10-migrating-to-2.0.md).
 
 colors (3.0): in every source, .css and .json file under <dir>, turns a faded solid fill
 (bg-primary/90) into the fill's hover step (bg-primary-fill-hover), and a read of
---g-needs-you-fill into the role --needs-you-fill. It lists, and never rewrites, removed knobs,
+--g-needs-you-fill into the role --needs-you-fill. Words and icons in that fill (text-needs-you-fill)
+take --needs-you-text. It lists, and never rewrites, removed knobs,
 the old amber, solid needs-you fills, and themes that lack the four new slots
 (docs/11-migrating-to-3.0.md).`
 
