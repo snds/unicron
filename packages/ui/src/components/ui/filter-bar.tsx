@@ -4,6 +4,7 @@
 
 import * as React from "react"
 
+import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { Icon } from "../icon"
 import { Button } from "./button"
@@ -49,14 +50,16 @@ export type FilterButtonProps = Omit<React.ComponentProps<typeof Button>, "varia
  */
 function FilterButton({ count = 0, children = "Filter", className, ...props }: FilterButtonProps) {
   const on = count > 0
+  const name = on ? spokenName(children, `${count} on`) : undefined
   return (
-    <Button data-slot="filter-button" data-on={on || undefined} variant="ghost" size="sm" className={cn("gap-1.5", className)} {...props}>
+    <Button aria-label={name} data-slot="filter-button" data-on={on || undefined} variant="ghost" size="sm" className={cn("gap-1.5", className)} {...props}>
       <Icon name="filter" size="sm" />
       {children}
       {on ? (
         <>
+          {" "}
           <CountBadge data-slot="filter-button-count" aria-hidden="true" count={count} severity="minor" />
-          <span className="sr-only">{`, ${count} on`}</span>
+          {name ? null : <SpokenWords>{`${count} on`}</SpokenWords>}
         </>
       ) : null}
     </Button>

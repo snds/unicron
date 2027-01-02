@@ -5,6 +5,7 @@
 import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 
+import { spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { Icon } from "../icon"
 import { StatusOrb, statusOrbCopy, type StatusOrbState } from "./status-orb"
@@ -62,6 +63,7 @@ function ListGroup({
       <div role="heading" aria-level={headingLevel} data-slot="list-group-heading">
         <CollapsiblePrimitive.Trigger
           data-slot="list-group-header"
+          aria-label={count === undefined ? undefined : spokenName(words, String(count))}
           className="flex h-8 w-full items-center gap-2 rounded-md bg-surface-hover px-2 text-left transition-colors duration-(--motion-fast) select-none hover:bg-surface-selected"
         >
           <Icon
@@ -74,9 +76,11 @@ function ListGroup({
           <span data-slot="list-group-label" className="min-w-0 truncate type-ui-emphasis text-text-body">
             {words}
           </span>
+          {/* Never drawn: it keeps the label and its count two words. */}
+          {count !== undefined ? " " : null}
           {count !== undefined ? (
             <span data-slot="list-group-count" className="shrink-0 type-ui text-text-label tabular-nums">
-              <span className="sr-only">,</span> {count}
+              {count}
             </span>
           ) : null}
         </CollapsiblePrimitive.Trigger>

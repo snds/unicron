@@ -5,6 +5,7 @@
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 
+import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { Icon, type IconName } from "../icon"
 import type { StepStatus } from "./steps"
@@ -64,7 +65,7 @@ function StepRailItem({ title, status = "upcoming", current, onClick, className,
     <>
       <Icon name={mark.icon} size={20} aria-hidden="true" className={cn("shrink-0", mark.ink)} />
       <span className="truncate">{title}</span>
-      {word ? <span className="sr-only">{`, ${word}`}</span> : null}
+      {word && !onClick ? <SpokenWords>{word}</SpokenWords> : null}
     </>
   )
   return (
@@ -72,6 +73,7 @@ function StepRailItem({ title, status = "upcoming", current, onClick, className,
       {onClick ? (
         <ButtonPrimitive
           onClick={onClick}
+          aria-label={word ? spokenName(title, word) : undefined}
           aria-current={here ? "step" : undefined}
           className={cn(ROW, "text-foreground transition-colors", here ? "bg-surface-selected" : "hover:bg-state-hover active:bg-state-pressed")}
         >

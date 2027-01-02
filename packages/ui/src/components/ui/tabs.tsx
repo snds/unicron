@@ -6,6 +6,7 @@
 import type * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
+import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { NavMark, resolveNavMark, type NavMarkProp } from "./rail"
 
@@ -95,8 +96,10 @@ export type TabsTriggerProps = TabsPrimitive.Tab.Props & {
 /** One tab. `index` is a number before the label; `mark` a count said in its name. */
 function TabsTrigger({ className, index, mark, keepCase = false, children, ...props }: TabsTriggerProps) {
   const resolved = resolveNavMark(mark)
+  const name = resolved?.words ? spokenName([index, index === undefined ? "" : " ", children], resolved.words) : undefined
   return (
     <TabsPrimitive.Tab
+      aria-label={name}
       data-slot="tabs-trigger"
       data-keep-case={keepCase ? "" : undefined}
       className={cn(TRIGGER, keepCase && "normal-case", className)}
@@ -108,14 +111,12 @@ function TabsTrigger({ className, index, mark, keepCase = false, children, ...pr
         </span>
       ) : null}
       {children}
-      {/* The mark is drawn for the eye; its words ("2", "2 waiting on you") are said once, here. */}
+      {/* Never drawn: it keeps the label and its count two words, as NavItem does. */}
+      {resolved ? " " : null}
+      {/* The mark is drawn for the eye; its words ("2", "2 waiting on you") are said once, in the name. */}
       {/* The count is the tab's meta, in the label ink (Figma's Show count). */}
       <NavMark mark={resolved} placement="inline" type="caption" className="text-text-label" />
-      {resolved?.words ? (
-        <span data-slot="tabs-trigger-mark-words" className="sr-only">
-          {`, ${resolved.words}`}
-        </span>
-      ) : null}
+      {resolved?.words && !name ? <SpokenWords data-slot="tabs-trigger-mark-words">{resolved.words}</SpokenWords> : null}
     </TabsPrimitive.Tab>
   )
 }

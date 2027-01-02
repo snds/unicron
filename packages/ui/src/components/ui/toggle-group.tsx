@@ -73,7 +73,7 @@ function ToggleGroupItem({
   ...props
 }: TogglePrimitive.Props & VariantProps<typeof toggleVariants> & { indicator?: IndicatorProp }) {
   const context = React.useContext(ToggleGroupContext)
-  const on = indicatorOnControl(indicator, ariaLabel)
+  const on = indicatorOnControl(indicator, ariaLabel, children)
   const look = context.variant || variant
   // Joined outline items draw no box of their own: the group draws it, and each item after the
   // first a rule on its leading side. Two boxes side by side would draw a 2px seam.
@@ -100,6 +100,7 @@ function ToggleGroupItem({
       {...props}
     >
       {children}
+      {on ? " " : null}
       {on?.mark}
       {on?.words}
     </TogglePrimitive>

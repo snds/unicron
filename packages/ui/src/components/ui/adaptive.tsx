@@ -6,6 +6,7 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 
 import { formatCount } from "../../lib/format"
+import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { Icon, type IconName } from "../icon"
 import { useViewport } from "../use-viewport"
@@ -392,14 +393,16 @@ function AdaptiveMenu({
 const SHEET_ROW =
   "type-ui text-text-body relative flex min-h-8 w-full cursor-default items-center gap-2.5 rounded px-2.5 py-1.5 text-left select-none pointer-coarse:min-h-touch-min hover:bg-surface-hover active:bg-surface-selected disabled:pointer-events-none disabled:opacity-50 aria-checked:bg-surface-selected data-current:bg-surface-selected data-current:hover:bg-surface-selected [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
 
-/** A row's count, at its end, as a Nav Item draws it: the folio role, label ink, body ink on the current row. Said after the words. */
-function MenuCount({ count, current }: { count: number; current: boolean }) {
+/** A row's count, at its end, as a Nav Item draws it: the folio role, label ink, body ink on the current row. `said`: the row's name doesn't hold it. */
+function MenuCount({ count, current, said }: { count: number; current: boolean; said: boolean }) {
   return (
     <>
+      {/* Never drawn: it keeps the words and the count apart. */}
+      {" "}
       <span data-slot="adaptive-menu-item-count" aria-hidden="true" className={cn("type-folio ms-auto shrink-0 ps-4", current ? "text-text-body" : "text-text-label")}>
         {formatCount(count)}
       </span>
-      <span className="sr-only">{`, ${count.toLocaleString("en-US")}`}</span>
+      {said ? <SpokenWords>{count.toLocaleString("en-US")}</SpokenWords> : null}
     </>
   )
 }
@@ -428,11 +431,14 @@ export interface AdaptiveMenuItemProps {
 
 function AdaptiveMenuItem({ icon, children, onSelect, variant = "default", disabled, shortcut, keepOpen = false, count, current = false }: AdaptiveMenuItemProps) {
   const form = useMenuForm("AdaptiveMenuItem")
-  const counted = count !== undefined && count > 0 ? <MenuCount count={count} current={current} /> : null
+  const some = count !== undefined && count > 0
+  const name = some ? spokenName(children, count.toLocaleString("en-US")) : undefined
+  const counted = some ? <MenuCount count={count} current={current} said={!name} /> : null
   if (form.sheet) {
     return (
       <ButtonPrimitive
         type="button"
+        aria-label={name}
         data-slot="adaptive-menu-item"
         data-variant={variant}
         data-current={current ? "" : undefined}
@@ -451,7 +457,7 @@ function AdaptiveMenuItem({ icon, children, onSelect, variant = "default", disab
     )
   }
   return (
-    <DropdownMenuItem variant={variant} current={current} disabled={disabled} closeOnClick={!keepOpen} onClick={() => onSelect?.()}>
+    <DropdownMenuItem aria-label={name && shortcut ? `${name} ${shortcut}` : name} variant={variant} current={current} disabled={disabled} closeOnClick={!keepOpen} onClick={() => onSelect?.()}>
       {icon ? <Icon name={icon} /> : null}
       {children}
       {counted}

@@ -14,7 +14,7 @@ describe("StepRail", () => {
       </StepRail>
     )
     const rail = screen.getByRole("navigation", { name: "Setup steps" })
-    expect(within(rail).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Welcome, done", "Workspace, needs a fix", "Models"])
+    expect(within(rail).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Welcome done", "Workspace needs a fix", "Models"])
     expect(rail.querySelectorAll("[aria-current=step]")).toHaveLength(1)
     expect(rail.querySelector("[aria-current=step]")).toHaveTextContent("Workspace")
   })
