@@ -1,5 +1,24 @@
 # @unicron/ui
 
+## 3.1.0
+
+### Minor Changes
+
+- 9dc9fdd: Screen reader names:
+  
+  - `SidebarFoot` takes `status.label`, the name of a status line that opens something ("Claude: 12% left, open Spending"). Without it the line is still named by its words.
+  - `SidebarFoot` in the rail, without Settings: an account link or button with no `label` had no name at all. It is now named by the account's name and meta ("Sean, $1.20 today").
+  - `SettingsFrame` on a phone: a section row with a mark reads "About, Update ready", not "About , Update ready".
+
+### Patch Changes
+
+- 3ba7a42: `unicron-codemod colors` now also moves words and icons from the solid needs-you purple to the lighter text purple (`text-needs-you-fill` becomes `text-needs-you-text`). The solid is hard to see on dark, at about 3.4:1. If you already moved to 3.0, run the codemod again; a second run changes only what the first one missed.
+- dfce372: A dialog whose parts sit inside a `<form>` keeps its title and its actions in view while the body scrolls, as one without a form does. It works with the form around `DialogHeader`, `DialogBody` and `DialogFooter`, or around the body and the footer.
+  
+  That form no longer draws a box of its own: its padding, gap and background do nothing, and its parts get the dialog's own spacing. Remove any local style that pinned the header or the footer.
+- 7b6dbcd: - `FilterChipGroup` with `overflow`: the "+N" menu closes once a single choice is made. With `type="multiple"` it stays open, as before.
+  - Screen reader names with a count or a state read "Comments, 3", not "Comments , 3", in `TabsTrigger`, `ListGroup`, `NavSection`, `NeedsYou`, `FilterButton`, `StepRailItem`, `AdaptiveMenuItem`, and a `Button` or `ToggleGroupItem` with an `indicator`. When a control's label is a component of your own, Unicron can't read its words, so the name has no comma ("Comments 3"). A test that reads hidden words from `textContent` may need the new text.
+
 ## 3.0.1
 
 ### Patch Changes
