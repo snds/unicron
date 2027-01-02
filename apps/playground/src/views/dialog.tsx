@@ -82,6 +82,33 @@ export default function DialogView() {
         )}
       </Stage>
 
+      <Stage label="Form · its parts inside a <form>, taller than its window: the title and the actions stay put" width={1392} height={400} app="lockdown">
+        {(container) => (
+          <Dialog open modal={false}>
+            <DialogContent container={container}>
+              <form className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()}>
+                <DialogHeader>
+                  <DialogOverline>New login · personal vault</DialogOverline>
+                  <DialogTitle>figma.com</DialogTitle>
+                </DialogHeader>
+                <DialogBody>
+                  <TextField label="Website" defaultValue="figma.com" />
+                  <TextField label="Username" defaultValue="kestrel04" />
+                  <TextField label="Display name" defaultValue="Kestrel" />
+                  <TextField label="Folder" defaultValue="Design" />
+                  <TextField label="Tags" defaultValue="work, design" />
+                  <TextField label="Note" defaultValue="Shared with Mira" />
+                </DialogBody>
+                <DialogFooter>
+                  <Button variant="secondary">Cancel</Button>
+                  <Button type="submit">Save login</Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+          </Dialog>
+        )}
+      </Stage>
+
       <Stage label="Compose · 52% of the window, with a sticky footer (Vale D02)" width={1392} height={480} app="vale">
         {(container) => (
           <Dialog open modal={false}>

@@ -163,7 +163,9 @@ function DialogContent({
             // With a DialogBody, the body is what scrolls and this box only takes over when the
             // window is too short for the header, the footer and a line of the body. Either way
             // its bottom fade stays off a footer.
-            className="flex min-h-0 flex-1 flex-col gap-(--c-dialog-padding-top) overflow-y-auto overscroll-contain fade-y has-[>[data-slot=dialog-footer]]:[--fade-y-end:0px] has-[>[data-sticky]]:[--fade-y-end:0px] px-(--c-dialog-padding) py-(--c-dialog-padding-top)"
+            // A form around the body draws no box (`contents`), so its parts lay out as if they were
+            // right inside. Its own padding, gap and background do nothing. A hidden form stays hidden.
+            className="flex min-h-0 flex-1 flex-col gap-(--c-dialog-padding-top) overflow-y-auto overscroll-contain fade-y has-[>[data-slot=dialog-footer]]:[--fade-y-end:0px] has-[>[data-sticky]]:[--fade-y-end:0px] has-[>form>[data-slot=dialog-footer]]:[--fade-y-end:0px] [&>form:not([hidden]):has(>[data-slot=dialog-body])]:contents px-(--c-dialog-padding) py-(--c-dialog-padding-top)"
           >
             {children}
           </div>
@@ -217,8 +219,8 @@ function DialogOverline({ className, ...props }: React.ComponentProps<"p">) {
 /**
  * What the dialog holds, between its header and its footer: fields, rows, a sentence. A dialog never
  * leaves its window (Sean, 2026-12-31): when it runs out of height the body scrolls, and the header
- * and the footer stay put. That needs the body right inside DialogContent; inside a wrapper of the
- * app's own (a `<form>`) the whole content scrolls instead.
+ * and the footer stay put. That needs the body right inside DialogContent, or right inside a
+ * `<form>` that is; in any other wrapper of the app's own the whole content scrolls instead.
  */
 function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -229,8 +231,8 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
         // The scroller, as SheetBody is. It reaches out over the padding and the gaps to the edges
         // and the two rules, so nothing is cut short of them and a field's focus ring is not
         // clipped. At least one 24px line stays in view between the paddings.
-        "[[data-slot=dialog-scroll]>&]:-mx-(--c-dialog-padding) [[data-slot=dialog-scroll]>&]:-my-(--c-dialog-padding-top) [[data-slot=dialog-scroll]>&]:px-(--c-dialog-padding) [[data-slot=dialog-scroll]>&]:py-(--c-dialog-padding-top)",
-        "[[data-slot=dialog-scroll]>&]:min-h-[calc(2*var(--c-dialog-padding-top)+--spacing(6))] [[data-slot=dialog-scroll]>&]:flex-auto [[data-slot=dialog-scroll]>&]:overflow-y-auto [[data-slot=dialog-scroll]>&]:overscroll-contain [[data-slot=dialog-scroll]>&]:fade-y",
+        "[:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:-mx-(--c-dialog-padding) [:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:-my-(--c-dialog-padding-top) [:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:px-(--c-dialog-padding) [:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:py-(--c-dialog-padding-top)",
+        "[:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:min-h-[calc(2*var(--c-dialog-padding-top)+--spacing(6))] [:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:flex-auto [:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:overflow-y-auto [:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:overscroll-contain [:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:fade-y",
         className
       )}
       {...props}
@@ -249,8 +251,9 @@ function DialogFooter({
   /**
    * Keep the footer pinned to the bottom of the dialog while its content scrolls, so the actions
    * never scroll out of view. A footer beside a `DialogBody` stays put without it; this is for a
-   * dialog with no body, or one in a wrapper of the app's own. Off by default. The footer is then opaque, reaches the dialog's
-   * edges, and a hairline above it shows that the content runs on under it.
+   * dialog with no body, or one in a wrapper of the app's own other than a `<form>`. Off by
+   * default. The footer is then opaque, reaches the dialog's edges, and a hairline above it shows
+   * that the content runs on under it.
    */
   sticky?: boolean
 }) {
