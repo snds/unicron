@@ -564,8 +564,10 @@ square, with a hairline. The dim behind a layer is `scrim-dialog`,
   window, which meets all four edges. A bottom sheet is a different layer: it meets the sides and the bottom by design.
 - When it runs out of height, `DialogBody` scrolls between a header and a footer that stay put. In
   a window too short for those and one line of the body, the whole content scrolls instead. Put
-  `DialogHeader`, `DialogBody` and `DialogFooter` right inside `DialogContent`; in a wrapper of the
-  app's own (a `<form>`) everything scrolls together. No dialog sets its own width or scrolling.
+  `DialogHeader`, `DialogBody` and `DialogFooter` right inside `DialogContent`, or right inside a
+  `<form>` that is: around all three, or around the body and the footer. That form draws no box, so
+  its own padding, gap and background do nothing. In any other wrapper of the app's own everything
+  scrolls together. No dialog sets its own width or scrolling.
 - The command menu hangs a third of the way down, so it has the two thirds below that, less the
   margin. Past that its results scroll and its search field stays.
 - **Header.** `DialogOverline` over `DialogTitle` (`type-title`), with a hairline below. The footer has one above. `DialogTitle` lays a leading Back
@@ -593,7 +595,7 @@ square, with a hairline. The dim behind a layer is `scrim-dialog`,
 - **Sticky footers** (`sticky` on `DialogFooter`, `DialogActions` and `SheetFooter`). The footer
   stays at the bottom of what scrolls around it and is opaque, so content scrolls under it. In a
   dialog a footer beside a `DialogBody` already stays put; `sticky` is for a dialog with no body, or
-  one in a wrapper of the app's own. In a sheet, `SheetBody`
+  one in a wrapper of the app's own other than a `<form>`. In a sheet, `SheetBody`
   scrolls and a `SheetFooter` after it already stays put; `sticky` is for a footer inside
   something that scrolls.
 - **`beforeContent`** on `DialogContent`, `SheetContent`, `AdaptiveSheetContent` and

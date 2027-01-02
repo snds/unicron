@@ -543,7 +543,7 @@ describe("Dialog anatomy (2026-11: Lockdown D05, D09; Vale D02)", () => {
     render(<NewLogin />)
     const body = popup().querySelector('[data-slot="dialog-body"]') as HTMLElement
     expect(body.parentElement).toHaveAttribute("data-slot", "dialog-scroll")
-    const inside = (c: string) => `[[data-slot=dialog-scroll]>&]:${c}`
+    const inside = (c: string) => `[:is([data-slot=dialog-scroll],[data-slot=dialog-scroll]>form)>&]:${c}`
     expect(body.className.split(" ")).toEqual(
       expect.arrayContaining(["overflow-y-auto", "flex-auto", "fade-y", "min-h-[calc(2*var(--c-dialog-padding-top)+--spacing(6))]"].map(inside))
     )
@@ -551,6 +551,27 @@ describe("Dialog anatomy (2026-11: Lockdown D05, D09; Vale D02)", () => {
     expect(popup().querySelector('[data-slot="dialog-footer"]')!.className.split(" ")).toContain("shrink-0")
     // When even that does not fit the whole content scrolls, and its fade stays off the actions.
     expect((popup().querySelector('[data-slot="dialog-scroll"]') as HTMLElement).className.split(" ")).toContain("has-[>[data-slot=dialog-footer]]:[--fade-y-end:0px]")
+  })
+
+  it("a form around the parts draws no box, so they lay out as if right inside the content; a hidden form stays hidden", () => {
+    render(
+      <Dialog open>
+        <DialogContent>
+          <form aria-label="New login">
+            <DialogHeader>
+              <DialogTitle>github.com</DialogTitle>
+            </DialogHeader>
+            <DialogBody>Website</DialogBody>
+            <DialogFooter>Save</DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+    )
+    const scroll = screen.getByRole("form", { name: "New login" }).parentElement!
+    expect(scroll).toHaveAttribute("data-slot", "dialog-scroll")
+    expect(scroll.className.split(" ")).toEqual(
+      expect.arrayContaining(["[&>form:not([hidden]):has(>[data-slot=dialog-body])]:contents", "has-[>form>[data-slot=dialog-footer]]:[--fade-y-end:0px]"])
+    )
   })
 
   it("a description is the caption note Figma draws under a review's rows, in secondary ink, and describes the dialog", () => {
