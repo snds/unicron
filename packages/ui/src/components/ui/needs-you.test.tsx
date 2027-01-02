@@ -207,7 +207,7 @@ describe("NeedsYou size=\"compact\" (contract 5.1c C19, Lockdown LA8)", () => {
     render(<Line title="Pairing request // Chrome on Linux // 01:12 left" more={1} />)
     const title = document.querySelector('[data-slot="needs-you-title"]') as HTMLElement
     const hidden = title.querySelector(".sr-only") as HTMLElement
-    expect(hidden).toHaveTextContent(", 1 more waiting")
+    expect(hidden).toHaveTextContent("1 more waiting")
     // The hidden words are positioned (sr-only) and sit after the cut text. The title cuts them
     // only if it is their containing box: positioned, with its overflow hidden.
     expect(classesOf(title)).toEqual(expect.arrayContaining(["relative", "truncate"]))

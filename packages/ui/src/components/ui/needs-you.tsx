@@ -4,6 +4,7 @@
 
 import * as React from "react"
 
+import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 
 /** The words in a node, as a screen reader gets them: what is under `aria-hidden` is left out. */
@@ -165,6 +166,7 @@ function NeedsYouBlock({
   // again when they change), so a screen reader hears a change: a region that arrives already
   // full is not reliably read. Written through the DOM, the one place the words go.
   const words = [wordsOf(title), more ? `, ${more} more waiting` : "", body ? `. ${wordsOf(body)}` : ""].join("")
+  const name = more ? spokenName(title, `${more} more waiting`) : undefined
   const announcer = React.useRef<HTMLSpanElement>(null)
   React.useEffect(() => {
     if (announcer.current) announcer.current.textContent = words
@@ -176,7 +178,8 @@ function NeedsYouBlock({
       data-size="default"
       data-look={look}
       data-covered={covered ? "" : undefined}
-      aria-labelledby={titleId}
+      aria-label={name}
+      aria-labelledby={name ? undefined : titleId}
       aria-describedby={bodyId}
       // Covered by a compact line on a layer: invisible and out of the reading order, but it keeps
       // its space, so nothing on the page moves when the layer closes and it comes back.
@@ -194,7 +197,7 @@ function NeedsYouBlock({
         {more ? (
           <>
             <span aria-hidden="true">{` · +${more}`}</span>
-            <span className="sr-only">{`, ${more} more waiting`}</span>
+            <SpokenWords>{`${more} more waiting`}</SpokenWords>
           </>
         ) : null}
       </p>
@@ -243,6 +246,7 @@ function NeedsYouCompact({
   const uid = React.useId()
   const titleId = `${uid}-title`
   const words = [wordsOf(title), more ? `, ${more} more waiting` : ""].join("")
+  const name = more ? spokenName(title, `${more} more waiting`) : undefined
   const announcer = React.useRef<HTMLSpanElement>(null)
   React.useEffect(() => {
     if (announcer.current) announcer.current.textContent = words
@@ -251,18 +255,19 @@ function NeedsYouCompact({
     <section
       data-slot="needs-you"
       data-size="compact"
-      aria-labelledby={titleId}
+      aria-label={name}
+      aria-labelledby={name ? undefined : titleId}
       className={cn("flex h-control min-w-0 shrink-0 items-center gap-4 bg-message-needs-you pr-2 pl-4 text-message-needs-you-ink inset-ring inset-ring-message-needs-you-edge", className)}
       {...props}
     >
-      {/* `relative`: the title is the box of its own hidden words (", 1 more waiting"). They sit after
+      {/* `relative`: the title is the box of its own hidden words ("1 more waiting"). They sit after
           the cut text, past the title's edge; without it they would escape the cut and widen the page. */}
       <p id={titleId} data-slot="needs-you-title" className="type-overline text-message-needs-you-ink relative min-w-0 flex-1 truncate">
         {title}
         {more ? (
           <>
             <span aria-hidden="true">{` · +${more}`}</span>
-            <span className="sr-only">{`, ${more} more waiting`}</span>
+            <SpokenWords>{`${more} more waiting`}</SpokenWords>
           </>
         ) : null}
       </p>

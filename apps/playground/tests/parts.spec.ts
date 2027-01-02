@@ -1136,3 +1136,13 @@ test("a sidebar foot's status line that opens something says so in its name (Val
   await expect(status).toHaveAccessibleName("Claude: 12% left until 3 PM, open Spending")
   await expect(status).toHaveText("Claude: 12% left until 3 PM")
 })
+
+for (const [name, width] of [["tabs", 1440], ["list-group", 1440], ["nav-item", 1440], ["shell-vale", 1440], ["button", 1440], ["indicator", 1440], ["segmented-toggle", 1440], ["steps", 1440], ["needs-you", 1440], ["settings-vale", 390]] as const) {
+  test(`no name in ${name} has a space before its comma ("Comments , 3")`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await open(page, name, "vale", "stone")
+    const names = await view(page).ariaSnapshot()
+    expect(names.length).toBeGreaterThan(40)
+    expect(names.split("\n").filter((line) => / ,/.test(line))).toEqual([])
+  })
+}

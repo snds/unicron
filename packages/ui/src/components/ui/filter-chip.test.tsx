@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -320,6 +320,32 @@ describe("FilterChipGroup overflow (Chip Overflow)", () => {
     expect(screen.getByRole("menuitemcheckbox", { name: "Done" })).toHaveAttribute("aria-checked", "true")
     fireEvent.click(failed)
     expect(onValueChange).toHaveBeenLastCalledWith(["done", "failed"])
+  })
+
+  it("closes the menu once a single choice is made, and keeps it open for several", async () => {
+    const chips = ["open", "waiting", "done", "failed"].map((v) => (
+      <FilterChip key={v} value={v}>
+        {v}
+      </FilterChip>
+    ))
+    const { unmount } = render(
+      <FilterChipGroup label="Status" overflow defaultValue="open">
+        {chips}
+      </FilterChipGroup>
+    )
+    fireEvent.click(await screen.findByRole("button", { name: "2 more" }))
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "failed" }))
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
+    expect(screen.getByRole("button", { name: "2 more, one on" })).toBeInTheDocument()
+    unmount()
+    render(
+      <FilterChipGroup type="multiple" label="Status" overflow>
+        {chips}
+      </FilterChipGroup>
+    )
+    fireEvent.click(await screen.findByRole("button", { name: "2 more" }))
+    fireEvent.click(await screen.findByRole("menuitemcheckbox", { name: "failed" }))
+    expect(screen.getByRole("menuitemcheckbox", { name: "failed" })).toHaveAttribute("aria-checked", "true")
   })
 
   it("scrolls instead on touch", () => {

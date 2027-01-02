@@ -364,7 +364,7 @@ function FilterChipGroup(props: FilterChipGroupProps) {
               ) : (
                 <DropdownMenuRadioGroup value={checked ?? ""} onValueChange={(next) => ctx.toggle(String(next))}>
                   {folds.hidden.map((c) => (
-                    <DropdownMenuRadioItem key={c.value} value={c.value}>
+                    <DropdownMenuRadioItem key={c.value} value={c.value} closeOnClick>
                       {c.label}
                     </DropdownMenuRadioItem>
                   ))}
