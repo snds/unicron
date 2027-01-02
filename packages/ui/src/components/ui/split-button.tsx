@@ -37,6 +37,7 @@ function SplitButton({
   menuDisabled,
   variant = "default",
   size = "default",
+  shape = "default",
   disabled,
   loading,
   disabledReason,
@@ -60,6 +61,7 @@ function SplitButton({
         <Button
           variant={variant}
           size={size}
+          shape={shape}
           disabled={disabled}
           loading={loading}
           {...props}
@@ -73,7 +75,7 @@ function SplitButton({
         <DropdownMenuTrigger
           data-slot="split-button-menu"
           disabled={disabled || menuDisabled || loading}
-          render={<Button variant={variant} size={square} aria-label={menuLabel} />}
+          render={<Button variant={variant} size={square} shape={shape} aria-label={menuLabel} />}
         >
           <Icon name="chevron--down" />
         </DropdownMenuTrigger>

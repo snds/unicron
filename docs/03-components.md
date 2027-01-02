@@ -58,12 +58,12 @@ own families: a shell part sets the layout an app would otherwise write with cla
 
 | Module | Exports | Family | Base |
 |---|---|---|---|
-| `button` | `Button` (`variant`: default (Primary), secondary = outline (the ink outline), ghost, destructive (the critical fill), link, ghost-muted, ghost-destructive, needs-you, needs-you-outline, needs-you-text; `size`: default 32, sm 28, lg 44, icon 32, icon-sm 28, icon-lg 44, inline; `block`; `wrap`; `loading`; `disabledReason`; `indicator`), `buttonVariants`, `ButtonProps` | Action | Base UI Button |
+| `button` | `Button` (`variant`: default (Primary), secondary = outline (the ink outline), ghost, destructive (the critical fill), link, ghost-muted, ghost-destructive, needs-you, needs-you-outline, needs-you-text; `size`: default 32, sm 28, lg 40, icon 32, icon-sm 28, icon-lg 40, inline; `shape`: default (round), pill (the same), soft; `block`; `wrap`; `loading`; `disabledReason`; `indicator`), `buttonVariants`, `ButtonProps` | Action | Base UI Button |
 | `float-button` | `FloatButton` (`label`, `icon`, `avatar`: a person's photo, filling it; `kind`: neutral, primary; `size`: m 44, l 48; `current`; `extended`; `mark`; `onLongPress`, `longPressLabel`; `tooltip`), `floatButtonVariants`, `floatButtonLongPressKeys` | Action | Tooltip + Base UI Button. 1.0 |
-| `icon-button` | `IconButton` (`label`, `icon`, `tooltip`, `shortcut`, `render`, `indicator`; Button's `variant` and `size`) | Action | Tooltip + Button, or any `render` |
+| `icon-button` | `IconButton` (`label`, `icon`, `tooltip`, `shortcut`, `render`, `loading`, `indicator`; Button's `variant`, `size` and `shape`) | Action | Tooltip + Button, or any `render` |
 | `split-button` | `SplitButton` (`menuLabel`, `menu`, `menuProps`, `menuDisabled`; Button's props) | Action | Button + DropdownMenu. 1.0 |
-| `toggle` | `Toggle` (`size`: default 40, sm 32, lg 48; pressed is inverted ink), `toggleVariants` | Action | Base UI Toggle |
-| `toggle-group` | `ToggleGroup`, `ToggleGroupItem` (`indicator`, as on Button) | Action | Base UI ToggleGroup |
+| `toggle` | `Toggle` (`size`: default 40, sm 32, lg 48; `shape`, as on Button; pressed is inverted ink), `toggleVariants` | Action | Base UI Toggle |
+| `toggle-group` | `ToggleGroup` (`shape`, for every item), `ToggleGroupItem` (`indicator`, as on Button) | Action | Base UI ToggleGroup |
 | `button-group` | `ButtonGroup`, `ButtonGroupText`, `ButtonGroupSeparator`, `buttonGroupVariants`. Joined parts share one 1px edge | Action | div (useRender) |
 | `toolbar` | `Toolbar` (`size`: sm, default; `orientation`), `ToolbarButton` (`label`, `icon`, `shortcut`), `ToolbarToggle`, `ToolbarGroup`, `ToolbarSeparator` | Action | Base UI Toolbar. 1.0 |
 
@@ -84,9 +84,9 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `toggle-row` | `ToggleRow` (Switch's props, plus `label`, `description`, `badge`, `meta`, `rule`, `inset`, `disabledReason`; the whole row is the target) | Form | Base UI Switch. 1.0 |
 | `select` | `Select`, `SelectTrigger` (`size`: default 32, sm 28; 44 on touch), `SelectValue`, `SelectContent` (`width`, `alignItemWithTrigger`), `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator`, `SelectScrollUpButton`, `SelectScrollDownButton` | Form | Base UI Select |
 | `native-select` | `NativeSelect` (`size`: default, sm), `NativeSelectOption`, `NativeSelectOptGroup` | Form | select |
-| `filter-bar` | `FilterBar` (`label`), `FilterButton` (`count`), `FilterToken` (`field`, `onRemove`), `FilterClear` | Form | Owned. 2.26: filters as filters, not chips: a status menu and a Filter button, the filters that are on as removable 24-tall tokens on the 5% wash, then Clear |
-| `segmented-toggle` | `SegmentedToggle` (`value`, `onValueChange`, `size`: default, sm), `SegmentedToggleItem` (`value`, `icon`) | Form | Base UI RadioGroup. 2.26: picks how a set is shown (List / Board), never what is in it. A round sunken track, 32 tall; the chosen segment the popover surface with a hairline, no accent |
-| `filter-chip` | `FilterChip` (`icon`, `value`, `count`, `active`; `kind`: toggle, trigger, button), `FilterChipGroup` (`type`: single, multiple; `scroll`, `action`, `label`), `filterChipVariants` | Form | Base UI Button. 1.0 |
+| `filter-bar` | `FilterBar` (`label`), `FilterButton` (`count`), `FilterToken` (`field`, `onRemove`, `shape`), `FilterClear` | Form | Owned. 2.26: filters as filters, not chips: a status menu and a Filter button, the filters that are on as removable 24-tall tokens on the 5% wash, then Clear |
+| `segmented-toggle` | `SegmentedToggle` (`value`, `onValueChange`, `size`: default, sm; `shape`), `SegmentedToggleItem` (`value`, `icon`) | Form | Base UI RadioGroup. 2.26: picks how a set is shown (List / Board), never what is in it. A round sunken track, 32 tall; the chosen segment the popover surface with a hairline, no accent |
+| `filter-chip` | `FilterChip` (`icon`, `value`, `count`, `active`; `kind`: toggle, trigger, button; `shape`), `FilterChipGroup` (`type`: single, multiple; `scroll`, `action`, `label`, `shape`), `filterChipVariants` | Form | Base UI Button. 1.0 |
 
 ### Rows and data
 
@@ -153,7 +153,7 @@ own families: a shell part sets the layout an app would otherwise write with cla
 | `hover-card` | `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, `HoverCardTitle`, `HOVER_CARD_DELAY_MS` (500): a read-only look at one thing, 240 wide | Overlay | Base UI PreviewCard |
 | `dropdown-menu` | `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent` (`width`, `scrim`, `container`), `DropdownMenuItem` (`variant`: default, destructive; `current`), `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuGroup`, `DropdownMenuPortal`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `DropdownMenuWidth` | Navigation | Base UI Menu |
 | `command` | `Command` (`match`), `CommandDialog` (`size`, `container`, `beforeContent`), `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandItemAction`, `CommandShortcut`, `CommandSeparator`, `commandItemActionShortcut` | Overlay | cmdk + Dialog |
-| `tabs` | `Tabs`, `TabsList` (`variant`: default; `line` still works and draws the same round pills; `size`: default, fill), `TabsTrigger` (`index`), `TabsContent`, `tabsListVariants` | Navigation | Base UI Tabs |
+| `tabs` | `Tabs`, `TabsList` (`variant`: default; `line` still works and draws the same round pills; `size`: default, fill; `shape`), `TabsTrigger` (`index`), `TabsContent`, `tabsListVariants` | Navigation | Base UI Tabs |
 
 ### Chat and content
 
@@ -352,14 +352,18 @@ else is the app's, with `registerIcons`.
   `FloatButton` for the frame's own chrome (search, create, back).
 - **When not to use it:** to go to another page, use a link. For a setting that stays on, use `ToggleRow`.
 
-- **Button.** Every button is fully round. The label is `type-ui-emphasis`, and
+- **Button.** A button is fully round unless `shape` says otherwise. The label is `type-ui-emphasis`, and
   `type-control-strong` at `lg`. An outlined kind draws its 1px edge inside the box, so every kind
   is the same width. `default` is the Primary;
   `secondary` (and its alias `outline`) is the ink outline; `ghost` is text only with the same
   padding; `destructive` is the solid critical fill, for the one action a dialog exists to
   confirm; `ghost-muted` is a quiet secondary action; `ghost-destructive` is a destructive action
   that should not shout. `block` stretches it; `wrap` lets a long label take a second line.
-  `shape` is deprecated and does nothing, since every button is a pill.
+- **`shape`** sets the corner: fully round (`default`, or `pill`), or `soft`. Soft is 6px, and 8px on
+  a control 40 tall or more. Button, IconButton, SplitButton, Toggle, ToggleGroup, TabsList,
+  SegmentedToggle, FilterChip, FilterChipGroup, and FilterToken take it. A group sets it once for
+  everything in it. Use one shape across an app. Fields, FloatButton, the tab bar, and the
+  composer's Send don't take it.
 - **`size="inline"`** is a text action inside a sentence ("Your account needs you to **sign in
   again**"). It has no height or padding of its own and sits on the sentence's baseline. Pair it
   with `variant="link"`. It is underlined at rest, because its colour alone is under 3:1 against
@@ -372,7 +376,7 @@ else is the app's, with `registerIcons`.
 - **IconButton** is an icon-only control inside content. One `label` is both its accessible name
   and its tooltip, so the two never drift apart. `tooltip` gives longer text, `shortcut` adds a
   `Kbd`. `render` swaps the control: pass a `Toggle` for an on/off tool, or let a
-  `DropdownMenuTrigger` render it to open a menu.
+  `DropdownMenuTrigger` render it to open a menu. `loading` puts a spinner in the icon's place.
 
 ### Marks on navigation
 

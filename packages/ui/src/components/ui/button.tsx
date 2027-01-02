@@ -11,8 +11,8 @@ import { useDisabledReason } from "./field"
 import { indicatorOnControl, type IndicatorProp } from "./indicator"
 import { Spinner } from "./spinner"
 
-// The label of every boxed size: mono caps. Sizes under 44px also take `hit-area` (@unicron/ui's
-// styles), which widens the touch target to 44px on a coarse pointer. `inline` takes neither.
+// The label of every boxed size. Every one also takes `hit-area` (@unicron/ui's styles), which
+// widens the touch target to 44px on a coarse pointer. `inline` takes neither.
 // 2.0 (Figma Button 15:478): the label is ui/emphasis at S and M, control/strong at L, in sentence case.
 const LABEL = "type-ui-emphasis"
 const LABEL_L = "type-control-strong"
@@ -68,24 +68,26 @@ const variants = cva(
         default: cn(LABEL, "hit-area h-control-m px-3 py-1.5"),
         // S: 28 tall, 12 in. For rows and toolbars.
         sm: cn(LABEL, "hit-area h-control-s px-3 py-1"),
-        // L: 44 tall, 16 in, control/strong: sheet buttons, stacked full width.
-        lg: cn(LABEL_L, "h-control-l px-4 py-3"),
+        // L: 40 tall, 16 in, control/strong: sheet buttons, stacked full width.
+        lg: cn(LABEL_L, "hit-area h-control-l px-4 py-2.5"),
         // Older names, kept working: each is the nearest of the three heights.
         xs: cn(LABEL, "hit-area h-control-s px-3 py-1"),
         // Icon only (Icon Button 99:668): squares of the same heights, a 20px glyph.
         icon: "hit-area size-control-m",
         "icon-xs": "hit-area size-control-s",
         "icon-sm": "hit-area size-control-s",
-        "icon-lg": "size-control-l",
+        "icon-lg": "hit-area size-control-l",
         // A text action inside a line of text ("Sign in again"): no box and no caps of its own, so
         // it sits on the sentence's baseline in its size. Pair with variant="link". Underlined at
         // rest: its colour alone does not separate it from the sentence around it.
         inline: "h-auto gap-1 rounded-sm p-0 align-baseline underline underline-offset-3 text-[length:inherit] leading-[inherit] [&_svg:not([class*='size-'])]:size-[1em]",
       },
-      // Deprecated: a control has one corner, the 2px control radius. `pill` is accepted and draws it.
+      // Fully round (`default`, and `pill`, which says so), or the 6px control radius. A large
+      // button takes the next step up, 8 (compoundVariants below).
       shape: {
         default: "",
         pill: "",
+        soft: "rounded-sm",
       },
       // Stretch to the container (a sidebar's "Compose").
       block: {
@@ -101,6 +103,7 @@ const variants = cva(
       },
     },
     compoundVariants: [
+      { shape: "soft", size: ["lg", "icon-lg"], class: "rounded-md" },
       // One line is never shorter than the size.
       { wrap: true, size: "default", class: "min-h-control-m" },
       { wrap: true, size: ["sm", "xs"], class: "min-h-control-s" },
@@ -143,11 +146,11 @@ type ButtonProps = ButtonPrimitive.Props &
   }
 
 /**
- * Button: a mono caps label on a 2px corner. `default` is the screen's one primary action;
+ * Button: a sentence-case label in a round or a soft corner (`shape`). `default` is the screen's one primary action;
  * `secondary` (and `outline`) the ink outline; `ghost` text only; `destructive` the critical fill;
- * the `needs-you*` kinds belong on a needs-you message and nowhere else. Sizes `default` (40), `sm` (32,
- * rows and toolbars) and `lg` (48); `icon*` are squares of those heights and need an `aria-label`.
- * An icon is a child (`<Icon name="add" />`) and draws at 16px. `block` stretches it to its
+ * the `needs-you*` kinds belong on a needs-you message and nowhere else. Sizes `default` (32), `sm` (28,
+ * rows and toolbars) and `lg` (40); `icon*` are squares of those heights and need an `aria-label`.
+ * An icon is a child (`<Icon name="add" />`) and draws at 20px. `block` stretches it to its
  * container; `wrap` lets a long label take a second line there instead of leaving the box.
  */
 function Button({
@@ -174,6 +177,7 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
+      data-shape={shape}
       aria-label={on?.label ?? ariaLabel}
       aria-busy={loading || undefined}
       aria-describedby={reason.describedBy}
@@ -187,7 +191,8 @@ function Button({
       {loading ? (
         // Decorative here: the button's own aria-busy says it, and its name stays the label.
         <span data-slot="button-spinner" aria-hidden="true" className="inline-flex">
-          <Spinner />
+          {/* In place of the icon: 16 beside words, the icon's own 20 when there are none. */}
+          <Spinner className={size?.startsWith("icon") ? "size-icon" : undefined} />
         </span>
       ) : null}
       {children}

@@ -15,7 +15,7 @@ export default function IconButtonView() {
         <IconButton icon="time" label="Snooze" tooltip="Snooze until tomorrow, 08:00" />
       </Specimen>
 
-      <Specimen label="Sizes · Button's icon sizes: 32, 40, 48">
+      <Specimen label="Sizes · Button's icon sizes: 28, 32, 40">
         <IconButton icon="search" label="Search" size="icon-sm" />
         <IconButton icon="search" label="Search" />
         <IconButton icon="search" label="Search" size="icon-lg" />
@@ -26,6 +26,17 @@ export default function IconButtonView() {
         <IconButton icon="edit" label="Edit" variant="secondary" />
         <IconButton icon="trash-can" label="Delete" variant="ghost-destructive" />
         <IconButton icon="edit" label="Edit" disabled />
+      </Specimen>
+
+      <Specimen label="Shape · soft: 6px, and 8px at the large size">
+        <IconButton icon="edit" label="Edit" variant="secondary" size="icon-sm" shape="soft" />
+        <IconButton icon="edit" label="Edit" variant="secondary" shape="soft" />
+        <IconButton icon="edit" label="Edit" variant="secondary" size="icon-lg" shape="soft" />
+      </Specimen>
+
+      <Specimen label="Loading · a 20px spinner in the icon's place">
+        <IconButton icon="search" label="Search" loading />
+        <IconButton icon="search" label="Search" variant="secondary" loading />
       </Specimen>
 
       <Specimen label="As a toggle · render swaps the control; pressed is inverted ink">

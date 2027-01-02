@@ -28,16 +28,24 @@ const toggleVariants = cva(
         // A hairline box around it at rest.
         outline: "bg-transparent rule-box",
       },
-      // The Button's heights: 40, 32 (rows and toolbars), 48. Under 44 they take a touch target of 44.
+      // 40, 32 (rows and toolbars), 48. Under 44 they take a touch target of 44.
       size: {
         default: "hit-area h-10 min-w-10 px-3",
         sm: "hit-area h-8 min-w-8 px-2",
         lg: "h-control min-w-(--spacing-control) px-4",
       },
+      // Fully round, or the Button's soft corner: 6, and 8 on a control 40 tall or more.
+      shape: {
+        default: "",
+        pill: "",
+        soft: "rounded-md",
+      },
     },
+    compoundVariants: [{ shape: "soft", size: "sm", class: "rounded-sm" }],
     defaultVariants: {
       variant: "default",
       size: "default",
+      shape: "default",
     },
   }
 )
@@ -47,11 +55,12 @@ function Toggle({
   className,
   variant = "default",
   size = "default",
+  shape = "default",
   ...props
 }: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
   // A toggle on its own is pressed into the page like a button (motion-push). The variants carry no
   // transition, so each user names its own: a joined group's items change colour only.
-  return <TogglePrimitive data-slot="toggle" className={cn("motion-push", toggleVariants({ variant, size, className }))} {...props} />
+  return <TogglePrimitive data-slot="toggle" data-shape={shape} className={cn("motion-push", toggleVariants({ variant, size, shape, className }))} {...props} />
 }
 
 export { Toggle, toggleVariants }

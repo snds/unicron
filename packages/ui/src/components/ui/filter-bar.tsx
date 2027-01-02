@@ -4,6 +4,7 @@
 
 import * as React from "react"
 
+import type { ControlShape } from "../../lib/control-shape"
 import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { Icon } from "../icon"
@@ -75,20 +76,24 @@ export type FilterTokenProps = Omit<React.ComponentProps<"span">, "children"> & 
   onRemove?: () => void
   /** The remove button's name. Default "Remove <field> <value>" from the words. */
   removeLabel?: string
+  /** The corner: fully round, or `soft` (6px, the remove button 4 inside it). */
+  shape?: ControlShape
 }
 
 /**
  * FilterToken: one filter that is on. A round 24-tall token on the 5% wash (no line), `ui` in body
  * ink, the field before it in the label ink, and a small remove button at its end.
  */
-function FilterToken({ field, children, onRemove, removeLabel, className, ...props }: FilterTokenProps) {
+function FilterToken({ field, children, onRemove, removeLabel, shape = "default", className, ...props }: FilterTokenProps) {
   const words = [field, typeof children === "string" ? children : null].filter(Boolean).join(" ")
   return (
     <span
       data-slot="filter-token"
+      data-shape={shape}
       className={cn(
         "type-ui inline-flex h-6 max-w-full min-w-0 shrink-0 items-center gap-1 rounded-full bg-surface-quiet ps-2.5 text-text-body",
         onRemove ? "pe-0.5" : "pe-2.5",
+        shape === "soft" && "rounded-sm",
         className
       )}
       {...props}
@@ -107,7 +112,10 @@ function FilterToken({ field, children, onRemove, removeLabel, className, ...pro
           data-slot="filter-token-remove"
           aria-label={removeLabel ?? `Remove ${words || "filter"}`}
           onClick={onRemove}
-          className="hit-area inline-flex size-5 shrink-0 items-center justify-center rounded-full text-text-label transition-colors duration-(--motion-fast) hover:bg-surface-quiet-strong hover:text-text-body"
+          className={cn(
+            "hit-area inline-flex size-5 shrink-0 items-center justify-center rounded-full text-text-label transition-colors duration-(--motion-fast) hover:bg-surface-quiet-strong hover:text-text-body",
+            shape === "soft" && "rounded-xs"
+          )}
         >
           <Icon name="close" size="sm" />
         </button>

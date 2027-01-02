@@ -16,6 +16,7 @@ import { Separator } from "./separator"
 // back 1px over the one before). A part that is focused, open or invalid keeps its whole edge.
 // A focused part comes forward, so its ring is never under its neighbour. A separator stands
 // between two parts on its own 1px, and the part after it keeps its own edge.
+// The outer ends are round, or the soft corner when the button there is `shape="soft"`.
 // (The selector is written out in each class: Tailwind reads class names from the source as text.)
 const buttonGroupVariants = cva(
   "has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-full flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
@@ -23,9 +24,9 @@ const buttonGroupVariants = cva(
     variants: {
       orientation: {
         horizontal:
-          "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-full! *:data-slot:rounded-r-none [&>[data-slot]~[data-slot]]:rounded-l-none [&>[data-slot]:not([data-slot=button-group-separator])+[data-slot]:not([data-slot=button-group-separator],:focus,:focus-within,[aria-invalid=true],[data-popup-open],:has([aria-invalid=true]))]:join-l",
+          "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-full! [&>[data-slot][data-shape=soft]:not(:has(~[data-slot]))]:rounded-r-sm! [&>[data-slot][data-shape=soft][data-size$=lg]:not(:has(~[data-slot]))]:rounded-r-md! *:data-slot:rounded-r-none [&>[data-slot]~[data-slot]]:rounded-l-none [&>[data-slot]:not([data-slot=button-group-separator])+[data-slot]:not([data-slot=button-group-separator],:focus,:focus-within,[aria-invalid=true],[data-popup-open],:has([aria-invalid=true]))]:join-l",
         vertical:
-          "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-full! flex-col *:data-slot:rounded-b-none [&>[data-slot]~[data-slot]]:rounded-t-none [&>[data-slot]:not([data-slot=button-group-separator])+[data-slot]:not([data-slot=button-group-separator],:focus,:focus-within,[aria-invalid=true],[data-popup-open],:has([aria-invalid=true]))]:join-t",
+          "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-full! [&>[data-slot][data-shape=soft]:not(:has(~[data-slot]))]:rounded-b-sm! [&>[data-slot][data-shape=soft][data-size$=lg]:not(:has(~[data-slot]))]:rounded-b-md! flex-col *:data-slot:rounded-b-none [&>[data-slot]~[data-slot]]:rounded-t-none [&>[data-slot]:not([data-slot=button-group-separator])+[data-slot]:not([data-slot=button-group-separator],:focus,:focus-within,[aria-invalid=true],[data-popup-open],:has([aria-invalid=true]))]:join-t",
       },
     },
     defaultVariants: {

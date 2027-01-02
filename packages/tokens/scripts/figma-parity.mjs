@@ -6,12 +6,12 @@
 // dist/tokens.css, resolves it as a browser would, and compares:
 //
 //   - every role but the five accent roles (surfaces, lines, inks, status, counts, labels, charts,
-//     needs-you, critical, scrim): shared by every app since 2.0, so the same in every Figma mode of
-//     a ground, with no data-theme
-//   - the five accent roles a theme sets, with no data-theme, against Figma's `Default` mode.
-//     Figma has no Default mode, so these are reported as a known gap, not failed.
+//     needs-you, critical, scrim): shared by every app since 2.0, so the same on a ground
+//     for every app, with no data-theme
+//   - the five accent roles a theme sets, with no data-theme, against the library's own
+//     primary (the snapshot's `Default` modes: Figma's Unicron mode of Unicron / App color)
 //   - the five apps' themes the playground carries as fixtures (apps/playground/src/app-themes/),
-//     laid over the build, in their 10 Figma modes: every role, and each slot's hex. Each app owns
+//     laid over the build, each on both grounds with its own mode of Unicron / App color: every role, and each slot's hex. Each app owns
 //     its theme; these files are the playground's copies, so they must still be Figma's (or on that list).
 //   - the snapshot against itself: a role that points at another role in Figma (`alias`: status/idle
 //     at text/label) holds that role's value in every mode. A part re-read that took the new label
@@ -72,8 +72,12 @@ const SLOT_OF = {
   "primary/soft": "primary-soft", "primary/display": "primary-display",
   "primary/fill-hover": "primary-fill-hover", "small/primary": "primary-strong",
 }
+// A role that follows the accent without being a theme slot: it differs by app, and code derives it.
+const FOLLOWS_ACCENT = new Set(["line/focus"])
+// A role named differently in code: Figma's focus line is the ring.
+const CSS_NAME = { "line/focus": "--ring" }
 // A message surface is named for the message alone in code: message/info/surface is --message-info.
-const cssName = (figmaName) => `--${figmaName.replace(/^(message\/.+)\/surface$/, "$1").replace(/\//g, "-")}`
+const cssName = (figmaName) => CSS_NAME[figmaName] ?? `--${figmaName.replace(/^(message\/.+)\/surface$/, "$1").replace(/\//g, "-")}`
 
 const gaps = []
 const DEFAULT_MODE = "Default"
@@ -130,7 +134,7 @@ const hasDefault = snapshot.modes.includes(`${DEFAULT_MODE} / graphite`)
 for (const [role, { modes }] of Object.entries(snapshot.roles)) {
   for (const ground of ["graphite", "stone"]) {
     const vars = modeVars(parsed, null, ground)
-    if (!SLOT_OF[role]) {
+    if (!SLOT_OF[role] && !FOLLOWS_ACCENT.has(role)) {
       // Shared: the same in every Figma mode of this ground.
       for (const mode of appModes.filter((m) => m.endsWith(`/ ${ground}`))) compareRole(`${role} with no data-theme (${ground}), against ${mode}`, cssName(role), vars, modes[mode], `${role} ${ground}`)
     } else if (hasDefault) {
@@ -148,7 +152,7 @@ for (const theme of fixtures) {
     for (const ground of ["graphite", "stone"]) {
       const mode = `${theme.name} / ${ground}`
       if (!modes[mode]) continue // already reported under "the fixtures' modes"
-      compareRole(`${role} in ${mode} (${theme.file})`, cssName(role), modeVars(parsed, theme.name, ground, theme.slots), modes[mode], SLOT_OF[role] ? `${role} ${theme.name} ${ground}` : `${role} ${ground}`)
+      compareRole(`${role} in ${mode} (${theme.file})`, cssName(role), modeVars(parsed, theme.name, ground, theme.slots), modes[mode], SLOT_OF[role] || FOLLOWS_ACCENT.has(role) ? `${role} ${theme.name} ${ground}` : `${role} ${ground}`)
     }
   }
   for (const [role, slot] of Object.entries(SLOT_OF)) {
@@ -166,8 +170,8 @@ for (const theme of fixtures) {
       if (token.$value !== `${want.hex}${alpha}` && !aheadSeen.has(`${role} ${theme.name} ${ground}`)) same(where, token.$value, `${want.hex}${alpha}`)
     }
   }
-  const figmaModes = theme.json.$extensions?.["unicron.app"]?.figmaModes ?? {}
-  for (const ground of ["graphite", "stone"]) same(`${theme.file} figmaModes.${ground}`, figmaModes[ground], `${theme.name} / ${ground}`)
+  // The app's mode in Figma's Unicron / App color, by the name Figma shows.
+  same(`${theme.file} figmaMode`, theme.json.$extensions?.["unicron.app"]?.figmaMode?.toLowerCase(), theme.name)
 }
 
 // ── Type roles ───────────────────────────────────────────────────────────────────────────────
@@ -257,7 +261,7 @@ if (differences.length) {
   process.exit(1)
 }
 if (gaps.length) {
-  console.log(`figma parity: known gaps, reported and not failed (Figma has no Default mode in Unicron / Theme, no style for a role added in 1.1, and a Retired folder of styles): ${gaps.join(", ")}`)
+  console.log(`figma parity: known gaps, reported and not failed (no Figma style for a role added in 1.1, and a Retired folder of styles): ${gaps.join(", ")}`)
 }
 console.log(
   `✓ figma parity: the shared roles on both grounds, ${fixtures.length} app themes (playground fixtures) × ${Object.keys(snapshot.roles).length} roles in their ${appModes.length} modes (${colorsCompared} colours), ` +

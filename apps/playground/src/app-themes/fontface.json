@@ -4,10 +4,7 @@
     "unicron.app": {
       "name": "fontface",
       "order": 5,
-      "figmaModes": {
-        "graphite": "fontface / graphite",
-        "stone": "fontface / stone"
-      }
+      "figmaMode": "Fontface"
     }
   },
   "theme": {

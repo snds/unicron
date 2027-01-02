@@ -3,16 +3,17 @@
 //
 // The read-out is made outside this repo, by read-only Plugin API scripts against the Figma file
 // the published library "Unicron — Theme Studies v0.2" (file key nmLJwY8cugquuZqs8xyZr9). This script keeps only what the
-// tokens package holds to Figma: the 21 theme roles in every mode (the four apps' 8 today, and a
-// Default pair once Sean adds it), the text styles, and the space, radius and size numbers. scripts/figma-parity.mjs then holds every built value to the snapshot.
+// tokens package holds to Figma: the theme roles on both grounds for the library and each app, the text styles, and the space, radius and size numbers. scripts/figma-parity.mjs then holds every built value to the snapshot.
 //
 // Run it only when Figma has changed and a new read-out exists:
 //   node scripts/figma-snapshot.mjs <path/to/figma-tokens.json>
 // Then fix the sources until `pnpm --filter @unicron/tokens test` passes again: tokens/global.json
-// (the shared roles, and the default theme once Figma has a `Default` mode in Unicron / Theme),
+// (the shared roles, and the default theme),
 // tokens/type.json, and the playground's copies of the apps' themes
-// (apps/playground/src/app-themes/<app>.json; each app's own layer follows them). A mode named
-// `Default / graphite` or `Default / stone` is the core's theme; every other mode is an app's.
+// (apps/playground/src/app-themes/<app>.json; each app's own layer follows them). Unicron / Theme
+// has a mode per ground, and Unicron / App color one per app, so a mode in the snapshot is a pair:
+// `Default / graphite` and `Default / stone` are the library's own primary (the Unicron mode), and
+// every other pair is an app's (`vale / stone`).
 // The snapshot is never edited by hand.
 
 import fs from "node:fs"
@@ -36,18 +37,32 @@ const collection = (name) => {
 
 const primitives = collection("Unicron / Primitives")
 const theme = collection("Unicron / Theme")
+const appColor = collection("Unicron / App color")
 const space = collection("Unicron / Space")
 const primitiveId = new Map(primitives.variables.map((v) => [v.name, v.id]))
 
 const themeNames = new Set(theme.variables.map((v) => v.name))
 
-const modes = theme.modes.map((m) => m.name)
+// "Graphite (dark)" → graphite; "Unicron" → Default, "Vale" → vale.
+const groundOf = (name) => name.split(" ")[0].toLowerCase()
+const appOf = (name) => (name === "Unicron" ? "Default" : name.toLowerCase())
+const pairs = appColor.modes.flatMap((app) => theme.modes.map((ground) => ({ app: app.name, ground: ground.name, name: `${appOf(app.name)} / ${groundOf(ground.name)}` })))
+const modes = pairs.map((p) => p.name)
+const themeByName = new Map(theme.variables.map((v) => [v.name, v]))
+const appColorByName = new Map(appColor.variables.map((v) => [v.name, v]))
+/** A role's value for a pair, following its link to another role or to the app's color. */
+function valueIn(variable, { app, ground }) {
+  const own = variable.valuesByMode[ground]
+  if (appColorByName.has(own.alias)) return appColorByName.get(own.alias).valuesByMode[app]
+  if (themeByName.has(own.alias)) return { ...valueIn(themeByName.get(own.alias), { app, ground }), alias: own.alias }
+  return own
+}
 const roles = {}
 for (const variable of theme.variables) {
   const byMode = {}
-  for (const mode of modes) {
-    const v = variable.valuesByMode[mode]
-    byMode[mode] = {
+  for (const pair of pairs) {
+    const v = valueIn(variable, pair)
+    byMode[pair.name] = {
       hex: v.hex.toUpperCase(),
       alpha: v.alpha,
       ...(v.alias && { primitive: v.alias, primitiveId: primitiveId.get(v.alias) }),
@@ -55,7 +70,7 @@ for (const variable of theme.variables) {
   }
   // A role that points at another role (status/idle at text/label) keeps the link, so the parity
   // check can hold the two together.
-  const targets = new Set(modes.map((mode) => variable.valuesByMode[mode].alias))
+  const targets = new Set(theme.modes.map((ground) => variable.valuesByMode[ground.name].alias))
   const [target] = targets
   roles[variable.name] = {
     id: variable.id,
@@ -98,7 +113,7 @@ const snapshot = {
     method: readout.$meta.method,
   },
   modes,
-  defaultMode: theme.modes.find((m) => m.modeId === theme.defaultModeId).name,
+  defaultMode: modes[0],
   roles,
   type,
   ...numbers,

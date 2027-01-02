@@ -6,6 +6,7 @@ import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva } from "class-variance-authority"
 
+import type { ControlShape } from "../../lib/control-shape"
 import { cn } from "../../lib/utils"
 import { Icon, type IconName } from "../icon"
 import { formatListCount } from "./list-row"
@@ -43,8 +44,8 @@ const TRIGGER_OPEN =
   "gap-1 pr-1.5 aria-expanded:bg-[color-mix(in_oklab,var(--text-body)_12%,transparent)] aria-expanded:text-text-body"
 
 /** A filter chip's classes, for something drawn as one. */
-function filterChipVariants({ active = false, className }: { active?: boolean; className?: string } = {}): string {
-  return cn(chip({ active }), className)
+function filterChipVariants({ active = false, shape = "default", className }: { active?: boolean; shape?: ControlShape; className?: string } = {}): string {
+  return cn(chip({ active }), shape === "soft" && "rounded-sm", className)
 }
 
 interface GroupValue {
@@ -54,6 +55,7 @@ interface GroupValue {
   /** Single: which chip takes the Tab stop (the checked one, else the first). */
   tabStop: string | null
   register: (value: string, disabled: boolean, element: HTMLElement | null) => () => void
+  shape: ControlShape
 }
 
 const GroupContext = React.createContext<GroupValue | null>(null)
@@ -85,11 +87,13 @@ export type FilterChipProps = Omit<ButtonPrimitive.Props, "value" | "children" |
   active?: boolean
   defaultActive?: boolean
   onActiveChange?: (active: boolean) => void
+  /** The corner: fully round, or `soft` (6px). In a group, the group's, unless set here. */
+  shape?: ControlShape
 }
 
 /**
- * FilterChip (Figma 5): a square chip in the overline. Off is label ink with no fill; on is inverted
- * ink. In a `FilterChipGroup` of `type="single"` it is a radio (`aria-checked`, arrow keys); of
+ * FilterChip (Figma Filter Chip 15:503): a round or a soft chip (`shape`). Off is secondary ink on a
+ * light wash; on, body ink on a stronger one. In a `FilterChipGroup` of `type="single"` it is a radio (`aria-checked`, arrow keys); of
  * `type="multiple"`, or on its own, a toggle button (`aria-pressed`).
  *
  * `kind="trigger"` and `kind="button"` are plain buttons in the chip's look, never on: no
@@ -110,6 +114,7 @@ function FilterChip({
   active: activeProp,
   defaultActive = false,
   onActiveChange,
+  shape: shapeProp,
   disabled,
   className,
   onClick,
@@ -119,6 +124,7 @@ function FilterChip({
 }: FilterChipProps) {
   const toggle = kind === "toggle"
   const group = React.useContext(GroupContext)
+  const shape = shapeProp ?? group?.shape ?? "default"
   const [own, setOwn] = React.useState(defaultActive)
   const inGroup = toggle && group !== null && value !== undefined
   const active = toggle && (inGroup ? group.isActive(value) : (activeProp ?? own))
@@ -146,6 +152,7 @@ function FilterChip({
       ref={setRef}
       data-slot="filter-chip"
       data-kind={kind}
+      data-shape={shape}
       data-value={value}
       data-active={active || undefined}
       data-keep-case={keepCase ? "" : undefined}
@@ -156,7 +163,7 @@ function FilterChip({
       aria-haspopup={kind === "trigger" ? "dialog" : undefined}
       tabIndex={radio ? (group.tabStop === value ? 0 : -1) : undefined}
       disabled={disabled}
-      className={filterChipVariants({ active, className: cn(kind === "trigger" && TRIGGER_OPEN, className) })}
+      className={filterChipVariants({ active, shape, className: cn(kind === "trigger" && TRIGGER_OPEN, className) })}
       onClick={(event) => {
         onClick?.(event)
         if (event.defaultPrevented || !toggle) return
@@ -215,6 +222,8 @@ export type FilterChipGroupProps = Omit<React.ComponentProps<"div">, "defaultVal
     action?: React.ReactNode
     /** The group's name ("Filter tasks"), when no visible heading names it. */
     label?: string
+    /** Every chip's corner, the "+N" chip's too: fully round, or `soft` (6px). */
+    shape?: ControlShape
   }
 
 const NONE: readonly string[] = []
@@ -234,6 +243,7 @@ function FilterChipGroup(props: FilterChipGroupProps) {
     overflow = false,
     action,
     label,
+    shape = "default",
     children,
     className,
     onKeyDown,
@@ -288,8 +298,9 @@ function FilterChipGroup(props: FilterChipGroupProps) {
       },
       tabStop,
       register,
+      shape,
     }),
-    [type, selected, multiple, commit, checked, tabStop, register]
+    [type, selected, multiple, commit, checked, tabStop, register, shape]
   )
 
   const moveRadio = (event: React.KeyboardEvent<HTMLDivElement>) => {
