@@ -190,6 +190,8 @@ describe("AdaptiveMenu", () => {
       const role = presentation === "sheet" ? "button" : "menuitem"
       // The count is said after the words, once, in plain digits.
       const inbox = screen.getByRole(role, { name: "Inbox, 12" })
+      // In one piece, as an aria-label: a hidden part that starts with the comma reads "Inbox , 12" in a browser.
+      expect(inbox).toHaveAttribute("aria-label", "Inbox, 12")
       expect(inbox).toHaveAttribute("aria-current", "true")
       expect(inbox).toHaveAttribute("data-current", "")
       expect(inbox.className.split(" ")).toEqual(expect.arrayContaining(["data-current:bg-surface-selected"]))

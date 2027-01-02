@@ -8,6 +8,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { useRender } from "@base-ui/react/use-render"
 
+import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { Icon, type IconName } from "../icon"
 import { AppFrameRailContext } from "./app-frame-context"
@@ -200,13 +201,16 @@ function NavSection({ title, count, action, collapsed: collapsedProp, checkable,
       {count !== undefined ? (
         <>
           <span aria-hidden="true">{` · ${formatNavCount(count)}`}</span>
-          <span className="sr-only">{`, ${count.toLocaleString("en-US")}`}</span>
+          <SpokenWords>{count.toLocaleString("en-US")}</SpokenWords>
         </>
       ) : null}
     </>
   )
   // A tree and a radio group carry the heading's name themselves; a list sits in a named group.
   const ownName = tree || radios
+  // With a count the name is written out ("Apps, 4"); without one the heading is the name.
+  const name = count === undefined ? undefined : spokenName(title, count.toLocaleString("en-US"))
+  const naming = { "aria-label": name, "aria-labelledby": name ? undefined : headingId }
   // The rail draws icons only: a group whose rows have none (a list of conversations) leaves the rail.
   if (collapsed && !React.Children.toArray(children).some((child) => React.isValidElement<{ icon?: unknown; tile?: unknown }>(child) && (child.props.icon || child.props.tile))) return null
 
@@ -216,7 +220,7 @@ function NavSection({ title, count, action, collapsed: collapsedProp, checkable,
         data-slot="nav-section"
         data-collapsed={collapsed ? "" : undefined}
         role={ownName ? undefined : "group"}
-        aria-labelledby={ownName ? undefined : headingId}
+        {...(ownName ? undefined : naming)}
         className={cn("flex min-w-0 flex-col gap-1", collapsed && "items-center gap-2", className)}
         {...props}
       >
@@ -228,6 +232,7 @@ function NavSection({ title, count, action, collapsed: collapsedProp, checkable,
               <button
                 type="button"
                 id={headingId}
+                aria-label={name}
                 aria-expanded={open}
                 onClick={() => onOpenChange?.(!open)}
                 className="type-label text-text-label hover:text-text-secondary -mx-1 inline-flex max-w-full items-center gap-0.5 rounded-sm px-1 outline-none focus-visible:ring-2 focus-visible:ring-(--line-focus)"
@@ -255,7 +260,7 @@ function NavSection({ title, count, action, collapsed: collapsedProp, checkable,
           ref={listRef}
           data-slot="nav-section-list"
           role={tree ? "tree" : radios ? "radiogroup" : "list"}
-          aria-labelledby={ownName ? headingId : undefined}
+          {...(ownName ? naming : undefined)}
           // Rows 4 apart. Figma's Sidebar Group stacks them 2 apart; 4 keeps a section on the 4px grid.
           className={cn("flex min-w-0 flex-col gap-1", collapsed && "items-center gap-2")}
           onKeyDown={tree ? onTreeKey : radios ? onRadioKey : undefined}

@@ -2,6 +2,7 @@
 // Promoted from: Seeded in snds/unicron (2026-11 design direction: square marks, unread in ink, attention in the purple, counts as decisions §13 writes them; contract 5.1; no app PR, no DSA record)
 import * as React from "react"
 
+import { SpokenWords, spokenName } from "../../lib/spoken-name"
 import { cn } from "../../lib/utils"
 import { formatCount } from "../../lib/format"
 
@@ -60,16 +61,17 @@ export function indicatorCount(count: number): string {
 
 /**
  * What a control needs to carry an indicator: the mark in its top-right corner, and the words in its
- * name ("Tasks, 2 waiting for you"). With an `aria-label` the words join it; without one they ride
- * in an sr-only span after the control's own text. Null when nothing is wanted.
+ * name ("Tasks, 2 waiting for you"). With an `aria-label`, or `children` whose words are known, they
+ * join it; otherwise they ride in an sr-only span after the control's own text. Null when nothing is wanted.
  */
-export function indicatorOnControl(indicator: IndicatorProp | undefined, ariaLabel?: string) {
+export function indicatorOnControl(indicator: IndicatorProp | undefined, ariaLabel?: string, children?: React.ReactNode) {
   const said = indicatorLabel(indicator)
   if (!said) return null
+  const label = ariaLabel ? `${ariaLabel}, ${said}` : spokenName(children, said)
   return {
     mark: <IndicatorMark indicator={indicator} data-placement="corner" className="absolute top-1 right-1" />,
-    label: ariaLabel ? `${ariaLabel}, ${said}` : undefined,
-    words: ariaLabel ? null : <span className="sr-only">{`, ${said}`}</span>,
+    label,
+    words: label ? null : <SpokenWords>{said}</SpokenWords>,
   }
 }
 

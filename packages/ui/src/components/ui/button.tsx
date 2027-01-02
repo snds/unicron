@@ -167,7 +167,7 @@ function Button({
   "aria-describedby": describedBy,
   ...props
 }: ButtonProps) {
-  const on = indicatorOnControl(indicator, ariaLabel)
+  const on = indicatorOnControl(indicator, ariaLabel, children)
   const reason = useDisabledReason(disabled && !loading, disabledReason, describedBy)
   const button = (
     <ButtonPrimitive
@@ -191,6 +191,7 @@ function Button({
         </span>
       ) : null}
       {children}
+      {on ? " " : null}
       {on?.mark}
       {on?.words}
     </ButtonPrimitive>
