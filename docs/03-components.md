@@ -773,6 +773,10 @@ no shell CSS and no media query, and puts no `className` on a system component t
 - **`SettingsFrame`** is the settings layout: a section list (204) beside one column up to 720;
   groups under overlines past seven sections; "Find a setting" from ten. On a phone the list
   pushes each section.
+- **`SidebarFoot`** is a flush sidebar's foot. When its status line opens something, give
+  `status.label` a name that starts with the line's words and says what opens ("Claude: 12% left,
+  open Spending"). Without one a screen reader hears the words alone. In the rail the account's
+  tile is named by `account.label`, or by the name and the meta.
 - **`ContextPanel`** has three states: open (360, with tabs; the person can drag it from 320 to 560), a rail of icons and counts, and
   hidden.
 - **`FoldPanes`** puts two parts either side of a fold when a device is partly folded, and

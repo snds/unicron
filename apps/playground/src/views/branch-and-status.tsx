@@ -71,7 +71,7 @@ export default function BranchAndStatusView() {
             <NavItem label="Where the plan lives and who owns each step" href="#plan" pulls={[{ state: "merged", label: "Pull request 201 merged Tuesday" }]} />
           </NavSection>
           <SidebarFoot
-            status={{ mark: <LeftRing percent={12} label={null} />, text: "Claude: 12% left until 3 PM", onClick: () => {} }}
+            status={{ mark: <LeftRing percent={12} label={null} />, text: "Claude: 12% left until 3 PM", label: "Claude: 12% left until 3 PM, open Spending", onClick: () => {} }}
             account={{ name: "Mara Chen", initials: "MC", href: "#profile", meter: <LeftBars items={[{ id: "claude", name: "Claude plan", percent: 12 }, { id: "chatgpt", name: "ChatGPT plan", percent: 88 }, { id: "api", name: "Claude API", percent: 76 }]} />, meterTip: "What’s left" }}
             settings={{ onClick: () => {} }}
           />

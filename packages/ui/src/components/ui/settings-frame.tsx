@@ -125,15 +125,18 @@ function SettingsLanding({ sections, onOpen, foot }: { sections: SettingsSection
                       className={cn(LANDING_ROW, "rounded-lg transition-colors outline-none hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-(--line-focus)")}
                     >
                       {icon}
-                      <span className="type-body min-w-0 flex-1 truncate">{section.label}</span>
+                      {/* A mark's words are said with the label, in one piece: a browser puts a space between two
+                          parts of a flex row, so a part that starts with the comma reads "About , Update ready". */}
+                      {mark?.words ? <span className="sr-only">{`${section.label}, ${mark.words}`}</span> : null}
+                      <span aria-hidden={mark?.words ? true : undefined} className="type-body min-w-0 flex-1 truncate">
+                        {section.label}
+                      </span>
                       {section.detail !== undefined ? (
                         <span data-slot="settings-landing-detail" className="type-body min-w-0 shrink truncate text-muted-foreground">
                           {section.detail}
                         </span>
                       ) : null}
                       <NavMark mark={mark} placement="inline" />
-                      {/* The name is the row's own words (axe: label in name); a mark's words are added for a screen reader. */}
-                      {mark?.words ? <span className="sr-only">{`, ${mark.words}`}</span> : null}
                       <Icon name="chevron--right" size="sm" className="shrink-0 text-text-label" />
                     </button>
                   )}

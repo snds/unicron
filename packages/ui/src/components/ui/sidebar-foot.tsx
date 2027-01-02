@@ -57,7 +57,19 @@ const nameOf = (settings: SidebarFootSettings) => settings.label ?? "Settings"
 
 export type SidebarFootProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** The status line over the rule: an icon and a few words ("Synced just now"). */
-  status?: { icon?: IconName; /** Drawn in the icon's place: a `LeftRing`. */ mark?: React.ReactNode; text: string; /** It opens something (Spending): the line is a button. */ onClick?: () => void }
+  status?: {
+    icon?: IconName
+    /** Drawn in the icon's place: a `LeftRing`. */
+    mark?: React.ReactNode
+    text: string
+    /** It opens something (Spending): the line is a button. */
+    onClick?: () => void
+    /**
+     * The button's name, when `text` doesn't say what a press does: "Claude: 12% left, open Spending".
+     * Start it with `text`, so voice control finds it by the words it shows. Default: `text`.
+     */
+    label?: string
+  }
   account: SidebarFootAccount
   /** A second control before Settings (Lockdown's Lock): an `IconButton` at size `icon-sm`. */
   secondAction?: React.ReactNode
@@ -111,11 +123,11 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
             {namedTile}
           </IconButton>
         ) : account.href ? (
-          <a href={account.href} aria-label={account.label} aria-current={account.current ? "page" : undefined} className={tileClass}>
+          <a href={account.href} aria-label={accountName} aria-current={account.current ? "page" : undefined} className={tileClass}>
             {namedTile}
           </a>
         ) : account.onClick ? (
-          <button type="button" aria-label={account.label} onClick={account.onClick} className={tileClass}>
+          <button type="button" aria-label={accountName} onClick={account.onClick} className={tileClass}>
             {namedTile}
           </button>
         ) : (
@@ -206,7 +218,7 @@ function SidebarFoot({ status, account, secondAction, settings, collapsed: colla
   )
 }
 
-function StatusLine({ icon, mark, text, onClick }: NonNullable<SidebarFootProps["status"]>) {
+function StatusLine({ icon, mark, text, onClick, label }: NonNullable<SidebarFootProps["status"]>) {
   const words = (
     <>
       {mark ?? (icon ? <Icon name={icon} size="sm" className="shrink-0" /> : null)}
@@ -221,7 +233,7 @@ function StatusLine({ icon, mark, text, onClick }: NonNullable<SidebarFootProps[
       </p>
     )
   return (
-    <button type="button" data-slot="sidebar-foot-status" onClick={onClick} className={cn(line, "hit-area text-text-body hover:bg-surface-hover")}>
+    <button type="button" data-slot="sidebar-foot-status" aria-label={label} onClick={onClick} className={cn(line, "hit-area text-text-body hover:bg-surface-hover")}>
       {words}
     </button>
   )
