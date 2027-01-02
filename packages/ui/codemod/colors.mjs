@@ -5,6 +5,9 @@
 //     (`hover:bg-primary-fill-hover`). 3.0 never fades a solid: Radix has a step for it.
 //   - a read of `--g-needs-you-fill` or `--g-needs-you-on-fill`, which 3.0 split per ground →
 //     the role that picks the ground (`--needs-you-fill`).
+//   - the needs-you fill as a text or icon colour (`text-needs-you-fill`, `color: var(--needs-you-fill)`)
+//     → `needs-you-text`. The old amber was one colour for both; the purple solid is about 3.4:1 on
+//     graphite, so words and icons have their own role.
 //
 // Everything else is listed with its line, never rewritten, because the answer depends on what
 // it draws: a removed knob, the old amber written by hand, a needs-you fill used as a surface,
@@ -19,11 +22,17 @@ export const REMOVED_KNOBS = ["--c-status-orb-needs-you-edge", "--c-indicator-at
 const FILLS = { primary: "primary-fill-hover", "primary-fill": "primary-fill-hover", "critical-fill": "critical-fill-hover", "needs-you-fill": "needs-you-fill-hover" }
 const FADED = new RegExp(`(?<![\\w-])bg-(${Object.keys(FILLS).join("|")})/(?:90|85)(?![\\w.%-])`, "g")
 const SHARED_READ = /var\(\s*--g-(needs-you-(?:on-)?fill)(?=\s*[,)])/g
+// As ink: the utility, its `text-(--…)` and `text-[var(--…)]` forms, and the `color` property in CSS or
+// a style object. Not `background-color`, `border-color` or `backgroundColor`.
+const INK_CLASS = /(?<![\w-])text-needs-you-fill(?![\w-])/g
+const INK_ARBITRARY = /(?<![\w-])text-(?:\(--(?:g-)?needs-you-fill\)|\[var\(--(?:g-)?needs-you-fill\)\])/g
+const INK_PROPERTY = /(?<![\w-])(color\s*:\s*["'`]?\s*)var\(\s*--(?:g-)?needs-you-fill(?=\s*[,)])/g
 
 const LISTED = [
   { re: new RegExp(`(?:${REMOVED_KNOBS.join("|")})(?![\\w-])`, "g"), why: "gone in 3.0: needs-you marks have no outline. Delete it" },
   { re: /#f0b429(?![0-9a-f])/gi, why: "the old needs-you amber. Use the needs-you roles, or warning if something is wrong" },
   { re: /(?<![\w-])bg-needs-you-fill(?![\w/-])/g, why: "a solid needs-you fill. Keep it on a button or a count; a message takes bg-message-needs-you with text-message-needs-you-ink" },
+  { re: /(?<![\w-])(?:fill|stroke)-needs-you-fill(?![\w-])/g, why: "the solid needs-you fill on a drawing. An icon takes needs-you-text; a shape with a label on it keeps the fill" },
 ]
 
 /** Rewrite one source or CSS file. Returns { output, rewrites, notes }. */
@@ -35,6 +44,9 @@ export function transformColors(source) {
   let rewrites = 0
   const output = source
     .replace(FADED, (_, fill) => (rewrites++, `bg-${FILLS[fill]}`))
+    .replace(INK_CLASS, () => (rewrites++, "text-needs-you-text"))
+    .replace(INK_ARBITRARY, () => (rewrites++, "text-needs-you-text"))
+    .replace(INK_PROPERTY, (_, property) => (rewrites++, `${property}var(--needs-you-text`)) // before SHARED_READ, which would keep it a fill
     .replace(SHARED_READ, (_, role) => (rewrites++, `var(--${role}`))
   return { output, rewrites, notes }
 }
