@@ -62,7 +62,7 @@ function LogRow({ time, dateTime, href, link = false, children, render, classNam
           // 10 + 20 + 10 = 40. The time and the words share a baseline.
           "flex min-h-10 min-w-0 items-baseline gap-4 py-2.5",
           linked &&
-            "-mx-2 rounded-lg px-2 hover:bg-state-hover active:bg-state-pressed [&[href]_[data-slot=log-row-text]]:underline-offset-4 [&[href]:hover_[data-slot=log-row-text]]:underline",
+            "-mx-2 rounded-lg px-2 hover:bg-surface-hover active:bg-surface-selected [&[href]_[data-slot=log-row-text]]:underline-offset-4 [&[href]:hover_[data-slot=log-row-text]]:underline",
           className
         ),
         children: content,

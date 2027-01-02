@@ -558,7 +558,7 @@ function ListRow({
               <span
                 id={ids.status}
                 data-slot="list-row-status"
-                className={cn("type-meta whitespace-nowrap", tone === "live" ? "text-status-working" : "text-text-label")}
+                className={cn("type-meta whitespace-nowrap", tone === "live" ? "text-status-working-word" : "text-text-label")}
               >
                 {status}
               </span>

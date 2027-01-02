@@ -16,7 +16,7 @@ describe("ListGroup (Unicron visual QA: the Needs-you list)", () => {
     const button = screen.getByRole("button", { name: "Needs you, 3" })
     expect(heading).toContainElement(button)
     expect(button).toHaveAttribute("aria-expanded", "true")
-    expect(button.className).toContain("bg-surface-hover")
+    expect(button.className).toContain("bg-surface-quiet")
     const count = button.querySelector('[data-slot="list-group-count"]')!
     expect(count.className).toContain("text-text-label")
     expect(button.querySelector('[data-slot="status-orb"]')).not.toBeNull()

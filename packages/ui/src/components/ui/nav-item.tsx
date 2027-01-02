@@ -471,13 +471,13 @@ function NavItem({
   const wrapperRole = section && !collapsed && (section.tree || section.checkable === "single") ? "none" : undefined
 
   // Ink per part, as Figma binds it (Default, then Selected). The count stays the label ink on
-  // the selected fill too, as drawn. A critical item keeps its ink when selected: the neutral fill
-  // is light enough for it.
+  // the selected fill too, as drawn. A critical item keeps its ink when selected: its label takes
+  // the word step, which reads on the selected fill, and its icon the mark step.
   const ink = {
     // A reading part, so the label ink, never the faint one (Unicron 25: faint is for disabled and decoration).
     index: "text-text-label",
     icon: current ? "text-text-body" : critical ? "text-critical-text" : "text-text-secondary",
-    label: critical ? "text-critical-text" : current ? "text-text-body" : "text-text-secondary",
+    label: critical ? "text-status-failed-word" : current ? "text-text-body" : "text-text-secondary",
     count: "text-text-label",
     description: "text-text-label",
   }

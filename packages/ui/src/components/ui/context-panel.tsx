@@ -257,8 +257,8 @@ function ContextPanel({
                   // Figma Pill Tab (15:498), as Tabs draws it: 28 high, 9 at the sides, the control radius.
                   "type-ui hit-area inline-flex h-control-s shrink-0 items-center gap-1.5 rounded px-2.25 py-1 whitespace-nowrap transition-[color,background-color] duration-(--motion-fast) ease-(--motion-ease)",
                   active
-                    ? "type-ui-emphasis bg-surface-selected text-text-body"
-                    : "text-text-secondary hover:bg-surface-hover active:bg-surface-selected"
+                    ? "type-ui-emphasis bg-surface-quiet-strong text-text-body"
+                    : "text-text-secondary hover:bg-surface-quiet active:bg-surface-quiet-strong"
                 )}
               >
                 {tab.label}

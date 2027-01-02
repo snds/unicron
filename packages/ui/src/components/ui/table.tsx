@@ -206,7 +206,7 @@ function TableRow({ className, selected, onFocus, ref, ...props }: TableRowProps
         // A row that can be chosen: the whole row is the target, with the contract's washes; the
         // keyboard ring sits inside the row, so the box's edge never clips it.
         choice &&
-          "cursor-pointer hover:bg-[image:linear-gradient(var(--state-hover),var(--state-hover))] active:bg-[image:linear-gradient(var(--state-pressed),var(--state-pressed))] focus-visible:outline-offset-[calc(var(--stroke-emphasis)*-1)]",
+          "cursor-pointer hover:bg-[image:linear-gradient(var(--surface-hover),var(--surface-hover))] active:bg-[image:linear-gradient(var(--surface-selected),var(--surface-selected))] focus-visible:outline-offset-[calc(var(--stroke-emphasis)*-1)]",
         className
       )}
       {...props}

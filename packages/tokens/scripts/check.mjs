@@ -104,11 +104,12 @@ const slotRole = (slot) => [`var(--g-theme-stone-${slot})`, `var(--g-theme-graph
 const base = (name) => [`var(--g-base-${name}-stone)`, `var(--g-base-${name}-graphite)`]
 const FIGMA_ROLES = {
   ...Object.fromEntries([
-    "surface-ground", "surface-sunken", "surface-raised", "surface-popover", "surface-popover-frost", "surface-hover", "surface-selected",
+    "surface-ground", "surface-sunken", "surface-raised", "surface-popover", "surface-popover-frost", "surface-hover", "surface-selected", "surface-quiet", "surface-quiet-strong",
     "line-rule", "line-strong", "line-field", "line-grid-dot", "text-body", "text-secondary", "text-label", "text-faint",
     "secondary-live", "secondary-soft", "status-done", "status-working", "status-failed", "status-idle", "info-fill", "info-on-fill",
     "severity-concerning-fill", "severity-concerning-on-fill", "severity-urgent-fill", "severity-urgent-on-fill", "qr-plate", "qr-module",
     "warning-text", "small-critical", "small-live",
+    "status-done-word", "status-working-word", "status-failed-word", "status-warning-word",
   ].map((n) => [n, base(n)])),
   "surface-scrim": ["var(--g-scrim-stone)", "var(--g-scrim-graphite)"],
   "primary-fill": slotRole("primary-fill"),
@@ -139,8 +140,8 @@ const ALIASES = {
   ring: "var(--primary-mark)",
   ...same("card", "muted", "secondary")("var(--surface-raised)"),
   popover: "var(--surface-popover)",
-  ...same("accent", "state-hover")("var(--surface-hover)"),
-  "state-pressed": "var(--surface-selected)",
+  ...same("accent", "state-hover")("var(--surface-quiet)"),
+  "state-pressed": "var(--surface-quiet-strong)",
   ...same("status-needs-you", "attention", "attention-foreground")("var(--needs-you-text)"),
   "attention-surface": "var(--message-needs-you)",
   "success-surface": "var(--message-success)",

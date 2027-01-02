@@ -44,8 +44,8 @@ export const recipes = [
 
   // ── ChatMessage (Figma 32:103) ───────────────────────────────────────────────────────────────
   { id: "message-user-meta", source: "chat message user: meta type-overline text-text-label on the ground", kind: "text-label", paint: r("text-label"), over: GROUND },
-  { id: "message-bubble", source: "chat message user: the bubble, type-body text-text-body on bg-(--c-chat-bubble-fill) (surface-selected) over the ground", kind: "text-body", paint: r("text-body"), over: [...GROUND, r("surface-selected")] },
-  { id: "message-bubble-raised", source: "chat message user in a raised pane: the bubble wash over surface-raised", kind: "text-body", paint: r("text-body"), over: [...RAISED, r("surface-selected")] },
+  { id: "message-bubble", source: "chat message user: the bubble, type-body text-text-body on bg-(--c-chat-bubble-fill) (surface-quiet-strong) over the ground", kind: "text-body", paint: r("text-body"), over: [...GROUND, r("surface-quiet-strong")] },
+  { id: "message-bubble-raised", source: "chat message user in a raised pane: the bubble wash over surface-raised", kind: "text-body", paint: r("text-body"), over: [...RAISED, r("surface-quiet-strong")] },
   { id: "message-agent-meta", source: "chat message agent: meta type-overline text-secondary-live on the ground", kind: "text-label", paint: r("secondary-live"), over: GROUND },
   { id: "message-agent-body", source: "chat message agent: type-response text-text-body on the ground", kind: "text-body", paint: r("text-body"), over: GROUND },
   { id: "message-caret", source: "chat message streaming: the 8px live square, bg-secondary-live, on the ground", kind: "solid", paint: r("secondary-live"), over: GROUND },
@@ -93,10 +93,10 @@ export const recipes = [
   { id: "indicator-attention-count", source: "indicator badge attention: the count in --c-indicator-attention-badge-ink on --c-indicator-attention-badge-bg", kind: "on-fill", paint: r("c-indicator-attention-badge-ink"), over: [...GROUND, r("c-indicator-attention-badge-bg")] },
 
   // ── RunTrace ────────────────────────────────────────────────────────────────────────────────
-  { id: "trace-running", source: "run trace: the running step's label, type-meta text-secondary-live, on the ground", kind: "text-label", paint: r("secondary-live"), over: GROUND },
+  { id: "trace-running", source: "run trace: the running step's label, type-meta text-status-working-word, on the ground", kind: "text-label", paint: r("status-working-word"), over: GROUND },
   { id: "trace-step", source: "run trace: a step's label, type-meta text-text-body, on the ground", kind: "text-body", paint: r("text-body"), over: GROUND },
   { id: "trace-reasoning", source: "run trace: reasoning, type-caption text-text-secondary, on the ground", kind: "text-secondary", paint: r("text-secondary"), over: GROUND },
-  { id: "trace-failed", source: "run trace: the failed count, text-critical-text, on the ground", kind: "text-label", paint: r("critical-text"), over: GROUND },
+  { id: "trace-failed", source: "run trace: the failed count, text-status-failed-word, on the ground", kind: "text-label", paint: r("status-failed-word"), over: GROUND },
 
   // ── AgentPrompt (the needs-you look, Figma 15:517) ──────────────────────────────────────────
   { id: "prompt-row-edge", source: "agent prompt row: inset-ring-message-needs-you-edge, the 1px edge of a row that is not the safe one", kind: "border-rest", paint: r("message-needs-you-edge"), over: NEEDS_YOU },

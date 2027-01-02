@@ -28,7 +28,7 @@ describe("FilterBar", () => {
       </FilterToken>
     )
     const token = document.querySelector('[data-slot="filter-token"]')!
-    expect(classesOf(token)).toEqual(expect.arrayContaining(["h-6", "rounded-full", "bg-surface-hover", "type-ui", "text-text-body"]))
+    expect(classesOf(token)).toEqual(expect.arrayContaining(["h-6", "rounded-full", "bg-surface-quiet", "type-ui", "text-text-body"]))
     expect(token.className).not.toMatch(/rule-box|inset-ring|border/)
     expect(document.querySelector('[data-slot="filter-token-field"]')).toHaveClass("text-text-label")
     fireEvent.click(screen.getByRole("button", { name: "Remove Project Lockdown" }))

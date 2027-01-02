@@ -37,7 +37,7 @@ describe("RadioGroup and RadioRow (contract 5.1b #23)", () => {
   it("a row: rule on top, 12 / 16 in, label in ui, sentence in caption; rows stack with no gap", () => {
     render(<Images />)
     const row = screen.getByText("Ask").closest('[data-slot="radio-row"]')!
-    for (const name of ["rule-t", "px-4", "py-3", "hover:bg-state-hover"]) expect(row.className).toContain(name)
+    for (const name of ["rule-t", "px-4", "py-3", "hover:bg-surface-hover"]) expect(row.className).toContain(name)
     expect(screen.getByText("Ask").className).toContain("type-ui")
     expect(screen.getByText(/Blocked until/).className).toContain("type-caption")
     expect(screen.getByRole("radiogroup").className).toContain("has-[>[data-slot=radio-row]]:gap-0")

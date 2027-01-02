@@ -58,7 +58,7 @@ describe("Tabs", () => {
     expect(list.className).not.toMatch(/rule-box|p-0\.5/)
     expect(list.querySelector('[data-slot="tabs-indicator"]')).toBeNull()
     const tab = screen.getByRole("tab", { name: /Characters/ })
-    for (const name of ["data-active:type-ui-emphasis", "data-active:bg-surface-selected", "data-active:text-text-body", "not-data-active:hover:bg-surface-hover"]) expect(tab.className).toContain(name)
+    for (const name of ["data-active:type-ui-emphasis", "data-active:bg-surface-quiet-strong", "data-active:text-text-body", "not-data-active:hover:bg-surface-quiet"]) expect(tab.className).toContain(name)
     expect(tab.className).not.toMatch(/after:|bg-primary|bg-foreground|text-background/)
   })
 

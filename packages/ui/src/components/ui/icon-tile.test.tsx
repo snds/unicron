@@ -30,7 +30,7 @@ describe("IconTile (Warpcore IA canvas, project tiles)", () => {
     expect(tinted).toHaveAttribute("data-swatch", "07")
     expect(tinted!.className).toContain("var(--swatch-07)_16%")
     expect(plain).not.toHaveAttribute("data-swatch")
-    expect(plain!.className).toContain("bg-surface-selected")
+    expect(plain!.className).toContain("bg-surface-quiet-strong")
   })
 
   it("is decoration beside a name; with a label it is an image", () => {

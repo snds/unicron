@@ -9,7 +9,7 @@
     },
     "bubble-fill": {
       "$type": "color",
-      "$value": "{surface-selected}",
+      "$value": "{surface-quiet-strong}",
       "$description": "A person's bubble: fill only, no outline. The same wash as the small chips, so bubble and chips read as one family."
     }
   },
@@ -53,6 +53,7 @@
     },
     "attention": { "$type": "color", "$value": "{needs-you-text}", "$description": "The attention square." },
     "unread": { "$type": "color", "$value": "{secondary-live}", "$description": "The unread mark: the shared blue as a mark. The solid (info-fill) is too dark for a dot on graphite; a count keeps it." },
+    "concerning-edge": { "$type": "color", "$value": "{warning-text}", "$extensions": { "unicron.modes": { "dark": "{severity-concerning-fill}" } }, "$description": "The 1px edge outside a concerning dot, which is the yellow fill. On stone it makes the dot show; on graphite the yellow shows by itself, so the edge is the same yellow and the dot keeps its size." },
     "attention-badge-bg": { "$type": "color", "$value": "{needs-you-fill}" },
     "attention-badge-ink": { "$type": "color", "$value": "{needs-you-on-fill}" },
     "unread-badge-bg": { "$type": "color", "$value": "{info-fill}", "$description": "Count Badge, Severity=Default (Figma 193:593)." },

@@ -30,7 +30,7 @@ const chip = cva(
     variants: {
       active: {
         // Fill-only (2.26): a 5% wash at rest, no line; the composer is the one thing with a line.
-        false: "type-ui text-text-secondary bg-surface-hover hover:bg-surface-selected active:bg-[color-mix(in_oklab,var(--text-body)_11%,transparent)]",
+        false: "type-ui text-text-secondary bg-surface-quiet hover:bg-surface-quiet-strong active:bg-[color-mix(in_oklab,var(--text-body)_11%,transparent)]",
         true: "type-ui-emphasis bg-[color-mix(in_oklab,var(--text-body)_12%,transparent)] text-text-body hover:bg-[color-mix(in_oklab,var(--text-body)_15%,transparent)] active:bg-[color-mix(in_oklab,var(--text-body)_18%,transparent)]",
       },
     },

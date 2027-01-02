@@ -139,7 +139,7 @@ and the token lint refuses a step in `packages/ui/src`.
 | Steps | Group | Roles that read it |
 |---|---|---|
 | 1, 2 | Backgrounds | 1: `surface-sunken` on graphite. 2: `surface-ground` and `surface-raised` on graphite, `surface-sunken` on stone |
-| 3, 4, 5 | Interactive parts | 3: `surface-popover` on graphite, every soft surface (`primary-soft`, `critical-soft`, `message-*`). Alpha 2 and 3 on graphite, 3 and 4 on stone: `surface-hover`, `surface-selected` |
+| 3, 4, 5 | Interactive parts | 3: `surface-popover` on graphite, every soft surface (`primary-soft`, `critical-soft`, `message-*`). Alpha 2 and 3 on both grounds: `surface-hover`, `surface-selected`. `surface-quiet` and `surface-quiet-strong` are 2 and 3 on graphite, 3 and 4 on stone |
 | 6, 7, 8 | Borders | 6: a message's edge (`message-*-edge`). The neutral lines are Unicron's own |
 | 9, 10 | Solids | 9: every `*-fill`. 10: every `*-fill-hover` |
 | 11, 12 | Text | 11: coloured words, marks and labels. 12: `text-body`, `text-secondary`, a message's ink, coloured words under 16px |
@@ -166,8 +166,10 @@ surfaces are all white, so a hairline or a shadow sets them apart. The greys car
 | `surface-raised` | `#191919` | `#FFFFFF` | Fields, cards, the composer, the tab bar |
 | `surface-popover` | `#222222` | `#FFFFFF` | Solid layers: dialogs, a select's list |
 | `surface-popover-frost` | popover at 72% | popover at 72% | Menus, over a blur ([Elevation and frost](#elevation-and-frost)) |
-| `surface-hover` | neutral alpha 2, `#F6F6F60A` | neutral alpha 3, `#00104010` | A row or a quiet control under the pointer; a chip at rest |
-| `surface-selected` | neutral alpha 3, `#F6F6F614` | neutral alpha 4, `#000B3618` | A selected or pressed row, tab or segment; a person's chat bubble |
+| `surface-hover` | neutral alpha 2, `#F6F6F60A` | neutral alpha 2, `#00005506` | A row under the pointer |
+| `surface-selected` | neutral alpha 3, `#F6F6F614` | neutral alpha 3, `#00104010` | A selected or pressed row |
+| `surface-quiet` | neutral alpha 2, `#F6F6F60A` | neutral alpha 3, `#00104010` | A small neutral control at rest: a chip, a filter token, a quiet button, a group header. Hover on a see-through control; a highlighted menu item |
+| `surface-quiet-strong` | neutral alpha 3, `#F6F6F614` | neutral alpha 4, `#000B3618` | That control under the pointer or pressed; a selected tab; the current menu item; a person's chat bubble; a plain icon tile |
 | `surface-scrim` | black | `#141618` at 64% | The dim behind sheets, dialogs and menus ([Scrim](#scrim)) |
 
 **Lines and text**
@@ -199,7 +201,8 @@ surfaces are all white, so a hairline or a shadow sets them apart. The greys car
 |---|---|---|---|
 | `secondary-live` | `#73B7FF` | `#0E75CF` | Live activity and agents: live status, the filled part of a live progress bar. Also the unread dot. The same blue in every app |
 | `secondary-soft` | `#0B2847` | `#EAF3FD` | The live hue as a soft surface |
-| `status-done`, `status-working`, `status-failed`, `status-idle` | `#5CD298`, `#73B7FF`, `#FF9083`, `#B4B4B4` | `#207E4F`, `#0E75CF`, `#CB322E`, `#62646A` | A status mark and its word, all step 11. The word never shows without its mark |
+| `status-done`, `status-working`, `status-failed`, `status-idle` | `#5CD298`, `#73B7FF`, `#FF9083`, `#B4B4B4` | `#207E4F`, `#0E75CF`, `#CB322E`, `#62646A` | A status mark and its word, all step 11. In a row the word takes its `-word` role. The word never shows without its mark |
+| `status-done-word`, `status-working-word`, `status-failed-word`, `status-warning-word` | `#5CD298`, `#73B7FF`, `#FF9083`, `#FFCC4C` | `#006E40`, `#0066BF`, `#A50008`, `#463A20` | The word alone, in a row: 4.5:1 or more on the sunken ground, and under the hover and selected fills. Step 10 on stone (12 for the yellow), 11 on graphite. The mark beside it keeps its own role. `status-needs-you-word` is an alias of `needs-you-text`, which passes there already |
 | `status-needs-you` | an alias of `needs-you-text` | the same | The fifth status, so all five share a family of names |
 | `needs-you-fill`, `needs-you-fill-hover`, `needs-you-on-fill` | `#8E4EC6`, `#9A5CD0`, white | `#8E4EC6`, `#8347B9`, white | The purple that means "this waits on you", as a solid: the one action in a needs-you message, and its count |
 | `needs-you-text` | `#D19DFF` | `#8145B5` | The same purple as a mark or words |
@@ -230,7 +233,7 @@ The mark in a message takes step 11: `needs-you-text`, `critical-text`, `warning
 
 | Role | Use |
 |---|---|
-| `label-red` … `label-gray` | Twelve named colours for a tag, a calendar or a folder: red, orange, amber, green, teal, sky, blue, indigo, purple, pink, brown and gray. Never a status |
+| `label-red` … `label-gray` | Twelve named colours for a tag, a calendar or a folder: red, orange, amber, green, teal, sky, blue, indigo, purple, pink, brown and gray. Never a status. 3:1 or more on every row: step 9, but 11 for gray, and for indigo and purple on graphite |
 | `viz-series-1` … `viz-series-8`, `viz-other` | The series of a chart, in this order, and everything left over. The same in every app: the accent never colours data |
 | `viz-seq-1` … `viz-seq-7` | A ramp for one measure, low to high |
 | `viz-div-neg-3` … `viz-div-mid` … `viz-div-pos-3` | A ramp with a middle: below it blue, above it orange |
@@ -260,13 +263,14 @@ Two names to keep apart. `text-text-secondary` is Figma's secondary **text**. `b
 
 ### State and diff roles
 
-Hover and pressed are the shared surfaces `surface-hover` and `surface-selected` under a state's
-name. The diff washes exist only in code.
+Hover and pressed on a control are `surface-quiet` and `surface-quiet-strong` under a state's name.
+A row takes `surface-hover` and `surface-selected`, one step lighter on stone, so the coloured words
+in it stay readable. The diff washes exist only in code.
 
 | Role | Value | Tailwind | Use |
 |---|---|---|---|
-| `state-hover` | `surface-hover`, over whatever is underneath | `bg-state-hover` | Hover on a neutral or transparent control or row |
-| `state-pressed` | `surface-selected` | `bg-state-pressed` | Pressed |
+| `state-hover` | `surface-quiet`, over whatever is underneath | `bg-state-hover` | Hover on a neutral or transparent control |
+| `state-pressed` | `surface-quiet-strong` | `bg-state-pressed` | Pressed |
 | `diff-added` | a neutral wash of `text-body` in `surface-ground`: 8% on graphite, 3% on stone | `bg-diff-added`, `bg-(--c-diff-added)` | The wash behind an added line, the same rule in every theme. On stone 3% keeps body text on it at Lc 90. The `+` mark always shows |
 | `diff-removed` | `critical-soft` | `bg-diff-removed` | The wash behind a removed line. The `−` mark always shows |
 
@@ -292,7 +296,7 @@ Every shadcn name makes its Tailwind class and points at a Figma role. `scripts/
 | `foreground`, `card-foreground`, `popover-foreground`, `accent-foreground`, `secondary-foreground` | `text-body` |
 | `card`, `muted`, `secondary` | `surface-raised` |
 | `popover` | `surface-popover` |
-| `accent` | `surface-hover`: the hover and highlight fill |
+| `accent` | `surface-quiet`: the hover and highlight fill |
 | `support-foreground` | `text-secondary` |
 | `muted-foreground`, `muted-foreground-on-fill` | `text-label` |
 | `faint-foreground` | `text-faint` |
@@ -767,7 +771,7 @@ has to match its run's misses exactly, so an exception that starts passing fails
 The core's list, in short:
 
 <!-- contrast:exceptions start · written by `node scripts/contrast.mjs --write-docs` (packages/tokens); do not edit by hand -->
-The run lists 60 measures in 54 recipes. In short:
+The run lists 62 measures in 56 recipes. In short:
 
 | What | Where | Measures | Floor |
 |---|---|---|---|

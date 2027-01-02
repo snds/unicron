@@ -250,6 +250,25 @@
       },
       "stone": {
         "$type": "color",
+        "$value": "#00005506",
+        "$description": "Radix step neutral-a2.",
+        "$extensions": {
+          "unicron.step": "neutral-a2"
+        }
+      }
+    },
+    "surface-selected": {
+      "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the neutral alpha step after surface-hover.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#F6F6F614",
+        "$description": "Radix step neutral-a3.",
+        "$extensions": {
+          "unicron.step": "neutral-a3"
+        }
+      },
+      "stone": {
+        "$type": "color",
         "$value": "#00104010",
         "$description": "Radix step neutral-a3.",
         "$extensions": {
@@ -257,8 +276,27 @@
         }
       }
     },
-    "surface-selected": {
-      "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the neutral alpha step after surface-hover.",
+    "surface-quiet": {
+      "$description": "The resting fill of a small neutral control: a chip, a quiet button, a group header. One step stronger than surface-hover on stone, so the shape still shows on the sunken ground.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#F6F6F60A",
+        "$description": "Radix step neutral-a2.",
+        "$extensions": {
+          "unicron.step": "neutral-a2"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#00104010",
+        "$description": "Radix step neutral-a3.",
+        "$extensions": {
+          "unicron.step": "neutral-a3"
+        }
+      }
+    },
+    "surface-quiet-strong": {
+      "$description": "The step after surface-quiet: that control under the pointer, a person's chat bubble, and a plain icon tile.",
       "graphite": {
         "$type": "color",
         "$value": "#F6F6F614",
@@ -696,6 +734,82 @@
           "unicron.step": "info-12"
         }
       }
+    },
+    "status-done-word": {
+      "$description": "The word of a Done mark.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#5CD298",
+        "$description": "Radix step success-11.",
+        "$extensions": {
+          "unicron.step": "success-11"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#006E40",
+        "$description": "Radix step success-10.",
+        "$extensions": {
+          "unicron.step": "success-10"
+        }
+      }
+    },
+    "status-working-word": {
+      "$description": "The word of a Working mark.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#73B7FF",
+        "$description": "Radix step info-11.",
+        "$extensions": {
+          "unicron.step": "info-11"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#0066BF",
+        "$description": "Radix step info-10.",
+        "$extensions": {
+          "unicron.step": "info-10"
+        }
+      }
+    },
+    "status-failed-word": {
+      "$description": "The word of a Failed mark.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#FF9083",
+        "$description": "Radix step critical-11.",
+        "$extensions": {
+          "unicron.step": "critical-11"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#A50008",
+        "$description": "Radix step critical-10.",
+        "$extensions": {
+          "unicron.step": "critical-10"
+        }
+      }
+    },
+    "status-warning-word": {
+      "$description": "The word of a warning mark. Steps 9 and 10 of a yellow are too light to read on stone, so it takes 12 there.",
+      "graphite": {
+        "$type": "color",
+        "$value": "#FFCC4C",
+        "$description": "Radix step warning-11.",
+        "$extensions": {
+          "unicron.step": "warning-11"
+        }
+      },
+      "stone": {
+        "$type": "color",
+        "$value": "#463A20",
+        "$description": "Radix step warning-12.",
+        "$extensions": {
+          "unicron.step": "warning-12"
+        }
+      }
     }
   },
   "label": {
@@ -829,10 +943,10 @@
     "indigo": {
       "graphite": {
         "$type": "color",
-        "$value": "#3E63DD",
-        "$description": "Radix step label-indigo-9.",
+        "$value": "#93B4FF",
+        "$description": "Radix step label-indigo-11.",
         "$extensions": {
-          "unicron.step": "label-indigo-9"
+          "unicron.step": "label-indigo-11"
         }
       },
       "stone": {
@@ -847,10 +961,10 @@
     "purple": {
       "graphite": {
         "$type": "color",
-        "$value": "#8E4EC6",
-        "$description": "Radix step label-purple-9.",
+        "$value": "#D29DFF",
+        "$description": "Radix step label-purple-11.",
         "$extensions": {
-          "unicron.step": "label-purple-9"
+          "unicron.step": "label-purple-11"
         }
       },
       "stone": {
@@ -901,18 +1015,18 @@
     "gray": {
       "graphite": {
         "$type": "color",
-        "$value": "#6E6E6E",
-        "$description": "Radix step neutral-9.",
+        "$value": "#B4B4B4",
+        "$description": "Radix step neutral-11.",
         "$extensions": {
-          "unicron.step": "neutral-9"
+          "unicron.step": "neutral-11"
         }
       },
       "stone": {
         "$type": "color",
-        "$value": "#8B8E95",
-        "$description": "Radix step neutral-9.",
+        "$value": "#62646A",
+        "$description": "Radix step neutral-11.",
         "$extensions": {
-          "unicron.step": "neutral-9"
+          "unicron.step": "neutral-11"
         }
       }
     }
@@ -2153,13 +2267,41 @@
   },
   "percent": {
     "$description": "Shares of a box, as plain numbers (0.04 is 4%): DTCG gives a dimension only px and rem. What a share is of (a window, a container) and its px limits are said where it is used, in tier 3.",
-    "2": { "$type": "number", "$value": 0.02, "$description": "2%. Space around a small floating part." },
-    "4": { "$type": "number", "$value": 0.04, "$description": "4%. Space above and below a dialog." },
-    "8": { "$type": "number", "$value": 0.08, "$description": "8%. Roomy space around a part." },
-    "16": { "$type": "number", "$value": 0.16, "$description": "16%. Each side of a dialog that takes 68% of its window." },
-    "24": { "$type": "number", "$value": 0.24, "$description": "24%. Each side of a dialog that takes 52%." },
-    "28": { "$type": "number", "$value": 0.28, "$description": "28%. Each side of a dialog that takes 44%." },
-    "32": { "$type": "number", "$value": 0.32, "$description": "32%. Each side of a dialog that takes 36%." }
+    "2": {
+      "$type": "number",
+      "$value": 0.02,
+      "$description": "2%. Space around a small floating part."
+    },
+    "4": {
+      "$type": "number",
+      "$value": 0.04,
+      "$description": "4%. Space above and below a dialog."
+    },
+    "8": {
+      "$type": "number",
+      "$value": 0.08,
+      "$description": "8%. Roomy space around a part."
+    },
+    "16": {
+      "$type": "number",
+      "$value": 0.16,
+      "$description": "16%. Each side of a dialog that takes 68% of its window."
+    },
+    "24": {
+      "$type": "number",
+      "$value": 0.24,
+      "$description": "24%. Each side of a dialog that takes 52%."
+    },
+    "28": {
+      "$type": "number",
+      "$value": 0.28,
+      "$description": "28%. Each side of a dialog that takes 44%."
+    },
+    "32": {
+      "$type": "number",
+      "$value": 0.32,
+      "$description": "32%. Each side of a dialog that takes 36%."
+    }
   },
   "stroke": {
     "$description": "The two stroke widths the direction draws. Figma types them in; it has no stroke variable.",

@@ -92,6 +92,8 @@ const KINDS = {
   "text-small": { metric: "lc", min: 75, ratioMin: 4.5, rule: "small text, Lc 75 and 4.5:1" },
   // A coloured ink used as small text where WCAG 1.4.3's 4.5:1 is the rule (the warning ink; Warpcore 2).
   "text-aa": { metric: "ratio", min: 4.5, rule: "small coloured text, 4.5:1 (WCAG 1.4.3)" },
+  // A tag's square beside its name (Fontface, 2027-01-01): 3:1 wherever a row puts it.
+  "tag-mark": { metric: "ratio", min: 3, rule: "a tag's mark, 3:1 (WCAG 1.4.11)" },
   // Non-text keeps the WCAG 1.4.11 ratio: APCA has no calibrated target for thin lines and rings.
   focus: { metric: "ratio", min: 3, rule: "a focus ring or focus border, 3:1 (WCAG 1.4.11)" },
   "border-error": { metric: "ratio", min: 3, rule: "an error border, 3:1 (WCAG 1.4.11)" },
@@ -122,6 +124,7 @@ const mix = (a, b, k) => ({ mix: [a, b], k })
 const GROUND = [r("surface-ground")]
 const RAISED = [r("surface-raised")]
 const SOFT = [r("primary-soft")]
+const LABELS = ["red", "orange", "amber", "green", "teal", "sky", "blue", "indigo", "purple", "pink", "brown", "gray"]
 const BASES = [["ground", GROUND], ["raised", RAISED]]
 // The three neutral text levels, and the kind that gates each.
 const LEVELS = [["body", "text-body"], ["secondary", "text-secondary"], ["label", "text-label"]]
@@ -318,9 +321,26 @@ const CORE = [
     id: `${fill}-mark-ground`, source: `bg-${fill} as a count badge on the ground (a fill that holds a label)`, kind: "fill", paint: r(fill), over: GROUND,
   })),
   // The same severities as a dot, with no label: step 11. The blue one is live-mark-*.
-  ...["warning-text", "critical-text"].flatMap((ink) => BASES.map(([base, stack]) => ({
-    id: `dot-${ink}-${base}`, source: `bg-${ink} as an unread dot on ${base === "ground" ? "the ground" : "bg-surface-raised"}`, kind: "solid", paint: r(ink), over: stack,
-  }))),
+  // The concerning one is the yellow fill: on stone its edge (step 11) shows it, on graphite the fill does.
+  ...BASES.flatMap(([base, stack]) => {
+    const on = base === "ground" ? "the ground" : "bg-surface-raised"
+    return [
+      { id: `dot-critical-text-${base}`, source: `bg-critical-text as an unread dot on ${on}`, kind: "solid", paint: r("critical-text"), over: stack },
+      { id: `dot-concerning-edge-${base}`, source: `the edge of a concerning unread dot on ${on} (stone)`, kind: "solid", modes: ["stone"], paint: r("c-indicator-concerning-edge"), over: stack },
+      { id: `dot-concerning-${base}`, source: `bg-severity-concerning-fill as an unread dot on ${on} (graphite)`, kind: "solid", modes: ["graphite"], paint: r("severity-concerning-fill"), over: stack },
+    ]
+  }),
+  // A status word in a row, and a person's tag beside its name, on every ground a row sits on: at
+  // rest, under the pointer, and selected (Warpcore and Fontface, 2027-01-01).
+  ...["ground", "sunken", "raised"].flatMap((base) => ["", "hover", "selected"].flatMap((wash) => {
+    const over = [r(`surface-${base}`), ...(wash ? [r(`surface-${wash}`)] : [])]
+    const at = `${base}${wash && `-${wash}`}`
+    const on = `bg-surface-${base}${wash && ` under bg-surface-${wash}`}`
+    return [
+      ...["done", "working", "failed", "warning", "needs-you"].map((state) => ({ id: `word-${state}-${at}`, source: `text-status-${state}-word, a status word in a row, on ${on}`, kind: "text-aa", paint: r(`status-${state}-word`), over })),
+      ...LABELS.map((hue) => ({ id: `tag-${hue}-${at}`, source: `bg-label-${hue}, a tag's square in a row, on ${on}`, kind: "tag-mark", paint: r(`label-${hue}`), over })),
+    ]
+  })),
 ]
 
 // ── Emphasis levels ──────────────────────────────────────────────────────────────────────────
@@ -397,6 +417,8 @@ const EXCEPTIONS = [
   { id: "count-concerning", modes: ["graphite"], reason: YELLOW },
   { id: "chat:message-bubble", modes: ["stone"], reason: WASH },
   { id: "chat:message-bubble-raised", modes: ["stone"], reason: WASH },
+  { id: "controls:btn-quiet-strong-page", modes: ["stone"], reason: WASH },
+  { id: "controls:btn-quiet-strong-raised", modes: ["stone"], reason: WASH },
   { id: "chat:message-agent-meta", modes: ["graphite"], reason: STEP_11 },
   { id: "chat:message-error", modes: ["graphite"], reason: STEP_11 },
   { id: "chat:summary-overline", modes: ["graphite"], reason: STEP_11 },

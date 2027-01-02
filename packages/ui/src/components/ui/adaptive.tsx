@@ -391,7 +391,7 @@ function AdaptiveMenu({
  * 32 tall as drawn, and 44 on a touch screen. A button.
  */
 const SHEET_ROW =
-  "type-ui text-text-body relative flex min-h-8 w-full cursor-default items-center gap-2.5 rounded px-2.5 py-1.5 text-left select-none pointer-coarse:min-h-touch-min hover:bg-surface-hover active:bg-surface-selected disabled:pointer-events-none disabled:opacity-50 aria-checked:bg-surface-selected data-current:bg-surface-selected data-current:hover:bg-surface-selected [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
+  "type-ui text-text-body relative flex min-h-8 w-full cursor-default items-center gap-2.5 rounded px-2.5 py-1.5 text-left select-none pointer-coarse:min-h-touch-min hover:bg-surface-quiet active:bg-surface-quiet-strong disabled:pointer-events-none disabled:opacity-50 aria-checked:bg-surface-quiet-strong data-current:bg-surface-quiet-strong data-current:hover:bg-surface-quiet-strong [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
 
 /** A row's count, at its end, as a Nav Item draws it: the folio role, label ink, body ink on the current row. `said`: the row's name doesn't hold it. */
 function MenuCount({ count, current, said }: { count: number; current: boolean; said: boolean }) {

@@ -178,14 +178,14 @@ function RunTrace({
       >
         {/* The spaces between parts are for the button's name; a flex row draws none of them. */}
         <StatusOrb state={runOrb(steps, live)} size="xs" tooltip={false} />{" "}
-        {live && current ? <><span className={cn("truncate", current.state === "running" && "text-secondary-live")}>{current.label}</span>{" "}<Sep />{" "}</> : null}
+        {live && current ? <><span className={cn("truncate", current.state === "running" && "text-status-working-word")}>{current.label}</span>{" "}<Sep />{" "}</> : null}
         <span>{time}</span>{" "}
         <Sep />{" "}
         <span>{copy.steps(steps.length)}</span>
         {failed ? (
           <>
             {" "}<Sep />{" "}
-            <span className="text-critical-text">{copy.failed(failed)}</span>
+            <span className="text-status-failed-word">{copy.failed(failed)}</span>
           </>
         ) : null}
         <Icon name="chevron--down" size="sm" className="transition-transform duration-(--motion-fast) ease-(--motion-ease) in-data-panel-open:rotate-180" />
@@ -250,7 +250,7 @@ function RunTraceStep({ step, now }: { step: RunStep; now: number }) {
   return (
     <li data-slot="run-trace-step" data-state={step.state} className="flex min-w-0 items-center gap-2">
       <StatusOrb state={ORB[step.state]} label={copy.state[step.state]} size="xs" />{" "}
-      <span className={cn("type-meta min-w-0 flex-1 break-words", step.state === "running" ? "text-secondary-live" : "text-text-body")}>{step.label}</span>{" "}
+      <span className={cn("type-meta min-w-0 flex-1 break-words", step.state === "running" ? "text-status-working-word" : "text-text-body")}>{step.label}</span>{" "}
       <span className="type-meta shrink-0">{time}</span>
       {step.detail ? <StepDetail step={step} /> : null}
     </li>

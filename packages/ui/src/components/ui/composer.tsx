@@ -509,7 +509,7 @@ export function ComposerQuote({ children, label, onDismiss, dismissLabel = compo
       data-slot="composer-quote"
       role="group"
       aria-label={label}
-      className={cn("bg-surface-hover text-text-secondary type-caption flex min-w-0 items-center gap-2 rounded py-1 pr-1 pl-2", className)}
+      className={cn("bg-surface-quiet text-text-secondary type-caption flex min-w-0 items-center gap-2 rounded py-1 pr-1 pl-2", className)}
       {...props}
     >
       <Icon name="reply" className="size-4 shrink-0" />

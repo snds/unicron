@@ -53,8 +53,8 @@ describe("ContextPanel", () => {
     expect(list).not.toHaveClass("flex-wrap")
     // Active: the Pill Tab's 8% selected fill in body ink (Figma 15:498); one tab stop.
     expect(tabs[0]).toHaveAttribute("aria-selected", "true")
-    expect(tabs[0]).toHaveClass("bg-surface-selected", "text-text-body", "type-ui-emphasis", "h-control-s", "rounded")
-    expect(tabs[1]).toHaveClass("text-text-secondary", "hover:bg-surface-hover")
+    expect(tabs[0]).toHaveClass("bg-surface-quiet-strong", "text-text-body", "type-ui-emphasis", "h-control-s", "rounded")
+    expect(tabs[1]).toHaveClass("text-text-secondary", "hover:bg-surface-quiet")
     expect(tabs[0]).toHaveAttribute("tabindex", "0")
     expect(tabs[1]).toHaveAttribute("tabindex", "-1")
     const tabpanel = screen.getByRole("tabpanel", { name: "Tasks 3" })

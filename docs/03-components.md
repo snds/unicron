@@ -248,7 +248,8 @@ transform (README → Regenerating components) rather than hand-writing.
 **States**
 
 - **Hover and pressed.** Neutral and transparent parts take `bg-state-hover` and
-  `bg-state-pressed` (5% and 8% of the body ink). A solid fill goes to 90% and 85% of itself.
+  `bg-state-pressed` (Radix alpha steps: 2 and 3 on graphite, 3 and 4 on stone). A row takes
+  `bg-surface-hover` and `bg-surface-selected`, one step lighter on stone. A solid fill goes to 90% and 85% of itself.
 - **Focus.** The stylesheet draws one ring for every element: 2px solid `--ring` (the app's accent),
   2px clear. A control never writes `outline-none`. Three parts draw focus another way on purpose:
   a field shows a 2px inside border in `line-focus` (`line-invalid` when invalid); a row draws

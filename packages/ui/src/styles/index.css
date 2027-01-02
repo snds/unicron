@@ -1416,7 +1416,8 @@ html:has([data-slot="app-frame"]) body {
     color: var(--c-indicator-attention-badge-ink);
   }
   /* The worst new item's severity: a bell over a mixed list. A count sits on Count Badge's fills; a dot has no
-     label, so it takes the palette's step for a small mark. */
+     label, so an urgent one takes the palette's step for a small mark, and a concerning one is the yellow
+     with an edge on stone: as step 11 it read as brown (Sean, 2027-01-01). */
   [data-slot="indicator"][data-severity="concerning"] {
     background: var(--severity-concerning-fill);
     color: var(--severity-concerning-on-fill);
@@ -1426,7 +1427,8 @@ html:has([data-slot="app-frame"]) body {
     color: var(--severity-urgent-on-fill);
   }
   [data-slot="indicator"][data-shape="dot"][data-severity="concerning"] {
-    background: var(--warning-text);
+    background: var(--severity-concerning-fill);
+    box-shadow: 0 0 0 var(--stroke-rule) var(--c-indicator-concerning-edge);
   }
   [data-slot="indicator"][data-shape="dot"][data-severity="urgent"] {
     background: var(--critical-text);

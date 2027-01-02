@@ -167,7 +167,7 @@ describe("AdaptiveMenu", () => {
     const inbox = screen.getByRole("button", { name: "Inbox" })
     expect(inbox).toHaveAttribute("data-slot", "adaptive-menu-item")
     expect(inbox.querySelector('[data-slot="kbd"]')).toBeNull()
-    expect(inbox.className.split(" ")).toEqual(expect.arrayContaining(["type-ui", "text-text-body", "pointer-coarse:min-h-touch-min", "hover:bg-surface-hover"]))
+    expect(inbox.className.split(" ")).toEqual(expect.arrayContaining(["type-ui", "text-text-body", "pointer-coarse:min-h-touch-min", "hover:bg-surface-quiet"]))
     expect(screen.getByRole("group", { name: "Accounts // 02" })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Empty trash" }).className).toContain("text-critical-text")
   })
@@ -194,7 +194,7 @@ describe("AdaptiveMenu", () => {
       expect(inbox).toHaveAttribute("aria-label", "Inbox, 12")
       expect(inbox).toHaveAttribute("aria-current", "true")
       expect(inbox).toHaveAttribute("data-current", "")
-      expect(inbox.className.split(" ")).toEqual(expect.arrayContaining(["data-current:bg-surface-selected"]))
+      expect(inbox.className.split(" ")).toEqual(expect.arrayContaining(["data-current:bg-surface-quiet-strong"]))
       const count = inbox.querySelector('[data-slot="adaptive-menu-item-count"]') as HTMLElement
       expect(count).toHaveTextContent("12")
       expect(count).toHaveAttribute("aria-hidden", "true")
