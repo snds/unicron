@@ -1122,3 +1122,17 @@ test("a dialog's width and margin follow its window, and a stage that holds one 
     }
   }
 })
+
+// A browser puts a space between two parts of a flex row when it works out a name; jsdom doesn't.
+test("a Settings row with a mark is named in one piece, with no space before the comma (Vale)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, "settings-vale", "vale", "stone")
+  await expect(page.getByRole("button", { name: "About, Update ready", exact: true })).toBeVisible()
+})
+
+test("a sidebar foot's status line that opens something says so in its name (Vale)", async ({ page }) => {
+  await open(page, "branch-and-status")
+  const status = page.locator('button[data-slot="sidebar-foot-status"]')
+  await expect(status).toHaveAccessibleName("Claude: 12% left until 3 PM, open Spending")
+  await expect(status).toHaveText("Claude: 12% left until 3 PM")
+})

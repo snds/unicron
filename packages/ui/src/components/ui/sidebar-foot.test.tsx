@@ -69,6 +69,21 @@ describe("SidebarFoot (Figma 178:4541)", () => {
     expect(screen.queryByRole("img", { name: "Sean Park" })).toBeNull()
   })
 
+  it("names the rail's tile by the name and the meta when the account has no label", () => {
+    const { rerender } = wrap(<SidebarFoot collapsed account={{ name: "Sean", initials: "S", meta: "$1.20 today", href: "/spend" }} />)
+    expect(screen.getByRole("link", { name: "Sean, $1.20 today" })).toBeInTheDocument()
+    rerender(<TooltipProvider><SidebarFoot collapsed account={{ name: "Sean", initials: "S", onClick: () => {} }} /></TooltipProvider>)
+    expect(screen.getByRole("button", { name: "Sean" })).toBeInTheDocument()
+  })
+
+  it("names a status that opens something by its label, or by its words without one", () => {
+    const status = { text: "Claude: 12% left", onClick: () => {} }
+    const { rerender } = wrap(<SidebarFoot status={{ ...status, label: "Claude: 12% left, open Spending" }} account={{ name: "Sean", initials: "S" }} />)
+    expect(screen.getByRole("button", { name: "Claude: 12% left, open Spending" })).toHaveTextContent("Claude: 12% left")
+    rerender(<TooltipProvider><SidebarFoot status={status} account={{ name: "Sean", initials: "S" }} /></TooltipProvider>)
+    expect(screen.getByRole("button", { name: "Claude: 12% left" })).toBeInTheDocument()
+  })
+
   it("links the rail's tile where the account goes when there is no Settings", () => {
     wrap(<SidebarFoot collapsed account={{ name: "Sean", initials: "S", href: "/spend", label: "Spend" }} />)
     expect(screen.getByRole("link", { name: "Spend" })).toHaveAttribute("href", "/spend")
