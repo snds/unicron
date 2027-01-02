@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 
 // Pass-through props land on the trigger, which merges them into whatever renders.
 export type IconButtonProps = Omit<React.ComponentProps<typeof TooltipTrigger>, "children" | "render"> &
-  Pick<VariantProps<typeof buttonVariants>, "variant" | "size"> & {
+  Pick<VariantProps<typeof buttonVariants>, "variant" | "size" | "shape"> & {
   /** What the button does, in a few words. It is both the accessible name and the tooltip. */
   label: string
   /** The icon, by its Carbon name. Omit it and pass children instead to size or tint the icon yourself. */
@@ -27,6 +27,8 @@ export type IconButtonProps = Omit<React.ComponentProps<typeof TooltipTrigger>, 
    */
   render?: React.ReactElement
   children?: React.ReactNode
+  /** The action is running: a spinner takes the icon's place, and the button takes no presses. Not with `render`. */
+  loading?: boolean
   /** Something behind it wants the person: a dot in the corner, and the words after the label. */
   indicator?: IndicatorProp
 }
@@ -44,6 +46,8 @@ export function IconButton({
   render,
   variant = "ghost",
   size = "icon",
+  shape,
+  loading,
   children,
   disabled,
   indicator,
@@ -55,7 +59,7 @@ export function IconButton({
   // So the control gets it through `render`, and the tooltip stays shut while it is disabled.
   const control = render
     ? React.cloneElement(render as React.ReactElement<{ disabled?: boolean }>, { disabled })
-    : <Button variant={variant} size={size} disabled={disabled} />
+    : <Button variant={variant} size={size} shape={shape} loading={loading} disabled={disabled} />
   return (
     <Tooltip>
       <TooltipTrigger

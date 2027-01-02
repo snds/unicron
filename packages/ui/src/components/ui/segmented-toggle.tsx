@@ -6,12 +6,13 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
+import type { ControlShape } from "../../lib/control-shape"
 import { cn } from "../../lib/utils"
 import { Icon, type IconName } from "../icon"
 
 export type SegmentedToggleSize = "default" | "sm"
 
-const SizeContext = React.createContext<SegmentedToggleSize>("default")
+const LookContext = React.createContext<{ size: SegmentedToggleSize; shape: ControlShape }>({ size: "default", shape: "default" })
 
 export type SegmentedToggleProps = Omit<RadioGroupPrimitive.Props, "value" | "defaultValue" | "onValueChange"> & {
   /** The chosen segment's value. One is always chosen: a view switch never has none. */
@@ -20,6 +21,8 @@ export type SegmentedToggleProps = Omit<RadioGroupPrimitive.Props, "value" | "de
   onValueChange?: (value: string) => void
   /** `default`: 32 tall, segments 28. `sm`: 28 tall, segments 24, for a dense toolbar. */
   size?: SegmentedToggleSize
+  /** The corners: fully round, or `soft` (segments 6, the track 8 around them). */
+  shape?: ControlShape
 }
 
 /**
@@ -27,7 +30,7 @@ export type SegmentedToggleProps = Omit<RadioGroupPrimitive.Props, "value" | "de
  * changes the view, never what is in it: narrowing a list is a filter (`FilterBar`), not a
  * segment. Two to five short segments, in sentence case.
  *
- * Anatomy: a round track on the sunken surface, 2 in; each segment a round pill in `ui` and
+ * Anatomy: a round track (or soft, by `shape`) on the sunken surface, 2 in; each segment a round pill in `ui` and
  * secondary ink. The chosen segment is the popover surface (one step lighter than the track on
  * both grounds) with a hairline and `ui/emphasis` in body ink. No accent: the accent is for
  * actions, not for where you are.
@@ -35,12 +38,14 @@ export type SegmentedToggleProps = Omit<RadioGroupPrimitive.Props, "value" | "de
  * It is a radio group (Base UI): one Tab stop, the arrow keys move and choose, and each segment
  * says "radio, checked". Name the group (`aria-label="View"`).
  */
-function SegmentedToggle({ className, value, defaultValue, onValueChange, size = "default", ...props }: SegmentedToggleProps) {
+function SegmentedToggle({ className, value, defaultValue, onValueChange, size = "default", shape = "default", ...props }: SegmentedToggleProps) {
+  const look = React.useMemo(() => ({ size, shape }), [size, shape])
   return (
-    <SizeContext.Provider value={size}>
+    <LookContext.Provider value={look}>
       <RadioGroupPrimitive
         data-slot="segmented-toggle"
         data-size={size}
+        data-shape={shape}
         value={value}
         defaultValue={defaultValue}
         // Base UI hands an `unknown`; the segments only carry strings.
@@ -48,11 +53,12 @@ function SegmentedToggle({ className, value, defaultValue, onValueChange, size =
         className={cn(
           "inline-flex w-fit max-w-full shrink-0 items-center gap-0.5 rounded-full bg-surface-sunken p-0.5",
           size === "sm" ? "h-control-s" : "h-control-m",
+          shape === "soft" && "rounded-md",
           className
         )}
         {...props}
       />
-    </SizeContext.Provider>
+    </LookContext.Provider>
   )
 }
 
@@ -64,7 +70,7 @@ export type SegmentedToggleItemProps = Omit<RadioPrimitive.Root.Props, "value"> 
 
 /** One segment. Its words are the radio's name. */
 function SegmentedToggleItem({ className, value, icon, children, ...props }: SegmentedToggleItemProps) {
-  const size = React.useContext(SizeContext)
+  const { size, shape } = React.useContext(LookContext)
   return (
     <RadioPrimitive.Root
       data-slot="segmented-toggle-item"
@@ -73,6 +79,7 @@ function SegmentedToggleItem({ className, value, icon, children, ...props }: Seg
         "type-ui hit-area relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-3 whitespace-nowrap text-text-secondary select-none",
         "transition-[color,background-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease)",
         size === "sm" ? "h-6 px-2.5" : "h-control-s",
+        shape === "soft" && "rounded-sm",
         "not-data-checked:hover:text-text-body focus-visible:z-10 data-disabled:pointer-events-none data-disabled:opacity-50",
         "data-checked:type-ui-emphasis data-checked:bg-surface-popover data-checked:text-text-body data-checked:rule-box",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0",

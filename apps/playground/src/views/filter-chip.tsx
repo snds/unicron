@@ -19,7 +19,7 @@ export default function FilterChipView() {
 
   return (
     <div className="flex flex-col gap-10 p-6">
-      <Specimen label="As drawn · default and active: inverted ink, square corners, 24 tall">
+      <Specimen label="As drawn · default and active: round, 28 tall">
         <div className="flex items-center gap-2">
           <FilterChip count={12}>All</FilterChip>
           <FilterChip count={12} active>
@@ -40,6 +40,17 @@ export default function FilterChipView() {
             Work
           </FilterChip>
         </div>
+      </Specimen>
+
+      <Specimen label="Shape · soft: 6px, set once on the group">
+        <FilterChipGroup label="Soft tasks" shape="soft" defaultValue="all">
+          <FilterChip value="all" count={12}>
+            All
+          </FilterChip>
+          <FilterChip value="running" count={3}>
+            Running
+          </FilterChip>
+        </FilterChipGroup>
       </Specimen>
 
       <Specimen label="Single · a radio group: arrow keys move and choose (Warpcore tasks)">

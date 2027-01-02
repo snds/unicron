@@ -21,7 +21,7 @@ import { DigitGroups } from "./digit-groups"
 import { ReviewCountdownRule, ReviewFrame, formatCountdown, rowClasses } from "./parts"
 import { RiskTierBadge, type RiskTier } from "./risk-tier-badge"
 
-// In a sheet (a phone) the two answers are Figma's L buttons, 44 tall, the sheet's stacked size;
+// In a sheet (a phone) the two answers are Figma's L buttons, 40 tall, the sheet's stacked size;
 // in a dialog they keep Button's M.
 const SHEET_L = "group-data-[form=sheet]/review:min-h-control-l group-data-[form=sheet]/review:px-4 group-data-[form=sheet]/review:type-control-strong"
 

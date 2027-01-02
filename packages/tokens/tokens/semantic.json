@@ -1533,7 +1533,7 @@
   "size-control-l": {
     "$type": "dimension",
     "$value": "{size.control-l}",
-    "$description": "44px (Figma size/control-l)."
+    "$description": "40px (Figma size/control-l)."
   },
   "size-icon": {
     "$type": "dimension",

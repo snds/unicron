@@ -56,6 +56,16 @@ export default function TabsView() {
         </Tabs>
       </Specimen>
 
+      <Specimen label="Shape · soft: 6px" column>
+        <Tabs defaultValue="week">
+          <TabsList shape="soft" aria-label="Soft range">
+            <TabsTrigger value="day">Day</TabsTrigger>
+            <TabsTrigger value="week">Week</TabsTrigger>
+            <TabsTrigger value="month">Month</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </Specimen>
+
       <Specimen label="Counts said in the name: 'Requests, 2' (Lockdown 30)" column>
         <Tabs defaultValue="requests">
           <TabsList variant="line" aria-label="Sharing">

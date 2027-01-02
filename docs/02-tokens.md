@@ -513,11 +513,11 @@ monospace`. The tokens only name the families. `@unicron/ui` loads the font file
 | Role | Size | Tailwind | For |
 |---|---|---|---|
 | `--radius-xs` | 4 | `rounded-xs` | a keycap, a small mark |
-| `--radius-control`, also `--radius` | 6 | `rounded`, `rounded-sm` | fields, menu rows, sidebar rows, the pill-shaped tabs of a panel |
-| `--radius-md` | 8 | `rounded-md` | menus, list rows, small cards |
+| `--radius-control`, also `--radius` | 6 | `rounded`, `rounded-sm` | fields, menu rows, sidebar rows, controls with `shape="soft"` |
+| `--radius-md` | 8 | `rounded-md` | menus, list rows, small cards, soft controls 40 tall or more |
 | `--radius-lg` | 12 | `rounded-lg` | dialogs, cards, banners |
 | `--radius-xl` | 16 | `rounded-xl`, and every larger step | a chat bubble, a group of rows |
-| `--radius-round` | fully round | `rounded-full` | buttons, chips, tabs, toggles, the tab bar, dots, avatars |
+| `--radius-round` | fully round | `rounded-full` | buttons, chips, tabs, and toggles (unless `shape="soft"`), the tab bar, dots, avatars |
 
 The composer's corner is one and a half times `--radius-xl` (24). `pnpm lint:tokens` keeps a list of
 the parts that may use `rounded-full`, each with its reason.
@@ -528,7 +528,7 @@ the parts that may use `rounded-full`, each with its reason.
 |---|---|---|---|
 | `--size-control-s` | 28 | `h-control-s` | small buttons, tabs, filter chips |
 | `--size-control-m` | 32 | `h-control-m` | buttons, fields, menu and sidebar rows |
-| `--size-control-l` | 44 | `h-control-l` | large buttons, such as a sheet's |
+| `--size-control-l` | 40 | `h-control-l` | large buttons, such as a sheet's |
 | `--size-control` | 48 | `h-control`, `size-control`, `min-h-control` | the phone's floating controls, tab bar and status strip |
 | `--size-touch-min` | 44 | `min-h-touch-min`, `size-touch-min` | the floor for a touch target |
 | `--size-icon` | 20 | `size-icon` | an icon |
@@ -813,17 +813,19 @@ exceptions and the must-differ rows, and fails on any miss that is not a named e
 
 ## Figma parity
 
+The Figma library has one primary, Unicron's, and two modes: dark and light. An app sets its own
+primary in its code, never in the library. The app pages in the Figma file keep their colors through
+a hidden collection, `Unicron / App color`, with one mode per app.
+
 `packages/tokens/tokens/figma/theme-2026-11-24.json` is a checked-in snapshot of the Figma read-out:
-the 80 theme roles in the 10 modes, the 22 text styles, and the space, radius and size numbers.
+the 113 theme roles on both grounds (for the library and for each of the five apps), the 22 text styles, and the space, radius and size numbers.
 `scripts/figma-parity.mjs` (part of `pnpm test`) resolves the built CSS as a browser would and
 fails if anything differs:
 
-- the roles every theme shares (all but the `primary-*`), on both grounds, against every Figma
-  mode of that ground;
-- the default theme against Figma's `Default` mode. **A known gap:** Figma has no `Default` mode,
-  so the default's seven accent roles per ground are reported, not compared;
+- the roles every theme shares (all but the `primary-*` and the focus ring), on both grounds;
+- the default theme's own accent, against the one primary the library shows;
 - the five apps' themes the playground carries (`apps/playground/src/app-themes/<app>.json`),
-  laid over the build, in their 10 modes: every role and every slot's hex. Each app owns its theme now; these copies still have to be Figma's;
+  laid over the build, on both grounds: every role and every slot's hex. Each app owns its theme now; these copies still have to be Figma's;
 - every type role: family, weight, size, line height, letter spacing, case. Three
   kinds are reported and never fail: `mono-row` and `nav-title`, which Figma has no style for yet
   (`"figma": "pending"`), `overline`, where the code is ahead of Figma (`"ahead"`), and the eight

@@ -457,9 +457,9 @@ test.describe("on a phone", () => {
       expect(Math.round(a.x - (d.x + d.width))).toBe(16)
       expect(Math.round(a.x + a.width)).toBe(Math.round(row.x + row.width))
       expect(a.width).toBeGreaterThan(d.width)
-      // One line where it fits (44 tall, Figma's L button in a sheet); a second line is the last
+      // One line where it fits (40 tall, Figma's L button in a sheet); a second line is the last
       // resort, and the no grows with it.
-      if (width >= 360) expect(Math.round(a.height)).toBe(44)
+      if (width >= 360) expect(Math.round(a.height)).toBe(40)
       expect(Math.round(d.height)).toBe(Math.round(a.height))
     })
   }

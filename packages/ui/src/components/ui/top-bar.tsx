@@ -49,7 +49,7 @@ function TopBar({ title, titleAs = "p", onBack, backLabel = "Back", start, actio
     (onBack ? (
       leading ? (
         // A plain chevron: no raised disc, the 44 touch target kept (page review: pushed screens).
-        <Button data-slot="top-bar-back" variant="ghost" size="icon-lg" aria-label={backLabel} onClick={onBack} className="-ms-3">
+        <Button data-slot="top-bar-back" variant="ghost" size="icon-lg" aria-label={backLabel} onClick={onBack} className="-ms-2.5">
           <Icon name="chevron--left" />
         </Button>
       ) : (

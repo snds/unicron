@@ -49,7 +49,7 @@
       "primary-fill": {
         "$type": "color",
         "$value": "#4778B5",
-        "$description": "Unicron default, primary-fill on graphite: step 9 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-fill on graphite: step 9 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-9"
         }
@@ -57,7 +57,7 @@
       "primary-fill-hover": {
         "$type": "color",
         "$value": "#3A6BA7",
-        "$description": "Unicron default, primary-fill-hover on graphite: step 10 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-fill-hover on graphite: step 10 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-10"
         }
@@ -65,12 +65,12 @@
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Unicron default, primary-on-fill on graphite: the generator's text colour for step 9. Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$description": "Unicron default, primary-on-fill on graphite: the generator's text colour for step 9. In Figma, the Unicron mode of Unicron / App color."
       },
       "primary-text": {
         "$type": "color",
         "$value": "#8DBCF7",
-        "$description": "Unicron default, primary-text on graphite: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-text on graphite: step 11 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-11"
         }
@@ -78,7 +78,7 @@
       "primary-strong": {
         "$type": "color",
         "$value": "#D2E8FF",
-        "$description": "Unicron default, primary-strong on graphite: step 12 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-strong on graphite: step 12 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-12"
         }
@@ -86,7 +86,7 @@
       "primary-soft": {
         "$type": "color",
         "$value": "#142740",
-        "$description": "Unicron default, primary-soft on graphite: step 3 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-soft on graphite: step 3 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-3"
         }
@@ -94,7 +94,7 @@
       "primary-display": {
         "$type": "color",
         "$value": "#8DBCF7",
-        "$description": "Unicron default, primary-display on graphite: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-display on graphite: step 11 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-11"
         }
@@ -104,7 +104,7 @@
       "primary-fill": {
         "$type": "color",
         "$value": "#255B9C",
-        "$description": "Unicron default, primary-fill on stone: step 9 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-fill on stone: step 9 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-9"
         }
@@ -112,7 +112,7 @@
       "primary-fill-hover": {
         "$type": "color",
         "$value": "#144C8B",
-        "$description": "Unicron default, primary-fill-hover on stone: step 10 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-fill-hover on stone: step 10 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-10"
         }
@@ -120,12 +120,12 @@
       "primary-on-fill": {
         "$type": "color",
         "$value": "#FFFFFF",
-        "$description": "Unicron default, primary-on-fill on stone: the generator's text colour for step 9. Not in Figma yet (Sean adds a Default mode to Unicron / Theme)."
+        "$description": "Unicron default, primary-on-fill on stone: the generator's text colour for step 9. In Figma, the Unicron mode of Unicron / App color."
       },
       "primary-text": {
         "$type": "color",
         "$value": "#3369AB",
-        "$description": "Unicron default, primary-text on stone: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-text on stone: step 11 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-11"
         }
@@ -133,7 +133,7 @@
       "primary-strong": {
         "$type": "color",
         "$value": "#1F3755",
-        "$description": "Unicron default, primary-strong on stone: step 12 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-strong on stone: step 12 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-12"
         }
@@ -141,7 +141,7 @@
       "primary-soft": {
         "$type": "color",
         "$value": "#EBF3FE",
-        "$description": "Unicron default, primary-soft on stone: step 3 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-soft on stone: step 3 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-3"
         }
@@ -149,7 +149,7 @@
       "primary-display": {
         "$type": "color",
         "$value": "#3369AB",
-        "$description": "Unicron default, primary-display on stone: step 11 of its palette. Not in Figma yet (Sean adds a Default mode to Unicron / Theme).",
+        "$description": "Unicron default, primary-display on stone: step 11 of its palette. In Figma, the Unicron mode of Unicron / App color.",
         "$extensions": {
           "unicron.step": "accent-11"
         }
@@ -157,7 +157,7 @@
     }
   },
   "base": {
-    "$description": "Unicron 2.0's shared neutrals and signals: one value per ground, the same in every app and in every one of Figma's 10 modes of Unicron / Theme (read 2026-11-24 from the published library, file nmLJwY8cugquuZqs8xyZr9). Surfaces step 2–4% apart (sunken, ground, raised, popover); lines, hover and selection are the body ink at a low alpha so they work on any layer. Tier 2 reads the stone value in light and the graphite value in dark.",
+    "$description": "Unicron 2.0's shared neutrals and signals: one value per ground, the same in every app and for every app in Figma's Unicron / Theme (read 2026-11-24 from the published library, file nmLJwY8cugquuZqs8xyZr9). Surfaces step 2–4% apart (sunken, ground, raised, popover); lines, hover and selection are the body ink at a low alpha so they work on any layer. Tier 2 reads the stone value in light and the graphite value in dark.",
     "surface-ground": {
       "$description": "Figma surface/ground. The page: the main content and the chat.",
       "graphite": {
@@ -2236,8 +2236,8 @@
     },
     "control-l": {
       "$type": "dimension",
-      "$value": "2.75rem",
-      "$description": "44px: Figma size/control-l (an alias of size/touch-min). Sheet buttons, stacked full width."
+      "$value": "2.5rem",
+      "$description": "40px: Figma size/control-l. Large buttons. Sheet buttons, stacked full width."
     },
     "icon": {
       "$type": "dimension",

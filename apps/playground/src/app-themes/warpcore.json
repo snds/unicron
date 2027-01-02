@@ -4,10 +4,7 @@
     "unicron.app": {
       "name": "warpcore",
       "order": 1,
-      "figmaModes": {
-        "graphite": "warpcore / graphite",
-        "stone": "warpcore / stone"
-      }
+      "figmaMode": "Warpcore"
     }
   },
   "theme": {

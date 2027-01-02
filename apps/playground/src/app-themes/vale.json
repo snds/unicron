@@ -4,10 +4,7 @@
     "unicron.app": {
       "name": "vale",
       "order": 2,
-      "figmaModes": {
-        "graphite": "vale / graphite",
-        "stone": "vale / stone"
-      }
+      "figmaMode": "Vale"
     }
   },
   "theme": {

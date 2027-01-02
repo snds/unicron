@@ -59,6 +59,10 @@ export default function SegmentedToggleView() {
             <SegmentedToggleItem value="week">Week</SegmentedToggleItem>
             <SegmentedToggleItem value="month">Month</SegmentedToggleItem>
           </SegmentedToggle>
+          <SegmentedToggle aria-label="Soft range" shape="soft" defaultValue="week">
+            <SegmentedToggleItem value="day">Day</SegmentedToggleItem>
+            <SegmentedToggleItem value="week">Week</SegmentedToggleItem>
+          </SegmentedToggle>
           <SegmentedToggle aria-label="Density" size="sm" defaultValue="comfortable">
             <SegmentedToggleItem value="comfortable">Comfortable</SegmentedToggleItem>
             <SegmentedToggleItem value="compact">Compact</SegmentedToggleItem>

@@ -55,7 +55,7 @@ read the new status and severity roles.
   8 (menus, rows), `rounded-lg` 12 (cards, dialogs), `rounded-xl` 16 (the composer),
   `rounded-full` round (pills, chips, dots, avatars). Roles: `--radius-xs`, `--radius-control`,
   `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-round`. In 1.1 every step drew 2px.
-- **Sizes.** `--size-control-s` 28, `--size-control-m` 32, `--size-control-l` 44, `--size-icon`
+- **Sizes.** `--size-control-s` 28, `--size-control-m` 32, `--size-control-l` 44 (40 since 3.3), `--size-icon`
   20, plus `--size-check`, `--size-index`, `--size-track`. Tailwind: `h-control-s`, `size-icon`.
 - **Type.** One sans for every interface role; mono only for code. `title` is 20/28, `body` and
   `response` 15/24, `ui` 13/20, `meta` and `caption` 12/16, `overline` 11/16 caps in the sans.

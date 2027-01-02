@@ -13,11 +13,13 @@ Controls come in three heights.
 ## Rules
 
 - Radius roles: `--radius-xs` 4 (checkbox, keycap, inline code),
-  `--radius-control` 6 (buttons, inputs, rows), `--radius-md` 8 (menus),
+  `--radius-control` 6 (inputs, rows, soft controls), `--radius-md` 8 (menus),
   `--radius-lg` 12 (cards, dialogs), `--radius-xl` 16 (the composer),
-  `--radius-round` (pills, chips, dots, avatars).
+  `--radius-round` (buttons, tabs, chips, dots, avatars).
+- Buttons, tabs, toggles, and chips are fully round, or `shape="soft"`: 6, and 8
+  on a control 40 tall or more. An app picks one and uses it everywhere.
 - Control heights: `--size-control-s` 28, `--size-control-m` 32,
-  `--size-control-l` 44. Touch targets are at least 44 on phones.
+  `--size-control-l` 40. Touch targets are at least 44 on phones.
 - Spacing is a multiple of the 4 px unit, through the spacing scale.
 
 - A person's photo or initials are round everywhere, and fill the control they

@@ -7,6 +7,7 @@
 // toasterVisibleToastsPhone), text-field (textFieldMessageRows). A new export of one of those
 // modules is public only once it is named here. index.test.ts holds the list of what stays out.
 export { cn } from "./lib/utils"
+export type { ControlShape } from "./lib/control-shape"
 export { Icon, type CoreIconName, type IconName, type IconProps, type IconSize, type IconTone, type UnicronIconRegistry } from "./components/icon"
 export { iconNames, isIconName, registerIcons } from "./icons/registry"
 export { iconFromMaterial } from "./icons/material"

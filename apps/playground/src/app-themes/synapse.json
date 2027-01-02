@@ -4,10 +4,7 @@
     "unicron.app": {
       "name": "synapse",
       "order": 4,
-      "figmaModes": {
-        "graphite": "synapse / graphite",
-        "stone": "synapse / stone"
-      }
+      "figmaMode": "Synapse"
     }
   },
   "theme": {

@@ -84,10 +84,10 @@ describe("Button kinds (2026-11 direction, Figma 15:478)", () => {
 })
 
 describe("Button sizes", () => {
-  it("M is 32 tall and S 28, both 12 in; L is 44 and 16 in (Figma Button 2.0)", () => {
+  it("M is 32 tall and S 28, both 12 in; L is 40 and 16 in (Figma Button 2.0)", () => {
     expect(classesOf({ size: "default" })).toEqual(expect.arrayContaining(["h-control-m", "px-3", "py-1.5"]))
     expect(classesOf({ size: "sm" })).toEqual(expect.arrayContaining(["h-control-s", "px-3", "py-1"]))
-    expect(classesOf({ size: "lg" })).toEqual(expect.arrayContaining(["h-control-l", "px-4"]))
+    expect(classesOf({ size: "lg" })).toEqual(expect.arrayContaining(["h-control-l", "px-4", "py-2.5"]))
   })
 
   it("the icon sizes are squares of the same heights", () => {
@@ -108,9 +108,8 @@ describe("Button sizes", () => {
     }
   })
 
-  it("a size under 44px widens its touch target on a coarse pointer; 48 needs none", () => {
-    for (const size of ["default", "sm", "xs", "icon", "icon-sm", "icon-xs"] as const) expect(classesOf({ size })).toContain("hit-area")
-    for (const size of ["lg", "icon-lg"] as const) expect(classesOf({ size })).not.toContain("hit-area")
+  it("every size is under 44px, so each widens its touch target on a coarse pointer", () => {
+    for (const size of ["default", "sm", "xs", "lg", "icon", "icon-sm", "icon-xs", "icon-lg"] as const) expect(classesOf({ size })).toContain("hit-area")
   })
 
   it("an inline text action keeps the sentence's own type, and is underlined at rest", () => {
@@ -132,6 +131,12 @@ describe("Button sizes", () => {
     const pill = classesOf({ shape: "pill" })
     expect(pill).toContain("rounded-full")
     expect(buttonVariants({ shape: "pill", size: "sm" })).toBe(buttonVariants({ size: "sm" }))
+  })
+
+  it("shape=\"soft\" is the 6px corner, and 8px on the large sizes", () => {
+    for (const size of ["default", "sm", "icon", "icon-sm"] as const) expect(classesOf({ shape: "soft", size })).toContain("rounded-sm")
+    for (const size of ["lg", "icon-lg"] as const) expect(classesOf({ shape: "soft", size })).toContain("rounded-md")
+    for (const size of ["default", "lg", "icon"] as const) expect(classesOf({ shape: "soft", size })).not.toContain("rounded-full")
   })
 
   it("block stretches to the container", () => {

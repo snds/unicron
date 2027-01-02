@@ -4,10 +4,7 @@
     "unicron.app": {
       "name": "lockdown",
       "order": 3,
-      "figmaModes": {
-        "graphite": "lockdown / graphite",
-        "stone": "lockdown / stone"
-      }
+      "figmaMode": "Lockdown"
     }
   },
   "theme": {

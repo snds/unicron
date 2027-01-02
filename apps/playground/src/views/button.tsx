@@ -14,7 +14,7 @@ function Specimen({ label, children }: { label: string; children: ReactNode }) {
 export default function ButtonView() {
   return (
     <div className="flex flex-col gap-8 p-6">
-      <Specimen label="Kind · size M (40)">
+      <Specimen label="Kind · size M (32)">
         <Button>Review diff</Button>
         <Button variant="secondary">Review diff</Button>
         <Button variant="ghost">Review diff</Button>
@@ -22,7 +22,7 @@ export default function ButtonView() {
         <Button variant="link">Open docs</Button>
       </Specimen>
 
-      <Specimen label="Kind · size S (32), for rows and toolbars">
+      <Specimen label="Kind · size S (28), for rows and toolbars">
         <Button size="sm">Review diff</Button>
         <Button size="sm" variant="secondary">
           Review diff
@@ -35,13 +35,13 @@ export default function ButtonView() {
         </Button>
       </Specimen>
 
-      <Specimen label="Size · S 32, M 40, L 48">
+      <Specimen label="Size · S 28, M 32, L 40">
         <Button size="sm">Review diff</Button>
         <Button>Review diff</Button>
         <Button size="lg">Review diff</Button>
       </Specimen>
 
-      <Specimen label="Icon · 16px, 8px from the label">
+      <Specimen label="Icon · 20px, 6px from the label">
         <Button>
           <Icon name="add" />
           New task
@@ -71,6 +71,26 @@ export default function ButtonView() {
         </Button>
         <Button size="icon" variant="ghost" aria-label="Close">
           <Icon name="close" />
+        </Button>
+      </Specimen>
+
+      <Specimen label="Shape · soft: 6px, and 8px at L">
+        <Button size="sm" shape="soft">
+          Review diff
+        </Button>
+        <Button shape="soft">Review diff</Button>
+        <Button size="lg" shape="soft">
+          Review diff
+        </Button>
+        <Button shape="soft" variant="secondary">
+          <Icon name="search" />
+          Search
+        </Button>
+        <Button size="icon" shape="soft" variant="secondary" aria-label="Search">
+          <Icon name="search" />
+        </Button>
+        <Button size="icon-lg" shape="soft" variant="secondary" aria-label="Search">
+          <Icon name="search" />
         </Button>
       </Specimen>
 

@@ -35,6 +35,20 @@ export default function ToggleView() {
         </Toggle>
       </Specimen>
 
+      <Specimen label="Shape · soft: 6px at 32, 8px from 40">
+        <Toggle size="sm" shape="soft" defaultPressed aria-label="Italic">
+          <Icon name="text--italic" />
+        </Toggle>
+        <Toggle shape="soft" defaultPressed aria-label="Star">
+          <Icon name="star" />
+        </Toggle>
+        <ToggleGroup shape="soft" spacing={0} variant="outline" defaultValue={["system"]} aria-label="Soft theme">
+          <ToggleGroupItem value="system">System</ToggleGroupItem>
+          <ToggleGroupItem value="stone">Stone</ToggleGroupItem>
+          <ToggleGroupItem value="graphite">Graphite</ToggleGroupItem>
+        </ToggleGroup>
+      </Specimen>
+
       <Specimen label="ToggleGroup · apart (2px), joined outline (one edge between)">
         <ToggleGroup defaultValue={["pen"]} aria-label="Sketch tools">
           <ToggleGroupItem value="pen">Pen</ToggleGroupItem>
