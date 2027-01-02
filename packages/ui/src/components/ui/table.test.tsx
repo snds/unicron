@@ -204,7 +204,7 @@ describe("Table selection and the header in view (contract 5.1c C16, Synapse SNA
     render(<GraphList />)
     const cls = rows()[0].className
     expect(cls).toContain("cursor-pointer")
-    expect(cls).toContain("hover:bg-[image:linear-gradient(var(--state-hover),var(--state-hover))]")
+    expect(cls).toContain("hover:bg-[image:linear-gradient(var(--surface-hover),var(--surface-hover))]")
     expect(cls).toContain("focus-visible:outline-offset-[calc(var(--stroke-emphasis)*-1)]")
   })
 

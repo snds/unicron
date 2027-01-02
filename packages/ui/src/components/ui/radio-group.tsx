@@ -82,7 +82,7 @@ function RadioRow({ label, description, rule = "top", variant = "row", leading, 
       data-slot={card ? "radio-card" : "radio-row"}
       data-disabled={disabled ? "" : undefined}
       className={cn(
-        "flex w-full cursor-pointer gap-3 px-4 py-3 transition-colors hover:bg-state-hover has-[:active]:bg-state-pressed data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
+        "flex w-full cursor-pointer gap-3 px-4 py-3 transition-colors hover:bg-surface-hover has-[:active]:bg-surface-selected data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
         // With a tile the row centres on it; without one the radio stays on the label's first line.
         leading || card ? "items-center" : "items-start",
         card

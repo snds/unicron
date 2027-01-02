@@ -82,9 +82,9 @@ describe("ToggleRow (Figma 32:54)", () => {
 
   it("takes the hover and pressed washes as the target, not when disabled", () => {
     const { rerender } = render(<ToggleRow label="Summaries" />)
-    expect(classesOf(row())).toEqual(expect.arrayContaining(["hover:bg-state-hover", "active:bg-state-pressed"]))
+    expect(classesOf(row())).toEqual(expect.arrayContaining(["hover:bg-surface-hover", "active:bg-surface-selected"]))
     rerender(<ToggleRow label="Summaries" disabled />)
-    expect(classesOf(row())).not.toContain("hover:bg-state-hover")
+    expect(classesOf(row())).not.toContain("hover:bg-surface-hover")
   })
 
   it("disabled: the switch's own disabled, out of the tab order, the text dimmed", async () => {

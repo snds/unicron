@@ -135,10 +135,10 @@ describe("RailItem (Figma 259:32500)", () => {
   })
 
   it("hover and pressed are the contract's washes; the active tile keeps its fill", () => {
-    expect(railItemVariants().split(/\s+/)).toEqual(expect.arrayContaining(["hover:bg-state-hover", "active:bg-state-pressed"]))
+    expect(railItemVariants().split(/\s+/)).toEqual(expect.arrayContaining(["hover:bg-surface-hover", "active:bg-surface-selected"]))
     const active = railItemVariants({ state: "active" }).split(/\s+/)
     expect(active).toEqual(expect.arrayContaining(["hover:bg-primary-soft", "active:bg-primary-soft"]))
-    expect(active).not.toContain("hover:bg-state-hover")
+    expect(active).not.toContain("hover:bg-surface-hover")
   })
 
   it("shows its label as a tooltip", async () => {

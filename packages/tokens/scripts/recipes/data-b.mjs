@@ -43,10 +43,10 @@ export const recipes = [
   ...WASHES.flatMap(([state, wash]) => [
     // The live ink: the display row's action (a ghost Button's own wash), a live Metric delta in
     // a metric that is a link, a live Step status in a step that opens.
-    { id: `live-ground-${state}`, source: `FieldRowAction (display), Metric tone=live as a link, Step live: text-secondary-live under the ${state} wash (bg-state-${state})`, kind: "text-label", paint: r("secondary-live"), over: [r("surface-ground"), wash] },
+    { id: `live-ground-${state}`, source: `FieldRowAction (display), Metric tone=live as a link: text-secondary-live under the ${state} wash (bg-state-${state})`, kind: "text-label", paint: r("secondary-live"), over: [r("surface-ground"), wash] },
     { id: `live-raised-${state}`, source: `FieldRowAction (display) in a dialog: text-secondary-live under the ${state} wash on bg-surface-raised`, kind: "text-label", paint: r("secondary-live"), over: [r("surface-raised"), wash] },
     // A failed step's status in a step that opens.
-    { id: `critical-text-ground-${state}`, source: `Step status=failed, pressable: text-destructive under the ${state} wash`, kind: "text-label", paint: r("critical-text"), over: [r("surface-ground"), wash] },
+    { id: `critical-text-ground-${state}`, source: `Step status=failed, pressable: text-status-failed-word under a row's ${state} fill`, kind: "text-label", paint: r("status-failed-word"), over: [r("surface-ground"), r(state === "hover" ? "surface-hover" : "surface-selected")] },
     // The hero number of a metric that is a link.
     { id: `primary-display-ground-${state}`, source: `Metric size=hero valueTone=primary as a link: text-primary-display under the ${state} wash`, kind: "text-display", paint: r("primary-display"), over: [r("surface-ground"), wash] },
   ]),

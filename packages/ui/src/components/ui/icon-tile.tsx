@@ -96,7 +96,7 @@ function IconTile({ icon, swatch, size = "s", label, className, ...props }: Icon
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      className={cn(iconTileVariants({ size }), id ? tint[id] : "bg-surface-selected text-text-body", className)}
+      className={cn(iconTileVariants({ size }), id ? tint[id] : "bg-surface-quiet-strong text-text-body", className)}
       {...props}
     >
       <Icon name={icon} size={size === "s" ? 14 : 20} />

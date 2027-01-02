@@ -43,7 +43,7 @@ const variants = cva(
         // Text only. The same padding as the boxed kinds, so it lines up beside one.
         ghost: cn("text-foreground", WASH),
         // Quiet (2.0): a resting hover wash in body ink; the selected wash when pressed.
-        quiet: "bg-surface-hover text-text-body hover:bg-surface-selected active:bg-surface-selected aria-expanded:bg-surface-selected",
+        quiet: "bg-surface-quiet text-text-body hover:bg-surface-quiet-strong active:bg-surface-quiet-strong aria-expanded:bg-surface-quiet-strong",
         destructive: "bg-critical-fill text-critical-on-fill hover:bg-critical-fill-hover active:bg-critical-fill-hover",
         // Pressed, the label takes the body ink, underlined: a press that differs from the hover and
         // reads on every ground. It used to dim to 80%, which fell under the label floor on every

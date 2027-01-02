@@ -136,7 +136,8 @@ const SQUARE = {
 
 const SEVERITY = {
   default: "bg-secondary-live",
-  concerning: "bg-warning-text",
+  // The yellow itself, with an edge on stone, where yellow alone does not show.
+  concerning: "bg-severity-concerning-fill outline-solid outline-(length:--stroke-rule) outline-(color:--c-indicator-concerning-edge)",
   urgent: "bg-critical-text",
 } as const
 
@@ -343,7 +344,7 @@ function railItems(root: HTMLElement | null): HTMLElement[] {
  * Hover and pressed are the contract's washes (§6).
  */
 const railItemCva = cva(
-  "group/rail-item relative inline-flex h-(--c-rail-item-height) w-(--c-rail-item-width) shrink-0 flex-col items-center justify-center gap-1 rounded-sm select-none transition-[color,background-color] duration-(--motion-fast) ease-(--motion-ease) hover:bg-state-hover active:bg-state-pressed disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
+  "group/rail-item relative inline-flex h-(--c-rail-item-height) w-(--c-rail-item-width) shrink-0 flex-col items-center justify-center gap-1 rounded-sm select-none transition-[color,background-color] duration-(--motion-fast) ease-(--motion-ease) hover:bg-surface-hover active:bg-surface-selected disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   {
     variants: {
       state: {

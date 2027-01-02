@@ -13,7 +13,7 @@ describe("FilterChip (Figma 15:503)", () => {
 
   it("fill-only: off is secondary ink on the 5% wash with no edge; on is a 12% wash in body ink, never the identity colour", () => {
     const off = filterChipVariants().split(/\s+/)
-    expect(off).toEqual(expect.arrayContaining(["text-text-secondary", "bg-surface-hover", "hover:bg-surface-selected"]))
+    expect(off).toEqual(expect.arrayContaining(["text-text-secondary", "bg-surface-quiet", "hover:bg-surface-quiet-strong"]))
     expect(off.some((c) => /inset-ring|rule-box|border/.test(c))).toBe(false)
     const on = filterChipVariants({ active: true }).split(/\s+/)
     expect(on).toEqual(expect.arrayContaining(["bg-[color-mix(in_oklab,var(--text-body)_12%,transparent)]", "text-text-body", "type-ui-emphasis"]))
@@ -159,7 +159,7 @@ describe("FilterChip kinds: a trigger and a plain button (contract 5.1c C13, War
     const cls = chip.className.split(/\s+/)
     // The off look, with the chevron 4 after the words; open, it takes the on look (2.0).
     expect(cls).toEqual(expect.arrayContaining(["text-text-secondary", "gap-1", "aria-expanded:bg-[color-mix(in_oklab,var(--text-body)_12%,transparent)]", "aria-expanded:text-text-body"]))
-    expect(cls).not.toContain("bg-surface-selected")
+    expect(cls).not.toContain("bg-surface-quiet-strong")
     await userEvent.click(chip)
     await userEvent.click(chip)
     expect(onClick).toHaveBeenCalledTimes(2)

@@ -65,7 +65,7 @@ const PLAIN_TAGS = new Set(["div", "span", "section", "article"])
 // render={<button />}), or holding an ItemMain, it takes the hover and pressed washes, and its
 // focus ring is drawn just inside it, so rows stacked edge to edge never cover each other's ring.
 const ROW_STATES = cn(
-  "[a,button]:hover:bg-state-hover [a,button]:active:bg-state-pressed has-[>[data-slot=item-main]:hover]:bg-state-hover has-[>[data-slot=item-main]:active]:bg-state-pressed",
+  "[a,button]:hover:bg-surface-hover [a,button]:active:bg-surface-selected has-[>[data-slot=item-main]:hover]:bg-surface-hover has-[>[data-slot=item-main]:active]:bg-surface-selected",
   // A selected row under the pointer keeps its soft fill with the wash laid on it.
   "data-[selected=true]:bg-primary-soft data-[selected=true]:edge-l [a,button]:data-[selected=true]:hover:bg-[color-mix(in_oklab,var(--primary-soft),var(--text-body)_4%)] [a,button]:data-[selected=true]:active:bg-[color-mix(in_oklab,var(--primary-soft),var(--text-body)_6%)]",
   "focus-visible:-outline-offset-2 has-[>[data-slot=item-main]:focus-visible]:outline-2 has-[>[data-slot=item-main]:focus-visible]:-outline-offset-2 has-[>[data-slot=item-main]:focus-visible]:outline-ring",

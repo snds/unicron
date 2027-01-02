@@ -471,40 +471,40 @@
           "alpha": 0.0392
         },
         "warpcore / stone": {
-          "hex": "#001040",
-          "alpha": 0.0627
+          "hex": "#000055",
+          "alpha": 0.0235
         },
         "vale / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0392
         },
         "vale / stone": {
-          "hex": "#001040",
-          "alpha": 0.0627
+          "hex": "#000055",
+          "alpha": 0.0235
         },
         "lockdown / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0392
         },
         "lockdown / stone": {
-          "hex": "#001040",
-          "alpha": 0.0627
+          "hex": "#000055",
+          "alpha": 0.0235
         },
         "synapse / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0392
         },
         "synapse / stone": {
-          "hex": "#001040",
-          "alpha": 0.0627
+          "hex": "#000055",
+          "alpha": 0.0235
         },
         "fontface / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0392
         },
         "fontface / stone": {
-          "hex": "#001040",
-          "alpha": 0.0627
+          "hex": "#000055",
+          "alpha": 0.0235
         }
       }
     },
@@ -515,40 +515,40 @@
           "alpha": 0.0784
         },
         "warpcore / stone": {
-          "hex": "#000B36",
-          "alpha": 0.0941
+          "hex": "#001040",
+          "alpha": 0.0627
         },
         "vale / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0784
         },
         "vale / stone": {
-          "hex": "#000B36",
-          "alpha": 0.0941
+          "hex": "#001040",
+          "alpha": 0.0627
         },
         "lockdown / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0784
         },
         "lockdown / stone": {
-          "hex": "#000B36",
-          "alpha": 0.0941
+          "hex": "#001040",
+          "alpha": 0.0627
         },
         "synapse / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0784
         },
         "synapse / stone": {
-          "hex": "#000B36",
-          "alpha": 0.0941
+          "hex": "#001040",
+          "alpha": 0.0627
         },
         "fontface / graphite": {
           "hex": "#F6F6F6",
           "alpha": 0.0784
         },
         "fontface / stone": {
-          "hex": "#000B36",
-          "alpha": 0.0941
+          "hex": "#001040",
+          "alpha": 0.0627
         }
       }
     },
@@ -2141,7 +2141,7 @@
     "label/indigo": {
       "modes": {
         "warpcore / graphite": {
-          "hex": "#3E63DD",
+          "hex": "#93B4FF",
           "alpha": 1
         },
         "warpcore / stone": {
@@ -2149,7 +2149,7 @@
           "alpha": 1
         },
         "vale / graphite": {
-          "hex": "#3E63DD",
+          "hex": "#93B4FF",
           "alpha": 1
         },
         "vale / stone": {
@@ -2157,7 +2157,7 @@
           "alpha": 1
         },
         "lockdown / graphite": {
-          "hex": "#3E63DD",
+          "hex": "#93B4FF",
           "alpha": 1
         },
         "lockdown / stone": {
@@ -2165,7 +2165,7 @@
           "alpha": 1
         },
         "synapse / graphite": {
-          "hex": "#3E63DD",
+          "hex": "#93B4FF",
           "alpha": 1
         },
         "synapse / stone": {
@@ -2173,7 +2173,7 @@
           "alpha": 1
         },
         "fontface / graphite": {
-          "hex": "#3E63DD",
+          "hex": "#93B4FF",
           "alpha": 1
         },
         "fontface / stone": {
@@ -2185,7 +2185,7 @@
     "label/purple": {
       "modes": {
         "warpcore / graphite": {
-          "hex": "#8E4EC6",
+          "hex": "#D29DFF",
           "alpha": 1
         },
         "warpcore / stone": {
@@ -2193,7 +2193,7 @@
           "alpha": 1
         },
         "vale / graphite": {
-          "hex": "#8E4EC6",
+          "hex": "#D29DFF",
           "alpha": 1
         },
         "vale / stone": {
@@ -2201,7 +2201,7 @@
           "alpha": 1
         },
         "lockdown / graphite": {
-          "hex": "#8E4EC6",
+          "hex": "#D29DFF",
           "alpha": 1
         },
         "lockdown / stone": {
@@ -2209,7 +2209,7 @@
           "alpha": 1
         },
         "synapse / graphite": {
-          "hex": "#8E4EC6",
+          "hex": "#D29DFF",
           "alpha": 1
         },
         "synapse / stone": {
@@ -2217,7 +2217,7 @@
           "alpha": 1
         },
         "fontface / graphite": {
-          "hex": "#8E4EC6",
+          "hex": "#D29DFF",
           "alpha": 1
         },
         "fontface / stone": {
@@ -2317,43 +2317,43 @@
     "label/gray": {
       "modes": {
         "warpcore / graphite": {
-          "hex": "#6E6E6E",
+          "hex": "#B4B4B4",
           "alpha": 1
         },
         "warpcore / stone": {
-          "hex": "#8B8E95",
+          "hex": "#62646A",
           "alpha": 1
         },
         "vale / graphite": {
-          "hex": "#6E6E6E",
+          "hex": "#B4B4B4",
           "alpha": 1
         },
         "vale / stone": {
-          "hex": "#8B8E95",
+          "hex": "#62646A",
           "alpha": 1
         },
         "lockdown / graphite": {
-          "hex": "#6E6E6E",
+          "hex": "#B4B4B4",
           "alpha": 1
         },
         "lockdown / stone": {
-          "hex": "#8B8E95",
+          "hex": "#62646A",
           "alpha": 1
         },
         "synapse / graphite": {
-          "hex": "#6E6E6E",
+          "hex": "#B4B4B4",
           "alpha": 1
         },
         "synapse / stone": {
-          "hex": "#8B8E95",
+          "hex": "#62646A",
           "alpha": 1
         },
         "fontface / graphite": {
-          "hex": "#6E6E6E",
+          "hex": "#B4B4B4",
           "alpha": 1
         },
         "fontface / stone": {
-          "hex": "#8B8E95",
+          "hex": "#62646A",
           "alpha": 1
         }
       }
@@ -4647,6 +4647,315 @@
         },
         "fontface / stone": {
           "hex": "#213A2B",
+          "alpha": 1
+        }
+      }
+    },
+    "surface/quiet": {
+      "modes": {
+        "warpcore / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0392
+        },
+        "warpcore / stone": {
+          "hex": "#001040",
+          "alpha": 0.0627
+        },
+        "vale / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0392
+        },
+        "vale / stone": {
+          "hex": "#001040",
+          "alpha": 0.0627
+        },
+        "lockdown / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0392
+        },
+        "lockdown / stone": {
+          "hex": "#001040",
+          "alpha": 0.0627
+        },
+        "synapse / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0392
+        },
+        "synapse / stone": {
+          "hex": "#001040",
+          "alpha": 0.0627
+        },
+        "fontface / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0392
+        },
+        "fontface / stone": {
+          "hex": "#001040",
+          "alpha": 0.0627
+        }
+      }
+    },
+    "surface/quiet-strong": {
+      "modes": {
+        "warpcore / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0784
+        },
+        "warpcore / stone": {
+          "hex": "#000B36",
+          "alpha": 0.0941
+        },
+        "vale / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0784
+        },
+        "vale / stone": {
+          "hex": "#000B36",
+          "alpha": 0.0941
+        },
+        "lockdown / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0784
+        },
+        "lockdown / stone": {
+          "hex": "#000B36",
+          "alpha": 0.0941
+        },
+        "synapse / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0784
+        },
+        "synapse / stone": {
+          "hex": "#000B36",
+          "alpha": 0.0941
+        },
+        "fontface / graphite": {
+          "hex": "#F6F6F6",
+          "alpha": 0.0784
+        },
+        "fontface / stone": {
+          "hex": "#000B36",
+          "alpha": 0.0941
+        }
+      }
+    },
+    "status/done-word": {
+      "modes": {
+        "warpcore / graphite": {
+          "hex": "#5CD298",
+          "alpha": 1
+        },
+        "warpcore / stone": {
+          "hex": "#006E40",
+          "alpha": 1
+        },
+        "vale / graphite": {
+          "hex": "#5CD298",
+          "alpha": 1
+        },
+        "vale / stone": {
+          "hex": "#006E40",
+          "alpha": 1
+        },
+        "lockdown / graphite": {
+          "hex": "#5CD298",
+          "alpha": 1
+        },
+        "lockdown / stone": {
+          "hex": "#006E40",
+          "alpha": 1
+        },
+        "synapse / graphite": {
+          "hex": "#5CD298",
+          "alpha": 1
+        },
+        "synapse / stone": {
+          "hex": "#006E40",
+          "alpha": 1
+        },
+        "fontface / graphite": {
+          "hex": "#5CD298",
+          "alpha": 1
+        },
+        "fontface / stone": {
+          "hex": "#006E40",
+          "alpha": 1
+        }
+      }
+    },
+    "status/working-word": {
+      "modes": {
+        "warpcore / graphite": {
+          "hex": "#73B7FF",
+          "alpha": 1
+        },
+        "warpcore / stone": {
+          "hex": "#0066BF",
+          "alpha": 1
+        },
+        "vale / graphite": {
+          "hex": "#73B7FF",
+          "alpha": 1
+        },
+        "vale / stone": {
+          "hex": "#0066BF",
+          "alpha": 1
+        },
+        "lockdown / graphite": {
+          "hex": "#73B7FF",
+          "alpha": 1
+        },
+        "lockdown / stone": {
+          "hex": "#0066BF",
+          "alpha": 1
+        },
+        "synapse / graphite": {
+          "hex": "#73B7FF",
+          "alpha": 1
+        },
+        "synapse / stone": {
+          "hex": "#0066BF",
+          "alpha": 1
+        },
+        "fontface / graphite": {
+          "hex": "#73B7FF",
+          "alpha": 1
+        },
+        "fontface / stone": {
+          "hex": "#0066BF",
+          "alpha": 1
+        }
+      }
+    },
+    "status/failed-word": {
+      "modes": {
+        "warpcore / graphite": {
+          "hex": "#FF9083",
+          "alpha": 1
+        },
+        "warpcore / stone": {
+          "hex": "#A50008",
+          "alpha": 1
+        },
+        "vale / graphite": {
+          "hex": "#FF9083",
+          "alpha": 1
+        },
+        "vale / stone": {
+          "hex": "#A50008",
+          "alpha": 1
+        },
+        "lockdown / graphite": {
+          "hex": "#FF9083",
+          "alpha": 1
+        },
+        "lockdown / stone": {
+          "hex": "#A50008",
+          "alpha": 1
+        },
+        "synapse / graphite": {
+          "hex": "#FF9083",
+          "alpha": 1
+        },
+        "synapse / stone": {
+          "hex": "#A50008",
+          "alpha": 1
+        },
+        "fontface / graphite": {
+          "hex": "#FF9083",
+          "alpha": 1
+        },
+        "fontface / stone": {
+          "hex": "#A50008",
+          "alpha": 1
+        }
+      }
+    },
+    "status/warning-word": {
+      "modes": {
+        "warpcore / graphite": {
+          "hex": "#FFCC4C",
+          "alpha": 1
+        },
+        "warpcore / stone": {
+          "hex": "#463A20",
+          "alpha": 1
+        },
+        "vale / graphite": {
+          "hex": "#FFCC4C",
+          "alpha": 1
+        },
+        "vale / stone": {
+          "hex": "#463A20",
+          "alpha": 1
+        },
+        "lockdown / graphite": {
+          "hex": "#FFCC4C",
+          "alpha": 1
+        },
+        "lockdown / stone": {
+          "hex": "#463A20",
+          "alpha": 1
+        },
+        "synapse / graphite": {
+          "hex": "#FFCC4C",
+          "alpha": 1
+        },
+        "synapse / stone": {
+          "hex": "#463A20",
+          "alpha": 1
+        },
+        "fontface / graphite": {
+          "hex": "#FFCC4C",
+          "alpha": 1
+        },
+        "fontface / stone": {
+          "hex": "#463A20",
+          "alpha": 1
+        }
+      }
+    },
+    "status/needs-you-word": {
+      "alias": "needs-you/text",
+      "modes": {
+        "warpcore / graphite": {
+          "hex": "#D19DFF",
+          "alpha": 1
+        },
+        "warpcore / stone": {
+          "hex": "#8145B5",
+          "alpha": 1
+        },
+        "vale / graphite": {
+          "hex": "#D19DFF",
+          "alpha": 1
+        },
+        "vale / stone": {
+          "hex": "#8145B5",
+          "alpha": 1
+        },
+        "lockdown / graphite": {
+          "hex": "#D19DFF",
+          "alpha": 1
+        },
+        "lockdown / stone": {
+          "hex": "#8145B5",
+          "alpha": 1
+        },
+        "synapse / graphite": {
+          "hex": "#D19DFF",
+          "alpha": 1
+        },
+        "synapse / stone": {
+          "hex": "#8145B5",
+          "alpha": 1
+        },
+        "fontface / graphite": {
+          "hex": "#D19DFF",
+          "alpha": 1
+        },
+        "fontface / stone": {
+          "hex": "#8145B5",
           "alpha": 1
         }
       }

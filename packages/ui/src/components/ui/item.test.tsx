@@ -5,8 +5,8 @@ import { Item, ItemContent, ItemDescription, ItemGroup, ItemMain, ItemSeparator,
 
 // 1.0: the contract's washes (state-hover, state-pressed) replace the muted fills, so pressed still
 // differs from hover (6% and 10% of the ink).
-const HOVER = "bg-state-hover"
-const PRESSED = "bg-state-pressed"
+const HOVER = "bg-surface-hover"
+const PRESSED = "bg-surface-selected"
 
 describe("Item pressed state (VQA 2026-10-28)", () => {
   it("a row drawn as a button presses to a fill that differs from its hover", () => {

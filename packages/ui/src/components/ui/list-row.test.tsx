@@ -42,7 +42,7 @@ describe("ListRow (Figma 9:181)", () => {
 
   it("live (retired) colours only the status, in the working ink", () => {
     const { container } = render(<ListRow {...TASK} tone="live" status="Running 04:12" />)
-    expect(slot(container, "list-row-status")!.className).toContain("text-status-working")
+    expect(slot(container, "list-row-status")!.className).toContain("text-status-working-word")
     expect(slot(container, "list-row-title")!.className).toContain("text-text-body")
   })
 

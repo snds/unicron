@@ -169,7 +169,7 @@ describe("RunTrace in the 2026-11 look", () => {
     const live: RunStep[] = [steps[0], { id: "b", label: "Run tests", state: "running", startedAt: T + 2_000 }]
     render(<RunTrace steps={live} live />)
     const running = document.querySelector('[data-slot="run-trace-step"][data-state="running"] .type-meta')!
-    expect(running.className).toContain("text-secondary-live")
+    expect(running.className).toContain("text-status-working-word")
     const done = document.querySelector('[data-slot="run-trace-step"][data-state="done"] .type-meta')!
     expect(done.className).toContain("text-text-body")
   })
@@ -180,7 +180,7 @@ describe("RunTrace in the 2026-11 look", () => {
     expect(trigger).toHaveTextContent("12s · 3 steps · 1 failed")
     // The separators are hidden; the name stays the facts.
     expect(trigger).toHaveAccessibleName("Failed 12s 3 steps 1 failed")
-    expect(screen.getByText("1 failed").className).toContain("text-critical-text")
+    expect(screen.getByText("1 failed").className).toContain("text-status-failed-word")
     expect(trigger.className).not.toContain("outline-none")
     expect(trigger.className).toContain("hover:bg-state-hover")
   })

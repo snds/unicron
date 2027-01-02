@@ -188,7 +188,7 @@ describe("DropdownMenu in the 2.0 look (Figma Menu 76:415, Menu Item 76:325)", (
     render(<QuickCreate />)
     const row = screen.getByRole("menuitem", { name: /New message/ })
     expect(row.className.split(" ")).toEqual(
-      expect.arrayContaining(["type-ui", "text-text-body", "min-h-8", "py-1.5", "pointer-coarse:min-h-touch-min", "gap-2.5", "px-2.5", "data-highlighted:bg-surface-hover", "[&_svg:not([class*='size-'])]:size-5"])
+      expect.arrayContaining(["type-ui", "text-text-body", "min-h-8", "py-1.5", "pointer-coarse:min-h-touch-min", "gap-2.5", "px-2.5", "data-highlighted:bg-surface-quiet", "[&_svg:not([class*='size-'])]:size-5"])
     )
   })
 
@@ -220,7 +220,7 @@ describe("DropdownMenu in the 2.0 look (Figma Menu 76:415, Menu Item 76:325)", (
     const inbox = screen.getByRole("menuitem", { name: "Inbox" })
     expect(inbox).toHaveAttribute("aria-current", "true")
     expect(inbox).toHaveAttribute("data-current", "")
-    expect(inbox.className.split(" ")).toEqual(expect.arrayContaining(["data-current:bg-surface-selected"]))
+    expect(inbox.className.split(" ")).toEqual(expect.arrayContaining(["data-current:bg-surface-quiet-strong"]))
     const starred = screen.getByRole("menuitem", { name: "Starred" })
     expect(starred).not.toHaveAttribute("aria-current")
     expect(starred).not.toHaveAttribute("data-current")

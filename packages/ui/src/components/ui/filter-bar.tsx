@@ -87,7 +87,7 @@ function FilterToken({ field, children, onRemove, removeLabel, className, ...pro
     <span
       data-slot="filter-token"
       className={cn(
-        "type-ui inline-flex h-6 max-w-full min-w-0 shrink-0 items-center gap-1 rounded-full bg-surface-hover ps-2.5 text-text-body",
+        "type-ui inline-flex h-6 max-w-full min-w-0 shrink-0 items-center gap-1 rounded-full bg-surface-quiet ps-2.5 text-text-body",
         onRemove ? "pe-0.5" : "pe-2.5",
         className
       )}
@@ -107,7 +107,7 @@ function FilterToken({ field, children, onRemove, removeLabel, className, ...pro
           data-slot="filter-token-remove"
           aria-label={removeLabel ?? `Remove ${words || "filter"}`}
           onClick={onRemove}
-          className="hit-area inline-flex size-5 shrink-0 items-center justify-center rounded-full text-text-label transition-colors duration-(--motion-fast) hover:bg-surface-selected hover:text-text-body"
+          className="hit-area inline-flex size-5 shrink-0 items-center justify-center rounded-full text-text-label transition-colors duration-(--motion-fast) hover:bg-surface-quiet-strong hover:text-text-body"
         >
           <Icon name="close" size="sm" />
         </button>

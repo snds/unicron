@@ -85,7 +85,7 @@
         "dark": "{base.surface-hover.graphite}"
       }
     },
-    "$description": "Figma surface/hover. A row or quiet control under the pointer: a see-through neutral step, over whatever is underneath."
+    "$description": "Figma surface/hover. A row under the pointer: a see-through neutral step, over whatever is underneath."
   },
   "surface-selected": {
     "$type": "color",
@@ -95,7 +95,27 @@
         "dark": "{base.surface-selected.graphite}"
       }
     },
-    "$description": "Figma surface/selected. A selected or pressed row, pill, chip or segment: the next see-through neutral step. A selected row adds an inset colour bar (Sean, 2026-11-24), never an accent fill."
+    "$description": "Figma surface/selected. A selected or pressed row: the next see-through neutral step. A selected row adds an inset colour bar (Sean, 2026-11-24), never an accent fill."
+  },
+  "surface-quiet": {
+    "$type": "color",
+    "$value": "{base.surface-quiet.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{base.surface-quiet.graphite}"
+      }
+    },
+    "$description": "Figma surface/quiet. A small neutral control at rest: a chip, a filter token, a quiet button, a group header. See-through, over whatever is underneath."
+  },
+  "surface-quiet-strong": {
+    "$type": "color",
+    "$value": "{base.surface-quiet-strong.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{base.surface-quiet-strong.graphite}"
+      }
+    },
+    "$description": "Figma surface/quiet-strong. The next step: that control under the pointer or pressed, a person's chat bubble, and a plain icon tile."
   },
   "surface-scrim": {
     "$type": "color",
@@ -467,6 +487,51 @@
     "$value": "{needs-you-text}",
     "$description": "Needs you: the ring with a dot, and its word (an alias of needs-you-text, so the five marks read from one family of names)."
   },
+  "status-done-word": {
+    "$type": "color",
+    "$value": "{base.status-done-word.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{base.status-done-word.graphite}"
+      }
+    },
+    "$description": "Figma status/done-word. Done, as a word under 16px: in a row, on the sunken ground, or under a hover or selected wash, 4.5:1 or more. Radix step 10 on stone, 11 on graphite. The mark beside it keeps status-done."
+  },
+  "status-working-word": {
+    "$type": "color",
+    "$value": "{base.status-working-word.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{base.status-working-word.graphite}"
+      }
+    },
+    "$description": "Figma status/working-word. Working, or live, as a word under 16px: in a row, on the sunken ground, or under a hover or selected wash, 4.5:1 or more. Radix step 10 on stone, 11 on graphite. The mark beside it keeps status-working."
+  },
+  "status-failed-word": {
+    "$type": "color",
+    "$value": "{base.status-failed-word.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{base.status-failed-word.graphite}"
+      }
+    },
+    "$description": "Figma status/failed-word. Failed, as a word under 16px: in a row, on the sunken ground, or under a hover or selected wash, 4.5:1 or more. Radix step 10 on stone, 11 on graphite. The mark beside it keeps status-failed."
+  },
+  "status-warning-word": {
+    "$type": "color",
+    "$value": "{base.status-warning-word.stone}",
+    "$extensions": {
+      "unicron.modes": {
+        "dark": "{base.status-warning-word.graphite}"
+      }
+    },
+    "$description": "Figma status/warning-word. A warning as a word under 16px, in a row. Step 12 on stone, where yellow's step 10 is too light to read, and 11 on graphite. The mark beside it keeps warning-text."
+  },
+  "status-needs-you-word": {
+    "$type": "color",
+    "$value": "{needs-you-text}",
+    "$description": "Figma status/needs-you-word. Needs you, as a word in a row: an alias of needs-you-text, which is 4.5:1 or more there already."
+  },
   "info-fill": {
     "$type": "color",
     "$value": "{base.info-fill.stone}",
@@ -709,13 +774,13 @@
   },
   "state-hover": {
     "$type": "color",
-    "$value": "{surface-hover}",
-    "$description": "The hover wash on a neutral or transparent control or row: an alias of surface-hover."
+    "$value": "{surface-quiet}",
+    "$description": "The hover wash on a neutral or transparent control: an alias of surface-quiet. A row takes surface-hover."
   },
   "state-pressed": {
     "$type": "color",
-    "$value": "{surface-selected}",
-    "$description": "The pressed wash: an alias of surface-selected. A solid fill shows hover and pressed as its own -hover step."
+    "$value": "{surface-quiet-strong}",
+    "$description": "The pressed wash on a control: an alias of surface-quiet-strong. A row takes surface-selected. A solid fill shows hover and pressed as its own -hover step."
   },
   "diff-added": {
     "$type": "color",
@@ -1315,8 +1380,8 @@
   },
   "accent": {
     "$type": "color",
-    "$value": "{surface-hover}",
-    "$description": "The hover and highlight fill of an item in a list or a menu: an alias of surface-hover (Unicron 2.0)."
+    "$value": "{surface-quiet}",
+    "$description": "The highlight fill of an item in a menu or a list of choices: an alias of surface-quiet."
   },
   "accent-foreground": {
     "$type": "color",

@@ -119,7 +119,7 @@ describe("NavItem (Figma 15:487)", () => {
     const link = screen.getByRole("link", { name: "Work, error" })
     expect(classesOf(link)).toContain("text-critical-text")
     expect(link.querySelector('[data-icon-name="warning--alt"]')).not.toBeNull()
-    expect(link.querySelector('[data-slot="nav-item-label"]')!.className).toContain("text-critical-text")
+    expect(link.querySelector('[data-slot="nav-item-label"]')!.className).toContain("text-status-failed-word")
   })
 
   it("a description is a second line, read as the item's description", () => {

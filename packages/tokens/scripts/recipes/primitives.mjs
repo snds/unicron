@@ -105,8 +105,8 @@ export const recipes = [
 
   // ── FilterBar (2.26): a token in body ink, its field in label ink, on the 5% wash
   ...SURFACES.flatMap(([on, bg]) => [
-    { id: `filter-token-${on}`, source: `filter-token: type-ui text-text-body on bg-surface-hover, on ${bg}`, kind: "text-body", paint: r("text-body"), over: [r(bg), r("surface-hover")] },
-    { id: `filter-token-field-${on}`, source: `filter-token field: text-text-label on bg-surface-hover, on ${bg}`, kind: "text-label", paint: r("text-label"), over: [r(bg), r("surface-hover")] },
+    { id: `filter-token-${on}`, source: `filter-token: type-ui text-text-body on bg-surface-quiet, on ${bg}`, kind: "text-body", paint: r("text-body"), over: [r(bg), r("surface-quiet")] },
+    { id: `filter-token-field-${on}`, source: `filter-token field: text-text-label on bg-surface-quiet, on ${bg}`, kind: "text-label", paint: r("text-label"), over: [r(bg), r("surface-quiet")] },
   ]),
 ]
 

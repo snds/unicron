@@ -64,7 +64,7 @@ function ListGroup({
         <CollapsiblePrimitive.Trigger
           data-slot="list-group-header"
           aria-label={count === undefined ? undefined : spokenName(words, String(count))}
-          className="flex h-8 w-full items-center gap-2 rounded-md bg-surface-hover px-2 text-left transition-colors duration-(--motion-fast) select-none hover:bg-surface-selected"
+          className="flex h-8 w-full items-center gap-2 rounded-md bg-surface-quiet px-2 text-left transition-colors duration-(--motion-fast) select-none hover:bg-surface-quiet-strong"
         >
           <Icon
             name="chevron--down"

@@ -67,7 +67,7 @@ const STATUS_INK: Record<StepStatus, string> = {
   done: "text-muted-foreground",
   current: "text-foreground",
   upcoming: "text-muted-foreground",
-  failed: "text-destructive",
+  failed: "text-status-failed-word",
 }
 
 /** Step: one row of `Steps`. */
@@ -140,7 +140,7 @@ function Step({
             <span
               data-slot="step-status"
               data-status={status}
-              className={cn("type-overline text-right", live ? "text-secondary-live" : STATUS_INK[status])}
+              className={cn("type-overline text-right", live ? "text-status-working-word" : STATUS_INK[status])}
             >
               {word}
             </span>
@@ -158,7 +158,7 @@ function Step({
   const rowClasses = cn(
     "flex w-full min-w-0 flex-wrap items-baseline gap-x-6 gap-y-2 px-4 py-5 text-left rule-t",
     interactive &&
-      "hover:bg-state-hover active:bg-state-pressed disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+      "hover:bg-surface-hover active:bg-surface-selected disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50"
   )
   const element = useRender({
     defaultTagName: href && !disabled ? "a" : interactive ? "button" : "div",

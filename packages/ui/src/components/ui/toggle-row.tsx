@@ -84,7 +84,7 @@ function ToggleRow({
         inset && "px-4",
         RULE[rule],
         // The row is the target, so it takes the contract's washes (§6.1).
-        !off && "hover:bg-state-hover active:bg-state-pressed",
+        !off && "hover:bg-surface-hover active:bg-surface-selected",
         // A switch disabled with a reason is not `disabled`, so it is dimmed from here.
         blocked && "[&_[data-slot=switch]]:opacity-50",
         className

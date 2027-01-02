@@ -449,6 +449,11 @@ export function CrownJewelSurface({
     // surface they take the surface's ink, or a hover would not show.
     "--state-hover": "var(--c-crown-jewel-hover)",
     "--state-pressed": "var(--c-crown-jewel-pressed)",
+    // The same two steps under a row's names and a quiet control's.
+    "--surface-hover": "var(--c-crown-jewel-hover)",
+    "--surface-selected": "var(--c-crown-jewel-pressed)",
+    "--surface-quiet": "var(--c-crown-jewel-hover)",
+    "--surface-quiet-strong": "var(--c-crown-jewel-pressed)",
     "--line-grid-dot": "var(--c-crown-jewel-border)",
     // Coloured inks are solved for the page's ground, so on the inverted ground they lose their
     // contrast: a live countdown and a critical word take the surface's ink (the words still carry
@@ -456,6 +461,11 @@ export function CrownJewelSurface({
     "--secondary-live": "var(--c-crown-jewel-ink)",
     "--critical-text": "var(--c-crown-jewel-ink)",
     "--destructive": "var(--c-crown-jewel-ink)",
+    "--status-done-word": "var(--c-crown-jewel-ink)",
+    "--status-working-word": "var(--c-crown-jewel-ink)",
+    "--status-failed-word": "var(--c-crown-jewel-ink)",
+    "--status-warning-word": "var(--c-crown-jewel-ink)",
+    "--status-needs-you-word": "var(--c-crown-jewel-ink)",
     "--c-progress-live": "var(--c-crown-jewel-ink)",
     "--c-progress-track": "var(--c-crown-jewel-border)",
   } as React.CSSProperties

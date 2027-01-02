@@ -38,7 +38,7 @@ describe("LogRow", () => {
     const link = screen.getByRole("link", { name: "13:40 Check K-14 started failing" })
     expect(link).toHaveAttribute("href", "#k-14")
     expect(link).toHaveAttribute("data-linked")
-    expect(link.className.split(/\s+/)).toEqual(expect.arrayContaining(["hover:bg-state-hover", "active:bg-state-pressed"]))
+    expect(link.className.split(/\s+/)).toEqual(expect.arrayContaining(["hover:bg-surface-hover", "active:bg-surface-selected"]))
     expect(link.className).not.toContain("outline-none")
   })
 
@@ -51,12 +51,12 @@ describe("LogRow", () => {
       </ol>
     )
     expect(screen.getByRole("listitem")).toHaveAttribute("data-slot", "log-row")
-    expect(container.querySelector('[data-slot="log-row"]')!.className).not.toContain("hover:bg-state-hover")
+    expect(container.querySelector('[data-slot="log-row"]')!.className).not.toContain("hover:bg-surface-hover")
     rerender(
       <LogRow render={<a href="/router/codex" />} link time="09:02">
         Codex connected
       </LogRow>
     )
-    expect(screen.getByRole("link", { name: "09:02 Codex connected" }).className).toContain("hover:bg-state-hover")
+    expect(screen.getByRole("link", { name: "09:02 Codex connected" }).className).toContain("hover:bg-surface-hover")
   })
 })

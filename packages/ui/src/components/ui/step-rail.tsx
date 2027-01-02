@@ -75,7 +75,7 @@ function StepRailItem({ title, status = "upcoming", current, onClick, className,
           onClick={onClick}
           aria-label={word ? spokenName(title, word) : undefined}
           aria-current={here ? "step" : undefined}
-          className={cn(ROW, "text-foreground transition-colors", here ? "bg-surface-selected" : "hover:bg-state-hover active:bg-state-pressed")}
+          className={cn(ROW, "text-foreground transition-colors", here ? "bg-surface-selected" : "hover:bg-surface-hover active:bg-surface-selected")}
         >
           {body}
         </ButtonPrimitive>

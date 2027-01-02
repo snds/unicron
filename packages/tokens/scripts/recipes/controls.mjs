@@ -27,6 +27,8 @@ export const recipes = [
     { id: `btn-ink-${on}`, source: "button secondary, outline, ghost: text-foreground", kind: "text-body", paint: r("foreground"), over: [r(bg)] },
     { id: `btn-ink-hover-${on}`, source: "button secondary, outline, ghost, ghost-muted: hover:bg-state-hover", kind: "text-body", paint: r("foreground"), over: [r(bg), r("state-hover")] },
     { id: `btn-ink-press-${on}`, source: "button secondary, outline, ghost, ghost-muted: active:bg-state-pressed", kind: "text-body", paint: r("foreground"), over: [r(bg), r("state-pressed")] },
+    { id: `btn-quiet-${on}`, source: "button quiet, a group header: text-text-body on bg-surface-quiet", kind: "text-body", paint: r("text-body"), over: [r(bg), r("surface-quiet")] },
+    { id: `btn-quiet-strong-${on}`, source: "button quiet, pointed at, pressed, or open: bg-surface-quiet-strong", kind: "text-body", paint: r("text-body"), over: [r(bg), r("surface-quiet-strong")] },
     { id: `btn-edge-${on}`, source: "button secondary, outline: inset-ring-foreground, the 1px ink edge", kind: "border-rest", paint: r("foreground"), over: [r(bg)] },
   ]),
   { id: "btn-muted", source: "button ghost-muted at rest: text-muted-foreground", kind: "text-label", paint: r("muted-foreground"), over: [r("surface-ground")] },

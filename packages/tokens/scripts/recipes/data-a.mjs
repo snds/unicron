@@ -9,7 +9,7 @@
 //   title, subject, sender (text-body) on the ground, on primary-soft ............. core body-ground, body-soft (stone: Figma value)
 //   index (folio), meta, status, time, preview (text-label) .......................... core label-ground, label-soft (Figma value)
 //   detail, disabled reason (text-secondary) ......................................... core secondary-ground, secondary-soft
-//   live status (secondary-live) on the ground, on primary-soft ...................... core live-ground, live-soft (Figma value)
+//   a status word (status-*-word) on the ground and under a row's washes ............. core word-*
 //   the hover and pressed washes under body, secondary and label ink ................. core *-ground-hover, *-ground-pressed, *-soft-hover (contract state)
 //   the pressed wash on a selected row; live ink under a wash ........................ data-b.mjs (the same pairs, measured there)
 //   the 2px selected edge (primary-fill) against primary-soft ....................... core primary-edge-soft (Figma value)

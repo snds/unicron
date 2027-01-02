@@ -162,7 +162,7 @@ function DropdownMenuLabel({
  * a current row also takes the `primary-soft` tile, as a current Nav Item does.
  */
 const ITEM =
-  "type-ui text-text-body group/dropdown-menu-item relative flex min-h-8 cursor-default items-center gap-2.5 rounded px-2.5 py-1.5 outline-hidden select-none pointer-coarse:min-h-touch-min data-highlighted:bg-surface-hover data-checked:text-text-body data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
+  "type-ui text-text-body group/dropdown-menu-item relative flex min-h-8 cursor-default items-center gap-2.5 rounded px-2.5 py-1.5 outline-hidden select-none pointer-coarse:min-h-touch-min data-highlighted:bg-surface-quiet data-checked:text-text-body data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"
 
 function DropdownMenuItem({
   className,
@@ -186,7 +186,7 @@ function DropdownMenuItem({
       aria-current={current ? "true" : undefined}
       className={cn(
         ITEM,
-        "data-current:bg-surface-selected",
+        "data-current:bg-surface-quiet-strong",
         // Critical ink holds through the highlight: the highlight's body ink must not replace it.
         "data-[variant=destructive]:text-critical-text data-[variant=destructive]:data-highlighted:text-critical-text",
         className
@@ -212,7 +212,7 @@ function DropdownMenuSubTrigger({
     <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={cn(ITEM, "data-popup-open:bg-surface-hover", className)}
+      className={cn(ITEM, "data-popup-open:bg-surface-quiet", className)}
       {...props}
     >
       {children}
